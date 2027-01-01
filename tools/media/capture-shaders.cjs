@@ -19,11 +19,12 @@ async function orbitStress(page, out, sample) {
   const box = await page.locator('#pjink').boundingBox()
   const x = box.x + box.width / 2, y = box.y + box.height / 2
   await page.mouse.move(x, y)
+  await page.mouse.wheel(0, -72)
   await page.mouse.down()
   const count = 150
   for (const i of sample ? [0, 38, 74] : Array.from({length: count}, (_, n) => n)) {
-    const t = 2 * Math.PI * i / count
-    await page.mouse.move(x + 105 * Math.sin(t), y + 46 + 16 * Math.cos(t))
+    const t = 2 * Math.PI * i / count + 0.9
+    await page.mouse.move(x - 66 + 75 * Math.sin(t), y - 20 + 21 * Math.cos(t))
     await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))))
     await page.screenshot({path: resolve(out, 'ui-' + String(i).padStart(3, '0') + '.png'), scale: 'device'})
     if (i % 30 === 0) console.log('stress', i)

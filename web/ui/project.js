@@ -230,6 +230,7 @@ function open(){
  if(rotorDemo&&!loadedKey){
   $('wire').checked=false
   view.style.quality.value='fine'
+  if(stressDemo)view.style.palette.value='classic'
   view.style.contours.checked=true
  }
  pick(id)
