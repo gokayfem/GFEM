@@ -9,7 +9,7 @@
 
   function pairQuads(mesh,field,crease=45) {
     const topology = globalThis.SurfaceTopology || require('./surface-topology')
-    const {edges,normals} = topology.analyze(mesh,crease)
+    const {edges,normals,csr,ids} = topology.analyze(mesh,crease)
     const {vertices,faces:tri} = mesh
     if (tri.some(f=>f.length!==3)) throw Error('Pairing requires triangles')
     if (!field || field.length!==vertices.length*3) throw Error('Expected one XYZ direction per vertex')
@@ -23,12 +23,24 @@
       const [u,v] = axes[i], x = dot(e,u)**2, y = dot(e,v)**2
       return x+y ? ((x-y)/(x+y))**2 : 0
     }
+    function adjacent(i,j) {
+      if (csr[i+1]-csr[i]>csr[j+1]-csr[j]) [i,j] = [j,i]
+      for (let k=csr[i];k<csr[i+1];k++) if (ids[k]===j) return true
+      return false
+    }
 
-    const candidates = []
-    for (const {a,b,faces:[f,g],feature} of edges) {
+    const candidates = [], incident = tri.map(()=>[])
+    for (const edge of edges) {
+      const {a,b,faces:[f,g],feature} = edge
+      if (g===undefined) continue
+      incident[f].push(edge)
+      incident[g].push(edge)
       if (feature) continue
       // Retain the original diagonal at 0-2 and the input winding.
       const q = [a,opposite(tri[g],a,b),b,opposite(tri[f],a,b)]
+      // An existing opposite diagonal would connect nonadjacent quad corners.
+      // On a thin tetrahedron, pairing both diagonals makes duplicate faces.
+      if (adjacent(q[1],q[3])) continue
       const side = q.map((i,k)=>sub(vertices[q[(k+1)%4]],vertices[i]))
       const turns = side.map((s,k)=>cross(s,side[(k+1)%4]))
       // Bound the dihedral for both possible triangulations.
@@ -43,12 +55,29 @@
         quality = Math.min(quality,2*dot(turns[k],n)/(scale*(dot(s,s)+dot(t,t))))
         fit += alignment(q[k],s)+alignment(q[j],s)
       }
-      if (quality>=0.35) candidates.push({f,g,q,score:quality*(0.4+0.6*fit/8)})
+      if (quality>=0.35) candidates.push({f,g,q,normal:n.map(v=>v/scale),score:quality*(0.4+0.6*fit/8)})
     }
     candidates.sort((a,b)=>b.score-a.score)
+    // A warped quad uses a single mean normal. Check that all four sides
+    // retain their crease classification, including previously paired neighbors.
+    const limit = Math.cos(crease*Math.PI/180)-1e-12
+    const current = tri.map(([a,b,c])=>{
+      const n = cross(sub(vertices[b],vertices[a]),sub(vertices[c],vertices[b]))
+      const length = Math.hypot(...n)
+      return n.map(v=>v/length)
+    })
+    function preserves(f,g,normal) {
+      for (const {faces:[i,j],feature} of incident[f]) {
+        const other = i===f ? j : i
+        if (other!==g && (dot(normal,current[other])<limit)!==feature) return false
+      }
+      return true
+    }
     const faces = tri.slice()
-    for (const {f,g,q} of candidates) {
+    for (const {f,g,q,normal} of candidates) {
       if (faces[f]!==tri[f] || faces[g]!==tri[g]) continue
+      if (!preserves(f,g,normal) || !preserves(g,f,normal)) continue
+      current[f] = current[g] = normal
       faces[f] = q
       faces[g] = null
     }
