@@ -36,7 +36,9 @@ The Photo renderer uses a triangle hierarchy, stochastic light transport, a grou
 
 An expression returns one GLSL `vec3`. For example, `mix(base, spectrum(0.2 + v - t), 0.35)` gives a moving spectral finish. Try Oxide film, Thin film, Luminous contours or Layered alloy. A rejected expression leaves the last successful shader active.
 
-Open **Examples** in the title bar to compare two six-second recordings. **Oxide film** modulates the reflected light using the surface normal, displacement and clip phase. It is an artistic approximation. **Lagoon enamel** reveals the calculated displacement with a legend in millimetres. **Open live in Media** solves the steel rotor once in a separate worker and reuses its surface on later visits. Close Media to return to your own model. If your device requests reduced motion, the previews start on still frames.
+Open **Examples** to compare two six-second recordings. **Matte blue** uses a diffuse finish and a subtle blue tint. **Displacement** shows the calculated magnitude on a fixed scale in millimetres. Both use a plain light background. **Open live in Media** solves the steel rotor once in a separate worker and reuses its surface on later visits. Close Media to return to your own model.
+
+For the same lighting on another surface, choose **Surface → Finish → Matte**, disable **PBR lighting** and choose **Frost**. Use **Field mix** to control how much of the numerical result is visible. The earlier **Oxide film** style remains available in **GLSL**.
 
 The [recording workflow](../../.github/workflows/shader-previews.yml) samples the workbench in Fine preview mode at 150 phases. A GitHub-hosted runner encodes the lossless frames as looping GIFs. Playback runs at 25 fps independently of solver speed. Reduced motion and data-saving preferences select a still PNG by default.
 

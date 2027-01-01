@@ -2,14 +2,14 @@
 'use strict'
 const examples={
  enamel:{
-  title:'Lagoon enamel',category:'Displacement field',
-  note:'A titanium finish gives way to a color map of displacement magnitude as the load rises.',
-  alt:'Steel rotor with a titanium finish and a blue-to-orange displacement field.'
+  title:'Displacement',category:'Magnitude in mm',
+  note:'The colors show how far each point moves. The scale stays fixed throughout the load cycle.',
+  alt:'Rotor colored by displacement magnitude on a plain background.'
  },
  film:{
-  title:'Oxide film',category:'GLSL surface color',
-  note:'Displacement and viewing angle tint the reflected light. The iridescence is artistic and has no numerical scale.',
-  alt:'Steel rotor with an iridescent surface.'
+  title:'Matte blue',category:'Diffuse shading',
+  note:'Soft shading shows the shape of the spokes and hub. A subtle blue tint follows the displacement.',
+  alt:'Matte blue steel rotor on a light gray background.'
  }
 }
 const trigger=document.getElementById('examplesOpen')

@@ -405,16 +405,14 @@ function product(enamel){
 }
 function rotorPreset(id){
  const film=id==='film'
- product(true)
+ pause()
  const s=current()
  Object.assign(s,{camera:1,light:0,ev:0,stage:1,finish:5,rough:94,blend:film?0:100,palette:'Lagoon',
    outdoor:false,env:false,floor:false,ground:false,shadows:false,bloom:false,haze:0,
+   meter:false,labels:true,lens:85,aperture:7,effect:film?'Matte blue':'Shaded',
    contours:false,reveal:false,influence:true,loadFactor:200,rampLoad:true})
  Object.assign(s.a,{yaw:-72,pitch:12})
- if(film){
-  s.effect='Matte blue'
-  s.expression=$('Expression').value=GFEMEffects.effects[s.effect]
- }
+ s.expression=$('Expression').value=GFEMEffects.effects[s.effect]
  tab(film?'Shader':'Motion');changed()
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play()
 }

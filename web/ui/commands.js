@@ -51,7 +51,7 @@
   }
   for(const b of get(page).querySelectorAll(actions[page]))control(b,active.textContent.trim())
   control(document.getElementById('mediaOpen'),'Media · render, video and topology')
-  control(document.getElementById('examplesOpen'),'Shader examples · oxide film and displacement')
+  control(document.getElementById('examplesOpen'),'Shader examples · matte blue and displacement')
   control(document.getElementById('unitConvert'),'Unit converter')
   control(document.querySelector('[data-catalog=active]'),'Library')
   for(const b of document.querySelectorAll('#studyHelp,#help'))control(b,'Help')

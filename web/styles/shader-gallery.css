@@ -31,13 +31,11 @@
 #shaderGallery .sgList small{font-size:12px;font-weight:400;color:#476077}
 #shaderGallery .sgList [aria-pressed=true]{background:#dceefc;border-left-color:var(--blue)}
 #shaderGallery .sgSwatch{
- grid-row:span 2;width:30px;height:30px;border-radius:50%;
- background:radial-gradient(circle at 34% 20%,#fff 1%,transparent 44%,#00172e66 92%),
- linear-gradient(118deg,#23327a 9%,#086da6 29%,#06bec6 49%,#acedd5 59%,#ffbc46 74%,#ff4126 87%)
+ grid-row:span 2;width:30px;height:22px;border-radius:3px;
+ background:linear-gradient(90deg,#23327a,#086da6,#06bec6,#acedd5,#ffbc46,#ff4126)
 }
 #sg-film .sgSwatch{
- background:radial-gradient(circle at 34% 20%,#fff 1%,transparent 44%,#00172e66 92%),
- linear-gradient(137deg,#31dedb,#5251c4 36%,#d582ed 60%,#ffceb0 74%,#43c7b5)
+ background:#577c97
 }
 #shaderGallery .sgDetails{grid-area:details;overflow:auto;border-top:1px solid var(--line)}
 #shaderGallery p{padding:13px 15px;line-height:1.5}
@@ -57,7 +55,7 @@
 #shaderGallery #sgPlay{display:flex;align-items:center;justify-content:center;gap:7px;min-width:96px;padding:4px 7px}
 #sgPlay::before{content:"";border:5px solid transparent;border-right:0;border-left:8px solid #1763a3}
 #sgPlay.playing::before{border:4px solid #1763a3}
-#shaderGallery .sgImage{flex:auto;position:relative;background:#101923;min-height:0}
+#shaderGallery .sgImage{flex:auto;position:relative;background:#edf1f5;min-height:0}
 #sgPreview{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:center / contain no-repeat}
 #sgError:not(:empty){position:absolute;inset:auto 0 0;padding:7px 12px;color:white;background:#24384b}
 @media(max-height:440px) and (min-width:761px){

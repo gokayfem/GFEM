@@ -2,9 +2,9 @@
 
 [Shader examples](https://gokayfem.github.io/GFEM/#examples) · [Six-spoke rotor](https://gokayfem.github.io/GFEM/#rotor) · [Adaptive cantilever](https://gokayfem.github.io/GFEM/#adaptive) · [Documentation](docs/README.md)
 
-[![GFEM Media with an editable oxide-film shader and a deforming steel rotor](docs/media/workbench-film.gif)](https://gokayfem.github.io/GFEM/#examples/film)
+[![GFEM Media showing the deformation of a matte blue rotor](docs/media/workbench-film.gif)](https://gokayfem.github.io/GFEM/#examples/film)
 
-**[Oxide film](https://gokayfem.github.io/GFEM/#examples/film)** uses displacement and viewing angle to tint the reflected light. Its colors are artistic. **[Lagoon enamel](https://gokayfem.github.io/GFEM/#examples/enamel)** reveals the displacement field in millimetres. Both recordings cycle a solved linear response from 0 to 200% load with deformation magnified ×196.6.
+**[Matte blue](https://gokayfem.github.io/GFEM/#examples/film)** shows the rotor under soft, diffuse lighting. **[Displacement](https://gokayfem.github.io/GFEM/#examples/enamel)** maps motion in millimetres. Both recordings cycle a solved linear response from 0 to 200% load with deformation magnified ×196.6.
 
 Choose **Open live in Media** to run the example, orbit the part and edit its GLSL without replacing your current project.
 
