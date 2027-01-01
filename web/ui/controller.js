@@ -198,7 +198,7 @@ all('[data-page]').forEach(b=>b.onclick=()=>{
   else t.removeAttribute('aria-current')
  })
  all('main>section').forEach(e=>e.hidden=e.id!==b.dataset.page)
- window.scrollTo(0,0)
+ document.querySelector("main").scrollTo(0,0)
  resize()
 })
 $('n').onchange=e=>update(()=>p.n=+e.target.value)

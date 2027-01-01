@@ -39,7 +39,16 @@ pages.after(scrollers)
 for(const [d,name] of [[-1,'Previous modules'],[1,'More modules']]){
  const b=document.createElement('button')
  b.setAttribute('aria-label',name);b.title=name;b.textContent=d<0?'‹':'›'
- b.onclick=()=>pages.scrollBy({left:d*pages.clientWidth*.8})
+ b.onclick=()=>{
+  const strip=pages.getBoundingClientRect()
+  const tabs=Array.from(pages.children)
+  // Keep a complete label at the leading edge of each new group.
+  const next=d>0?tabs.find(t=>t.getBoundingClientRect().right>strip.right)
+                :tabs.reverse().find(t=>t.getBoundingClientRect().left<strip.left)
+  if(!next)return
+  const box=next.getBoundingClientRect()
+  pages.scrollLeft+=d>0?Math.floor(box.left-strip.left):Math.ceil(box.right-strip.right)
+ }
  scrollers.append(b)
 }
 function updateArrows(){
@@ -59,13 +68,6 @@ function reveal(button){
  if(box.left<strip.left)pages.scrollLeft+=Math.floor(box.left-strip.left)
  else if(box.right>strip.right)pages.scrollLeft+=Math.ceil(box.right-strip.right)
 }
-pages.addEventListener('mousedown',e=>{
- const button=e.target.closest('[data-page]')
- if(button&&e.button===0){
-  e.preventDefault()
-  button.focus({preventScroll:true})
- }
-})
 pages.addEventListener('click',e=>{
  const button=e.target.closest('[data-page]')
  if(button&&e.detail===0)reveal(button)
@@ -77,7 +79,7 @@ pages.addEventListener('keydown',e=>{
  if(i<0)return
  const last=buttons.length-1
  const next=({ArrowLeft:Math.max(0,i-1),ArrowRight:Math.min(last,i+1),Home:0,End:last})[e.key]
- if(next==null)return
+ if(!Number.isInteger(next))return
  e.preventDefault()
  buttons[next].focus({preventScroll:true})
  reveal(buttons[next])

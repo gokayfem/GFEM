@@ -10,7 +10,8 @@
   --chosen:#d0e8fc;
   --strip:#f1f4f8;
 }
-main{max-width:none;margin:0;padding:0}
+/* Keep the header anchored even when a module needs a vertical scrollbar. */
+main{max-width:none;margin:0;padding:0;height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow:auto}
 #titlebar,#pages{
   display:flex;align-items:center;justify-content:flex-start;
   height:32px;white-space:nowrap;user-select:none
@@ -34,7 +35,7 @@ main{max-width:none;margin:0;padding:0}
 }
 #pages button{
   flex:none;align-self:stretch;border:0;border-radius:0;background:transparent;
-  padding:0 12px;color:#354e64;font:560 14px/1.2 var(--font-ui)
+  padding:0 clamp(8px,calc(5vw - 46px),12px);color:#354e64;font:560 14px/1.2 var(--font-ui)
 }
 #pages button:hover{background:#e6edf4;color:#143f64}
 #pages button.on{
@@ -200,7 +201,7 @@ svg.ico{display:block;flex:none}
 @media(max-width:930px){
   #viewTools{flex-wrap:wrap}
   #field{margin-left:0}
-  #pages button{padding-inline:9px}
+  #pages{padding-inline:4px}
   #summaryLine,#hint{display:none}
   #counts{margin-left:auto}
   #deck :is(th,td):first-child{position:sticky;left:0;width:125px;box-shadow:1px 0 var(--hair)}

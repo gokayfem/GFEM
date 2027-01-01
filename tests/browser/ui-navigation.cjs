@@ -47,7 +47,11 @@ async function run(){
     for(const button of await page.locator('#elsettings [data-model]').all())
      await checkSwitch('#elsettings [data-model]',button)
    }
-   if(id==='project')await shot('navigation-project')
+   if(id==='project'){
+    await shot('navigation-project')
+    await checkSwitch('#pjtabs button',page.locator('#pjresults'))
+    await checkSwitch('#pjtabs button',page.locator('#pjdetails'))
+   }
   }
   await page.locator('#examplesOpen').click()
   await checkSwitch(strip,tab('lab'))
@@ -62,8 +66,31 @@ async function run(){
    }),'titlebar overflow at '+width)
    await checkSwitch(strip,tab('project'))
    await checkSwitch(strip,tab('lab'))
-   if(width>940)continue
+   if(width>940){
+    assert(await page.locator('#pageScroll').isHidden())
+    continue
+   }
    assert(await page.locator('#pageScroll').isVisible())
+   const partial=await page.evaluate(()=>{
+    const strip=document.querySelector('#pages').getBoundingClientRect()
+    for(const button of document.querySelectorAll('#pages button')){
+     const rect=button.getBoundingClientRect()
+     if(rect.left<strip.right-3&&rect.right>strip.right)
+      return [strip.right-3,rect.top+rect.height/2,button.dataset.page]
+    }
+   })
+   if(partial){
+    const before=await boxes(strip)
+    await page.mouse.click(partial[0],partial[1])
+    await settle()
+    assert.equal(await tab(partial[2]).getAttribute('aria-current'),'page')
+    assert.deepEqual(await boxes(strip),before)
+   }
+   await page.locator('#pageScroll button').last().click()
+   await settle()
+   assert(await page.evaluate(()=>document.querySelector('#pages').scrollLeft>0))
+   await page.locator('#pageScroll button').first().click()
+   await settle()
    await tab('lab').press('End')
    await page.keyboard.press('Enter')
    await settle()

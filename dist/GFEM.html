@@ -109,7 +109,8 @@ nav{overflow-x:auto;white-space:nowrap}nav button{flex:none}header strong{white-
   --chosen:#d0e8fc;
   --strip:#f1f4f8;
 }
-main{max-width:none;margin:0;padding:0}
+/* Keep the header anchored even when a module needs a vertical scrollbar. */
+main{max-width:none;margin:0;padding:0;height:calc(100vh - 64px);height:calc(100dvh - 64px);overflow:auto}
 #titlebar,#pages{
   display:flex;align-items:center;justify-content:flex-start;
   height:32px;white-space:nowrap;user-select:none
@@ -133,7 +134,7 @@ main{max-width:none;margin:0;padding:0}
 }
 #pages button{
   flex:none;align-self:stretch;border:0;border-radius:0;background:transparent;
-  padding:0 12px;color:#354e64;font:560 14px/1.2 var(--font-ui)
+  padding:0 clamp(8px,calc(5vw - 46px),12px);color:#354e64;font:560 14px/1.2 var(--font-ui)
 }
 #pages button:hover{background:#e6edf4;color:#143f64}
 #pages button.on{
@@ -299,7 +300,7 @@ svg.ico{display:block;flex:none}
 @media(max-width:930px){
   #viewTools{flex-wrap:wrap}
   #field{margin-left:0}
-  #pages button{padding-inline:9px}
+  #pages{padding-inline:4px}
   #summaryLine,#hint{display:none}
   #counts{margin-left:auto}
   #deck :is(th,td):first-child{position:sticky;left:0;width:125px;box-shadow:1px 0 var(--hair)}
@@ -883,8 +884,16 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
 #titlebar #gfemFind{background:#33495f;min-width:196px;color:#ecf3f8}
 #titlebar kbd{margin-left:auto;font:11px var(--font-ui);color:#c4d7e5}
 #titlebar button:hover{background:#495f75!important}
-/* Switching studies can change document height, especially on small screens. */
-html{scrollbar-gutter:stable}
+#gfemFind .ico :is(path,circle){stroke:currentColor}
+#gfemFind .ico circle{fill:none}
+#gfemFind .ico path:last-child{display:none}
+/* Soften only the clipped ends of an overflowing module row. */
+#pages{
+ mask-image:linear-gradient(to right,transparent,#000 var(--start,0px),
+            #000 calc(100% - var(--end,0px)),transparent)
+}
+#pages:has(+ #pageScroll:not([hidden]) button:first-child:enabled){--start:14px}
+#pages:has(+ #pageScroll:not([hidden]) button:last-child:enabled){--end:14px}
 #pageScroll:not([hidden]){display:flex;position:absolute;top:32px;right:0;z-index:1}
 #pageScroll button{
  width:28px;height:32px;padding:0;border:0;border-left:1px solid var(--line);
@@ -1530,7 +1539,7 @@ with others.
 
 The OFL allows the licensed fonts to be used, studied, modified and
 redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded, 
+fonts, including any derivative works, can be bundled, embedded,
 redistributed and/or sold with any software provided that any reserved
 names are not used by derivative works. The fonts and derivatives,
 however, cannot be released under any other type of license. The
@@ -15395,7 +15404,7 @@ all('[data-page]').forEach(b=>b.onclick=()=>{
   else t.removeAttribute('aria-current')
  })
  all('main>section').forEach(e=>e.hidden=e.id!==b.dataset.page)
- window.scrollTo(0,0)
+ document.querySelector("main").scrollTo(0,0)
  resize()
 })
 $('n').onchange=e=>update(()=>p.n=+e.target.value)
@@ -28241,7 +28250,16 @@ pages.after(scrollers)
 for(const [d,name] of [[-1,'Previous modules'],[1,'More modules']]){
  const b=document.createElement('button')
  b.setAttribute('aria-label',name);b.title=name;b.textContent=d<0?'‹':'›'
- b.onclick=()=>pages.scrollBy({left:d*pages.clientWidth*.8})
+ b.onclick=()=>{
+  const strip=pages.getBoundingClientRect()
+  const tabs=Array.from(pages.children)
+  // Keep a complete label at the leading edge of each new group.
+  const next=d>0?tabs.find(t=>t.getBoundingClientRect().right>strip.right)
+                :tabs.reverse().find(t=>t.getBoundingClientRect().left<strip.left)
+  if(!next)return
+  const box=next.getBoundingClientRect()
+  pages.scrollLeft+=d>0?Math.floor(box.left-strip.left):Math.ceil(box.right-strip.right)
+ }
  scrollers.append(b)
 }
 function updateArrows(){
@@ -28261,13 +28279,6 @@ function reveal(button){
  if(box.left<strip.left)pages.scrollLeft+=Math.floor(box.left-strip.left)
  else if(box.right>strip.right)pages.scrollLeft+=Math.ceil(box.right-strip.right)
 }
-pages.addEventListener('mousedown',e=>{
- const button=e.target.closest('[data-page]')
- if(button&&e.button===0){
-  e.preventDefault()
-  button.focus({preventScroll:true})
- }
-})
 pages.addEventListener('click',e=>{
  const button=e.target.closest('[data-page]')
  if(button&&e.detail===0)reveal(button)
@@ -28279,7 +28290,7 @@ pages.addEventListener('keydown',e=>{
  if(i<0)return
  const last=buttons.length-1
  const next=({ArrowLeft:Math.max(0,i-1),ArrowRight:Math.min(last,i+1),Home:0,End:last})[e.key]
- if(next==null)return
+ if(!Number.isInteger(next))return
  e.preventDefault()
  buttons[next].focus({preventScroll:true})
  reveal(buttons[next])

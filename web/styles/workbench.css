@@ -7,8 +7,16 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
 #titlebar #gfemFind{background:#33495f;min-width:196px;color:#ecf3f8}
 #titlebar kbd{margin-left:auto;font:11px var(--font-ui);color:#c4d7e5}
 #titlebar button:hover{background:#495f75!important}
-/* Switching studies can change document height, especially on small screens. */
-html{scrollbar-gutter:stable}
+#gfemFind .ico :is(path,circle){stroke:currentColor}
+#gfemFind .ico circle{fill:none}
+#gfemFind .ico path:last-child{display:none}
+/* Soften only the clipped ends of an overflowing module row. */
+#pages{
+ mask-image:linear-gradient(to right,transparent,#000 var(--start,0px),
+            #000 calc(100% - var(--end,0px)),transparent)
+}
+#pages:has(+ #pageScroll:not([hidden]) button:first-child:enabled){--start:14px}
+#pages:has(+ #pageScroll:not([hidden]) button:last-child:enabled){--end:14px}
 #pageScroll:not([hidden]){display:flex;position:absolute;top:32px;right:0;z-index:1}
 #pageScroll button{
  width:28px;height:32px;padding:0;border:0;border-left:1px solid var(--line);
