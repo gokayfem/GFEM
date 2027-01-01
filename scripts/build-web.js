@@ -75,14 +75,15 @@ function galleryAssets(directory) {
   for (const id of ['enamel', 'film']) {
     const item = assets[id] = {}
     for (const type of ['loop', 'poster']) {
-      const name = id + (type === 'poster' ? '-poster' : '') + '.webp'
+      const ext = type === 'poster' ? 'png' : 'gif'
+      const name = id + (type === 'poster' ? '-poster' : '') + '.' + ext
       const bytes = fs.readFileSync(path.join(root, 'web/assets/previews', name))
       if (directory) {
         const key = require('node:crypto').createHash('sha256').update(bytes).digest('hex').slice(0, 12)
         item[type] = 'previews/' + key + '-' + name
         fs.writeFileSync(path.join(directory, item[type]), bytes)
       } else {
-        item[type] = 'data:image/webp;base64,' + bytes.toString('base64')
+        item[type] = 'data:image/' + ext + ';base64,' + bytes.toString('base64')
       }
     }
   }

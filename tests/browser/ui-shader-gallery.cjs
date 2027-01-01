@@ -3,7 +3,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const { join } = require('node:path')
 const assert = require('node:assert/strict')
 
-// Serve the exact Pages build, including independently cached WebPs, without
+// Serve the exact Pages build, including independently cached GIFs, without
 // accessing the network. Regression tests can opt into a software renderer.
 async function run() {
   const browser = await chromium.launch({
@@ -17,8 +17,8 @@ async function run() {
     await page.route('**/*', route => {
       const url = new URL(route.request().url())
       if (url.pathname === '/GFEM/') return route.fulfill({ path: join(site, 'index.html') })
-      if (/^\/GFEM\/previews\/[\w-]+\.webp$/.test(url.pathname))
-        return route.fulfill({ path: join(site, 'previews', url.pathname.split('/').pop()), contentType: 'image/webp' })
+      if (/^\/GFEM\/previews\/[\w-]+\.(gif|png)$/.test(url.pathname))
+        return route.fulfill({ path: join(site, 'previews', url.pathname.split('/').pop()), contentType: url.pathname.endsWith('.gif') ? 'image/gif' : 'image/png' })
       return route.abort()
     })
     const image = suffix => page.waitForFunction(s => {
@@ -26,7 +26,7 @@ async function run() {
       return i && i.currentSrc.endsWith(s) && i.naturalWidth > 500
     }, suffix)
     await page.goto('https://preview.github.io/GFEM/')
-    await image('-film-poster.webp')
+    await image('-film-poster.png')
     if (process.env.GFEM_PREVIEW_DIR) {
       await page.screenshot({ path: join(process.env.GFEM_PREVIEW_DIR, 'desktop.png') })
       await page.setViewportSize({width: 390, height: 750})
@@ -34,11 +34,14 @@ async function run() {
       await page.setViewportSize({width: 1240, height: 720})
     }
     await page.click('#sg-enamel')
-    await image('-enamel-poster.webp')
+    await image('-enamel-poster.png')
     await page.click('#sg-film')
-    await image('-film-poster.webp')
+    await image('-film-poster.png')
     await page.click('#sgPlay')
-    await image('-film.webp')
+    await image('-film.gif')
+    if (process.env.GFEM_PREVIEW_DIR) {
+      await page.screenshot({ path: join(process.env.GFEM_PREVIEW_DIR, 'animated.png') })
+    }
     const original = await page.evaluate(() => localStorage.getItem('gfem-project-v1'))
     for (const [id, effect] of [['film', 'Oxide film'], ['enamel', 'Shaded']]) {
       if (id === 'enamel') {
@@ -62,7 +65,7 @@ async function run() {
     await page.reload()
     assert.equal(await page.locator('#shaderGallery').isVisible(), false)
     await page.evaluate(() => { location.hash = 'examples/film' })
-    await image('-film-poster.webp')
+    await image('-film-poster.png')
     assert.deepEqual(errors, [])
     console.log('Shader recordings, reduced motion, isolated solve and return navigation passed.')
   } finally { await browser.close() }

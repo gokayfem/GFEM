@@ -43,10 +43,11 @@ view.innerHTML=`<div class="sgList" role="group" aria-label="Shader examples">
 const q=id=>view.querySelector('#sg'+id)
 const img=q('Preview'),play=q('Play'),error=q('Error')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
-let selected='film',loop=!motion.matches,frame=''
+let selected='film',loop=!motion.matches&&!navigator.connection?.saveData,frame=''
 
 function release(){
  img.removeAttribute('src')
+ img.style.backgroundImage=''
  frame=''
 }
 function update(){
@@ -62,8 +63,12 @@ function update(){
  error.textContent=''
  img.hidden=false
  img.alt=item.alt
- img.src=gfemGalleryAssets[selected][loop?'loop':'poster']
+ const asset=gfemGalleryAssets[selected]
+ // Show the original lossless frame until the larger animation arrives.
+ img.style.backgroundImage=loop?'url("'+asset.poster+'")':''
+ img.src=loop?asset.loop:asset.poster
 }
+img.onload=()=>{img.style.backgroundImage=''}
 img.onerror=()=>{
  if(!frame)return
  if(loop){loop=false;update()}

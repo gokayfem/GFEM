@@ -58,7 +58,7 @@
 #sgPlay::before{content:"";border:5px solid transparent;border-right:0;border-left:8px solid #1763a3}
 #sgPlay.playing::before{border:4px solid #1763a3}
 #shaderGallery .sgImage{flex:auto;position:relative;background:#101923;min-height:0}
-#sgPreview{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#sgPreview{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:center / contain no-repeat}
 #sgError:not(:empty){position:absolute;inset:auto 0 0;padding:7px 12px;color:white;background:#24384b}
 @media(max-height:440px) and (min-width:761px){
  #gfemSubpages #shaderGallery[open]{grid-template-rows:auto minmax(100px,1fr) auto}
