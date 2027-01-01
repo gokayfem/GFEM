@@ -19,7 +19,7 @@ async function record(id, sample) {
   const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] })
   try {
     const page = await browser.newPage({
-      viewport: { width: 1240, height: 720 }, deviceScaleFactor: 1.15, reducedMotion: 'reduce'
+      viewport: { width: 1240, height: 720 }, deviceScaleFactor: 1.5, reducedMotion: 'reduce'
     })
     const errors = []
     page.on('pageerror', e => errors.push(e.message))
@@ -30,10 +30,11 @@ async function record(id, sample) {
     assert.equal(await page.locator('#msEffect').inputValue(), id === 'film' ? 'Oxide film' : 'Shaded')
     const period = Number(await page.locator('#msSeconds').inputValue())
     assert.equal(period, 6)
-    const count = 120
-    for (const i of sample ? [0, 54] : Array.from({length: count}, (_, n) => n)) {
+    await page.locator('#msDetail').selectOption('Fine')
+    const count = 150
+    for (const i of sample ? [0, 68] : Array.from({length: count}, (_, n) => n)) {
       // Start near full load. The phase wraps without repeating an endpoint.
-      const seek = Math.round(((i + 48) % count) * 10000 / count)
+      const seek = Math.round(((i + 60) % count) * 10000 / count)
       await page.evaluate(value => {
         const bar = document.querySelector('#msSeek')
         bar.value = value
@@ -45,7 +46,7 @@ async function record(id, sample) {
       const png = await page.locator('#msPreview').evaluate(c => c.toDataURL('image/png').split(',')[1])
       assert(png.length > 12000, 'Missing scene')
       writeFileSync(resolve(out, 'scene-' + frame + '.png'), Buffer.from(png, 'base64'))
-      await page.screenshot({ path: resolve(out, 'ui-' + frame + '.png'), scale: 'css' })
+      await page.screenshot({ path: resolve(out, 'ui-' + frame + '.png'), scale: 'device' })
       if (i % 30 === 0) console.log(id, i, clock)
     }
     assert.deepEqual(errors, [])
