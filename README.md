@@ -2,16 +2,20 @@
 
 [Shader examples](https://gokayfem.github.io/GFEM/#examples) · [Six-spoke rotor](https://gokayfem.github.io/GFEM/#rotor) · [Adaptive cantilever](https://gokayfem.github.io/GFEM/#adaptive) · [Documentation](docs/README.md)
 
-[![GFEM Media showing the deformation of a matte blue rotor](docs/media/workbench-film.gif)](https://gokayfem.github.io/GFEM/#examples/film)
+[![GFEM showing peak von Mises stress in MPa on a loaded six-spoke rotor](docs/media/workbench-stress.gif)](https://gokayfem.github.io/GFEM/#stress)
 
-**[Matte blue](https://gokayfem.github.io/GFEM/#examples/film)** shows the rotor under soft, diffuse lighting. **[Displacement](https://gokayfem.github.io/GFEM/#examples/enamel)** maps motion in millimetres. Both recordings cycle a solved linear response from 0 to 200% load with deformation magnified ×196.6.
-
-Choose **Open live in Media** to run the example, orbit the part and edit its GLSL without replacing your current project.
+[**Open the stress study**](https://gokayfem.github.io/GFEM/#stress) to inspect the rotor under an eccentric drive load. The camera orbits a single solved load case. Colors show each element’s peak von Mises stress in MPa. The view magnifies deformation ×196.6.
 
 <details>
-<summary>See the displacement field in the Motion panel</summary>
+<summary>More rotor views · Matte blue and displacement</summary>
+
+[**Matte blue**](https://gokayfem.github.io/GFEM/#examples/film) shows the shape under soft, diffuse lighting. [**Displacement**](https://gokayfem.github.io/GFEM/#examples/enamel) maps motion in millimetres. Both Media recordings cycle the solved linear response from 0 to 200% load.
+
+![GFEM Media showing deformation of a matte blue rotor](docs/media/workbench-film.gif)
 
 ![GFEM Media revealing the numerical displacement field on the rotor](docs/media/workbench-enamel.gif)
+
+Choose **Open live in Media** to orbit the part and edit its GLSL without replacing your current project.
 
 </details>
 

@@ -112,4 +112,6 @@ for (const id of ['film', 'enamel']) {
   checkCycle('web/assets/previews/' + id + '.gif', 1200)
   checkPoster('web/assets/previews/' + id + '-poster.png')
 }
-console.log('Both recorded shader cycles and their posters passed.')
+checkCycle('docs/media/workbench-stress.gif', 1440)
+assert.match(read('README.md').toString('utf8').split('![')[1], /workbench-stress\.gif.*#stress/)
+console.log('The README stress orbit, shader cycles and posters passed.')
