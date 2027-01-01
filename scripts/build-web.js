@@ -1,0 +1,143 @@
+'use strict'
+
+// Assemble the standalone app without network access or a package install.
+// The engine runs in both the main page and workers. Keep its load order explicit.
+const fs = require('node:fs')
+const path = require('node:path')
+const engineOrder = require('./engine-order.json')
+const catalog = require('../src/materials/catalog-core')
+const root = path.resolve(__dirname, '..')
+const read = file => fs.readFileSync(path.join(root, file), 'utf8')
+const base64 = file => fs.readFileSync(path.join(root, file), 'base64')
+const json = file => JSON.parse(read(file))
+const template = name => read('web/templates/' + name + '.html')
+const style = name => read('web/styles/' + name + '.css')
+const shader = name => read('web/shaders/' + name + '.glsl')
+const ui = name => read('web/ui/' + name + '.js')
+const media = name => read('web/media/media-' + name + '.js')
+const example = name => json('examples/' + name + '.json')
+const scripts = parts => parts.join('\n;\n')
+const safe = value => JSON.stringify(value).replace(/</g, '\\u003c')
+const tabs = ['project', 'elements', 'fluids', 'remesh', 'motion', 'coupon', 'heat', 'import', 'points']
+
+// This function is embedded in the document. Defer parsing large fixtures until
+// first use and keep them out of the engine script copied to each worker.
+function gfemLazy(obj, key, build) {
+  Object.defineProperty(obj, key, {
+    enumerable: true, configurable: true,
+    get() {
+      const value = build()
+      Object.defineProperty(obj, key, { value, writable: true, configurable: true, enumerable: true })
+      return value
+    }
+  })
+}
+
+function fixture(obj, key, value) {
+  return 'gfemLazy(' + obj + ',' + safe(key) + ',()=>JSON.parse(' + safe(JSON.stringify(value)) + '));'
+}
+
+function modelData() {
+  const parts = { Lug: 'lug', Impact: 'impact', Refined: 'lug-fine', Tube: 'tube' }
+  return scripts([
+    gfemLazy.toString(), 'globalThis.gfemParts={}',
+    ...Object.entries(parts).map(([k, n]) => fixture('gfemParts', k, example(n))),
+    'globalThis.localStudy=' + safe(example('local-study')),
+    fixture('globalThis', 'denseLug', example('lug-dense'))
+  ])
+}
+
+function mediaData() {
+  const environment = shader('media-env')
+  const sky = shader('media-sky')
+  const lit = name => shader(name).replace('/*sky*/', environment + '\n' + sky)
+  const sources = [
+    shader('media.vert'),
+    lit('media.frag').replace('/*pbr*/', shader('media-pbr')),
+    lit('media-post').replace('/*liquid*/', shader('media-liquid')),
+    shader('media-aa'), shader('media-temporal')
+  ]
+  const textures = ['Diffuse', 'nor_gl'].map(name =>
+    'data:image/jpeg;base64,' + base64('web/assets/' + name + '.jpg'))
+  const tracer = shader('media-trace').replace('/*env*/', environment).replace('/*sky*/', sky)
+  return scripts([
+    'const gfemMediaUI=' + safe(template('media')),
+    'const gfemMediaShaders=' + safe(sources),
+    'const gfemRock=' + safe(textures),
+    'const gfemEnvBytes=' + safe(base64('web/assets/hall.hdr')),
+    'const gfemTraceGLSL=' + safe(tracer)
+  ])
+}
+
+function renderer() {
+  const credits = [
+    'materials/NOTICES.md', 'materials/ANSYS.md', 'notices/LGPL-2.0-or-later.txt',
+    'notices/LGPL-2.1-or-later.txt', 'notices/GPL-2.0-only.txt'
+  ].map(read).join('\n\n')
+  return scripts([
+    fixture('globalThis', 'gfemRotor', example('rotor.gfem')),
+    'globalThis.studyGuide=' + safe(json('web/assets/tasks.json')), ui('guide'),
+    fixture('globalThis', 'materialRecords', catalog.load(read)),
+    'globalThis.materialCredits=' + safe(credits),
+    read('src/materials/catalog-core.js'), read('src/io/abaqus-reader.js'),
+    read('src/io/ansys-reader.js'), read('src/io/csv-cards.js'),
+    ui('catalog-targets'), ui('catalog'),
+    'globalThis.localMeshes=[]',
+    ...example('local-study').map((q, i) => fixture('localMeshes', i, example(q.mesh))),
+    ...['bore', 'parts-ui', 'shell', 'ortho-fit', 'render3', 'cycleplot', 'spatial',
+        'bushing-panel', 'local-view', 'mode-view', 'history-view', 'analysis-panel',
+        'contact-view', 'contact-editor', 'equation-editor'].map(ui),
+    read('src/mesh/facet-selection.js'), ui('region-editor'), ui('check-ui'),
+    read('src/studies/bracket-study.js'),
+    ...['project-chart', 'project-data', 'project-contact', 'project-actuator',
+        'project-pressure', 'project-transform', 'case-combination', 'project-geometry',
+        'project-loads', 'project-log', 'project-support', 'outline', ...tabs].map(ui),
+    'const fieldShaders=' + safe([shader('field.vert'), shader('field.frag')]),
+    ...['field-options', 'field-renderer', 'orientation', 'extrema', 'scope',
+        'element-view', 'secondary', 'convert'].map(ui),
+    mediaData(),
+    ...['shot', 'effects', 'env', 'bvh', 'trace', 'visibility', 'temporal',
+        'render', 'bake', 'topology', 'glb', 'export'].map(media),
+    read('web/media/media.js'), ui('commands'), ui('workbench'), ui('split')
+  ])
+}
+
+function build() {
+  const wasm = base64('native/gfem.wasm')
+  const blocks = {
+    SPHNOTICE: read('notices/SPlisHSPlasH.txt'),
+    IMNOTICE: read('notices/Instant-Meshes.txt'),
+    BLOODLICENSE: read('notices/LICENSE'),
+    MITTEXT: read('web/mit'),
+    BASE: style('base').replace(/svg/g, 'svg:not(.ico)'),
+    SHELL: ['shell', 'secondary', 'bore', 'elements', 'spatial', 'catalog', 'check-ui',
+            'guide', 'project', 'legacy-desktop', 'workbench', 'project-log', 'commands',
+            'split', 'subpages', 'material-units', 'measure', 'convert', 'media'].map(style).join('\n'),
+    CAMERA: shader('camera').split('/// Focal')[0],
+    CATALOG: template('catalog'),
+    CONTENT: tabs.map(template).join('\n'),
+    DEMODATA: modelData(),
+    ENGINE: scripts([
+      'globalThis.gfemBytes=((s)=>Uint8Array.fromBase64?Uint8Array.fromBase64(s):Uint8Array.from(atob(s),c=>c.charCodeAt(0)))("' + wasm + '")',
+      ...engineOrder.map(read)
+    ]),
+    CONTROLLER: scripts([
+      'globalThis.GFEMSources={}', media('sources'), media('fe'), media('bars'),
+      read('src/materials/quantities.js'), ui('measure'), ui('subpages'), ui('icons'),
+      ui('ribbon'), ui('controller')
+    ]),
+    RENDERER: renderer()
+  }
+  const source = template('studio')
+  for (const token of Object.keys(blocks)) {
+    if (!source.includes(token)) throw Error('Missing template token ' + token)
+  }
+  return source.replace(new RegExp(Object.keys(blocks).join('|'), 'g'), token => blocks[token])
+}
+
+if (require.main === module) {
+  const output = process.argv[2] || path.join(root, 'dist/GFEM.html')
+  fs.mkdirSync(path.dirname(output), { recursive: true })
+  fs.writeFileSync(output, build())
+}
+module.exports = { build }

@@ -72,10 +72,10 @@ To rebuild the open generated subsets, run the following from the source root. P
 python materials/generate.py cards
 python materials/generate.py fluids
 python materials/generate.py crystals elastic_tensor_2015.json.gz
-node inventory.js materials/inventory.csv
-node build-web.js
-node test-catalog.js
-node verify.js
+node tools/cli/inventory.js materials/inventory.csv
+node scripts/build-web.js
+node tests/unit/test-catalog.js
+node scripts/verify.js --wasm-only
 ```
 
-Edge and Playwright are required for ui-catalog.cjs, ui-personal.cjs and test-ansys-reader.cjs. Kernel checks test admissibility and numerical consistency. They cannot establish the physical accuracy of a source or its suitability for a particular part.
+Edge and Playwright are required for tests/browser/ui-catalog.cjs, tests/browser/ui-personal.cjs and tests/unit/test-ansys-reader.cjs. Kernel checks test admissibility and numerical consistency. They cannot establish the physical accuracy of a source or its suitability for a particular part.

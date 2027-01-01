@@ -4,7 +4,7 @@
 
 ## Order, units and orientation
 
-The catalog stores nine engineering constants in `props.ortho` in the order used by [Blood](../ortho.blood).
+The catalog stores nine engineering constants in `props.ortho` in the order used by [Blood](../native/ortho.blood).
 
 ```
 E1 E2 E3 nu12 nu23 nu13 G12 G23 G13

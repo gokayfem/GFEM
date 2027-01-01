@@ -10,25 +10,28 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - run: node build-web.js
-      - run: git diff --exit-code -- GFEM.html
-      - run: node verify.js --wasm-only
+      - run: npm run check
+      - run: npm run build
+      - run: git diff --exit-code -- dist/GFEM.html
+      - run: npm test
   native:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
+      - name: Install the WebAssembly linker
+        run: sudo apt-get update -qq && sudo apt-get install -y lld
       - name: Install the pinned Blood compiler
         run: |
           cd "$RUNNER_TEMP"
@@ -38,20 +41,20 @@ jobs:
           tar xzf blood.tar.gz -C toolchain
           dirname "$(find "$RUNNER_TEMP/toolchain" -type f -name blood -executable -print -quit)" >> "$GITHUB_PATH"
       - name: Build both targets and test the CLI
-        run: sh build.sh
+        run: sh native/build.sh
       - name: Verify the freshly compiled solver
-        run: node verify.js --wasm-only
+        run: npm test
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
-      - run: node ui-smoke.cjs
+      - run: npm run test:browser
         env:
           BROWSER_CHANNEL: chrome

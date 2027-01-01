@@ -1,6 +1,6 @@
 # GFEM
 
-[Open the workbench](https://gokayfem.github.io/GFEM/) · [Six-spoke rotor](https://gokayfem.github.io/GFEM/#rotor) · [Adaptive cantilever](https://gokayfem.github.io/GFEM/#adaptive) · [User guide](GUIDE.md)
+[Open the workbench](https://gokayfem.github.io/GFEM/) · [Six-spoke rotor](https://gokayfem.github.io/GFEM/#rotor) · [Adaptive cantilever](https://gokayfem.github.io/GFEM/#adaptive) · [Documentation](docs/README.md)
 
 GFEM is a mechanical simulation workbench. Build a mesh, assign materials, apply loads to named surfaces and inspect the response. Blood kernels run on the CPU through WebAssembly. The browser handles study setup, plots and WebGL 2 graphics. Model files stay on your device.
 
@@ -10,25 +10,35 @@ GFEM is a mechanical simulation workbench. Build a mesh, assign materials, apply
 2. Apply a change and select **Run study**. Check the reaction balance, then inspect displacement and stress.
 3. Select **True scale** to remove display magnification. Open **Media** to cycle the solved linear response.
 
-For offline use, download [GFEM.html](https://raw.githubusercontent.com/gokayfem/GFEM/main/GFEM.html) and open the saved file in a browser. The page contains its solver, shaders, example models and material library. No server or package installation is required.
+For offline use, download [GFEM.html](https://raw.githubusercontent.com/gokayfem/GFEM/main/dist/GFEM.html) and open the saved file in a browser. The page contains its solver, shaders, example models and material library. No server or package installation is required.
 
 ## What you can study
 
 | Task | Guide |
 | --- | --- |
-| Build solid, shell and member models | [Elements](ELEMENTS.md) and [mesh tools](MESH-TOOLS.md) |
-| Combine loads, restraints and material assignments | [Project](PROJECT.md), [materials](materials/LIBRARY.md) and [units](UNITS.md) |
-| Examine time histories, impact and plastic deformation | [Studies](STUDIES.md) and [worked examples](GUIDE.md) |
-| Inspect refinement, modes and convergence | [Convergence](CONVERGENCE.md) and [iterative solvers](PCG.md) |
-| Simulate particle fluids, optimize a 2D cantilever or visualize solved fields | [Spatial tools](SPATIAL.md) and [Media](MEDIA.md) |
+| Build solid, shell and member models | [Elements](docs/physics/ELEMENTS.md) and [mesh tools](docs/workbench/MESH-TOOLS.md) |
+| Combine loads, restraints and material assignments | [Project](docs/workbench/PROJECT.md), [materials](materials/LIBRARY.md) and [units](docs/workbench/UNITS.md) |
+| Examine time histories, impact and plastic deformation | [Studies](docs/physics/STUDIES.md) and [worked examples](docs/GUIDE.md) |
+| Inspect refinement, modes and convergence | [Convergence](docs/physics/CONVERGENCE.md) and [iterative solvers](docs/physics/PCG.md) |
+| Simulate particle fluids, optimize a 2D cantilever or visualize solved fields | [Spatial tools](docs/physics/SPATIAL.md) and [Media](docs/media/MEDIA.md) |
 
-This is research software. Check model assumptions, units, reactions and mesh convergence before interpreting results. The [guide](GUIDE.md) describes limitations and which workflows use saved results. Large studies and high-quality rendering can place sustained loads on a computer.
+This is research software. Check model assumptions, units, reactions and mesh convergence before interpreting results. The [guide](docs/GUIDE.md) describes limitations and which workflows use saved results. Large studies and high-quality rendering can place sustained loads on a computer.
+
+## Code map
+
+| Area | Where to start |
+| --- | --- |
+| Solver kernels and C interface | [native/](native/) contains the Blood package, WebAssembly module and native build scripts. |
+| Shared physics and study logic | [src/](src/) groups mesh, mechanics, solver and project modules. The Node entry point is [project.js](src/project/project.js). |
+| Browser workbench | [web/](web/) separates controls, templates, styles, media, GLSL and assets. [scripts/](scripts/) assembles the offline page in [dist/](dist/). |
+| Automation and examples | [tools/](tools/) contains batch, CAD and comparison commands. [examples/](examples/) contains input models and [materials/](materials/) holds the material catalog. |
+| Verification | [tests/](tests/) separates unit, native, browser and benchmark suites. [docs/](docs/) contains user guides, reference comparisons and historical measurements. |
 
 ## Build and test
 
-With Node.js 24, run `node build-web.js` to assemble the offline page from the checked-in WebAssembly module. Run `node test-legacy-import.js` for a lightweight format check. The full `node verify.js --wasm-only` suite runs solves.
+With Node.js 24, run `npm run build` to assemble the offline page from the checked-in WebAssembly module. Run `npm run check` for lightweight checks of imports, syntax and file compatibility. The full `npm test` suite runs solves.
 
-To build from Blood 0.0.28, see [build.sh](build.sh) for Linux or [build.ps1](build.ps1) for Windows. Native executables and shared libraries are built locally. See [the ABI](ABI.md) and [the build instructions](GUIDE.md#verify-and-rebuild).
+To build from Blood 0.0.28, see [build.sh](native/build.sh) for Linux or [build.ps1](native/build.ps1) for Windows. Native executables and shared libraries are built locally. See [the ABI](docs/development/ABI.md) and [the build instructions](docs/GUIDE.md#verify-and-rebuild).
 
 The initial 0.18 module retains the solver instructions and data from the previous release. Its 41 solver exports were renamed to `gfem_*`. Native clients must rebuild against `gfem.h`. Historical reports and logs refer to the original measurements, with names updated for this distribution. Current test results are in [GitHub Actions](https://github.com/gokayfem/GFEM/actions).
 
@@ -42,4 +52,4 @@ Include a small reproducible case, its units and an expected result with a solve
 
 ## License
 
-Original GFEM code is released under the [MIT License](LICENSE). Third-party code, textures and material cards retain their individual terms. See [software notices](notices/), [material credits and editable sources](materials/NOTICES.md) and [environment assets](MEDIA-ENV.md).
+Original GFEM code is released under the [MIT License](LICENSE). Third-party code, textures and material cards retain their individual terms. See [software notices](notices/), [material credits and editable sources](materials/NOTICES.md) and [environment assets](docs/media/MEDIA-ENV.md).

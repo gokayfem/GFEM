@@ -1,6 +1,6 @@
-/.gfem-cache/
-/.blood/
-/gfem
+.gfem-cache/
+.blood/
+/native/gfem
 *.dll
 *.exe
 *.lib

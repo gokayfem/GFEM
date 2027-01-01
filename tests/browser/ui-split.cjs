@@ -1,0 +1,66 @@
+'use strict'
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
+const {join}=require('node:path')
+const {pathToFileURL}=require('node:url')
+const assert=require('node:assert/strict')
+
+async function main(){
+ const channel=process.env.BROWSER_CHANNEL||'msedge'
+ const browser=await chromium.launch({channel:channel==='edge'?'msedge':channel,args:['--enable-unsafe-swiftshader']})
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:960}})
+  const errors=[]
+  page.on('pageerror',e=>errors.push(e.message))
+  page.setDefaultTimeout(8000)
+  const sidebar=page.locator('#pjwork aside'),outline=page.locator('#pjtasks')
+  const width=page.getByRole('separator',{name:'Sidebar width'})
+  const height=page.getByRole('separator',{name:'Outline height'})
+  const jump=()=>page.locator('[data-page=project]').click()
+  const near=(a,b)=>assert.ok(Math.abs(a-b)<=1,a+' expected '+b)
+  async function drag(handle,dx,dy){
+   const r=await handle.boundingBox(),x=r.x+r.width/2,y=r.y+r.height/2
+   await page.mouse.move(x,y)
+   await page.mouse.down()
+   await page.mouse.move(x+dx,y+dy,{steps:4})
+   await page.mouse.up()
+  }
+  await page.goto(pathToFileURL(process.argv[2]||join(__dirname,'../../dist/GFEM.html')).href)
+  await jump()
+  const work=await page.locator('#pjwork').boundingBox()
+  const initial=1440*.24,h=work.height*.37
+  near((await sidebar.boundingBox()).width,initial)
+  near((await outline.boundingBox()).height,h)
+  await drag(width,65,0)
+  await drag(height,0,-40)
+  near((await sidebar.boundingBox()).width,initial+65)
+  near((await outline.boundingBox()).height,h-40)
+  await page.reload()
+  await jump()
+  near((await sidebar.boundingBox()).width,initial+65)
+  near((await outline.boundingBox()).height,h-40)
+  await width.press('Home')
+  near((await sidebar.boundingBox()).width,295)
+  await width.press('ArrowRight')
+  near((await sidebar.boundingBox()).width,305)
+  await width.dblclick()
+  near((await sidebar.boundingBox()).width,initial)
+  await height.press('End')
+  near((await outline.boundingBox()).height,work.height*.60)
+  await height.press('Home')
+  near((await outline.boundingBox()).height,90)
+  await height.press('ArrowDown')
+  near((await outline.boundingBox()).height,100)
+  await height.press('Enter')
+  near((await outline.boundingBox()).height,h)
+  await page.setViewportSize({width:760,height:780})
+  assert.ok(await width.isHidden())
+  assert.ok(await height.isVisible())
+  await height.press('Home')
+  near((await outline.boundingBox()).height,90)
+  await height.dblclick()
+  near((await outline.boundingBox()).height,(await sidebar.boundingBox()).height*.37)
+  assert.deepEqual(errors,[])
+  console.log('Project splitters passed — dragging, persistence, keyboard, reset and stacked layout')
+ }finally{await browser.close()}
+}
+main().catch(e=>{console.error(e);process.exitCode=1})

@@ -12,7 +12,7 @@ Each record credits its author and links to its original material card at FreeCA
 - [LGPL 2.0 or later](https://www.gnu.org/licenses/old-licenses/lgpl-2.0.html)
 - [LGPL 2.1 or later](https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html)
 
-The bundle includes GNU license texts in notices/. To use modified cards, edit the source, run the generator, and rebuild with node build-web.js.
+The bundle includes GNU license texts in notices/. To use modified cards, edit the source, run the generator, and rebuild with node scripts/build-web.js.
 
 ## Calculated properties
 
