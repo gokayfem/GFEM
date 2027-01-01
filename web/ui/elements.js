@@ -726,10 +726,6 @@ el('results').onclick=()=>downloadText('results.json',JSON.stringify({model,resu
 el('meshOut').onclick=()=>downloadText('results.msh',elementMSH(model,result))
 for(const [name,sym] of Object.entries({solve:'solve',save:'save',open:'open',results:'table',meshOut:'mesh',fit:'fit',reset:'iso'}))
  el(name).insertAdjacentHTML('afterbegin',icon(sym,16))
-const grip=el('grip')
-grip.onpointerdown=e=>grip.setPointerCapture(e.pointerId)
-grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))el('work').closest('main').style.setProperty('--pane',Math.max(295,Math.min(e.clientX,el('work').clientWidth*.6,el('work').clientWidth-366))+'px')}
-grip.ondblclick=()=>el('work').closest('main').style.removeProperty('--pane')
 document.querySelector('[data-page=elements]').addEventListener('click',()=>{
  if(!view){view=makeElementView(el,probe);el('type').value='Lug';example()}else show()
 })

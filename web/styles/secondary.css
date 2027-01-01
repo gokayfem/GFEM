@@ -40,11 +40,11 @@ section.secondary {
  background:var(--metal); padding:5px 12px; font-weight:600; min-height:33px;
  display:flex; align-items:center; border-bottom:1px solid var(--border); flex:none;
 }
-.secondary .sDivider {
- display:grid; place-items:center; cursor:col-resize; touch-action:none;
+.sDivider {
+ width:var(--divider);flex:none;touch-action:none;display:grid; place-items:center; cursor:col-resize; touch-action:none;
 }
-.secondary .sDivider::after {content:""; border-left:2px dotted #8497a7; height:34px}
-.secondary .sDivider:hover, .secondary .sDivider:focus-visible {background:#adceed}
+.sDivider::after {content:""; border-left:2px dotted #8497a7; height:34px}
+.sDivider:hover, .sDivider:focus-visible {background:#adceed}
 .secondary .panel {overflow:auto; border-radius:0; border:0; background:#fff; padding:12px; min-width:0}
 .secondary input, .secondary select, .secondary button, .secondary label,
 .secondary .kicker, .secondary textarea, .secondary .panel select {
@@ -144,7 +144,7 @@ section.secondary {
 #cycle .stage > .row span:first-child {color:#1265ad!important}
 #cycle .stage > .row span:last-child {color:#ca5117!important}
 @media(max-width:760px) {
- .secondary .sMethod, .secondary .sDivider {display:none}
+ .secondary .sMethod, .sDivider {display:none}
  .secondary .layout {display:flex; flex-direction:column-reverse; flex:none; gap:0}
  .secondary .sSettings {max-height:42dvh}
  .secondary .layout > .stage, .secondary .sMesh {height:max(65dvh,350px)}

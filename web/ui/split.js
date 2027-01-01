@@ -4,15 +4,21 @@ const work=document.getElementById('pjwork'),aside=work.querySelector('aside')
 const outline=document.getElementById('pjtasks')
 if(!aside.id)aside.id='pjsidebar'
 
-function splitter(panel,vertical,label,min){
- const handle=document.createElement('div')
+// All vertical dividers share one width. Keep the previous Project key so
+// saved layouts survive the transition. Outline heights stay view-specific.
+function splitter(panel,vertical,label,min,existing){
+ const handle=existing||document.createElement('div')
+ const container=vertical?panel.parentElement:work
  const axis=vertical?'width':'height',pointer=vertical?'clientX':'clientY'
  const previous=vertical?'ArrowLeft':'ArrowUp',next=vertical?'ArrowRight':'ArrowDown'
  const owner=vertical?work.closest('main'):work
  const prop=vertical?'--pane':'--pj-height'
  const key='gfem-project-split-'+axis
- handle.id=vertical?'pjwidth':'pjheight'
- handle.className='pjsplit'
+ if(!existing){
+  handle.id=vertical?'pjwidth':'pjheight'
+  handle.className='pjsplit'
+  panel.after(handle)
+ }
  handle.tabIndex=0
  handle.title=label+' · Drag or use arrow keys. Double-click or press Enter to reset.'
  handle.setAttribute('role','separator')
@@ -20,14 +26,13 @@ function splitter(panel,vertical,label,min){
  handle.setAttribute('aria-controls',panel.id)
  handle.setAttribute('aria-orientation',vertical?'vertical':'horizontal')
  handle.setAttribute('aria-valuemin',min)
- panel.after(handle)
  let drag,max
  const size=()=>Math.round(panel.getBoundingClientRect()[axis])
  function sync(){
   if(!handle.getClientRects().length)return
   // Leave room for the scene when the window narrows. The stacked outline
   // uses its sidebar as the available height, excluding the scene below it.
-  const w=work.clientWidth
+  const w=container.clientWidth
   const setup=document.getElementById('pjpanel')
   const room=vertical?w-366:panel.offsetHeight+setup.offsetHeight-parseFloat(getComputedStyle(setup).minHeight)
   max=Math.max(min,Math.round(Math.min((vertical?w:aside.clientHeight)*.6,room)))
@@ -46,9 +51,10 @@ function splitter(panel,vertical,label,min){
    // An empty current value records a reset and hides any older divider.
    localStorage.setItem(key,value)
   }catch{} // A local HTML file can have storage disabled.
+  if(panel.classList.contains('sSettings'))window.dispatchEvent(new Event('resize'))
  }
  try{
-  const value=GFEMProject.storedValue(localStorage,key)
+  const value=!existing&&GFEMProject.storedValue(localStorage,key)
   if(value && (vertical?/^\d+(\.\d+)?px$/:/^\d+(\.\d+)?%$/).test(value))owner.style.setProperty(prop,value)
  }catch{}
  function reset(){owner.style.removeProperty(prop);save()}
@@ -58,7 +64,7 @@ function splitter(panel,vertical,label,min){
   if(e.key==='Enter')reset()
   else if([previous,next,'Home','End'].includes(e.key)){
    sync()
-   const step=e.shiftKey?1:10
+   const step=e.shiftKey?1:existing?12:10
    resize(e.key==='Home'?min:e.key==='End'?max:size()+(e.key===previous?-step:step))
    save()
   }else return
@@ -83,10 +89,21 @@ function splitter(panel,vertical,label,min){
   save()
  }
  const observer=new ResizeObserver(sync)
- observer.observe(work)
+ observer.observe(container)
  observer.observe(panel)
  if(!vertical)observer.observe(document.getElementById('pjpanel'))
 }
 splitter(aside,true,'Sidebar width',295)
 splitter(outline,false,'Outline height',90)
+splitter(document.getElementById('outline'),true,'Resize model builder',295,document.getElementById('hsplit'))
+splitter(document.getElementById('elsettings'),true,'Resize editor',295,document.getElementById('elgrip'))
+for(const panel of document.querySelectorAll('.sp-main aside')){
+ const handle=document.createElement('div')
+ handle.className='sDivider'
+ panel.id=panel.closest('section').id+'-settings'
+ panel.after(handle)
+}
+for(const panel of document.querySelectorAll('.sSettings,.sp-main aside')){
+ splitter(panel,true,'Settings width',295,panel.nextElementSibling)
+}
 })()

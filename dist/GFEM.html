@@ -377,11 +377,11 @@ section.secondary {
  background:var(--metal); padding:5px 12px; font-weight:600; min-height:33px;
  display:flex; align-items:center; border-bottom:1px solid var(--border); flex:none;
 }
-.secondary .sDivider {
- display:grid; place-items:center; cursor:col-resize; touch-action:none;
+.sDivider {
+ width:var(--divider);flex:none;touch-action:none;display:grid; place-items:center; cursor:col-resize; touch-action:none;
 }
-.secondary .sDivider::after {content:""; border-left:2px dotted #8497a7; height:34px}
-.secondary .sDivider:hover, .secondary .sDivider:focus-visible {background:#adceed}
+.sDivider::after {content:""; border-left:2px dotted #8497a7; height:34px}
+.sDivider:hover, .sDivider:focus-visible {background:#adceed}
 .secondary .panel {overflow:auto; border-radius:0; border:0; background:#fff; padding:12px; min-width:0}
 .secondary input, .secondary select, .secondary button, .secondary label,
 .secondary .kicker, .secondary textarea, .secondary .panel select {
@@ -481,7 +481,7 @@ section.secondary {
 #cycle .stage > .row span:first-child {color:#1265ad!important}
 #cycle .stage > .row span:last-child {color:#ca5117!important}
 @media(max-width:760px) {
- .secondary .sMethod, .secondary .sDivider {display:none}
+ .secondary .sMethod, .sDivider {display:none}
  .secondary .layout {display:flex; flex-direction:column-reverse; flex:none; gap:0}
  .secondary .sSettings {max-height:42dvh}
  .secondary .layout > .stage, .secondary .sMesh {height:max(65dvh,350px)}
@@ -593,7 +593,7 @@ section.secondary {
 .sp-bar>strong{font-size:15px;margin-right:6px}
 .sp-bar select{min-width:194px}.spatial select{width:auto}
 .sp-tools label{display:flex;align-items:center;gap:5px}.sp-tools input{margin:0}.sp-tools small{padding:0}
-.sp-main{display:flex;flex:1;min-height:0}.sp-main aside{width:calc(var(--sidebar) + var(--divider));flex:none;overflow:auto;scrollbar-width:thin;border-right:var(--divider) solid #dfe8ef;background:white;padding:0}
+.sp-main{display:flex;flex:1;min-height:0}.sp-main aside{width:var(--sidebar);flex:none;overflow:auto;scrollbar-width:thin;background:white;padding:0}
 .sp-main aside h3{font-weight:600;padding:6px 10px;background:#e4ecf5;border-block:1px solid #c8d5e2}
 .sp-main aside label{display:grid;grid-template-columns:52% 48%;align-items:center;border-bottom:1px solid #dce4ed}
 .sp-main aside span{padding:5px 10px;overflow-wrap:anywhere}
@@ -835,15 +835,15 @@ section.secondary{--ink:var(--ui);--rule:var(--line);background:#dfe8ef}
 #elsettings .econtrol button.active,.secondary .subnav button.active{
  background:white;color:#104976;box-shadow:inset 0 -2px var(--focus)
 }
-#workspace .split,#elgrip,.secondary .sDivider{
+#workspace .split,#elgrip,.sDivider{
  background:#dfe8ef;border-color:#b7cad9;place-items:center
 }
-#workspace .split::after,#elgrip::after,.secondary .sDivider::after{
+#workspace .split::after,#elgrip::after,.sDivider::after{
  content:"";display:block;height:32px;width:2px;border:0;background:#7893a9;border-radius:2px
 }
 #workspace #vsplit::after{height:2px;width:32px}
 #workspace .split:is(:hover,:focus-visible),#elgrip:is(:hover,:focus-visible),
-.secondary .sDivider:is(:hover,:focus-visible){background:#83afd1}
+.sDivider:is(:hover,:focus-visible){background:#83afd1}
 #elgrip,#workspace #vsplit{display:grid}
 @media(min-width:761px){#workspace #hsplit{display:grid}}
 #view,.sp-view,.secondary :is(#miView,#motCanvas,#cpSolid){
@@ -1453,7 +1453,7 @@ main :is(#elbar,.sp-bar,.sTools)>*,#project #pjCommands>*{flex:none}
 #project .combo label{display:block;font-size:12px}
 #project .pjRun{padding-left:4px}
 main .casePicker{display:grid;gap:3px;border-right:1px solid var(--line);padding-right:12px;margin-right:6px}
-main .casePicker>strong,#lab #ribbon .cases label,#project .combo label{
+main :is(#elbar,.sp-bar) .casePicker>strong,#lab #ribbon .cases label,#project .combo label{
  font:600 12px/16px var(--font-ui);color:#39526a
 }
 main :is(#elbar,.sp-bar) .casePicker select{width:clamp(184px,17vw,260px);height:28px;min-width:0}
@@ -1482,6 +1482,9 @@ main :is(#viewTools,#eltools,.sp-tools) :is(button,select),
 main :is(#foot,#pjfoot,#elfoot,.spatial footer){
  min-height:var(--status);flex:none;padding-block:3px;font:12px/1.3 var(--font-ui)
 }
+#lab #expandTree{margin-left:auto}
+#lab #ribbon .cases{padding-left:0}
+#elbar #elsolve,.spatial .sp-bar button.primary{min-width:86px;height:36px}
 @media(max-width:760px){
  #lab #graphics,#project #pjscene,#elements #elscene,.spatial .sp-main article{
   flex:none;height:var(--mobile-view)
@@ -16602,21 +16605,20 @@ all('[data-dock]').forEach(b=>b.onclick=()=>{
  showDock(id)
 })
 $('help').onclick=()=>GFEMPages.open($('about'),'About GFEM')
-function separator(id,horiz){
- const handle=$(id),root=$('workspace'),prop=horiz?'--pane':'--tree'
- const owner=horiz?root.closest('main'):root
- const coord=e=>horiz?e.clientX:e.clientY
- const now=()=>horiz?$('outline').offsetWidth:$('tree').offsetHeight
- const set=value=>owner.style.setProperty(prop,Math.round(Math.max(horiz?295:65,Math.min(value,horiz?Math.min(root.offsetWidth*.6,root.offsetWidth-366):root.offsetHeight-175)))+'px')
+function treeHeight(){
+ const handle=$('vsplit'),root=$('workspace')
+ const coord=e=>e.clientY
+ const now=()=>$('tree').offsetHeight
+ const set=value=>root.style.setProperty('--tree',Math.round(Math.max(65,Math.min(value,root.offsetHeight-175)))+'px')
  handle.onpointerdown=e=>{
   const offset=now()-coord(e)
   handle.setPointerCapture(e.pointerId)
   handle.onpointermove=e=>{if(handle.hasPointerCapture(e.pointerId))set(offset+coord(e))}
  }
- handle.ondblclick=()=>owner.style.removeProperty(prop)
+ handle.ondblclick=()=>root.style.removeProperty('--tree')
  handle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();set(now()+(['ArrowLeft','ArrowUp'].includes(e.key)?-12:12))}}
 }
-separator('hsplit',true);separator('vsplit',false)
+treeHeight()
 document.addEventListener('keydown',e=>{
  if($('lab').hidden||document.querySelector('dialog[open]')||e.altKey)return
  const k=e.key.toLowerCase(),edit=e.target.matches('input,select')
@@ -22354,10 +22356,6 @@ el('results').onclick=()=>downloadText('results.json',JSON.stringify({model,resu
 el('meshOut').onclick=()=>downloadText('results.msh',elementMSH(model,result))
 for(const [name,sym] of Object.entries({solve:'solve',save:'save',open:'open',results:'table',meshOut:'mesh',fit:'fit',reset:'iso'}))
  el(name).insertAdjacentHTML('afterbegin',icon(sym,16))
-const grip=el('grip')
-grip.onpointerdown=e=>grip.setPointerCapture(e.pointerId)
-grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))el('work').closest('main').style.setProperty('--pane',Math.max(295,Math.min(e.clientX,el('work').clientWidth*.6,el('work').clientWidth-366))+'px')}
-grip.ondblclick=()=>el('work').closest('main').style.removeProperty('--pane')
 document.querySelector('[data-page=elements]').addEventListener('click',()=>{
  if(!view){view=makeElementView(el,probe);el('type').value='Lug';example()}else show()
 })
@@ -25110,44 +25108,6 @@ function makeElementView(el,probe){
   if (id === "import") settings.append(panel.querySelector(".actions"))
   const split = block("sDivider")
   layout.prepend(settings, split)
-  split.tabIndex = 0
-  split.setAttribute("role", "separator")
-  split.setAttribute("aria-orientation", "vertical")
-  split.setAttribute("aria-controls", settings.id)
-  split.setAttribute("aria-label", "Settings width")
-  split.title = "Drag or use arrow keys to resize. Double-click to reset."
-  const maxWidth = () => Math.floor(Math.min(layout.clientWidth*.6,layout.clientWidth-366))
-  const updateSize = () => {
-   if (!split.offsetWidth) return
-   split.setAttribute("aria-valuemin", "295")
-   split.setAttribute("aria-valuemax", maxWidth())
-   split.setAttribute("aria-valuenow", settings.offsetWidth)
-  }
-  new ResizeObserver(updateSize).observe(layout)
-  function resize(px) {
-   layout.closest("main").style.setProperty("--pane", Math.min(maxWidth(), Math.max(295,px)) + "px")
-   updateSize()
-  }
-  const redraw = () => window.dispatchEvent(new Event("resize"))
-  split.addEventListener("pointerdown", event => {
-   if (event.button === 0) split.setPointerCapture(event.pointerId)
-  })
-  split.addEventListener("pointermove", event => {
-   if (split.hasPointerCapture(event.pointerId)) resize(event.clientX - layout.getBoundingClientRect().left)
-  })
-  split.addEventListener("lostpointercapture", redraw)
-  split.addEventListener("dblclick", () => {
-   layout.closest("main").style.removeProperty("--pane")
-   updateSize()
-   redraw()
-  })
-  split.addEventListener("keydown", event => {
-   const step = {ArrowRight:12, ArrowLeft:-12, Home:-Infinity, End:Infinity}[event.key]
-   if (step === undefined) return
-   event.preventDefault()
-   resize(settings.offsetWidth + step)
-   redraw()
-  })
  }
 })()
 
@@ -28381,15 +28341,21 @@ const work=document.getElementById('pjwork'),aside=work.querySelector('aside')
 const outline=document.getElementById('pjtasks')
 if(!aside.id)aside.id='pjsidebar'
 
-function splitter(panel,vertical,label,min){
- const handle=document.createElement('div')
+// All vertical dividers share one width. Keep the previous Project key so
+// saved layouts survive the transition. Outline heights stay view-specific.
+function splitter(panel,vertical,label,min,existing){
+ const handle=existing||document.createElement('div')
+ const container=vertical?panel.parentElement:work
  const axis=vertical?'width':'height',pointer=vertical?'clientX':'clientY'
  const previous=vertical?'ArrowLeft':'ArrowUp',next=vertical?'ArrowRight':'ArrowDown'
  const owner=vertical?work.closest('main'):work
  const prop=vertical?'--pane':'--pj-height'
  const key='gfem-project-split-'+axis
- handle.id=vertical?'pjwidth':'pjheight'
- handle.className='pjsplit'
+ if(!existing){
+  handle.id=vertical?'pjwidth':'pjheight'
+  handle.className='pjsplit'
+  panel.after(handle)
+ }
  handle.tabIndex=0
  handle.title=label+' · Drag or use arrow keys. Double-click or press Enter to reset.'
  handle.setAttribute('role','separator')
@@ -28397,14 +28363,13 @@ function splitter(panel,vertical,label,min){
  handle.setAttribute('aria-controls',panel.id)
  handle.setAttribute('aria-orientation',vertical?'vertical':'horizontal')
  handle.setAttribute('aria-valuemin',min)
- panel.after(handle)
  let drag,max
  const size=()=>Math.round(panel.getBoundingClientRect()[axis])
  function sync(){
   if(!handle.getClientRects().length)return
   // Leave room for the scene when the window narrows. The stacked outline
   // uses its sidebar as the available height, excluding the scene below it.
-  const w=work.clientWidth
+  const w=container.clientWidth
   const setup=document.getElementById('pjpanel')
   const room=vertical?w-366:panel.offsetHeight+setup.offsetHeight-parseFloat(getComputedStyle(setup).minHeight)
   max=Math.max(min,Math.round(Math.min((vertical?w:aside.clientHeight)*.6,room)))
@@ -28423,9 +28388,10 @@ function splitter(panel,vertical,label,min){
    // An empty current value records a reset and hides any older divider.
    localStorage.setItem(key,value)
   }catch{} // A local HTML file can have storage disabled.
+  if(panel.classList.contains('sSettings'))window.dispatchEvent(new Event('resize'))
  }
  try{
-  const value=GFEMProject.storedValue(localStorage,key)
+  const value=!existing&&GFEMProject.storedValue(localStorage,key)
   if(value && (vertical?/^\d+(\.\d+)?px$/:/^\d+(\.\d+)?%$/).test(value))owner.style.setProperty(prop,value)
  }catch{}
  function reset(){owner.style.removeProperty(prop);save()}
@@ -28435,7 +28401,7 @@ function splitter(panel,vertical,label,min){
   if(e.key==='Enter')reset()
   else if([previous,next,'Home','End'].includes(e.key)){
    sync()
-   const step=e.shiftKey?1:10
+   const step=e.shiftKey?1:existing?12:10
    resize(e.key==='Home'?min:e.key==='End'?max:size()+(e.key===previous?-step:step))
    save()
   }else return
@@ -28460,12 +28426,23 @@ function splitter(panel,vertical,label,min){
   save()
  }
  const observer=new ResizeObserver(sync)
- observer.observe(work)
+ observer.observe(container)
  observer.observe(panel)
  if(!vertical)observer.observe(document.getElementById('pjpanel'))
 }
 splitter(aside,true,'Sidebar width',295)
 splitter(outline,false,'Outline height',90)
+splitter(document.getElementById('outline'),true,'Resize model builder',295,document.getElementById('hsplit'))
+splitter(document.getElementById('elsettings'),true,'Resize editor',295,document.getElementById('elgrip'))
+for(const panel of document.querySelectorAll('.sp-main aside')){
+ const handle=document.createElement('div')
+ handle.className='sDivider'
+ panel.id=panel.closest('section').id+'-settings'
+ panel.after(handle)
+}
+for(const panel of document.querySelectorAll('.sSettings,.sp-main aside')){
+ splitter(panel,true,'Settings width',295,panel.nextElementSibling)
+}
 })()
 
 ;

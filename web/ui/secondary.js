@@ -42,43 +42,5 @@
   if (id === "import") settings.append(panel.querySelector(".actions"))
   const split = block("sDivider")
   layout.prepend(settings, split)
-  split.tabIndex = 0
-  split.setAttribute("role", "separator")
-  split.setAttribute("aria-orientation", "vertical")
-  split.setAttribute("aria-controls", settings.id)
-  split.setAttribute("aria-label", "Settings width")
-  split.title = "Drag or use arrow keys to resize. Double-click to reset."
-  const maxWidth = () => Math.floor(Math.min(layout.clientWidth*.6,layout.clientWidth-366))
-  const updateSize = () => {
-   if (!split.offsetWidth) return
-   split.setAttribute("aria-valuemin", "295")
-   split.setAttribute("aria-valuemax", maxWidth())
-   split.setAttribute("aria-valuenow", settings.offsetWidth)
-  }
-  new ResizeObserver(updateSize).observe(layout)
-  function resize(px) {
-   layout.closest("main").style.setProperty("--pane", Math.min(maxWidth(), Math.max(295,px)) + "px")
-   updateSize()
-  }
-  const redraw = () => window.dispatchEvent(new Event("resize"))
-  split.addEventListener("pointerdown", event => {
-   if (event.button === 0) split.setPointerCapture(event.pointerId)
-  })
-  split.addEventListener("pointermove", event => {
-   if (split.hasPointerCapture(event.pointerId)) resize(event.clientX - layout.getBoundingClientRect().left)
-  })
-  split.addEventListener("lostpointercapture", redraw)
-  split.addEventListener("dblclick", () => {
-   layout.closest("main").style.removeProperty("--pane")
-   updateSize()
-   redraw()
-  })
-  split.addEventListener("keydown", event => {
-   const step = {ArrowRight:12, ArrowLeft:-12, Home:-Infinity, End:Infinity}[event.key]
-   if (step === undefined) return
-   event.preventDefault()
-   resize(settings.offsetWidth + step)
-   redraw()
-  })
  }
 })()
