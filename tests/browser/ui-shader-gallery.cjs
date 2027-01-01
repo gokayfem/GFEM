@@ -43,7 +43,7 @@ async function run() {
       await page.screenshot({ path: join(process.env.GFEM_PREVIEW_DIR, 'animated.png') })
     }
     const original = await page.evaluate(() => localStorage.getItem('gfem-project-v1'))
-    for (const [id, effect] of [['film', 'Oxide film'], ['enamel', 'Shaded']]) {
+    for (const [id, effect] of [['film', 'Matte blue'], ['enamel', 'Shaded']]) {
       if (id === 'enamel') {
         await page.click('#examplesOpen')
         await page.click('#sg-enamel')
@@ -57,6 +57,10 @@ async function run() {
         }, effect, { timeout: 60000 })
       } catch (e) {
         throw Error('Media launch failed: ' + await page.locator('#msStatus').textContent() + ' ' + errors.join(' / '), {cause:e})
+      }
+      assert.equal(await page.locator('#msFinish').inputValue(), '5')
+      for (const setting of ['Env','Bloom','Floor','Outdoor','Meter','Shadows']) {
+        assert.equal(await page.locator('#ms'+setting).isChecked(), false, setting)
       }
       assert.equal(await page.locator('#sgPreview').getAttribute('src'), null)
       assert.equal(await page.evaluate(() => localStorage.getItem('gfem-project-v1')), original)

@@ -27,7 +27,7 @@ async function record(id, sample) {
     await page.goto(url.href)
     await page.locator('#msPreview').waitFor()
     await page.waitForFunction(() => document.querySelector('#msClock')?.textContent.includes(' s'))
-    assert.equal(await page.locator('#msEffect').inputValue(), id === 'film' ? 'Oxide film' : 'Shaded')
+    assert.equal(await page.locator('#msEffect').inputValue(), id === 'film' ? 'Matte blue' : 'Shaded')
     const period = Number(await page.locator('#msSeconds').inputValue())
     assert.equal(period, 6)
     await page.locator('#msDetail').selectOption('Fine')

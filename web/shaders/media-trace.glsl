@@ -131,7 +131,7 @@ Surface material(Hit h,vec3 p,vec3 d){
  if(influence&&v>=0.)v=.5*load*mix(low,1.,v);
  float paint=v<0.?0.:fieldMix*smoothstep(-.035,.035,v-(1.07-1.14*reveal));
  vec3 col=finish==0?vec3(.57,.625,.70):finish==1?vec3(.93,.47,.22):
-          finish==2?vec3(.78,.81,.83):finish==3?vec3(.91,.95,1):vec3(.25,.21,.17);
+          finish==2?vec3(.78,.81,.83):finish==3?vec3(.91,.95,1):finish==5?vec3(.68):vec3(.25,.21,.17);
  if(hasPaint||hasBump){
   vec3 f=abs(face);
   mat3 axes=f.x>max(f.y,f.z)?mat3(vec3(0,1,0),vec3(0,0,1),vec3(1,0,0)):

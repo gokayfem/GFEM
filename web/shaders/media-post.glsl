@@ -7,6 +7,7 @@ uniform int stage,debug;
 out vec4 pixel;
 uniform vec3 keyLight;
 uniform bool outdoor,meter,bloom;
+uniform bool matte;
 uniform float exposure,haze;
 uniform bool showFloor,floorShadows;
 uniform mat3 floorCamera,floorLight;
@@ -23,6 +24,7 @@ float zAt(vec2 uv){return 12.*(.5-texture(depth,uv).r);}
 vec4 bg(vec2 uv){
  if((stage!=3&&debug>=3)||stage==2)return vec4(0,0,0,1);
  if(stage==3)return vec4(0);
+ if(stage==1&&matte)return vec4(.929,.945,.959,1.);
  vec2 p=(uv-.5)*vec2(size.x/size.y,1.);
  float halo=exp(-2.7*dot(p,p));
  float sky=exp(-2.*length(p-vec2(-.61,.58)));
@@ -139,7 +141,7 @@ void main(){
    pixel.rgb=film(sky*.44+scatter,ev);
   }else if(stage!=3)pixel.rgb+=film(scatter,ev);
   if(showFloor&&src.a<.5)pixel.rgb=groundPlane(uv,pixel.rgb,ev,scatter);
- }else pixel.rgb=pixel.rgb*shade+bevel;
+ }else pixel.rgb=pixel.rgb*shade+bevel*(matte?.15:1.);
  if(liquid&&src.a>.5)pixel.rgb=liquidSurface(uv,pixel.rgb);
- if(pixel.a>0.&&stage!=2)pixel.rgb+=grain(gl_FragCoord.xy)*.009;
+ if(!matte&&pixel.a>0.&&stage!=2)pixel.rgb+=grain(gl_FragCoord.xy)*.009;
 }

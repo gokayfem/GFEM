@@ -423,6 +423,7 @@ function render(canvas){
   gl.uniform1i(pass('liquid'),+liquid)
   gl.uniform1f(pass('radius'),liquid?data.points[7]*norm*1.65:0)
   gl.uniform1i(pass('outdoor'),+outdoor)
+  gl.uniform1i(pass('matte'),+(s.finish===5&&!outdoor))
   const floor=!!(s.floor&&outdoor&&cam[2][2]>.01&&[0,1,4].includes(s.stage))
   gl.uniform1i(pass('showFloor'),+floor)
   if(floor){

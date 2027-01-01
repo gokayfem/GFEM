@@ -1,6 +1,11 @@
 ;(()=>{
 const effects={
  'Shaded':'base',
+ 'Matte blue':`base * mix(
+  vec3(0.51,0.68,0.82),
+  vec3(0.35,0.62,0.73),
+  smoothstep(0.,1.,v)
+)`,
  'Oxide film':`base * (0.97 + 0.43*cos(
   TAU * vec3(1.0,1.18,1.40)
   * sqrt(0.63+0.37*N.z*N.z)

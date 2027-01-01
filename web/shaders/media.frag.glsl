@@ -130,6 +130,15 @@ void main(){
   rgb+=fieldMix*vec3(.28,.65,.62)*strip(distanceToFront,.016);
  }
  if(mode==1)rgb=value<0.?vec3(.73,.84,.96):data;
+ // A broad diffuse key and constant fill preserve the silhouette and the
+ // numerical palette without adding highlights or reflected room geometry.
+ if(finish==5&&mode==0&&!outdoor){
+  float key=max(0.,dot(lightN,normalize(vec3(-.45,.65,.78))));
+  float shade=.38+.53*key+.09*max(0.,n.y);
+  float amount=value<0.?0.:fieldMix*smoothstep(-.035,.035,value-(1.07-1.14*reveal));
+  vec3 tint=contours?mix(data,vec3(1.),bands(value*14.)*.29):data;
+  rgb=mix(vec3(shade),tint*(.55+.53*shade),amount);
+ }
  if(outdoor){
   // Grade is authored in display-like space. Pack positive HDR radiance
   // logarithmically into RGBA8 for portable mipmaps and exposure metering.

@@ -386,8 +386,8 @@ for(const k of [...numeric,...bool,...string,...cameraKeys]){
   if(cameraKeys.includes(k))keyframe()[k]=+q.value
   else s[k]=bool.includes(k)?q.checked:string.includes(k)?q.value:+q.value
   if(k==='env'&&s.env)s.outdoor=true
-  if(k==='stage'&&s.stage===4||k==='finish'&&s.finish>=3)s.outdoor=true
-  if(k==='outdoor'&&!s.outdoor){s.env=false;if(s.stage===4)s.stage=0;if(s.finish>=3)s.finish=2}
+  if(k==='stage'&&s.stage===4||k==='finish'&&[3,4].includes(s.finish))s.outdoor=true
+  if(k==='outdoor'&&!s.outdoor){s.env=false;if(s.stage===4)s.stage=0;if([3,4].includes(s.finish))s.finish=2}
   if(k==='camera'){session.key='a';keyframe()}
   if(k==='aspect')for(const key of ['a','b'])fit(s[key])
   if(k==='section'&&s.section===2)session.t=.5
@@ -407,12 +407,12 @@ function rotorPreset(id){
  const film=id==='film'
  product(true)
  const s=current()
- Object.assign(s,{camera:1,light:-20,sun:29,ev:0,stage:film?1:0,blend:100,palette:'Lagoon',
-   contours:!film,reveal:!film,influence:true,loadFactor:200,rampLoad:true})
- Object.assign(s.a,{yaw:-78,pitch:8})
+ Object.assign(s,{camera:1,light:0,ev:0,stage:1,finish:5,rough:94,blend:film?0:100,palette:'Lagoon',
+   outdoor:false,env:false,floor:false,ground:false,shadows:false,bloom:false,haze:0,
+   contours:false,reveal:false,influence:true,loadFactor:200,rampLoad:true})
+ Object.assign(s.a,{yaw:-72,pitch:12})
  if(film){
-  Object.assign(s,{effect:'Oxide film',blend:0,rough:19,ev:0.4})
-  s.a.yaw=-70
+  s.effect='Matte blue'
   s.expression=$('Expression').value=GFEMEffects.effects[s.effect]
  }
  tab(film?'Shader':'Motion');changed()

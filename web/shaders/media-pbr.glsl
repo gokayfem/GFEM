@@ -53,7 +53,7 @@ vec3 pbr(vec3 p,vec3 w,vec3 n,vec3 eye,vec3 sun,float visibility,vec3 albedo,flo
  bool snow=finish==3;
  float r=clamp(roughness,.05,1.);
  vec3 base=finish==0?vec3(.47,.54,.62):finish==1?vec3(.96,.45,.225):
-           finish==2?vec3(.77,.81,.83):snow?vec3(.84,.91,.98):vec3(.36,.315,.265);
+           finish==2?vec3(.77,.81,.83):snow?vec3(.84,.91,.98):finish==5?vec3(.68):vec3(.36,.315,.265);
  vec3 anchor=mode==2?w+transpose(camera)*n*radius:rest;
  vec3 dx=dFdx(p),dy=dFdy(p),du=dFdx(anchor),dv=dFdy(anchor);
  float footprint=max(length(du),length(dv));
@@ -129,5 +129,6 @@ vec3 pbr(vec3 p,vec3 w,vec3 n,vec3 eye,vec3 sun,float visibility,vec3 albedo,flo
  vec3 ambientSpec=mix(f0,grazing,pbrFifth(1.-nv))*radiance*(1.-.42*r);
  float ao=clamp(baked.a,0.,1.);
  vec3 indirect=fill*ao+.35*max(baked.rgb,vec3(0.));
+ if(finish==5)return base*(indirect+lit);
  return diffuse*(indirect+lit)+spec+ambientSpec*ao+vec3(71.,63.,52.)*flecks;
 }
