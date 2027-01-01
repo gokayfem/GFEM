@@ -26,5 +26,22 @@ for (const dir of ['src', 'tools', 'tests', 'scripts', 'web']) {
     if (/\.c?js$/.test(n)) inspect(path.join(base, n))
   }
 }
+// A file move must not strand the offline guides or their examples.
+const guides = ['README.md']
+for (const dir of ['docs', 'materials']) {
+  for (const name of fs.readdirSync(path.join(root, dir), { recursive: true })) {
+    if (name.endsWith('.md')) guides.push(path.join(dir, name))
+  }
+}
+for (const guide of guides) {
+  const text = fs.readFileSync(path.join(root, guide), 'utf8')
+  for (const [, url] of text.matchAll(/\]\(([^\s)]+)\)/g)) {
+    if (/^([a-z]+:|#)/i.test(url)) continue
+    const file = decodeURIComponent(url.split('#')[0])
+    if (!fs.existsSync(path.resolve(root, path.dirname(guide), file))) {
+      fail(guide + ' links to missing file ' + file)
+    }
+  }
+}
 if (!WebAssembly.validate(fs.readFileSync(path.join(root, 'native/gfem.wasm')))) fail('Invalid WebAssembly module')
-console.log('Module paths, script syntax, and WebAssembly format verified.')
+console.log('Module paths, guide links, script syntax, and WebAssembly format verified.')

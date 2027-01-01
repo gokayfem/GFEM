@@ -119,7 +119,7 @@ module.exports = makeNative
 module.exports.makeNative = makeNative
 if (require.main === module) {
   try {
-    if (process.argv.length !== 4) throw Error("Usage: node native-elements.js case.json results.json")
+    if (process.argv.length !== 4) throw Error("Usage: node src/solver/native-elements.js case.json results.json")
     run(process.argv[2], process.argv[3])
   } catch (error) {
     console.error(error.message)
