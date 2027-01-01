@@ -103,6 +103,7 @@ function refine(m,r,{fraction=.2,metric='jump'}={}){
  }
  check(m.nodes.length+selected.size<=12000,'Refinement exceeds 12,000 nodes. Reduce the marked fraction.')
  const model=structuredClone(m)
+ const precision='Insufficient precision to bisect an edge. Move the mesh closer to the origin.'
  let order=0
  for(const edge of selected.values()){
   edge.order=order++
@@ -110,8 +111,9 @@ function refine(m,r,{fraction=.2,metric='jump'}={}){
   const mid=a.map((x,i)=>x*.5+b[i]*.5)
   // At large coordinate offsets a rounded midpoint can move off the
   // edge while both children retain positive volume.
-  check(Number.isFinite(edge.length)&&mid.every((x,i)=>Math.abs((x-a[i])-(b[i]-x))<=1e-10*edge.length),
-   'Insufficient precision to bisect an edge. Move the mesh closer to the origin.')
+  const error=mid.map((x,i)=>(x-a[i])-(b[i]-x))
+  check(Number.isFinite(edge.length)&&error.every(d=>Math.abs(d)<=1e-10*edge.length),precision)
+  edge.rounded=error.some(d=>d!==0)
   edge.mid=model.nodes.push(mid)-1
  }
  // Restrict one global sequence of edge splits to each simplex. All
@@ -121,9 +123,21 @@ function refine(m,r,{fraction=.2,metric='jump'}={}){
   const cuts=[]
   edges(ids,(_,__,id)=>{if(selected.has(id))cuts.push(selected.get(id))})
   let parts=[ids]
-  for(const {a,b,mid} of cuts.sort((x,y)=>x.order-y.order))
-   parts=parts.flatMap(p=>p.includes(a)&&p.includes(b)?
-    [p.map(i=>i===a?mid:i),p.map(i=>i===b?mid:i)]:[p])
+  for(const {a,b,mid,rounded} of cuts.sort((x,y)=>x.order-y.order))
+   parts=parts.flatMap(p=>{
+    if(!p.includes(a)||!p.includes(b))return [p]
+    // A small error relative to edge length can dwarf a thin cell's height.
+    // Check the midpoint's barycentric weights in every incident tetrahedron.
+    if(rounded&&p.length===4){
+     const x=p.map(i=>model.nodes[i]),v=volume6(x)
+     for(let k=0;k<4;k++){
+      const weight=volume6(x.map((q,j)=>k===j?model.nodes[mid]:q))/v
+      const expected=p[k]===a||p[k]===b ? .5 : 0
+      check(Math.abs(weight-expected)<=1e-10,precision)
+     }
+    }
+    return [p.map(i=>i===a?mid:i),p.map(i=>i===b?mid:i)]
+   })
   return parts
  }
  let affected=0

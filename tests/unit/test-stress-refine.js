@@ -61,6 +61,24 @@ for(const load of [m.loads[0],{group:'Tip',kind:'pressure',value:3},{group:'Tip'
  }
  assert(model.groups.Root.length>8&&model.groups.Tip.length>8)
 }
+// On a thin Tet4 far from the origin, rounding the midpoint of edge 0-1
+// down by half a ULP adds 1/7 to the volume even with two positive children.
+{
+ const z=2**25,ulp=2**-27
+ const thin={nodes:[[0,0,z],[100,0,z+ulp],[20,40,z],[50,0,z+4*ulp]],
+  elements:[{type:'Tet4',nodes:[0,1,2,3]}],props:{E:210000,nu:.3},
+  groups:{Base:[[0,1,2]],Tip:[[1,2,3]]},supports:[{group:'Base',values:[0,0,0]}],
+  loads:[{kind:'pressure',group:'Tip',value:2}]}
+ const solved=lib.solve(thin)
+ assert.throws(()=>refine(thin,solved,{metric:'stress'}),/precision/)
+ for(const p of thin.nodes)p[2]-=z
+ const centered=lib.solve(thin),step=refine(thin,centered,{metric:'stress'})
+ assert.deepEqual(step.model.nodes[4],[50,0,ulp/2])
+ near(lib.solve(step.model).energy/centered.energy,1)
+ // The same rounding is harmless when the cell is thick enough.
+ thin.nodes=[[0,0,z],[100,0,z+ulp],[20,40,z],[50,0,z+50]]
+ assert.equal(refine(thin,lib.solve(thin),{metric:'stress'}).model.elements.length,2)
+}
 for(const fraction of [NaN,0,-1,1.1,'0.5'])assert.throws(()=>refine(m,r,{fraction}),/fraction/)
 assert.throws(()=>refine(m,r,{metric:'energy'}),/ranking/)
 assert.throws(()=>refine(first.model,r),/Solve/)
