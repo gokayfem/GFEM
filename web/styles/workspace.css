@@ -88,3 +88,12 @@ main.wideView .secondary .layout{grid-template-columns:minmax(0,1fr)}
  main #pjfoot #pjUnits{font-size:12px;max-width:108px}
  main #foot{gap:0}
 }
+
+main .studyFoot>#miStatus{border:0}
+main .studyFoot:has(.error){background:#8c3425}
+main .studyScene>.viewBar .expandView{color:#274c67}
+#project #pjscene>.viewBar .expandView,#elements #eltools .expandView,main .studyScene>.viewBar .expandView{
+ border:1px solid transparent;padding:4px;flex:none
+}
+#project #pjscene>.viewBar .expandView:hover,#elements #eltools .expandView:hover{background:#e4f1fc}
+#lab #ribbon .cases{padding-right:12px;margin-right:6px}

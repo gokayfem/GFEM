@@ -1428,6 +1428,7 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
 /* One work area across the eleven study types. Only the contents scroll. */
 main{
  --commands:72px;
+ --case-width:clamp(184px,17vw,260px);
  --view-tools:40px;
  --heading:30px;
  --status:34px;
@@ -1446,7 +1447,7 @@ main :is(#elbar,.sp-bar,.sTools)>*,#project #pjCommands>*{flex:none}
 #lab #ribbon .group>span{line-height:15px;color:#496077}
 #lab #ribbon button{height:46px;gap:0;font-size:12px}
 #lab #ribbon .cases{padding-bottom:0;gap:3px}
-#lab #example{height:28px}
+#lab #example{height:28px;width:var(--case-width)}
 #project #pjCommands{align-items:center;flex-wrap:nowrap;padding:4px 10px}
 #project .pjTools{flex-wrap:nowrap}
 #project .combo{display:grid;grid-template-columns:minmax(120px,clamp(126px,14vw,218px)) max-content;gap:3px 5px}
@@ -1456,10 +1457,16 @@ main .casePicker{display:grid;gap:3px;border-right:1px solid var(--line);padding
 main :is(#elbar,.sp-bar) .casePicker>strong,#lab #ribbon .cases label,#project .combo label{
  font:600 12px/16px var(--font-ui);color:#39526a
 }
-main :is(#elbar,.sp-bar) .casePicker select{width:clamp(184px,17vw,260px);height:28px;min-width:0}
-.secondary .sTools .studyTitle{display:grid;gap:2px}
-.secondary .studyTitle .sMethod{display:block;border:0;margin:0;padding:0;font-size:13px}
-.secondary .studyTitle h1{font:600 16px/20px var(--font-ui)}
+main :is(#elbar,.sp-bar) .casePicker select{width:var(--case-width);height:28px;min-width:0}
+.secondary .sTools .studyTitle{display:grid;gap:3px;min-width:var(--case-width)}
+#import .sTools .studyTitle{border-right:1px solid var(--line);padding-right:12px;margin-right:6px}
+#import .sTools .options{margin:0}
+#import #miName{
+ display:block;width:var(--case-width);max-width:none;line-height:28px;height:28px;
+ padding-inline:8px;background:#edf2f6;border-left:2px solid #8caac2;font-weight:500
+}
+.secondary .studyTitle .sMethod{display:block;border:0;margin:0;padding:0;font:500 13px/28px var(--font-ui);color:var(--ui)}
+.secondary .studyTitle h1{font:600 12px/16px var(--font-ui);color:#39526a}
 .secondary .sTools :is(.options,.actions){flex-wrap:nowrap}
 main :is(#viewTools,#eltools,.sp-tools),#project #pjscene>.pjbar:first-child,
 main section.secondary .stage>.row:first-of-type{
@@ -1587,6 +1594,15 @@ main.wideView .secondary .layout{grid-template-columns:minmax(0,1fr)}
  main #foot{gap:0}
 }
 
+main .studyFoot>#miStatus{border:0}
+main .studyFoot:has(.error){background:#8c3425}
+main .studyScene>.viewBar .expandView{color:#274c67}
+#project #pjscene>.viewBar .expandView,#elements #eltools .expandView,main .studyScene>.viewBar .expandView{
+ border:1px solid transparent;padding:4px;flex:none
+}
+#project #pjscene>.viewBar .expandView:hover,#elements #eltools .expandView:hover{background:#e4f1fc}
+#lab #ribbon .cases{padding-right:12px;margin-right:6px}
+
 /* A single property sheet for forms, computed values and model details. */
 main{
  --field-row:32px;--property-columns:50% minmax(0,1fr);
@@ -1642,9 +1658,17 @@ main .inspector :is(.panel,.propertySheet)>button,main .inspector .panel :is(#mo
 main .inspector .panel label:not(:has(input,select),.nums label){padding:5px var(--cell-padding);margin:0}
 main .inspector .panel :is(#htMethod,#ptModel,input[type=range]){margin:0 10px 6px;width:calc(100% - 20px)}
 main .propertySheet small:empty{display:none}
+/* A common scroll region also keeps the tools reachable on short screens. */
 @media(max-width:760px){
- main .sp-main .inspector,main .secondary .inspector{overflow:visible}
- main .inspector .propertySheet,main .inspector>.panel{flex:auto}
+ main{--inspector-height:clamp(480px,72dvh,680px)}
+ main #workspace #outline,main #pjwork .inspector,main #elwork .inspector,
+ main .sp-main .inspector,main .secondary .layout .inspector{
+  flex:none;height:var(--inspector-height);max-height:none;min-height:0;
+  width:100%;overflow:hidden;border:0;border-top:1px solid var(--rule)
+ }
+ main .secondary .layout .inspector>.panel,main .sp-main .inspector>.propertySheet{
+  flex:1;min-height:0;overflow:auto
+ }
 }
 
 </style>
@@ -25245,6 +25269,8 @@ function makeElementView(el,probe){
   tools.append(heading)
   section.querySelector(".kicker").replaceWith(tools)
   if (id === "import") {
+   heading.title = method
+   heading.querySelector(".sMethod").replaceWith(section.querySelector("#miName"))
    tools.append(section.querySelector(".options"))
    view.classList.add("sMesh")
    section.append(view.querySelector(".caption"))

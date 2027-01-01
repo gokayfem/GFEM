@@ -1,6 +1,7 @@
 /* One work area across the eleven study types. Only the contents scroll. */
 main{
  --commands:72px;
+ --case-width:clamp(184px,17vw,260px);
  --view-tools:40px;
  --heading:30px;
  --status:34px;
@@ -19,7 +20,7 @@ main :is(#elbar,.sp-bar,.sTools)>*,#project #pjCommands>*{flex:none}
 #lab #ribbon .group>span{line-height:15px;color:#496077}
 #lab #ribbon button{height:46px;gap:0;font-size:12px}
 #lab #ribbon .cases{padding-bottom:0;gap:3px}
-#lab #example{height:28px}
+#lab #example{height:28px;width:var(--case-width)}
 #project #pjCommands{align-items:center;flex-wrap:nowrap;padding:4px 10px}
 #project .pjTools{flex-wrap:nowrap}
 #project .combo{display:grid;grid-template-columns:minmax(120px,clamp(126px,14vw,218px)) max-content;gap:3px 5px}
@@ -29,10 +30,16 @@ main .casePicker{display:grid;gap:3px;border-right:1px solid var(--line);padding
 main :is(#elbar,.sp-bar) .casePicker>strong,#lab #ribbon .cases label,#project .combo label{
  font:600 12px/16px var(--font-ui);color:#39526a
 }
-main :is(#elbar,.sp-bar) .casePicker select{width:clamp(184px,17vw,260px);height:28px;min-width:0}
-.secondary .sTools .studyTitle{display:grid;gap:2px}
-.secondary .studyTitle .sMethod{display:block;border:0;margin:0;padding:0;font-size:13px}
-.secondary .studyTitle h1{font:600 16px/20px var(--font-ui)}
+main :is(#elbar,.sp-bar) .casePicker select{width:var(--case-width);height:28px;min-width:0}
+.secondary .sTools .studyTitle{display:grid;gap:3px;min-width:var(--case-width)}
+#import .sTools .studyTitle{border-right:1px solid var(--line);padding-right:12px;margin-right:6px}
+#import .sTools .options{margin:0}
+#import #miName{
+ display:block;width:var(--case-width);max-width:none;line-height:28px;height:28px;
+ padding-inline:8px;background:#edf2f6;border-left:2px solid #8caac2;font-weight:500
+}
+.secondary .studyTitle .sMethod{display:block;border:0;margin:0;padding:0;font:500 13px/28px var(--font-ui);color:var(--ui)}
+.secondary .studyTitle h1{font:600 12px/16px var(--font-ui);color:#39526a}
 .secondary .sTools :is(.options,.actions){flex-wrap:nowrap}
 main :is(#viewTools,#eltools,.sp-tools),#project #pjscene>.pjbar:first-child,
 main section.secondary .stage>.row:first-of-type{

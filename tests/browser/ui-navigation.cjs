@@ -54,13 +54,12 @@ async function run(){
      return [x,width,height].map(Math.round)
     })
    }
-   if(directory&&width===1440&&results[id][3]===346)await shot('layout-'+id)
+   if(directory&&width===1440&&results[id][3]===346&&results[id][9]>500)await shot('layout-'+id)
   }
   console.log('Workspace positions at '+width,JSON.stringify(results))
   console.log('Property fields',JSON.stringify(fields))
   for(const [id,coords] of Object.entries(results)){
-   if(width>760)assert.deepEqual(coords,results.lab,id+' workspace at '+width)
-   else assert.deepEqual(coords.slice(-5),results.lab.slice(-5),id+' mobile canvas')
+   assert.deepEqual(coords,results.lab,id+' workspace at '+width)
   }
   for(const field of Object.values(fields))assert.deepEqual(field,fields.fluids)
  }

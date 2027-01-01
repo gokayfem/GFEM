@@ -28,6 +28,8 @@
   tools.append(heading)
   section.querySelector(".kicker").replaceWith(tools)
   if (id === "import") {
+   heading.title = method
+   heading.querySelector(".sMethod").replaceWith(section.querySelector("#miName"))
    tools.append(section.querySelector(".options"))
    view.classList.add("sMesh")
    section.append(view.querySelector(".caption"))

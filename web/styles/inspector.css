@@ -53,7 +53,15 @@ main .inspector :is(.panel,.propertySheet)>button,main .inspector .panel :is(#mo
 main .inspector .panel label:not(:has(input,select),.nums label){padding:5px var(--cell-padding);margin:0}
 main .inspector .panel :is(#htMethod,#ptModel,input[type=range]){margin:0 10px 6px;width:calc(100% - 20px)}
 main .propertySheet small:empty{display:none}
+/* A common scroll region also keeps the tools reachable on short screens. */
 @media(max-width:760px){
- main .sp-main .inspector,main .secondary .inspector{overflow:visible}
- main .inspector .propertySheet,main .inspector>.panel{flex:auto}
+ main{--inspector-height:clamp(480px,72dvh,680px)}
+ main #workspace #outline,main #pjwork .inspector,main #elwork .inspector,
+ main .sp-main .inspector,main .secondary .layout .inspector{
+  flex:none;height:var(--inspector-height);max-height:none;min-height:0;
+  width:100%;overflow:hidden;border:0;border-top:1px solid var(--rule)
+ }
+ main .secondary .layout .inspector>.panel,main .sp-main .inspector>.propertySheet{
+  flex:1;min-height:0;overflow:auto
+ }
 }
