@@ -30,30 +30,39 @@ async function run(){
   await settle()
   assert.deepEqual(await boxes(selector),before)
  }
- // Compare actual model and chart origins, including the canvas inside its toolbar.
+ // Measure the rendered surface itself, including the bottom and right edges.
  async function geometry(id){
   return page.locator('main>#'+id).evaluate(section=>{
    const find=q=>section.querySelector(q).getBoundingClientRect()
    const commands=find('#ribbon,#pjCommands,#elbar,.sp-bar,.sTools')
    const sidebar=find('#outline,#pjwork aside,#elsettings,.sp-main aside,.sSettings')
-   const scene=find('#view,#pjview,#elview,.sp-view,.stage canvas')
-   return [commands.top,commands.height,sidebar.x,sidebar.width,sidebar.y,scene.x,scene.y].map(n=>Math.round(n))
+   const scene=find('canvas.primaryView,.primaryView canvas')
+   return [commands.top,commands.height,sidebar.x,sidebar.width,sidebar.y,sidebar.height,scene.x,scene.y,scene.width,scene.height].map(n=>Math.round(n))
   })
  }
  async function allViews(modules,width){
   const results={}
+  const fields={}
   for(const id of modules){
    await tab(id).evaluate(b=>b.click())
    await settle()
    results[id]=await geometry(id)
-   if(directory&&width===1440)
-    await page.screenshot({path:join(directory,'layout-'+id+'.png'),clip:{x:0,y:0,width,height:248}})
+   if(width>760&&results[id][3]){
+    const field=({fluids:'flRes',remesh:'rmlength',import:'miE',heat:'htK',cycle:'cyE',coupon:'cpE'})[id]
+    if(field)fields[id]=await page.locator('#'+field).evaluate(el=>{
+     const {x,width,height}=el.getBoundingClientRect()
+     return [x,width,height].map(Math.round)
+    })
+   }
+   if(directory&&width===1440&&results[id][3]===346)await shot('layout-'+id)
   }
   console.log('Workspace positions at '+width,JSON.stringify(results))
+  console.log('Property fields',JSON.stringify(fields))
   for(const [id,coords] of Object.entries(results)){
    if(width>760)assert.deepEqual(coords,results.lab,id+' workspace at '+width)
-   else assert.deepEqual(coords.slice(-2),results.lab.slice(-2),id+' mobile canvas')
+   else assert.deepEqual(coords.slice(-5),results.lab.slice(-5),id+' mobile canvas')
   }
+  for(const field of Object.values(fields))assert.deepEqual(field,fields.fluids)
  }
  try{
   await page.goto(pathToFileURL(join(__dirname,'../../dist/GFEM.html')).href)
@@ -142,6 +151,12 @@ async function run(){
     await allViews(modules,width)
     await tab('lab').click()
     await page.locator('#hsplit').dblclick()
+    await page.locator('#lab .resultToggle').click()
+    await allViews(modules,width)
+    await page.locator('#cycle .resultToggle').click()
+    await page.locator('#cycle .expandView').click()
+    await allViews(modules,width)
+    await page.keyboard.press('Escape')
    }
   }
   assert.deepEqual(errors,[])

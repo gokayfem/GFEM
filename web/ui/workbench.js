@@ -7,27 +7,42 @@ function wire(id,path){
  el(id).innerHTML='<svg class="ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="'+path+'"/></svg>'
 }
 wire('pjfold','M5 2h9v10 M2 5h9v9H2ZM4 9.5h5')
-const project=el('project')
-const expanded=()=>project.classList.contains('expanded')
+const project=el('project'),main=project.closest('main')
+const expanded=()=>main.classList.contains('wideView')
 function expand(on){
  if(on&&el('pjdialog'))return
+ main.classList.toggle('wideView',on)
  project.classList.toggle('expanded',on)
- el('pjfocus').setAttribute('aria-pressed',String(on))
- el('pjfocus').title=on?'Restore layout (Esc)':'Expand graphics (Shift+F)'
- el('pjfocus').setAttribute('aria-label',on?'Restore layout':'Expand graphics')
- wire('pjfocus',on?'M1 5h4V1M15 5h-4V1M1 11h4v4M15 11h-4v4':'M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4')
+ for(const button of main.querySelectorAll('.expandView')){
+  button.setAttribute('aria-pressed',String(on))
+  button.title=on?'Restore layout (Esc)':'Expand graphics (Shift+F)'
+  button.setAttribute('aria-label',on?'Restore layout':'Expand graphics')
+  wire(button.id,on?'M1 5h4V1M15 5h-4V1M1 11h4v4M15 11h-4v4':'M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4')
+ }
+ window.dispatchEvent(new Event('resize'))
+}
+for(const bar of main.querySelectorAll('#viewTools,#pjscene>.pjbar:first-child,#eltools,.sp-tools,.stage>.row:first-of-type')){
+ const b=bar.querySelector('#pjfocus')||document.createElement('button')
+ if(!b.id){
+  b.id=bar.closest('section').id+'Focus'
+  b.type='button'
+  bar.append(b)
+ }
+ b.classList.add('expandView')
+ b.onclick=()=>expand(!expanded())
 }
 expand(false)
-el('pjfocus').onclick=()=>expand(!expanded())
 project.addEventListener('click',e=>{
  if(expanded()&&e.target.closest('#pjRender,#pjPeel,#pjCommands'))expand(false)
 },true)
 document.addEventListener('keydown',e=>{
- if(!project.getClientRects().length||e.defaultPrevented||el('pjdialog')||e.altKey||e.metaKey)return
+ if(!main.getClientRects().length||e.defaultPrevented||el('pjdialog')||e.altKey||e.metaKey)return
  if(e.key==='Escape'&&expanded()){expand(false);return}
  if(e.target.matches('input,textarea,select')||e.target.isContentEditable)return
+ if(!e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='f'){e.preventDefault();expand(!expanded());return}
+ if(!project.getClientRects().length)return
  const key=e.key.toLowerCase()
- const id=e.ctrlKey?({s:'save',z:'undo',enter:'run'})[key]:e.shiftKey?(key==='f'?'focus':null):({f:'fit',i:'reset',m:'wire'})[key]
+ const id=e.ctrlKey?({s:'save',z:'undo',enter:'run'})[key]:e.shiftKey?null:({f:'fit',i:'reset',m:'wire'})[key]
  if(id){e.preventDefault();el('pj'+id).click()}
  else if(key==='escape'&&document.querySelector('#pjpanel #pjedit')&&!el('pjdetails').disabled)el('pjdetails').click()
 })

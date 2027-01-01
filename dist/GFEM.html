@@ -1496,6 +1496,157 @@ main :is(#foot,#pjfoot,#elfoot,.spatial footer){
  #project.expanded #pjscene{height:calc(100dvh - 64px - var(--status))}
 }
 
+/* The same four rows enclose every drawing, including the plots. */
+main{--rail:40px;--results-height:0px}
+main section .studyScene{
+ position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;
+ overflow:hidden;background:white;color:var(--ui)
+}
+main .studyScene>.viewBar{order:0}
+main .studyScene>.primaryView,main #cycle .studyScene>#curve,
+main #coupon .studyScene>#cpSolid,main #project .studyScene>#pjview{
+ flex:1 1 0;width:100%;height:0;min-height:0;min-width:0;order:1
+}
+main .studyScene>.resultGrip{
+ order:2;height:var(--divider);flex:none;display:grid;place-items:center;
+ background:#dfe8ef;border-block:1px solid #b7cad9;cursor:row-resize;touch-action:none
+}
+.resultGrip::before{content:"";height:2px;width:32px;background:#7893a9}
+.resultGrip:is(:hover,:focus-visible){background:#a3c9e8;outline:1px solid var(--focus)}
+main .studyScene>.resultRail{
+ order:3;display:flex;align-items:center;height:var(--rail);flex:none;
+ background:var(--wash);border-bottom:1px solid var(--line);padding-right:6px;gap:6px
+}
+.resultSummary{
+ flex:1;min-width:0;white-space:nowrap;overflow:auto;scrollbar-width:thin;
+ font:13px/1.35 var(--font-ui);color:#384f62;padding-inline:9px
+}
+.resultSummary:has(#docks){padding:0}
+.resultSummary #docks{border:0}
+.resultSummary :is(#pjtimebar,#miLegend,#miAssignments,.row){border:0;flex-wrap:nowrap;padding:2px 0}
+.resultSummary:has(#pjtimebar:not([hidden]),#rmlegend:not(:empty)) .viewHint{display:none}
+#remesh .resultSummary small{padding:0}
+main .studyScene .resultToggle{
+ flex:none;white-space:nowrap;display:flex;align-items:center;gap:8px;
+ height:28px;border:1px solid #bfd0df;border-radius:2px;padding:2px 9px;background:white;
+ color:#204561;font:600 13px var(--font-ui)
+}
+main .resultToggle::after{content:"";width:6px;height:6px;transform:translateY(2px) rotate(45deg);border:solid currentColor;border-width:1.5px 0 0 1.5px}
+main .resultToggle[aria-expanded=true]::after{transform:translateY(-2px) rotate(225deg)}
+main .studyScene>.resultBody{
+ order:4;position:relative;flex:none;min-height:0;height:min(var(--results-height),calc((100% - var(--view-tools) - var(--divider) - var(--rail)) * .55));
+ overflow:auto;scrollbar-width:thin;background:white
+}
+main .resultBody[hidden]{display:none}
+main .resultBody:has(>:not(.resultGuide,[hidden]))>.resultGuide{display:none}
+.resultGuide .guideRow{display:grid;grid-template-columns:minmax(105px,22%) 1fr;gap:10px;padding:7px 10px;border-bottom:1px solid var(--line);font:13px/1.35 var(--font-ui)}
+.resultBody #deck,.resultBody #miSummary,.resultBody #elprobe{max-height:none}
+.resultBody #pjlog,.resultBody #pjhistory:not([hidden]){max-height:none;height:100%}
+.resultBody #elcontactmap{height:100%}
+#coupon .resultBody #cpChart{height:clamp(210px,28vh,330px);flex:none}
+main .studyScene .sceneWarning{position:absolute;top:var(--view-tools);left:0;right:0;z-index:1;max-height:25%;overflow:auto}
+main .studyScene .expandView{
+ position:sticky;right:0;display:inline-flex;align-items:center;justify-content:center;
+ flex:none;margin-left:auto;width:28px;height:28px;padding:4px;color:#224d70;background:white;
+ border:1px solid transparent;border-radius:2px
+}
+main .studyScene .expandView:hover{background:var(--sel)}
+main #project .studyScene .expandView,main #elements .studyScene .expandView,#graphics .expandView{margin-left:0}
+main :is(#foot,#pjfoot,#elfoot,.spatial footer,.studyFoot){
+ display:flex;height:var(--status);min-height:var(--status);max-height:var(--status);
+ flex:none;align-items:center;flex-wrap:nowrap;gap:8px;overflow:auto;scrollbar-width:thin;
+ padding-block:3px;font:12px/1.3 var(--font-ui)
+}
+main .studyFoot{padding-inline:10px;background:#234661;color:white;justify-content:space-between}
+main .studyFoot>:first-child:not(.studyUnits){
+ margin:0!important;padding:0;border:0;background:transparent;color:inherit;font:inherit;min-width:0;
+ max-height:100%;overflow:auto;scrollbar-width:thin
+}
+main .studyFoot .studyUnits{flex:none;padding-left:12px;border-left:1px solid #ffffff45}
+main #pjfoot #pjstatus,main #elfoot #elstatus,main .spatial footer>span:first-child{flex:1;min-width:0;max-height:100%;overflow:auto;scrollbar-width:thin}
+main #pjfoot #pjstatus{flex-basis:0}
+main #pjfoot #pjstorage{flex-basis:auto}
+main.wideView>section>:is(#ribbon,#pjCommands,#elbar,.sp-bar,.sTools),
+main.wideView .inspector,main.wideView :is(#hsplit,#elgrip,#pjwidth,.sDivider){display:none!important}
+main.wideView .secondary .layout{grid-template-columns:minmax(0,1fr)}
+@media(min-width:761px){
+ main>section:not([hidden]){min-height:0}
+ #import .sMesh>.stage{min-height:0}
+}
+@media(max-width:760px){
+ main>section.secondary{height:auto;overflow:visible}
+ main .secondary .layout>.sMesh,main .secondary .layout>.studyScene,
+ main #motion .layout>.studyScene,main #coupon .layout>.studyScene{
+  height:var(--mobile-view);min-height:0;flex:none
+ }
+ main #import .sMesh>.stage{min-height:0}
+ main .secondary .studyFoot{position:sticky;bottom:0;z-index:3}
+ main.wideView{--mobile-view:calc(100dvh - 64px - var(--status))}
+ main #pjfoot #pjUnitLabel{font-size:0;gap:0}
+ main #pjfoot #pjUnits{font-size:12px;max-width:108px}
+ main #foot{gap:0}
+}
+
+/* A single property sheet for forms, computed values and model details. */
+main{
+ --field-row:32px;--property-columns:50% minmax(0,1fr);
+ --cell-padding:10px;--field-line:#d6e0e8;--cell-ink:#193c58
+}
+main .inspector{background:white;color:var(--ui);font:13px/1.35 var(--font-ui);font-variant-numeric:tabular-nums}
+main .sp-main .inspector{display:flex;flex-direction:column;overflow:hidden}
+main .inspector :is(.propertySheet,.panel,#pjpanel,#elbody,#detailsBody){
+ min-width:0;overflow:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#a4b6c6 transparent
+}
+main .inspector .propertySheet,main .inspector>.panel{padding:0;flex:1;min-height:0}
+main .inspector :is(.sHeading,.dock-head,#eltitle,.bar),main .sp-main .inspector>h3{
+ flex:none;border-top:0;border-bottom:1px solid #bdcad5;background:#e4ecf3;
+ color:#213f59;font:600 13px/1.3 var(--font-ui);padding-inline:var(--cell-padding)
+}
+main .inspector :is(#pjpanel h3,#elbody .ecap,.propertySheet h3,.kicker,.captionRow),main #stats:not(:empty)::before{
+ display:flex;align-items:center;min-height:var(--heading);margin:0;padding:4px var(--cell-padding);
+ color:#28465f;background:#edf2f6;border-block:0;border-bottom:1px solid var(--field-line);
+ font:600 13px/1.3 var(--font-ui);letter-spacing:0;text-transform:none
+}
+main .inspector :is(.propertySheet label,.panel label:has(>input[type=number],>select),
+ .panel .nums>div,.panel #htResults>.nums,#elbody .ekv,#pjpanel .pjrow,
+ #resultBox label,#modelBox label,#detailsBody .prop,#stats>div){
+ display:grid;align-items:center;grid-template-columns:var(--property-columns);min-height:var(--field-row);
+ border:0;border-bottom:1px solid var(--field-line);padding:0;margin:0;gap:0;
+ background:white;color:#253e55;font:13px/1.35 var(--font-ui);text-indent:var(--cell-padding);
+ letter-spacing:0;text-transform:none;overflow-wrap:anywhere;min-width:0
+}
+main .inspector :is(.propertySheet label,.panel label,#elbody .ekv,#pjpanel .pjrow,
+ #resultBox label,#modelBox label,#detailsBody .prop,#stats>div,.panel .nums>div,.panel #htResults>.nums)>:is(span:first-child,label:first-child){
+ padding:4px var(--cell-padding);margin:0;text-indent:0;font:inherit;min-width:0
+}
+main .inspector :is(.propertySheet label,.panel label,#elbody .ekv,#pjpanel .pjrow,
+ #resultBox label,#modelBox label,#detailsBody .prop,#stats>div,.panel .nums>div,.panel #htResults>.nums)>:is(select,input[type=number],span+span,strong:last-child,label+span){
+ grid-column:2;min-width:0;max-width:100%;width:100%;align-self:stretch;align-content:center;
+ min-height:calc(var(--field-row) - 1px);height:auto;border:0;border-left:1px solid var(--field-line);
+ margin:0;padding:4px var(--cell-padding);background:#f7f9fb;color:var(--cell-ink);border-radius:0;
+ text-indent:0;text-align:left;font:inherit;overflow-wrap:anywhere
+}
+main .inspector :is(.propertySheet,.panel,#elbody,#pjpanel,#detailsBody) label>select{padding-left:6px;padding-right:2px}
+main .inspector :is(.propertySheet,.panel,#elbody,#pjpanel,#detailsBody) label>:is(input[type=number],select):enabled:hover{background:#eaf4ff}
+main .inspector :is(.propertySheet,.panel,#elbody,#pjpanel,#detailsBody) label>:is(input[type=number],select):focus-visible{background:white;outline:2px solid var(--focus);outline-offset:-2px}
+main .inspector :is(.propertySheet,.panel,#elbody,#pjpanel,#detailsBody) label>:is(input,select):disabled{color:#586c7d;background:#eef2f5}
+main .inspector .panel :is(.subnav,.actions){gap:5px;padding:6px 10px;margin:0;border-bottom:1px solid var(--field-line)}
+main .inspector .panel .subnav{gap:0;padding:0;background:#f4f7fa}
+main .inspector .subnav button{padding:6px 5px;height:var(--field-row);border:0;border-radius:0;background:transparent;font-weight:600}
+main .inspector .subnav button.active{background:#e4f1fc;color:#094e84;box-shadow:inset 0 -2px var(--focus)}
+main .inspector .panel :is(p,small,details,.stamp,.note),main .inspector .propertySheet small{
+ margin:0;padding:7px var(--cell-padding);font-size:12px;line-height:1.4;overflow-wrap:anywhere
+}
+main .inspector .panel :is(.nums,.nums label){margin:0}
+main .inspector :is(.panel,.propertySheet)>button,main .inspector .panel :is(#motSolve,#cpSolve){margin:6px 10px;max-width:calc(100% - 20px)}
+main .inspector .panel label:not(:has(input,select),.nums label){padding:5px var(--cell-padding);margin:0}
+main .inspector .panel :is(#htMethod,#ptModel,input[type=range]){margin:0 10px 6px;width:calc(100% - 20px)}
+main .propertySheet small:empty{display:none}
+@media(max-width:760px){
+ main .sp-main .inspector,main .secondary .inspector{overflow:visible}
+ main .inspector .propertySheet,main .inspector>.panel{flex:auto}
+}
+
 </style>
 <div id=titlebar><svg class=ico width=22 height=24 viewBox="0 0 22 24" aria-hidden="true"><path fill="#fff" d="M11 0 21 6 17 8.4 11 4.8 5 8.4 5 15.6 11 19.2 11 24 1 18 1 6Z"/><path fill="#65c8ff" d="M11 12 21 9 21 18 11 24 11 19.2 17 15.6 17 14.4 11 16.2Z"/></svg>
 <b>GFEM Mechanical</b><span id=titleContext></span><button id="gfemFind" title="Find commands, modules and examples (Ctrl+K)">Find command <kbd>Ctrl K</kbd></button><span class=version>Blood Engine &ensp; / &ensp; 0.18</span><button data-catalog="active">Material library</button><button id=examplesOpen aria-label="Examples" title="Explore shader examples"><svg class=ico width=15 height=15 aria-hidden=true viewBox="0 0 16 16"><path fill="currentColor" d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/></svg><span>Examples</span></button><button id=mediaOpen title="Render and animate simulation data">Media</button><button id=unitConvert title="Convert engineering units">Units</button><button id=studyHelp title="Available workflows and missing capabilities">Study guide</button><button id=help title="Controls, solver limits and licenses">?</button></div>
@@ -28249,27 +28400,42 @@ function wire(id,path){
  el(id).innerHTML='<svg class="ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.5" d="'+path+'"/></svg>'
 }
 wire('pjfold','M5 2h9v10 M2 5h9v9H2ZM4 9.5h5')
-const project=el('project')
-const expanded=()=>project.classList.contains('expanded')
+const project=el('project'),main=project.closest('main')
+const expanded=()=>main.classList.contains('wideView')
 function expand(on){
  if(on&&el('pjdialog'))return
+ main.classList.toggle('wideView',on)
  project.classList.toggle('expanded',on)
- el('pjfocus').setAttribute('aria-pressed',String(on))
- el('pjfocus').title=on?'Restore layout (Esc)':'Expand graphics (Shift+F)'
- el('pjfocus').setAttribute('aria-label',on?'Restore layout':'Expand graphics')
- wire('pjfocus',on?'M1 5h4V1M15 5h-4V1M1 11h4v4M15 11h-4v4':'M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4')
+ for(const button of main.querySelectorAll('.expandView')){
+  button.setAttribute('aria-pressed',String(on))
+  button.title=on?'Restore layout (Esc)':'Expand graphics (Shift+F)'
+  button.setAttribute('aria-label',on?'Restore layout':'Expand graphics')
+  wire(button.id,on?'M1 5h4V1M15 5h-4V1M1 11h4v4M15 11h-4v4':'M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4')
+ }
+ window.dispatchEvent(new Event('resize'))
+}
+for(const bar of main.querySelectorAll('#viewTools,#pjscene>.pjbar:first-child,#eltools,.sp-tools,.stage>.row:first-of-type')){
+ const b=bar.querySelector('#pjfocus')||document.createElement('button')
+ if(!b.id){
+  b.id=bar.closest('section').id+'Focus'
+  b.type='button'
+  bar.append(b)
+ }
+ b.classList.add('expandView')
+ b.onclick=()=>expand(!expanded())
 }
 expand(false)
-el('pjfocus').onclick=()=>expand(!expanded())
 project.addEventListener('click',e=>{
  if(expanded()&&e.target.closest('#pjRender,#pjPeel,#pjCommands'))expand(false)
 },true)
 document.addEventListener('keydown',e=>{
- if(!project.getClientRects().length||e.defaultPrevented||el('pjdialog')||e.altKey||e.metaKey)return
+ if(!main.getClientRects().length||e.defaultPrevented||el('pjdialog')||e.altKey||e.metaKey)return
  if(e.key==='Escape'&&expanded()){expand(false);return}
  if(e.target.matches('input,textarea,select')||e.target.isContentEditable)return
+ if(!e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='f'){e.preventDefault();expand(!expanded());return}
+ if(!project.getClientRects().length)return
  const key=e.key.toLowerCase()
- const id=e.ctrlKey?({s:'save',z:'undo',enter:'run'})[key]:e.shiftKey?(key==='f'?'focus':null):({f:'fit',i:'reset',m:'wire'})[key]
+ const id=e.ctrlKey?({s:'save',z:'undo',enter:'run'})[key]:e.shiftKey?null:({f:'fit',i:'reset',m:'wire'})[key]
  if(id){e.preventDefault();el('pj'+id).click()}
  else if(key==='escape'&&document.querySelector('#pjpanel #pjedit')&&!el('pjdetails').disabled)el('pjdetails').click()
 })
@@ -28443,6 +28609,182 @@ for(const panel of document.querySelectorAll('.sp-main aside')){
 for(const panel of document.querySelectorAll('.sSettings,.sp-main aside')){
  splitter(panel,true,'Settings width',295,panel.nextElementSibling)
 }
+})()
+
+;
+// Shared lower pane. Solver-owned controls keep their IDs, event handlers
+// and state. Only the size and expansion state belong to the workbench.
+;(()=>{
+ const main=document.querySelector('main')
+ const get=id=>document.getElementById(id)
+ const make=(cls,tag='div')=>{
+  const element=document.createElement(tag)
+  element.className=cls
+  return element
+ }
+ const key='gfem-results-height'
+ let height=0,lastHeight=230
+ try{height=Math.max(0,Math.min(1200,Number(localStorage.getItem(key))||0))}catch{}
+ const panes=[]
+ function size(px,save=true){
+  height=Math.max(0,Math.round(px))
+  if(height)lastHeight=height
+  main.style.setProperty('--results-height',height+'px')
+  for(const {grip,more,body} of panes){
+   body.hidden=!height
+   grip.setAttribute('aria-valuenow',Math.min(height,limit(grip)))
+   more.setAttribute('aria-expanded',String(!!height))
+  }
+  if(save){
+   try{localStorage.setItem(key,String(height))}catch{}
+   window.dispatchEvent(new Event('resize'))
+  }
+ }
+ function limit(grip){
+  const available=grip.parentElement.clientHeight
+  return available?Math.max(0,Math.floor((available-86)*.55)):1200
+ }
+ function install(section){
+  const id=section.id
+  const scene=section.querySelector('#graphics,#pjscene,#elscene,.sp-main article,.stage')
+  const view=scene.querySelector(':scope>#view,:scope>#pjview,:scope>#elview,:scope>.sp-view,:scope>canvas')
+  const tools=scene.querySelector('#viewTools,.pjbar,#eltools,.sp-tools,.row')
+  const grip=make('resultGrip'),rail=make('resultRail'),body=make('resultBody')
+  const more=make('resultToggle','button'),guide=make('resultGuide')
+  const settings=section.querySelector('#outline,#pjwork aside,#elsettings,.sp-main aside,.sSettings')
+  settings.classList.add('inspector')
+  if(section.classList.contains('spatial')){
+   const sheet=make('propertySheet')
+   sheet.append(...Array.from(settings.children).slice(1))
+   settings.append(sheet)
+  }
+  scene.classList.add('studyScene')
+  view.classList.add('primaryView')
+  tools.classList.add('viewBar')
+  body.id=id+'ResultsPane'
+  more.type='button'
+  more.setAttribute('aria-controls',body.id)
+  more.textContent=({motion:'Tip history',coupon:'Stress–strain'})[id]||'Details'
+  const summary=make('resultSummary')
+  const take=(...items)=>summary.append(...items)
+  const watch=[]
+  const detail=(...items)=>{
+   body.append(...items)
+   watch.push(...items)
+  }
+  if(section.classList.contains('secondary')){
+   const footer=make('studyFoot','footer')
+   const units=make('studyUnits','span')
+   units.textContent=({import:'mm · N · MPa',motion:'ms · N · µm',heat:'s · mm · °C',coupon:'mm · N · MPa',points:'Material point',cycle:'Strain % · Stress MPa'})[id]
+   const status=({import:'miStatus',motion:'motStatus',coupon:'cpStatus',cycle:'cyResult',heat:'htSource'})[id]
+   footer.append(status?get(status):'Material response',units)
+   section.append(footer)
+  }
+  switch(id){
+   case 'lab':
+    take(get('docks'))
+    detail(get('deck'))
+    break
+   case 'project':
+    take(get('pjtimebar'))
+    detail(get('pjlog'),get('pjhistory'))
+    break
+   case 'elements':
+    detail(get('elprobe'),get('elcontactmap'),get('elhistory'),get('elmodebar'))
+    break
+   case 'fluids':
+    take(get('flTime'))
+    break
+   case 'remesh':
+    take(get('rmlegend'))
+    break
+   case 'import':
+    take(get('miAssignments'),get('miLegend'))
+    detail(get('miSummary'))
+    break
+   case 'motion':
+    take(get('motTime').parentElement)
+    get('motFail').classList.add('sceneWarning')
+    body.append(...scene.querySelectorAll(':scope>.rbar,:scope>.row:not(.viewBar),:scope>svg'))
+    break
+   case 'coupon':
+    take(get('cpTime').parentElement)
+    body.append(...scene.querySelectorAll(':scope>.row:not(.viewBar),#cpChart'))
+    break
+   case 'heat':
+    take(get('htTime').parentElement)
+    get('htRange').classList.add('sceneWarning')
+    break
+   case 'points':
+    take(get('ptCursor').parentElement)
+    get('ptError').classList.add('sceneWarning')
+    break
+  }
+  const hints={
+   project:'Drag to orbit · Shift-drag to pan · Scroll to zoom',
+   elements:'Click to probe · Drag to orbit · Scroll to zoom',
+   remesh:'Drag to orbit · Shift-drag to pan · Scroll to zoom',
+   cycle:'Strain path · 0 → +amplitude → −amplitude → +amplitude → 0'
+  }
+  if(hints[id]){
+   const hint=make('viewHint','span')
+   hint.textContent=hints[id]
+   summary.append(hint)
+  }
+  if(!body.children.length||watch.length){
+   for(const [,name,module,,text] of studyGuide){
+    if(module!==id)continue
+    const row=make('guideRow'),title=document.createElement('strong')
+    title.textContent=name
+    row.append(title,document.createTextNode(text))
+    guide.append(row)
+   }
+   body.append(guide)
+  }
+  rail.append(summary,more)
+  scene.append(grip,rail,body)
+  grip.tabIndex=0
+  grip.setAttribute('role','separator')
+  grip.setAttribute('aria-label','Results height')
+  grip.setAttribute('aria-controls',body.id)
+  grip.setAttribute('aria-valuemin',0)
+  grip.title='Drag or use arrow keys to resize results. Double-click to collapse.'
+  panes.push({grip,more,body})
+  const toggle=()=>size(height?0:Math.min(limit(grip),lastHeight))
+  more.onclick=toggle
+  grip.ondblclick=()=>size(0)
+  grip.onkeydown=e=>{
+   const next={ArrowUp:height+12,ArrowDown:height-12,Home:0,End:limit(grip)}[e.key]
+   if(e.key==='Enter')toggle()
+   else if(Number.isFinite(next))size(Math.min(limit(grip),next))
+   else return
+   e.preventDefault()
+  }
+  let start
+  grip.onpointerdown=e=>{
+   if(e.button!==0||!e.isPrimary)return
+   start=e.clientY+body.getBoundingClientRect().height
+   grip.setPointerCapture(e.pointerId)
+  }
+  grip.onpointermove=e=>{
+   if(grip.hasPointerCapture(e.pointerId))size(Math.min(limit(grip),start-e.clientY),false)
+  }
+  grip.onlostpointercapture=()=>size(height<24?0:height)
+  new ResizeObserver(()=>{
+   if(!scene.clientHeight)return
+   grip.setAttribute('aria-valuemax',limit(grip))
+   grip.setAttribute('aria-valuenow',Math.min(height,limit(grip)))
+  }).observe(scene)
+  // A requested probe, solver message or new result must remain reachable.
+  for(const item of watch)new MutationObserver(()=>{
+   if(item.hidden||section.hidden)return
+   if(!height)size(Math.min(limit(grip),lastHeight))
+   body.scrollTop=item.offsetTop
+   if(item.id==='pjlog')item.querySelector('.pjlogscroll').focus({preventScroll:true})
+  }).observe(item,{attributes:true,attributeFilter:['hidden']})
+ }
+ for(const section of main.querySelectorAll(':scope>section'))install(section)
+ size(height,false)
 })()
 
 ;

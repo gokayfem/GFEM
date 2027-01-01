@@ -1,0 +1,90 @@
+/* The same four rows enclose every drawing, including the plots. */
+main{--rail:40px;--results-height:0px}
+main section .studyScene{
+ position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;
+ overflow:hidden;background:white;color:var(--ui)
+}
+main .studyScene>.viewBar{order:0}
+main .studyScene>.primaryView,main #cycle .studyScene>#curve,
+main #coupon .studyScene>#cpSolid,main #project .studyScene>#pjview{
+ flex:1 1 0;width:100%;height:0;min-height:0;min-width:0;order:1
+}
+main .studyScene>.resultGrip{
+ order:2;height:var(--divider);flex:none;display:grid;place-items:center;
+ background:#dfe8ef;border-block:1px solid #b7cad9;cursor:row-resize;touch-action:none
+}
+.resultGrip::before{content:"";height:2px;width:32px;background:#7893a9}
+.resultGrip:is(:hover,:focus-visible){background:#a3c9e8;outline:1px solid var(--focus)}
+main .studyScene>.resultRail{
+ order:3;display:flex;align-items:center;height:var(--rail);flex:none;
+ background:var(--wash);border-bottom:1px solid var(--line);padding-right:6px;gap:6px
+}
+.resultSummary{
+ flex:1;min-width:0;white-space:nowrap;overflow:auto;scrollbar-width:thin;
+ font:13px/1.35 var(--font-ui);color:#384f62;padding-inline:9px
+}
+.resultSummary:has(#docks){padding:0}
+.resultSummary #docks{border:0}
+.resultSummary :is(#pjtimebar,#miLegend,#miAssignments,.row){border:0;flex-wrap:nowrap;padding:2px 0}
+.resultSummary:has(#pjtimebar:not([hidden]),#rmlegend:not(:empty)) .viewHint{display:none}
+#remesh .resultSummary small{padding:0}
+main .studyScene .resultToggle{
+ flex:none;white-space:nowrap;display:flex;align-items:center;gap:8px;
+ height:28px;border:1px solid #bfd0df;border-radius:2px;padding:2px 9px;background:white;
+ color:#204561;font:600 13px var(--font-ui)
+}
+main .resultToggle::after{content:"";width:6px;height:6px;transform:translateY(2px) rotate(45deg);border:solid currentColor;border-width:1.5px 0 0 1.5px}
+main .resultToggle[aria-expanded=true]::after{transform:translateY(-2px) rotate(225deg)}
+main .studyScene>.resultBody{
+ order:4;position:relative;flex:none;min-height:0;height:min(var(--results-height),calc((100% - var(--view-tools) - var(--divider) - var(--rail)) * .55));
+ overflow:auto;scrollbar-width:thin;background:white
+}
+main .resultBody[hidden]{display:none}
+main .resultBody:has(>:not(.resultGuide,[hidden]))>.resultGuide{display:none}
+.resultGuide .guideRow{display:grid;grid-template-columns:minmax(105px,22%) 1fr;gap:10px;padding:7px 10px;border-bottom:1px solid var(--line);font:13px/1.35 var(--font-ui)}
+.resultBody #deck,.resultBody #miSummary,.resultBody #elprobe{max-height:none}
+.resultBody #pjlog,.resultBody #pjhistory:not([hidden]){max-height:none;height:100%}
+.resultBody #elcontactmap{height:100%}
+#coupon .resultBody #cpChart{height:clamp(210px,28vh,330px);flex:none}
+main .studyScene .sceneWarning{position:absolute;top:var(--view-tools);left:0;right:0;z-index:1;max-height:25%;overflow:auto}
+main .studyScene .expandView{
+ position:sticky;right:0;display:inline-flex;align-items:center;justify-content:center;
+ flex:none;margin-left:auto;width:28px;height:28px;padding:4px;color:#224d70;background:white;
+ border:1px solid transparent;border-radius:2px
+}
+main .studyScene .expandView:hover{background:var(--sel)}
+main #project .studyScene .expandView,main #elements .studyScene .expandView,#graphics .expandView{margin-left:0}
+main :is(#foot,#pjfoot,#elfoot,.spatial footer,.studyFoot){
+ display:flex;height:var(--status);min-height:var(--status);max-height:var(--status);
+ flex:none;align-items:center;flex-wrap:nowrap;gap:8px;overflow:auto;scrollbar-width:thin;
+ padding-block:3px;font:12px/1.3 var(--font-ui)
+}
+main .studyFoot{padding-inline:10px;background:#234661;color:white;justify-content:space-between}
+main .studyFoot>:first-child:not(.studyUnits){
+ margin:0!important;padding:0;border:0;background:transparent;color:inherit;font:inherit;min-width:0;
+ max-height:100%;overflow:auto;scrollbar-width:thin
+}
+main .studyFoot .studyUnits{flex:none;padding-left:12px;border-left:1px solid #ffffff45}
+main #pjfoot #pjstatus,main #elfoot #elstatus,main .spatial footer>span:first-child{flex:1;min-width:0;max-height:100%;overflow:auto;scrollbar-width:thin}
+main #pjfoot #pjstatus{flex-basis:0}
+main #pjfoot #pjstorage{flex-basis:auto}
+main.wideView>section>:is(#ribbon,#pjCommands,#elbar,.sp-bar,.sTools),
+main.wideView .inspector,main.wideView :is(#hsplit,#elgrip,#pjwidth,.sDivider){display:none!important}
+main.wideView .secondary .layout{grid-template-columns:minmax(0,1fr)}
+@media(min-width:761px){
+ main>section:not([hidden]){min-height:0}
+ #import .sMesh>.stage{min-height:0}
+}
+@media(max-width:760px){
+ main>section.secondary{height:auto;overflow:visible}
+ main .secondary .layout>.sMesh,main .secondary .layout>.studyScene,
+ main #motion .layout>.studyScene,main #coupon .layout>.studyScene{
+  height:var(--mobile-view);min-height:0;flex:none
+ }
+ main #import .sMesh>.stage{min-height:0}
+ main .secondary .studyFoot{position:sticky;bottom:0;z-index:3}
+ main.wideView{--mobile-view:calc(100dvh - 64px - var(--status))}
+ main #pjfoot #pjUnitLabel{font-size:0;gap:0}
+ main #pjfoot #pjUnits{font-size:12px;max-width:108px}
+ main #foot{gap:0}
+}

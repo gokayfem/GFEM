@@ -1,0 +1,59 @@
+/* A single property sheet for forms, computed values and model details. */
+main{
+ --field-row:32px;--property-columns:50% minmax(0,1fr);
+ --cell-padding:10px;--field-line:#d6e0e8;--cell-ink:#193c58
+}
+main .inspector{background:white;color:var(--ui);font:13px/1.35 var(--font-ui);font-variant-numeric:tabular-nums}
+main .sp-main .inspector{display:flex;flex-direction:column;overflow:hidden}
+main .inspector :is(.propertySheet,.panel,#pjpanel,#elbody,#detailsBody){
+ min-width:0;overflow:auto;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#a4b6c6 transparent
+}
+main .inspector .propertySheet,main .inspector>.panel{padding:0;flex:1;min-height:0}
+main .inspector :is(.sHeading,.dock-head,#eltitle,.bar),main .sp-main .inspector>h3{
+ flex:none;border-top:0;border-bottom:1px solid #bdcad5;background:#e4ecf3;
+ color:#213f59;font:600 13px/1.3 var(--font-ui);padding-inline:var(--cell-padding)
+}
+main .inspector :is(#pjpanel h3,#elbody .ecap,.propertySheet h3,.kicker,.captionRow),main #stats:not(:empty)::before{
+ display:flex;align-items:center;min-height:var(--heading);margin:0;padding:4px var(--cell-padding);
+ color:#28465f;background:#edf2f6;border-block:0;border-bottom:1px solid var(--field-line);
+ font:600 13px/1.3 var(--font-ui);letter-spacing:0;text-transform:none
+}
+main .inspector :is(.propertySheet label,.panel label:has(>input[type=number],>select),
+ .panel .nums>div,.panel #htResults>.nums,#elbody .ekv,#pjpanel .pjrow,
+ #resultBox label,#modelBox label,#detailsBody .prop,#stats>div){
+ display:grid;align-items:center;grid-template-columns:var(--property-columns);min-height:var(--field-row);
+ border:0;border-bottom:1px solid var(--field-line);padding:0;margin:0;gap:0;
+ background:white;color:#253e55;font:13px/1.35 var(--font-ui);text-indent:var(--cell-padding);
+ letter-spacing:0;text-transform:none;overflow-wrap:anywhere;min-width:0
+}
+main .inspector :is(.propertySheet label,.panel label,#elbody .ekv,#pjpanel .pjrow,
+ #resultBox label,#modelBox label,#detailsBody .prop,#stats>div,.panel .nums>div,.panel #htResults>.nums)>:is(span:first-child,label:first-child){
+ padding:4px var(--cell-padding);margin:0;text-indent:0;font:inherit;min-width:0
+}
+main .inspector :is(.propertySheet label,.panel label,#elbody .ekv,#pjpanel .pjrow,
+ #resultBox label,#modelBox label,#detailsBody .prop,#stats>div,.panel .nums>div,.panel #htResults>.nums)>:is(select,input[type=number],span+span,strong:last-child,label+span){
+ grid-column:2;min-width:0;max-width:100%;width:100%;align-self:stretch;align-content:center;
+ min-height:calc(var(--field-row) - 1px);height:auto;border:0;border-left:1px solid var(--field-line);
+ margin:0;padding:4px var(--cell-padding);background:#f7f9fb;color:var(--cell-ink);border-radius:0;
+ text-indent:0;text-align:left;font:inherit;overflow-wrap:anywhere
+}
+main .inspector :is(.propertySheet,.panel,#elbody,#pjpanel,#detailsBody) label>select{padding-left:6px;padding-right:2px}
+main .inspector :is(.propertySheet,.panel,#elbody,#pjpanel,#detailsBody) label>:is(input[type=number],select):enabled:hover{background:#eaf4ff}
+main .inspector :is(.propertySheet,.panel,#elbody,#pjpanel,#detailsBody) label>:is(input[type=number],select):focus-visible{background:white;outline:2px solid var(--focus);outline-offset:-2px}
+main .inspector :is(.propertySheet,.panel,#elbody,#pjpanel,#detailsBody) label>:is(input,select):disabled{color:#586c7d;background:#eef2f5}
+main .inspector .panel :is(.subnav,.actions){gap:5px;padding:6px 10px;margin:0;border-bottom:1px solid var(--field-line)}
+main .inspector .panel .subnav{gap:0;padding:0;background:#f4f7fa}
+main .inspector .subnav button{padding:6px 5px;height:var(--field-row);border:0;border-radius:0;background:transparent;font-weight:600}
+main .inspector .subnav button.active{background:#e4f1fc;color:#094e84;box-shadow:inset 0 -2px var(--focus)}
+main .inspector .panel :is(p,small,details,.stamp,.note),main .inspector .propertySheet small{
+ margin:0;padding:7px var(--cell-padding);font-size:12px;line-height:1.4;overflow-wrap:anywhere
+}
+main .inspector .panel :is(.nums,.nums label){margin:0}
+main .inspector :is(.panel,.propertySheet)>button,main .inspector .panel :is(#motSolve,#cpSolve){margin:6px 10px;max-width:calc(100% - 20px)}
+main .inspector .panel label:not(:has(input,select),.nums label){padding:5px var(--cell-padding);margin:0}
+main .inspector .panel :is(#htMethod,#ptModel,input[type=range]){margin:0 10px 6px;width:calc(100% - 20px)}
+main .propertySheet small:empty{display:none}
+@media(max-width:760px){
+ main .sp-main .inspector,main .secondary .inspector{overflow:visible}
+ main .inspector .propertySheet,main .inspector>.panel{flex:auto}
+}
