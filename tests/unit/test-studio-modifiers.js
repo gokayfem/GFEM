@@ -49,6 +49,31 @@ const remeshed = solid(run(sphere,{type:'remesh',resolution:12}))
 assert(remeshed.triangles.length > base.triangles.length)
 assert(Math.abs(remeshed.report.volume/base.report.volume-1) < 0.15)
 
+// Imported but unreferenced vertices must not consume the resolution budget.
+const modifier = {type:'remesh',resolution:8}
+const block = build(cube)
+const stray = {kind:'mesh',vertices:[...block.vertices,[1e5,1e5,1e5]],triangles:block.triangles}
+const clean = run(cube,modifier), fitted = solid(run(stray,modifier))
+assert.deepEqual(fitted.vertices,clean.vertices)
+assert.deepEqual(fitted.triangles,clean.triangles)
+
+// A one-millimetre grid misses both thin slivers. Each facing wall
+// still has three crossings on one grid edge, with opposite inside ends.
+function slabs(ranges) {
+  const objects = ranges.map(([a,b]) => ({
+    recipe:{kind:'extrude',profile:[[a,0],[b,0],[b,8],[a,8]],height:8}
+  }))
+  const {vertices,triangles} = build({kind:'scene',objects})
+  return {kind:'mesh',vertices,triangles}
+}
+const walls = solid(run(slabs([[0,3.1],[4.9,8]]),modifier),2)
+const layered = slabs([[0,3.1],[3.2,3.4],[4.6,4.8],[4.9,8]])
+for (const triangles of [layered.triangles,layered.triangles.slice().reverse()]) {
+  const sampled = solid(run({...layered,triangles},modifier),2)
+  assert.deepEqual(sampled.vertices,walls.vertices)
+  assert.deepEqual(sampled.triangles,walls.triangles)
+}
+
 for (const modifier of [
   {type:'mirror',axis:'W'}, {type:'array',count:120000,offset:[1,0,0]},
   {type:'smooth',strength:1.1}, {type:'subdivision',iterations:1.5},
