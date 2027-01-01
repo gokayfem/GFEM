@@ -1,6 +1,6 @@
-# GFEM Mechanical 0.15 workspace
+# GFEM workspace
 
-[Open the rotor study](../../dist/GFEM.html#rotor) · [Open Static Structural](../../dist/GFEM.html) · [Project guide](PROJECT.md)
+[Open the rotor study](https://gokayfem.github.io/GFEM/#rotor) · [Open Static Structural](https://gokayfem.github.io/GFEM/) · [Project guide](PROJECT.md)
 
 ## Inspect a model and change a load
 
@@ -19,14 +19,18 @@ The draft direction symbol shows the direction of a uniform global vector. Its l
 - Material library, study guide, model check, command search and help use full workspace pages. **Back** returns to the parent. Nested material editors return to the library. The module strip remains available. Native select lists, tooltips and file choosers use browser controls.
 - Open **Examples**, choose the workspace and model, then select **Open**. In Project, **Add to Project** appends the selected study. Browsing leaves the current study unchanged.
 - Search with **Ctrl+K**, then use the arrow keys and Enter. Selecting an example prepares it in the library. **Add to Project** inserts it.
-- In Project use **F** to fit, **I** for the default orientation, **M** for mesh lines, **Shift+F** to expand graphics and **Escape** to restore the layout. **Ctrl+Enter** runs the study, **Ctrl+Z** undoes an input change and **Ctrl+S** saves the project. Text fields retain their normal editing shortcuts.
+- In Project use **F** to fit, **I** for the default orientation, **M** for mesh lines, **Shift+F** to expand graphics and **Escape** to restore the layout. **Ctrl+Enter** runs the study, **Ctrl+Z** undoes an input change and **Ctrl+S** saves the project. On a Mac, **Cmd** works in place of Ctrl. Text fields retain their normal editing shortcuts. After an edit rebuilds the outline or inspector, keyboard focus stays on the same control, or moves to the adjacent one when Tab committed the edit.
 - Drag the two dividers to adjust the outline and inspector. Focus a divider to resize it with the arrow keys. Double-click to reset. The orientation cube and View list set the camera without changing pan or zoom.
+- Tab to a 3D viewport or click it. The arrow keys orbit, **Shift** with the arrow keys pans, and **+** and **−** zoom. On a touch screen, drag with one finger to orbit, drag with two fingers to pan and pinch to zoom. Dynamics accepts the same pan and zoom controls, and **Reset view** clears them.
+- In a focused Static Structural, Project or Elements viewport, **Enter** probes the element at the center of the view. **P** opens a field for an element number, including interior elements, and **]** and **[** step through elements. Escape closes the field. A numbered probe in Project reports the mean nodal value of the chosen face.
+- On screens up to 760 px wide, the run or solve command stays pinned at the right edge of the command strip. While a cancellable run is active, its cancel command takes that place.
+- **Compare** in Static Structural solves the other mesh resolutions in a background worker and fills the table as each one finishes. Editing the case cancels the comparison.
 - **Min/Max** marks finite samples from the current supported field and frame. Displayed node and element numbers start at 1. Model JSON uses zero-based node indices. Ties show the first sample. An element label points to the corner centroid. The peak can occur elsewhere. Higher-order interpolants can exceed nodal extrema. Peel disables this overlay. PNG export includes the markers but omits the interactive cube.
 
 ## Responsiveness and verification
 
 The [paired Edge benchmark](../audit/ui-flow-0.15.json) compared six pairs of fresh browser contexts on the same Windows workstation, alternating 0.14 with 0.15. The median time from navigation to the first rotor result was 971 ms in 0.14 and 987 ms in 0.15. Reruns took 39 and 43 ms. Switching to Setup took 2.35 and 4.00 ms. Switching to Results took 2.25 and 3.80 ms. These measurements include synchronous layout. They exclude subsequent painting and GPU completion. The 0.15 interface has a small cost in this test.
 
-See the [40 Edge UI suites](../reports/logs/verify-0.15-browser.txt) and [solver regression checks](../reports/logs/verify-0.15.txt). The Windows DLL and Wasm kernel are byte-identical to 0.14. See the [0.14 report](../reports/PERFORMANCE.md) for physics, mesh and simulation benchmarks.
+See the [40 Edge UI suites](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/verify-0.15-browser.txt) and [solver regression checks](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/verify-0.15.txt). The Windows DLL and Wasm kernel are byte-identical to 0.14. See the [0.14 report](../reports/PERFORMANCE.md) for physics, mesh and simulation benchmarks.
 
 See the [0.14 performance report](../reports/PERFORMANCE.md) for solver limits and measured comparisons.

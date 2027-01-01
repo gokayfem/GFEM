@@ -16,7 +16,7 @@ Small-strain, fully integrated linear static Hex8 or Tet4 solids with Cartesian 
 
 ## Multigrid and Schwarz setup
 
-The [JavaScript driver](../../src/solver/preconditioned.js) expands the symmetric matrix into full CSR for setup, limited to 160,000 free DOFs and 8 million full entries. Elements model limits can bind earlier. Each builder packs its data once per prepared operator. One synchronous [Blood call](../../native/multilevel.blood) per right-hand side performs all PCG iterations, including the preconditioner applications and residual checks, in WebAssembly or the Windows DLL.
+The [JavaScript driver](../../src/solver/preconditioned.js) expands the symmetric matrix into full CSR for setup, limited to 160,000 free DOFs and 8 million full entries. Elements model limits can bind earlier. Each builder packs its data once per prepared operator. One synchronous [Blood call](../../native/multilevel.blood) per right-hand side performs all PCG iterations, including the preconditioner applications and residual checks, in WebAssembly or the native library.
 
 - [Multigrid](../../src/solver/mg.js) aggregates strongly coupled nodes by displacement component and builds Galerkin coarse matrices. [Blood](../../native/multigrid.blood) sweeps forward and backward with Gauss–Seidel. A terminal level of at most 144 DOFs uses dense Cholesky. If coarsening stalls or reaches the storage or 12-level limit above that size, the terminal solve uses symmetric Gauss–Seidel.
 - [Schwarz](../../src/solver/schwarz.js) partitions nodes into cores of up to 96 free DOFs and adds up to 48 neighboring DOFs per core. JavaScript factors each local block and, for multiple cores, a coarse translation system of up to 384 DOFs. [Blood](../../native/schwarz.blood) adds the local and coarse corrections in one process. Packed factors are limited to 128 MiB.
@@ -44,13 +44,13 @@ The kernel returns 1 on success, 0 for invalid input, −4 for nonpositive diago
 
 ## Multilevel checks
 
-Run `node tests/unit/test-multilevel.js` to compare displacements, reactions, stress and energy with sparse and diagonal PCG solutions. The test also reconstructs free residuals from element forces and checks repeated solves. Add `--native` for the Windows DLL with Koffi. Add `--bench` to measure full solves including setup and stress recovery.
+Run `node tests/unit/test-multilevel.js` to compare displacements, reactions, stress and energy with sparse and diagonal PCG solutions. The test also reconstructs free residuals from element forces and checks repeated solves. Add `--native` for the native library with Koffi. Add `--bench` to measure full solves including setup and stress recovery.
 
 ## Diagonal PCG validation and measurements
 
-Run `node tests/unit/test-pcg.js`. With Koffi available on Windows x64, use `node tests/unit/test-pcg.js --native` to include the DLL. KOFFI_MODULE can point to an external installation. The [test](../../tests/unit/test-pcg.js) covers both solid types, nonzero prescribed motion, zero and extremely scaled right-hand sides, disconnected and underconstrained models, unsupported features, invalid coefficients and zero search curvature. Both engines passed. The existing native suite also passed 118 cases and the CLI check.
+Run `node tests/unit/test-pcg.js`. With Koffi and a locally built native library, use `node tests/unit/test-pcg.js --native` to include it. KOFFI_MODULE can point to an external installation. The [test](../../tests/unit/test-pcg.js) covers both solid types, nonzero prescribed motion, zero and extremely scaled right-hand sides, disconnected and underconstrained models, unsupported features, invalid coefficients and zero search curvature. Both engines passed. The existing native suite also passed 118 cases and the CLI check.
 
-Run `node tests/benchmarks/bench-pcg.cjs` to repeat the comparison, or add `--wasm-only` to skip the DLL. The [recorded results](../audit/pcg-timings.json) include separate assembly, numerical factorization and solve times. The table gives median milliseconds for one new system and one right-hand side before stress recovery. The model is a fixed 96 × 24 × 24 mm beam with a distributed 100 N transverse tip load. Each solver had two warmups and five measured runs in alternating order on an AMD Ryzen 7 5800X. The timer excludes file parsing, mesh generation and runtime startup.
+Run `node tests/benchmarks/bench-pcg.cjs` to repeat the comparison, or add `--wasm-only` to skip the native library. The [recorded results](../audit/pcg-timings.json) include separate assembly, numerical factorization and solve times. The table gives median milliseconds for one new system and one right-hand side before stress recovery. The model is a fixed 96 × 24 × 24 mm beam with a distributed 100 N transverse tip load. Each solver had two warmups and five measured runs in alternating order on an AMD Ryzen 7 5800X. The timer excludes file parsing, mesh generation and runtime startup.
 
 | Hex8 cells | Free DOFs | PCG iterations | WASM sparse | WASM PCG | DLL sparse | DLL PCG |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

@@ -2,6 +2,8 @@
 
 The [worklist](../audit/worklist.csv) preserves the 0.4 review of 859 catalog rows, including secondary reviews and original mappings. Filter by **Unsupported** and exclude route **P** to find the **315 mechanics candidates**. Each row counts once under its primary route. The counts measure review work. No vendor identifier is promoted by this audit.
 
+In 0.18 the worklist dropped its empty URL columns and moved 12 rows for point mass, rotary inertia, dashpots, node-to-node gaps and the hybrid 27-node brick to route **V**. Their `audit_note` begins with "Refreshed for GFEM 0.18". The counts below describe the original review.
+
 Start with the [editable cases](../../src/models/advanced-examples.js) and run `node tests/unit/test-advanced-examples.js` from the repository root. The [checks](../../tests/unit/test-advanced-examples.js) show which displacements, reactions, pressures and energies the examples exercise. The tables describe code and test scope. A link identifies a test to inspect or run and carries no claim that the full roadmap gate passed.
 
 ## Shared foundations

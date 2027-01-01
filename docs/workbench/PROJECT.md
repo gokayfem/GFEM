@@ -1,8 +1,8 @@
-# GFEM Mechanical 0.11
+# Project workflow
 
 This guide records the 0.11 workflow and test results. See [GFEM 0.12](../reports/RELEASE-0.12.md) for changes to geometry editing, SI conversion, material laws, modes, stability, loads, contact and coupling.
 
-[Open the offline workbench](../../dist/GFEM.html) · [Build and runtime notes](../../README.md) · [Study guide data](../../web/assets/tasks.json) · [Original assessment](../reports/OVERHAUL.md)
+[Download the offline workbench](https://github.com/gokayfem/GFEM/releases/latest/download/GFEM.html) · [Build and runtime notes](../../README.md) · [Study guide data](../../web/assets/tasks.json) · [Original assessment](../reports/OVERHAUL.md)
 
 ## Run a model and check the forces
 
@@ -14,6 +14,8 @@ This guide records the 0.11 workflow and test results. See [GFEM 0.12](../report
 
 The ledger uses reference coordinates. It separates applied, support, obstacle, ground and negative inertia/damping terms. Shared support nodes are counted once. Constraint equation forces can contain internal transfers. Deformed moment arms and separate forces per equation remain open.
 
+For stepped and transient histories, **Peak translation** covers every solved frame, while energy, free residual and element fields describe the final frame. Transient runs add **Relative energy residual**, the largest energy residual over the largest energy in the run, and warn above 1%.
+
 ## Other starting points
 
 - **Build mesh** creates Cartesian bonded bodies with cuts and local spacing or a straight swept sleeve. Replace placeholder material values. **Remesh…** previews eligible transfers. Changing shape or the sleeve's hoop division count requires a new part. [Geometry](MESH-TOOLS.md) · [Transfer checks](PROJECT-REMESH.md)
@@ -24,7 +26,13 @@ The ledger uses reference coordinates. It separates applied, support, obstacle, 
 
 ## Save and reproduce
 
-**Save project** writes the versioned inputs, including attached impact checkpoints. **Export result JSON** records the inputs, study ID and computed fields together. Use the input file for reopening. Browser autosave depends on local storage availability and the file location. Watch the storage indicator. Undo keeps up to ten input changes. Eight recent results can remain in memory. Changed dependencies invalidate cached results. A closed tab loses its result cache.
+**Save project** writes the versioned inputs, including attached impact checkpoints. **Export result JSON** records the inputs, study ID and computed fields together. Use the input file for reopening. Browser autosave depends on browser storage availability and the file location. Watch the storage indicator. Undo keeps up to ten input changes. Eight recent results can remain in memory. Changed dependencies invalidate cached results. A closed tab loses its result cache.
+
+### Autosave and recovery
+
+Autosave writes to local storage. A project that exceeds that quota is stored in IndexedDB instead. If autosave fails, or another tab has changed the saved project, a banner appears above the workspace and the browser warns before the page closes with unsaved edits. **Save project** or **Download project** clears the warning. An autosave that cannot be read is left untouched. Use **Download unreadable save** to keep its contents, or **Discard and resume autosave** to replace it.
+
+**New**, **Open** and **Replace Project** from Geometry Generation keep the replaced project in one recovery slot that survives a reload. **Restore previous project** brings it back and moves the current project into that slot. **Discard** forgets the kept copy. Empty projects are not kept. The `#media`, `#stress` and `#adaptive` demos keep this copy only until the page closes.
 
 Project uses mm, N, s, tonne and MPa for mechanics. Heat properties use the units printed in Setup. **SI case** converts eligible linear continuum cases to m, N and kg, with a format tag for reimport. A raw Elements file is assumed to use mechanical units. The project reader rejects unknown schema versions. Some older workspaces still have separate file formats.
 
@@ -35,7 +43,7 @@ node tools/cli/gfem-run.js examples/bracket.gfem.json
 node tools/cli/gfem-run.js examples/bracket.gfem.json 2 bracket-result.json
 ```
 
-Add `--native` to run the available Windows x64 kernels through Koffi. Both paths use JavaScript study drivers and some JavaScript formulations. Exit code 2 means the refinement target was missed. Existing output files are protected. Input files are limited to 32 MiB. Projects allow up to 64 parts, 64 cases and 64 studies, 50,000 nodes and 40,000 elements in total. Individual Elements cases allow at most 12,000 nodes, 10,000 elements and ten million local matrix entries. Individual studies impose further limits.
+Add `--native` to run the available native kernels through Koffi. Both paths use JavaScript study drivers and some JavaScript formulations. Exit code 2 means the refinement target was missed. Existing output files are protected. Input files are limited to 32 MiB. Projects allow up to 64 parts, 64 cases and 64 studies, 50,000 nodes and 40,000 elements in total. Individual Elements cases allow at most 12,000 nodes, 10,000 elements and ten million local matrix entries. Individual studies impose further limits.
 
 ## Implementation and next acceptance tests
 
@@ -53,7 +61,7 @@ This release has working paths for all seven areas in the original assessment. T
 
 ## Evidence and limits
 
-- [Windows, WebAssembly and CAD checks](../reports/logs/verify-0.11.txt) · [Edge interface checks](../reports/logs/verify-0.11-browser.txt) · [CLI inputs](../../examples/bracket.gfem.json)
+- [Windows, WebAssembly and CAD checks](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/verify-0.11.txt) · [Edge interface checks](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/verify-0.11-browser.txt) · [CLI inputs](../../examples/bracket.gfem.json)
 - [CalculiX 2.24 sparse comparisons](../audit/ccx-sparse-11.json) · [Dense comparisons](../audit/ccx-dense-11.json). On the 64 × 1 × 1 Hex8I beam, the sixth frequencies differ by **14.12%** and the shapes correlate poorly. On a separate sequence refined in all directions, the largest difference drops to 0.198%. Compare shape and frequency together. Equal rank alone does not identify a mode.
 - [CPU measurements](../audit/pcg-timings.json). On 864 bricks, WebAssembly took 78 ms with PCG and 203 ms with sparse direct solution for preparation, assembly and one solve. Recovery and display are excluded. Direct solution was faster on the smallest mesh.
 - Rebuild the browser file with `node scripts/build-web.js`. Use `node scripts/verify.js --wasm-only` for the bundled module. The full suite requires a locally built CLI. A [CI workflow](../../.github/workflows/verify.yml) runs on GitHub. See the [license](../../LICENSE) for the original GFEM code. [Material notices](../../materials/NOTICES.md) remain in force.

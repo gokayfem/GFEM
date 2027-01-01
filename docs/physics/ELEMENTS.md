@@ -59,13 +59,13 @@ Edits clear the current solution. **Solve** applies JSON edits. **Save case** pr
 
 - **Solids.** Hex8I condenses internal modes locally. It retains eight exterior nodes. Coarse first-order elements can be much too stiff in bending. Check displacement and stress separately as you refine.
 - **Planar models.** Use `mode` of `stress` for zero out-of-plane stress or `strain` for zero out-of-plane strain. An element's mode overrides the model setting. Thickness scales stiffness and loaded edge area.
-- **Axisymmetry.** Use `axisym` for the entire model. X is nonnegative radius, Y is axial distance and the third normal stress is hoop stress. Restrain X displacement wherever X = 0. Integration includes the full circumference. Apply forces for the whole ring. Twist is excluded.
+- **Axisymmetry.** Use `axisym` for the entire model. X is nonnegative radius, Y is axial distance and the third normal stress is hoop stress. Restrain X displacement wherever X = 0. Integration includes the full circumference. Apply forces for the whole ring. Twist is excluded. Model Check warns if no element is planar, because the solver then ignores this mode.
 - **Surface elements.** List coplanar corners around the perimeter. Local X follows the first edge and positive Z follows the right-hand rule. A membrane has no normal or bending stiffness. Restrain its normal motion or connect it to supporting elements. Shell3 neglects transverse shear deformation. Shell4 includes it. Both use a weak rotational stiffness about the facet normal tied to the in-plane spin.
 - **Members.** Shared frame nodes share rotations. A truss transmits only axial force. A member joined to a solid at one node cannot transfer a bending moment through that node's translations alone. Check the load path and remove mechanisms.
 
 ## Material and section inputs
 
-Each element inherits model `props`. Its named entry in `materials` overrides those defaults, then the element's own `props` takes precedence. Use **JSON** for local overrides, section axes and new geometry.
+Each element inherits model `props`. Its named entry in `materials` overrides those defaults, then the element's own `props` takes precedence. Use **JSON** for local overrides, section axes and new geometry. A local override that its element cannot use is rejected. Model Check warns when no inheriting element uses a model or material default, such as `area` on a beam. It skips `E`, `nu`, `rho`, `thickness` on continuum elements and values equal to the built-in default.
 
 | Property | Meaning |
 | --- | --- |
@@ -105,7 +105,7 @@ Target either `nodes` or a named `group`. Support values follow X, Y, Z in mm an
 
 | Load kind | Input and distribution |
 | --- | --- |
-| `nodal` | `vector` gives forces in N and optional moments in N·mm **at each** distinct target node. |
+| `nodal` | `vector` gives forces in N and optional moments in N·mm **at each** distinct target node. Model Check flags repeated IDs in `nodes`. |
 | `force` | `vector` is a **total** XYZ force in N, distributed by area over the group. |
 | `traction` | `vector` gives global XYZ force per unit area in MPa. |
 | `remote` | Distributes a resultant force and moment over a compatible face group. See [advanced loads](ADVANCED.md). |
@@ -122,7 +122,7 @@ Distributed loads require a group of distinct exterior solid faces, planar edges
 - Springs report force and extension. They have no stress samples. The UI includes the ground spring force in support totals. Programmatic `R` reports imbalance on constrained components, including equation participants. Obstacle reactions appear separately in element contact samples.
 - Bushing2 reports local forces `Fx, Fy, Fz` and couples `Mx, My, Mz` at the midpoint, without stress samples. Each node moves the midpoint through its translation and small rotation. For chord **d** from node 1 to node 2, the relative displacement is **u₂** − **u₁** − ( **θ₁** + **θ₂** ) × **d** / 2 and the relative rotation is **θ₂** − **θ₁**. A transverse force therefore contributes an additional moment at each node. For dynamics, supply inertia through attached elements or nodal masses and rotary inertia.
 
-**Open mesh / case** accepts model JSON or Gmsh **4.1 ASCII** solid and XY meshes. Physical groups identify material regions and boundaries. Replace placeholder material values and assign loads and restraints. **Results JSON** stores `{model,result}`. **Gmsh** writes a **2.2 ASCII** visualization file with displacement, rotation, applied loads, constraint reactions, sampled peak stress and energy. For modal results, Gmsh instead writes mass-normalized nodal translations and any nonzero rotations for each mode, with frequency in the field name. To reopen the analysis, use **Save case**.
+**Open mesh / case** accepts model JSON or Gmsh **4.1 ASCII** solid and XY meshes. Physical groups identify material regions and boundaries. Point groups, and edge groups on solid meshes, are skipped and listed in the import status and model notes. Replace placeholder material values and assign loads and restraints. Only XY meshes receive a placeholder thickness. **Results JSON** stores `{model,result}`. **Gmsh** writes a **2.2 ASCII** visualization file with displacement, rotation, applied loads, constraint reactions, sampled peak stress and energy. For modal results, Gmsh instead writes mass-normalized nodal translations and any nonzero rotations for each mode, with frequency in the field name. To reopen the analysis, use **Save case**.
 
 ## Script a solve
 
@@ -137,7 +137,7 @@ const i = m.groups.Tip[0][0]
 console.log(s.U[i][1], s.energy, s.results[0].samples)
 ```
 
-`types` lists the available elements. `topology(m)` returns the cells and exterior boundaries. For modal analysis, `solve(m).modal.modes` contains the requested eigenpairs. For other analyses, `solve(m)` returns six entries per node in `U`, `R`, `f` and `fixed`, plus per-element `results`, total `energy` in N·mm, active DOF count `nd`, band `width`, solver statistics in `solver` and maximum equilibrium residual. For equations, check equilibrium in reduced coordinates. Stepped results include `steps.frames`. Newton cases also return `steps.checkpoint`. Transient results include `transient.frames` with displacement, velocity, acceleration, reactions and energy diagnostics. Browser equivalents are `elementExample` and `ElementLibrary`. See [Windows DLL instructions](../development/NATIVE-ELEMENTS.md) for native execution.
+`types` lists the available elements. `topology(m)` returns the cells and exterior boundaries. For modal analysis, `solve(m).modal.modes` contains the requested eigenpairs. For other analyses, `solve(m)` returns six entries per node in `U`, `R`, `f` and `fixed`, plus per-element `results`, total `energy` in N·mm, active DOF count `nd`, band `width`, solver statistics in `solver` and maximum equilibrium residual. For equations, check equilibrium in reduced coordinates. Stepped results include `steps.frames`. Newton cases also return `steps.checkpoint`. Transient results include `transient.frames` with displacement, velocity, acceleration, reactions and energy diagnostics. Browser equivalents are `elementExample` and `ElementLibrary`. See [native library instructions](../development/NATIVE-ELEMENTS.md) for native execution.
 
 ## Scope and limits
 
@@ -153,7 +153,7 @@ The B-bar option replaces the trace of the strain with its volume-weighted eleme
 
 The source bundle includes `docs/audit/coverage.csv` with the original 859 vendor index rows. An **Analogue** shares some topology or static behavior. Read the scope check on each row. The mapping does not imply equivalence to the named commercial element.
 
-The browser accepts files up to 8 MiB. Solves allow up to 12,000 nodes, 10,000 elements and 10 million local stiffness entries. For ordinary solves choose **Automatic**, **Sparse** or **Banded** under **Solver**. For active DOFs n and band width w, the banded path requires nw ≤ 4 million and nw² ≤ 900 million. Automatic selects sparse Cholesky for equations, local axes or costly bands. Sparse storage includes symbolic fill and allows up to 8 million factor entries. Graph and work limits may bind sooner. Both paths need positive definite reduced systems. A mechanism or loss of tangent stiffness can prevent factorization.
+The browser accepts files up to 8 MiB. Solves allow up to 12,000 nodes, 10,000 elements and 10 million local stiffness entries. Gmsh import for Elements and `tools/cad/step-mesh.py` enforce the same node and element limits. For ordinary solves choose **Automatic**, **Sparse** or **Banded** under **Solver**. For active DOFs n and band width w, the banded path requires nw ≤ 4 million and nw² ≤ 900 million. Automatic selects sparse Cholesky for equations, local axes or costly bands. Sparse storage includes symbolic fill and allows up to 8 million factor entries. Graph and work limits may bind sooner. Both paths need positive definite reduced systems. A mechanism or loss of tangent stiffness can prevent factorization.
 
 Histories allow up to 10,001 frames and 200,000 node-frame pairs. Matrix work and nonlinear evaluations have additional budgets. Shorten the history or reduce the mesh if the solver reports a resource limit.
 

@@ -3,7 +3,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const { join } = require('node:path')
 const assert = require('node:assert/strict')
 
-// Serve the exact Pages build, including independently cached GIFs, without
+// Serve the exact Pages build, including independently cached loops, without
 // accessing the network. Regression tests can opt into a software renderer.
 async function run() {
   const browser = await chromium.launch({
@@ -17,8 +17,10 @@ async function run() {
     await page.route('**/*', route => {
       const url = new URL(route.request().url())
       if (url.pathname === '/GFEM/') return route.fulfill({ path: join(site, 'index.html') })
-      if (/^\/GFEM\/previews\/[\w-]+\.(gif|png)$/.test(url.pathname))
-        return route.fulfill({ path: join(site, 'previews', url.pathname.split('/').pop()), contentType: url.pathname.endsWith('.gif') ? 'image/gif' : 'image/png' })
+      if (/^\/GFEM\/previews\/[\w-]+\.(webp|png)$/.test(url.pathname))
+        return route.fulfill({ path: join(site, 'previews', url.pathname.split('/').pop()), contentType: url.pathname.endsWith('.webp') ? 'image/webp' : 'image/png' })
+      if (/^\/GFEM\/assets\/[\w.-]+$/.test(url.pathname))
+        return route.fulfill({ path: join(site, 'assets', url.pathname.split('/').pop()) })
       return route.abort()
     })
     const image = suffix => page.waitForFunction(s => {
@@ -38,7 +40,7 @@ async function run() {
     await page.click('#sg-film')
     await image('-film-poster.png')
     await page.click('#sgPlay')
-    await image('-film.gif')
+    await image('-film.webp')
     if (process.env.GFEM_PREVIEW_DIR) {
       await page.screenshot({ path: join(process.env.GFEM_PREVIEW_DIR, 'animated.png') })
     }

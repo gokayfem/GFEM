@@ -6,7 +6,7 @@ function gfemCanScaleLoad({study,model:m},r) {
  if(m.steps||m.transient||m.modal||m.gravity||m.inertia||m.contact||m.obstacles||m.equations)return false
  if(!m.supports?.length||!m.supports.every(s=>!s.basis&&s.values.every(v=>v===0||v===null)))return false
  if(!m.loads?.length||!m.loads.every(q=>['force','nodal','traction'].includes(q.kind)&&q.vector&&!q.linear&&!q.moment))return false
- const elastic=p=>!p||Object.keys(p).every(k=>['E','nu','rho','catalog','bbar'].includes(k)||k==='eigen'&&p[k]===0)
+ const elastic=p=>!p||Object.keys(p).every(k=>['E','nu','rho','catalog','bbar','thickness'].includes(k)||k==='eigen'&&p[k]===0)
  return elastic(m.props)&&Object.values(m.materials||{}).every(elastic)&&
   m.elements.every(e=>['Tet4','Tet10','Hex8','Hex20','Hex27'].includes(e.type)&&elastic(e.props))
 }

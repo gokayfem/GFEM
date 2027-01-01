@@ -21,8 +21,9 @@ function validate(m){
  for(const k of ['contact','obstacles','equations','steps','transient','modal','gravity','inertia'])
   check(!(k in m),'Refinement requires linear statics without '+k+'.')
  const {bounds}=lib.topology(m)
+ // Older Gmsh imports stored an unused thickness on solid materials.
  for(const p of [m.props,...Object.values(m.materials||{}),...m.elements.map(e=>e.props)])
-  check(Object.keys(p||{}).every(k=>['E','nu','rho','catalog','bbar'].includes(k)),'Use isotropic linear elastic properties for refinement.')
+  check(Object.keys(p||{}).every(k=>['E','nu','rho','catalog','bbar','thickness'].includes(k)),'Use isotropic linear elastic properties for refinement.')
  for(const e of m.elements){
   const p={...m.props,...(e.material==null?{}:m.materials[e.material]),...e.props}
   check(p.E>0&&Number.isFinite(p.nu),'Each Tet4 needs E and nu.')

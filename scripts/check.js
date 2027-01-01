@@ -30,9 +30,35 @@ function checkSources(base) {
   }
 }
 for (const dir of ['src', 'tools', 'tests', 'scripts', 'web']) checkSources(path.join(root, dir))
+
+// Bundled modules share one global scope, so a repeated export silently
+// replaces the earlier module. ??= and ||= deliberately reuse an existing one.
+function globalExports(code) {
+  const names = new Set()
+  const scopes = ['globalThis', 'window']
+  const alias = /\}\s*\)\s*\(\s*globalThis\s*\)/.test(code) && /function\s*\(\s*([\w$]+)\s*\)/.exec(code)
+  if (alias) scopes.push(alias[1])
+  const scope = '(?<![\\w$.])(?:' + scopes.join('|') + ')'
+  for (const m of code.matchAll(new RegExp(scope + '(?:\\.([\\w$]+)|\\[[\'"]([\\w$]+)[\'"]\\])\\s*=(?![=>])', 'g'))) names.add(m[1] || m[2])
+  for (const [, body] of code.matchAll(new RegExp('Object\\.assign\\(\\s*' + scope + '\\s*,\\s*\\{([^{}]*)\\}', 'g'))) {
+    for (const entry of body.split(',')) {
+      const key = /^\s*([\w$]+)\s*(?::|$)/.exec(entry)
+      if (key) names.add(key[1])
+    }
+  }
+  for (const [, name] of code.matchAll(new RegExp('Object\\.defineProperty\\(\\s*' + scope + '\\s*,\\s*[\'"]([\\w$]+)[\'"]', 'g'))) names.add(name)
+  return names
+}
+const owners = new Map()
+for (const file of new Set(require('./build-web').bundledFiles())) {
+  for (const name of globalExports(fs.readFileSync(path.join(root, file), 'utf8'))) {
+    if (owners.has(name)) fail('Duplicate global export ' + name + ' in ' + owners.get(name) + ' and ' + file)
+    owners.set(name, file)
+  }
+}
 // A file move must not strand the offline guides or their examples.
-const guides = ['README.md']
-for (const dir of ['docs', 'materials']) {
+const guides = ['README.md', 'CHANGELOG.md', 'CONTRIBUTING.md', 'SECURITY.md']
+for (const dir of ['docs', 'materials', 'notices']) {
   for (const name of fs.readdirSync(path.join(root, dir), { recursive: true })) {
     if (name.endsWith('.md')) guides.push(path.join(dir, name))
   }
@@ -42,10 +68,13 @@ for (const guide of guides) {
   for (const [, url] of text.matchAll(/\]\(([^\s)]+)\)/g)) {
     if (/^([a-z]+:|#)/i.test(url)) continue
     const file = decodeURIComponent(url.split('#')[0])
+    // The offline page is a build output and is absent from a fresh checkout.
+    if (path.resolve(root, path.dirname(guide), file) === path.resolve(root, 'dist/GFEM.html')) continue
     if (!fs.existsSync(path.resolve(root, path.dirname(guide), file))) {
       fail(guide + ' links to missing file ' + file)
     }
   }
 }
 if (!WebAssembly.validate(fs.readFileSync(path.join(root, 'native/gfem.wasm')))) fail('Invalid WebAssembly module')
+require('../native/wasm-manifest.js').verify()
 console.log('Module paths, guide links, script syntax, and WebAssembly format verified.')

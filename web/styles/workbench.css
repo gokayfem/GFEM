@@ -1,5 +1,6 @@
 /* GFEM desktop chrome. Views and tools share a compact grid. */
 :root{--ui:#243749;--focus:#1763a3;--rule:#bcc8d2;--line:#dae2e8;--wash:#f3f6f8;--sel:#dbedfc;--brand:#1a2d42}
+:root{--c-border:#bcc8d2;--c-surface:#f7f9fb;--c-tint:#e6edf4;--c-error:#983422;--c-blue:#165c91;--c-active:#e4f1fc;--c-active-ink:#094e84;--c-split:#dfe8ef;--c-split-edge:#b7cad9}
 body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
 #titlebar b{font-weight:650;letter-spacing:0}
 #titlebar #titleContext{text-align:left;color:#dde9f4;font-size:13px;padding-left:14px;border-left:1px solid #576a7b}
@@ -20,7 +21,7 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
 #pageScroll:not([hidden]){display:flex;position:absolute;top:32px;right:0;z-index:1}
 #pageScroll button{
  width:28px;height:32px;padding:0;border:0;border-left:1px solid var(--line);
- border-bottom:1px solid var(--rule);border-radius:0;background:#f7f9fb;
+ border-bottom:1px solid var(--rule);border-radius:0;background:var(--c-surface);
  color:var(--focus);font:600 20px/1 var(--font-ui)
 }
 #pageScroll button:enabled:hover{background:var(--sel)}
@@ -28,7 +29,7 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
 #titlebar button:focus-visible{outline:2px solid #95d5ff;outline-offset:-1px}
 #project :is(button,select,input,textarea):focus-visible,body :is(button,select,summary):focus-visible{outline:2px solid #2278c3;outline-offset:-2px}
 #project .pjbar{background:var(--wash);padding:5px 8px;border-color:var(--rule)}
-#project #pjCommands{background:#f7f9fb;padding:6px 10px;gap:0;flex-wrap:nowrap;align-items:stretch}
+#project #pjCommands{background:var(--c-surface);padding:6px 10px;gap:0;flex-wrap:nowrap;align-items:stretch}
 .pjGroup,.pjRun{display:flex;align-items:stretch;gap:2px}
 .pjGroup{border-right:1px solid var(--line);padding-right:12px;margin-right:12px}
 #project .pjTools button{flex-direction:column;font-size:12px;white-space:nowrap;gap:3px;padding:3px 8px;min-width:50px;height:54px;border-color:transparent;background:transparent}
@@ -40,7 +41,7 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
 #project .combo select{width:100%}
 .pjRun{margin-left:auto;align-items:center}
 #project .pjRun button{white-space:nowrap;height:37px}
-#project #pjrun:enabled,#project #pjconfirm{background:#1763a3;color:white;border-color:#0d4e85;font-weight:600}
+#project #pjrun:enabled,#project #pjconfirm{background:var(--focus);color:white;border-color:#0d4e85;font-weight:600}
 #project :is(#pjrun,#pjconfirm):enabled:hover{background:#134c7c}
 #project #pjrun .ico{filter:brightness(0) invert(1)}
 #pjCommands:has(#pjcancel:not([hidden])) #pjrun{display:none}
@@ -69,8 +70,8 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
 #project #pjtasks .chosenObject{background:#d4e9f9;color:#0d456b;box-shadow:inset 2px 0 var(--focus)}
 #project #pjtabs,.econtrol{gap:0;padding:0}
 #project #pjtabs button{font-weight:600;border:none;border-radius:0;box-shadow:none;background:transparent;padding:6px}
-#project #pjtabs .active{background:white;box-shadow:inset 0 -2px var(--focus);color:#094e84}
-#projedit,#pjpanel,.viewOptions{scrollbar-width:thin}
+#project #pjtabs .active{background:white;box-shadow:inset 0 -2px var(--focus);color:var(--c-active-ink)}
+#pjpanel,.viewOptions{scrollbar-width:thin}
 #pjpanel h3,#pjdialog h3{font-size:12px;background:#e8eef3;border-color:#c7d4df;padding:5px 10px}
 :is(#project,#pjdialog) .pjrow{padding:0;font-size:12.5px;border-color:var(--line);grid-template-columns:46% 54%}
 :is(#project,#pjdialog) .pjrow>span{padding:5px 9px}
@@ -85,7 +86,7 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
 #project #pjscene>.pjbar:first-child :is(select,button){font:12px var(--font-ui);padding:4px 7px;height:28px}
 #project #pjscene>.pjbar:first-child label{font:12px var(--font-ui);margin-left:5px}
 #project #pjscene>.pjbar:first-child button:not([aria-expanded=true]):not([aria-pressed=true]){border-color:transparent}
-#project #pjscene>.pjbar:first-child input{accent-color:#1763a3}
+#project #pjscene>.pjbar:first-child input{accent-color:var(--focus)}
 #pjfoot{align-items:center;background:#234661}
 #pjstatus{flex:1;min-width:0}
 #pjmeshStats{border-inline:1px solid #688297;padding:0 10px;font-variant-numeric:tabular-nums}
@@ -102,7 +103,7 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
 :is(#project,#elements) .viewOptions>:is(label,div,p,output,header,footer){margin:0!important;padding:7px 10px;border-bottom:1px solid var(--line);font:13px var(--font-ui);color:var(--ui);text-transform:none;letter-spacing:0}
 :is(#project,#elements) .viewOptions>:is(header,footer,label){display:flex;align-items:center;justify-content:space-between;gap:6px}
 .viewOptions>:first-child{background:#e8eef4}
-.viewOptions input{width:auto;accent-color:#1763a3}
+.viewOptions input{width:auto;accent-color:var(--focus)}
 .viewOptions input[type=range]{max-width:93%!important;margin-inline:3%!important}
 .viewOptions select{max-width:68%!important}
 #project.expanded #pjwork{grid-template-columns:minmax(0,1fr)}
@@ -119,7 +120,6 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
 #project #pjconfirm{padding:6px 14px}
 #pjwork aside:has(.viewOptions:not([hidden])) #pjtabs button,#elsettings:has(.viewOptions:not([hidden])) [data-model]{background:transparent;color:var(--ui);box-shadow:none}
 @media(max-width:1100px){
- #project #pjCommands{padding:4px}
  .pjGroup{padding-right:4px;margin-right:4px}
  #project .pjTools button{min-width:34px;padding-inline:4px}
  #project .combo{display:flex;flex-direction:column;justify-content:center;gap:1px}
@@ -129,7 +129,7 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
  #pjmeshStats{display:none}
 }
 @media(max-width:760px){
- #project #pjCommands{flex-wrap:wrap;gap:4px}
+ #project #pjCommands{gap:4px}
  #project .combo{flex-direction:row;flex:1 1 210px}
  #project #pjdialog{height:75dvh}
  .viewOptions{min-height:260px}
@@ -139,9 +139,7 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
  #project #pjscene>.pjbar:first-child label{margin-left:0}
  #pjscene{order:-1}
  #pjwork:has(> #pjdialog) #pjscene{order:1}
- #project #pjscene{height:max(52dvh,390px)}
  #pjwork #pjpanel{min-height:190px}
- #project .pjTools{flex-wrap:wrap}
  #titlebar #gfemFind kbd{display:none}
  #titlebar button:not(#help){padding:4px;font-size:11px}
  body #titlebar{gap:4px;padding-inline:6px}
@@ -149,5 +147,4 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
  #titlebar b::before{content:'GFEM';font-size:13px}
  #project #pjprobe{font-size:12px;max-height:60px;overflow:auto}
  #pjstorage{display:none}
- #project.expanded #pjscene{height:calc(100dvh - 106px)}
 }

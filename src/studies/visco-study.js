@@ -69,6 +69,7 @@ function run(model,options,rt,sampleField){
  check(ids.every(i=>i>=0)&&ids.length*(steps+1)<=2e7,'Invalid or oversized observation history.')
  const K=cells.map(c=>c.local.k),factor=ctx.build(K),zero=zeros(n)
  const uF=factor.solve(f,zero),uD=factor.solve(zero,d)
+ factor.dispose?.()
  const kF=apply(K,uF),kD=apply(K,uD)
  const energyF=.5*dot(uF,kF),energyD=.5*dot(uD,kD)
  let residual=0,scale=1

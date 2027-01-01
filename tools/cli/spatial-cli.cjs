@@ -1,6 +1,6 @@
 'use strict'
-const fs = require('node:fs')
 const {extname} = require('node:path')
+const cli = require('./cli-args')
 const {readOBJ,writeOBJ,asShell} = require('../../src/io/surface-io')
 const {fluidCSV,fluidVTU} = require('../../src/fluids/sph-export')
 const usage = `node tools/cli/spatial-cli.cjs [--native] fluid <dam|collision|drop|scene.json> <additional-seconds> <out.json|out.csv|out.vtu>
@@ -10,10 +10,11 @@ Surface JSON output assumes mm and creates an unloaded shell with placeholder pr
 Existing files are never replaced.`
 
 function read(file) {
-  const stat = fs.statSync(file)
-  if (!stat.isFile() || stat.size > 32*1024*1024) throw Error('Expected a regular input file up to 32 MiB.')
-  const source = fs.readFileSync(file,'utf8').replace(/^\uFEFF/,'')
-  return extname(file).toLowerCase()==='.obj' ? readOBJ(source) : JSON.parse(source)
+  const source = cli.input(file,undefined,'Expected a regular input file up to 32 MiB.').toString('utf8').replace(/^\uFEFF/,'')
+  if (extname(file).toLowerCase()==='.obj') return readOBJ(source)
+  const data = JSON.parse(source)
+  if (!data || typeof data!=='object' || Array.isArray(data)) throw Error('Expected a JSON object in '+file)
+  return data
 }
 
 function json(value) {
@@ -54,15 +55,14 @@ function surface(input,length,mode,format,engine) {
     mesh = presets[input]
   }
   const result = require('../../src/mesh/surface')(mesh,{length,mode},engine)
-  const shell = format==='.json' ? asShell(result) : null
+  const warnings = Array.isArray(mesh?.warnings) ? mesh.warnings : []
+  const shell = format==='.json' ? asShell({...result,warnings}) : null
   return {data:shell ? json(shell) : writeOBJ(result),
-    summary:`${result.vertices.length} vertices, ${result.faces.length} faces`+(shell?'\n'+shell.notes:'')}
+    summary:`${result.vertices.length} vertices, ${result.faces.length} faces`+(shell?'\n'+shell.notes:warnings.map(w=>'\n'+w).join(''))}
 }
 
-function main(args) {
-  if (args.length===1 && args[0]==='--help') return console.log(usage)
-  const native = args[0]==='--native'
-  if (native) args.shift()
+function main(argv) {
+  const {args,native} = cli.parse(argv,usage,{min:4,max:5,native:true})
   const [kind,input,value,mode] = args
   const out = args.at(-1)
   const formats = kind==='fluid' && args.length===4 ? ['.json','.csv','.vtu']
@@ -70,14 +70,15 @@ function main(args) {
   if (!formats.length || !value.trim()) throw Error(usage)
   const format = extname(out).toLowerCase()
   if (!formats.includes(format)) throw Error(usage)
-  if (fs.existsSync(out)) throw Error('Output already exists: '+out)
+  const number = cli.decimal(value)
+  if (!Number.isFinite(number)) throw Error('Expected a decimal number: '+value)
+  cli.newOutput(out)
   const engine = native ? require('../../src/solver/native-elements')() : undefined
   try {
-    const {data,summary} = kind==='fluid' ? fluid(input,Number(value),format,engine)
-      : surface(input,Number(value),mode,format,engine)
-    fs.writeFileSync(out,data,{flag:'wx'})
+    const {data,summary} = kind==='fluid' ? fluid(input,number,format,engine)
+      : surface(input,number,mode,format,engine)
+    cli.writeNew(out,data)
     console.log(summary)
   } finally { engine?.close() }
 }
-try { main(process.argv.slice(2)) }
-catch (err) { console.error(err.message); process.exitCode = 1 }
+cli.run(usage,main)

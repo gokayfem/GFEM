@@ -81,7 +81,7 @@ function plan(original,studyId,operations){
    check(typeof k==='string'&&Object.hasOwn(m.materials||{},k),'Choose an existing material key.')
    check(Number.isFinite(q.E)&&q.E>0&&Number.isFinite(q.nu)&&q.nu>-1&&q.nu<.5,'Use E > 0 MPa and −1 < ν < 0.5.')
    const mat=m.materials[k]
-   check(Object.keys(mat).every(key=>['E','nu','rho','alpha','catalog'].includes(key)),'Use a simple isotropic elastic material.')
+   check(Object.keys(mat).every(key=>['E','nu','rho','alpha','catalog','thickness'].includes(key)),'Use a simple isotropic elastic material.')
    if(q.rho!==undefined){
     check(Number.isFinite(q.rho)&&q.rho>0,'Density must be positive in tonne/mm³.')
     mat.rho=q.rho

@@ -1,21 +1,15 @@
 'use strict'
 const fs=require('node:fs')
 const P=require('../../src/project/project')
+const cli=require('./cli-args')
 const maxBytes=512*1024*1024
+const usage='Usage: node tools/cli/gfem-batch.cjs project.json new-results.json study-id [study-id ...] [--native] (1 to 64 runs)'
 
 function main(args){
- const native=args.at(-1)==='--native'
- const [input,output,...tokens]=native?args.slice(0,-1):args
- if(!input||!output||!tokens.length||tokens.length>64||output.startsWith('--'))
-  throw Error('Usage: node tools/cli/gfem-batch.cjs project.json new-results.json study-id [study-id ...] [--native] (1 to 64 runs)')
- const ids=tokens.map(token=>{
-  if(!/^[1-9][0-9]*$/.test(token)||!Number.isSafeInteger(Number(token)))throw Error('Invalid study ID: '+token)
-  return Number(token)
- })
+ const {args:[input,output,...tokens],native}=cli.parse(args,usage,{min:3,max:66,native:true})
+ const ids=tokens.map(cli.studyId)
  const start=performance.now()
- const stat=fs.statSync(input)
- if(!stat.isFile()||stat.size>32*1024*1024)throw Error('Use a project file up to 32 MiB.')
- const project=P.snapshot(P.parse(fs.readFileSync(input,'utf8').replace(/^\uFEFF/,'')))
+ const project=P.snapshot(P.parse(cli.input(input).toString('utf8').replace(/^\uFEFF/,'')))
  for(const id of ids)if(!project.studies.some(s=>s.id===id))throw Error('Unknown study ID: '+id)
 
  const fd=fs.openSync(output,'wx')
@@ -52,12 +46,10 @@ function main(args){
  }
  return {runs:ids.length,reused,bytes,elapsedMs:performance.now()-start,missed}
 }
-if(require.main===module){
- try{
-  const summary=main(process.argv.slice(2))
-  console.log(JSON.stringify(summary))
-  if(summary.missed)process.exitCode=2
- }catch(e){console.error(e.message);process.exitCode=1}
-}
+if(require.main===module)cli.run(usage,args=>{
+ const summary=main(args)
+ console.log(JSON.stringify(summary))
+ if(summary.missed)process.exitCode=cli.MISSED
+})
 module.exports=main
 

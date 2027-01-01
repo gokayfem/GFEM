@@ -1,7 +1,7 @@
 // Poly Haven, Empty Workshop by Sergej Majboroda (CC0). See MEDIA-ENV.md.
 // Keep the embedded RGBE bytes unchanged. Decode only when creating a GPU map.
 globalThis.uploadGFEMEnv=function(gl){
- const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(gfemEnvBytes):
+ const bytes=typeof gfemEnvBytes!=='string'?gfemEnvBytes:Uint8Array.fromBase64?Uint8Array.fromBase64(gfemEnvBytes):
   Uint8Array.from(atob(gfemEnvBytes),ch=>ch.charCodeAt(0))
  const bad=()=>{throw Error('Invalid workshop environment map.')}
  const header='#?RADIANCE\nFORMAT=32-bit_rle_rgbe\n\n-Y 512 +X 1024\n'

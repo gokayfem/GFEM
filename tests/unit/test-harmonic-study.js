@@ -15,19 +15,20 @@ const o={node:6,axis:0,count:1,start:0,end:2/Math.PI,steps:8,damping:.05}
 const frames=[]
 const r=run(cube,o,undefined,(hz,end,get)=>frames.push(get))
 near(r.frequencies[0],1/Math.PI)
-near(r.peak.frequency,1/Math.PI)
-near(r.peak.phase,-90)
-near(r.peak.amplitude,5)
-near(r.U[6][0],5)
-assert.equal(frames.length,9)
-for(let i=0;i<=8;i++){
- const w=i/2,a=4-w*w,b=.2*w
- const [hz,amp]=r.curves['Amplitude · mm'][i]
- near(hz,w/(2*Math.PI))
+// The damped displacement peak lies at sqrt(1 - 2 zeta^2) times resonance.
+near(r.peak.frequency,Math.sqrt(.995)/Math.PI)
+near(r.peak.phase,-Math.atan2(.1*Math.sqrt(.995),.005)*180/Math.PI)
+near(r.peak.amplitude,5/Math.sqrt(.9975))
+near(r.U[6][0],5/Math.sqrt(.9975))
+assert(frames.length>9&&frames.length<=9+14)
+assert.equal(frames.length,r.curves['Amplitude · mm'].length)
+for(let i=0;i<=8;i++)assert(r.curves['Amplitude · mm'].some(([hz])=>Math.abs(hz-i/2/(2*Math.PI))<1e-12))
+r.curves['Amplitude · mm'].forEach(([hz,amp],i)=>{
+ const w=2*Math.PI*hz,a=4-w*w,b=.2*w
  near(amp,2/Math.hypot(a,b))
  near(r.curves['Phase · °'][i][1],-Math.atan2(b,a)*180/Math.PI)
  near(frames[i]().U[6][0],amp)
-}
+})
 near(run({...cube,inertia:[{node:6,mass:3}]},o).frequencies[0],1/(2*Math.PI))
 const enhanced=structuredClone(cube)
 enhanced.elements[0].type='Hex8I'
@@ -63,7 +64,7 @@ assert.throws(()=>run({...cube,gravity:[0,0,1]},o),/gravity/)
 const {model,options}=example(),before=structuredClone(model)
 const beam=run(model,options)
 assert.deepEqual(model,before)
-assert.equal(beam.peak.frequency,1070)
+assert(Math.abs(beam.peak.frequency-beam.frequencies[0])<2)
 near(beam.peak.amplitude,beam.U[48][2])
 assert(beam.peak.amplitude>.6&&beam.peak.amplitude<.61)
 console.log('Harmonic response passed analytical brick amplitude, phase, inertia, static field, resonance and cantilever checks.')

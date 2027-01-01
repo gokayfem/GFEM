@@ -4,10 +4,12 @@ Open **Geometry Generation** to model in millimetres without a Project or assist
 
 **Examples → R7 radial engine** reloads the assembly. Choosing a shape type immediately after loading the starter opens that example on its own. Select a part first to replace just that part. Choose **Kingfisher** or **Bird · implicit surface** from **Examples**. Use **New** in the editor for a cylinder.
 
-1. In **Scene**, add, duplicate or select an object. The top type picker replaces the active shape with an example. Edit **Shape** fields or **Recipe JSON**, then choose **Update geometry**. **Reset** drops the draft. Resolve drafts before changing objects, exporting or asking for a preview.
-2. Drag to orbit, Shift-drag to pan and scroll to zoom. Use **Move**, **Rotate** or **Scale** in the viewport or enter local XYZ values in **Scene**. Children inherit parent transforms and visibility. Keep at least one object visible.
-3. Add up to 16 ordered **Modifiers** per surface. Use **Mesh** to check triangulation and **Finish** to set color, roughness and metallic appearance. **Save recipe** preserves the editable scene, including hidden objects.
-4. **Edit mesh** moves a vertex, edge or face. **Sculpt** deforms nearby vertices. The first edit or stroke converts the active shape and its modifiers to a triangle mesh and clears the stack. Save before editing to keep a parametric copy. Undo and Redo each retain up to 20 steps.
+1. In **Scene**, add, duplicate or select an object. The top type picker replaces the active shape with an example. Edit **Shape** fields or **Recipe JSON**, then choose **Update geometry**. Recipe JSON is checked shortly after you stop typing. **Reset** drops the draft. Resolve drafts before changing objects, exporting or asking for a preview.
+2. Drag to orbit, Shift-drag to pan and scroll to zoom. With the viewport focused, the arrow keys orbit, Shift with the arrow keys pans and **+** and **−** zoom. Two-finger pan and pinch zoom work outside **Edit mesh** and **Sculpt**. Use **Move**, **Rotate** or **Scale** in the viewport or enter local XYZ values in **Scene**. Children inherit parent transforms and visibility. Keep at least one object visible.
+3. Add up to 16 ordered **Modifiers** per surface. Use **Mesh** to check triangulation and **Finish** to set color, roughness and metallic appearance. **Save recipe** preserves the editable scene, including hidden objects. Solidify offsets along angle-weighted normals and lengthens the offset at folds, up to 4×, to hold the wall thickness. If a bevel is too wide for its faces, the status reports the reduced width.
+4. **Edit mesh** moves a vertex, edge or face. **Sculpt** deforms nearby vertices. The first edit or stroke converts the active shape and its modifiers to a triangle mesh and clears the stack. Save before editing to keep a parametric copy. Undo and Redo each retain up to 20 steps. Recent steps reuse their built meshes, and older large steps are rebuilt.
+
+Geometry edits, including unapplied Shape changes, are autosaved as a draft in browser storage (IndexedDB). After a reload the R7 engine opens as usual and **Restore draft** below the viewport returns to your work. **Discard** deletes the draft. Use **Save recipe** for a permanent copy.
 
 **Reference** overlays a local PNG, JPEG or WebP. Choose **Move**, drag, then choose **Done**. Adjust scale and opacity to compare silhouettes in a fixed view. The overlay stays out of saved scenes, exports and assistant captures. Supply known dimensions separately.
 
@@ -59,7 +61,7 @@ Each object has a `kind` and an optional `name` of up to 120 characters. Use pos
 | `mesh` | XYZ `vertices` and `triangles` of three distinct zero-based vertex indices each |
 | `implicit` | 1–64 ordered `shapes`, optional grid `resolution` (12–60, default 32). Bird uses this kind. |
 
-Use a simple polygon of 3–256 points for each profile. Closure is automatic. Paths and revolutions allow up to 2,048 segments. Allow at least one segment per spline or polyline span. For sweeps and revolutions keep the profile point count times the segment count at or below 59,000.
+Use a simple polygon of 3–256 points for each profile. Closure is automatic. Paths and revolutions allow up to 2,048 segments. Allow at least one segment per spline or polyline span. For sweeps and revolutions keep the profile point count times the segment count at or below 59,000. Sweeps miter interior corners to preserve the section width. The miter stretch is capped at 4×, and sharper corners produce a warning.
 
 For implicit shapes, set `type` to `ellipsoid` or `box` with `radii` (half extents), `torus` with major `radius` and smaller `tube` radius, or `capsule` with endpoints `a`, `b` and `radius`. All except capsules accept `center`. Start with `union` (the default `op`), then use `union`, `subtract` or `intersect`. Optional `blend` smooths the join in mm. Fine details can disappear on a coarse grid.
 
@@ -99,7 +101,7 @@ Use each index once. A patch preserves source recipes, merges material fields an
 
 ## Files and checks
 
-- **Open file** accepts recipe JSON, OBJ surfaces and STL. Imports and downloads are limited to 32 MiB per file. Built geometry allows up to 120,000 vertices and 120,000 triangles with coordinates within ±1e9 mm. Geometry OBJ uses up to 120,000 vertices and input accepts triangle or quad faces. STL allows up to 100,000 vertices. OBJ and STL import as meshes.
+- **Open file** accepts recipe JSON, OBJ surfaces and STL. Imports and downloads are limited to 32 MiB per file. Built geometry allows up to 120,000 vertices and 120,000 triangles with coordinates within ±1e9 mm. Geometry OBJ uses up to 120,000 vertices and input accepts triangle or quad faces. STL allows up to 100,000 vertices. OBJ and STL import as meshes. Skipped OBJ geometry records, such as lines and points, are reported in the status.
 - **GLB** saves visible surfaces with finishes in metres, Y up. **Media** uses its own finish and lighting.
 - **OBJ** exports triangles or path lines. Save JSON to reopen a path. Paths report sampled length and cannot go directly to Print or STL.
 - **Closed** reports a topology check. Inspect shell count and open edges. **Open in Print** sends a surface for further checks including intersections and wall thickness. **STL** requires passing topology and intersection checks before and after binary conversion and rejects vertex loss.
@@ -110,4 +112,4 @@ Visible objects remain separate shells. Summed volume can double-count overlaps.
 
 1. Choose **Volume mesh** for closed, outward-facing surfaces. Select an isotropic material independently of **Finish**. Set 4–48 divisions along the longest side and choose **Preview mesh**. The limit is 10,000 Hex8 cells and 12,000 nodes.
 2. Check stepped boundaries, missing thin features and disconnected regions. The grid samples cell centers. Intersecting surfaces block conversion. Nested shells can create cavities. Adjust resolution or simplify the geometry.
-3. Save existing work first. **Replace Project** replaces all current studies with one structural study. Project Undo restores previous inputs. Verify material properties, assign supports and loads in **Elements**, and check mesh convergence before relying on results.
+3. Save existing work first. **Replace Project** replaces all current studies with one structural study. Project Undo restores previous inputs, and **Restore previous project** does so even after a reload. Verify material properties, assign supports and loads in **Elements**, and check mesh convergence before relying on results.

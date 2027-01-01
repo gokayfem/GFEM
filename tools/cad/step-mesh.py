@@ -52,7 +52,7 @@ def convert(g, args):
     if not math.isfinite(volume) or volume <= 0:
         raise ValueError("Invalid CAD volume")
     if volume ** (1/3) / args.size > 17:
-        raise ValueError("Size too small for the 20000 tetrahedron limit. Increase --size")
+        raise ValueError("Size too small for the 10000 tetrahedron limit. Increase --size")
     model.addPhysicalGroup(3, [bodies[0][1]], name="Solid")
     for dim, tag in faces:
         model.addPhysicalGroup(dim, [tag], name=f"Face_{tag}")
@@ -69,8 +69,8 @@ def convert(g, args):
     tags = blocks[0]
     nodes = len(mesh.getNodes()[0])
     triangles = sum(map(len, mesh.getElements(2)[1]))
-    if not 1 <= len(tags) <= 20000 or nodes > 50000 or triangles + len(tags) > 100000:
-        raise ValueError("Mesh exceeds reader limits. Increase --size")
+    if not 1 <= len(tags) <= 10000 or nodes > 12000 or triangles + len(tags) > 100000:
+        raise ValueError("Mesh exceeds Elements limits. Increase --size")
     det = mesh.getElementQualities(tags, "minDetJac")
     if len(det) != len(tags) or not all(math.isfinite(x) and x > 0 for x in det):
         raise ValueError("Nonpositive or invalid Jacobian. Refine or repair the geometry")
@@ -89,7 +89,7 @@ def convert(g, args):
 
 def main():
     p = argparse.ArgumentParser(description="Convert one millimetre STEP solid to ASCII MSH 4.1 using Python gmsh (OpenCASCADE).",
-        epilog="Explicit SI mm only. No assemblies or loose surfaces. Limits: 32 MiB STEP, 8 MiB MSH, 20000 tets, 50000 nodes. "
+        epilog="Explicit SI mm only. No assemblies or loose surfaces. Limits: 32 MiB STEP, 8 MiB MSH, 10000 tets, 12000 nodes. "
         "Complex geometry can exhaust memory before final checks. Inspect Face_* groups after each import. Check mesh convergence separately.")
     p.add_argument("source", type=Path)
     p.add_argument("output", type=Path, help="destination .msh")

@@ -5,6 +5,8 @@ const ui=createGFEMDock(),owner=GFEMAgentProject
 const cards=new Map()
 const references=createGFEMReferences(ui,note)
 let turn=null, connection='disconnected', pins=[], lastDoc, lastRevision, mcpAvailable=false
+// The provider and model shown to the user. Sending after seeing them confirms the choice.
+let model=null, modelError=''
 function make(parent,tag,text,cls){
  const el=document.createElement(tag)
  if(cls)el.className=cls
@@ -108,14 +110,17 @@ function sync(){
 }
 function controls(){
  const live=connection==='connected'
- ui.status.textContent=live?'OMP connected':connection==='connecting'?'Connecting…':'Local commands'
+ ui.status.textContent=live?(model?'OMP connected':modelError?'OMP unavailable':'Starting OMP…'):connection==='connecting'?'Connecting…':'Local commands'
+ ui.provider.hidden=!live
+ ui.provider.textContent=!live?'':model?'Provider '+model.provider+' · Model '+model.id+'. Sending shares your message, context and requested summaries with this provider.'
+  :modelError?'OMP chat is unavailable. Local commands still work.':'Finding the OMP provider and model…'
  ui.connect.hidden=!session.available||connection!=='disconnected'
  ui.disconnect.hidden=connection==='disconnected'
  ui.external.parentElement.hidden=!live||!mcpAvailable
  ui.external.title=mcpAvailable?'Allow the paired MCP client to read this workbench and propose changes in Review mode.':'Start the companion with GFEM_MCP_TOKEN to use MCP.'
  ui.send.disabled=!!turn
- ui.stop.hidden=!turn
- ui.composer.placeholder=live?'Ask about this model…':'Type /help for local commands'
+ ui.stop.hidden=!turn||!!turn.stopping
+ ui.composer.placeholder=live&&!modelError?'Ask about this model…':'Type /help for local commands'
 }
 function finish(message){
  if(turn?.indicator)turn.indicator.remove()
@@ -123,8 +128,16 @@ function finish(message){
  if(message)note(message)
  controls()
 }
+// Return an unsent or unanswered message to the composer.
+function restore({draft,images,echo}){
+ const current=ui.composer.value
+ ui.composer.value=current.trim()?[draft,current].filter(Boolean).join('\n'):draft
+ if(images.length&&!references.restore(images))note('Attach the reference images again before resending.')
+ echo.remove()
+}
 function onState(state,message){
  connection=state
+ model=null;modelError=''
  if(state==='disconnected'){
   ui.external.checked=false
   GFEMGeometryStudio.discard()
@@ -136,22 +149,37 @@ function onState(state,message){
 }
 function onEvent(event){
  if(event.type==='ready'){mcpAvailable=!!event.mcpAvailable;controls();return}
+ if(event.type==='model'){
+  if(model||modelError)return
+  const {provider,model:id}=event
+  if(!event.error&&typeof provider==='string'&&provider&&typeof id==='string'&&id)model={provider,id}
+  else note(modelError=typeof event.error==='string'&&event.error||'OMP did not report a model. Reconnect to try again.')
+  controls();return
+ }
  if(!turn||turn.id!==event.turnId)return
+ if(turn.stopping){
+  if(event.type==='done'||event.type==='error')finish(event.type==='error'&&event.text||'Stopped the reply. Review any pending edits separately.')
+  return
+ }
  if(event.type==='delta'){
   if(!turn.answer){turn.indicator.remove();turn.answer=turn.review?make(ui.log,'div','','agent-answer'):line('','agent-answer')}
   const follow=!turn.review&&ui.log.scrollHeight-ui.log.scrollTop-ui.log.clientHeight<72
   turn.answer.append(document.createTextNode(event.text))
   if(follow)bottom()
  }else if(event.type==='done')finish()
- else if(event.type==='error')finish(event.text||'OMP could not complete the request.')
+ else if(event.type==='error'){
+  if(event.rejected||!turn.answer&&!turn.used)restore(turn)
+  finish(event.text||'OMP could not complete the request.')
+ }
 }
 async function onCall(name,args,{source,turnId}){
  const remote=source==='mcp'
- if(connection!=='connected'||(remote?!ui.external.checked:source!=='omp'||!turn||turnId!==turn.id))
+ if(connection!=='connected'||(remote?!ui.external.checked:source!=='omp'||!turn||turn.stopping||turnId!==turn.id))
   return {ok:false,code:'ACCESS_DENIED',message:'This request is no longer active.'}
  const mode=ui.mode.value==='ask'||(!remote&&turn.context.mode==='ask')?'ask':'review'
  const request=turn
- const active=()=>connection==='connected'&&turn===request&&ui.mode.value==='review'&&!GFEMAgentWorkspaces.current().subpage
+ if(!remote)turn.used=true
+ const active=()=>connection==='connected'&&turn===request&&!request.stopping&&ui.mode.value==='review'&&!GFEMAgentWorkspaces.current().subpage
  const result=await actions.call(name,args,{source,mode,context:remote?null:turn.context,active})
  if(name==='stage_geometry'&&result.ok){
   if(result.replacesScene)note('Use geometry replaces the entire scene with one mesh and the base finish. Undo restores the scene.')
@@ -176,8 +204,14 @@ function send(){
   note(session.available?'Connect OMP to send this question.':'Open the private link printed by npm run assistant for OMP chat. Type /help for local commands.')
   return
  }
+ if(!text.startsWith('/')&&!model){
+  note(modelError||'Wait for OMP to show its provider and model, then send.')
+  return
+ }
+ const draft=ui.composer.value
  ui.composer.value=''
- const images=references.take(line(text,'agent-user'))
+ const echo=line(text,'agent-user')
+ const images=references.take(echo)
  if(text.startsWith('/')){
   try{
    const message=GFEMAgentLocal.run(text,context,(name,args)=>{
@@ -189,9 +223,9 @@ function send(){
   }catch(e){note(e.message)}
   return
  }
- turn={id:crypto.randomUUID(),context,indicator:note('OMP is working…')}
+ turn={id:crypto.randomUUID(),context,draft,images,echo,indicator:note('OMP is working…')}
  controls()
- try{session.prompt({turnId:turn.id,text,context,images})}catch(e){finish(e.message)}
+ try{session.prompt({turnId:turn.id,text,context,images,model:model.provider+'/'+model.id})}catch(e){restore(turn);finish(e.message)}
 }
 ui.composer.maxLength=8000
 ui.composer.onkeydown=e=>{
@@ -201,7 +235,15 @@ ui.composer.onkeydown=e=>{
 ui.connect.onclick=()=>{try{session.connect()}catch(e){note(e.message)}}
 ui.disconnect.onclick=()=>session.disconnect()
 ui.send.onclick=send
-ui.stop.onclick=()=>{session.abort();finish('Stopped the reply. Review any pending edits separately.')}
+ui.stop.onclick=()=>{
+ if(!turn||turn.stopping)return
+ // Keep the turn until the companion confirms that it ended.
+ try{session.abort()}catch{session.disconnect();return}
+ turn.stopping=true
+ turn.indicator.remove()
+ turn.indicator=note('Stopping…')
+ controls()
+}
 ui.external.onchange=()=>{
  session.allowExternal(ui.external.checked)
  if(!ui.external.checked)resetReviews('mcp')

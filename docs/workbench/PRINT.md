@@ -20,7 +20,7 @@ Select **Static Structural**, **Project · active part**, **Elements · current 
 | STL | Reads ASCII or binary and assumes millimetres. Exports binary STL. If rounding changes mesh connectivity, try 3MF. |
 | OBJ | Reads surface geometry in millimetres. Triangulate polygons larger than quads before import. |
 | 3MF | Converts declared units to millimetres and applies build and component transforms. External object references and required extensions are unsupported. |
-| G-code (`.gcode`, `.gco`) | Loads a read-only preview after a reference part is present. |
+| G-code (`.gcode`, `.gco`) | Loads a read-only preview of linear and arc moves after a reference part is present. |
 
 Both geometry exports use the selected orientation, centred on the bed with the lowest point at Z = 0. They omit stresses, printer settings, infill and supports.
 
@@ -47,12 +47,12 @@ In **Design**, select a method, edit its parameters and click **Generate part**.
 
 ## Slice and review
 
-For the optional [local slicing CLI](../../tools/print/README.md), use Node 20 or later, a trusted PrusaSlicer executable and a single trusted FFF configuration with text G-code and no post-processing. From the repository root, substitute your local paths to preview the arguments.
+For the optional [local slicing CLI](../../tools/print/README.md), use Node 22 or later, a trusted PrusaSlicer executable and a single trusted FFF configuration with text G-code and no post-processing. From the repository root, substitute your local paths to preview the arguments.
 
 ```sh
 node tools/print/slice.js part.3mf --profile trusted.ini --slicer /usr/bin/prusa-slicer --dry-run
 ```
 
-The dry run checks paths and configuration without starting the slicer. Omitting `--dry-run` creates a new job directory and prints the output path on success. Use `--out-dir` to choose an existing parent directory. The CLI also accepts STL.
+The dry run checks paths, configuration and 3MF contents without starting the slicer. It rejects profiles that enable `binary_gcode` and 3MF files that embed slicer settings. Omitting `--dry-run` creates a new job directory, stops the slicer after 600 seconds unless `--timeout` sets another limit, and prints the output path once the file is confirmed to be text G-code with moves. Use `--out-dir` to choose an existing parent directory. The CLI also accepts STL.
 
-Open the resulting G-code in Print to inspect linear extrusion and travel moves. Unsupported instructions can leave gaps. Timing excludes acceleration and waits. Review the complete toolpath in the slicer before printing. GFEM sends no commands to a printer.
+Open the resulting G-code in Print to inspect extrusion and travel moves. `G2` and `G3` arcs in the XY plane, given by `I`/`J` offsets or an `R` radius, are drawn as up to 128 segments each. A helical arc appears on the layer at its final height. A bare `G92` zeroes all axes. An invalid arc is skipped, but later moves start from its endpoint. Common heater, fan and status M-codes are ignored. Other unsupported instructions can leave gaps. Warnings about skipped motion come first, and the list ends with a count when more than 16 distinct warnings occur. Timing excludes acceleration and waits. Review the complete toolpath in the slicer before printing. GFEM sends no commands to a printer.

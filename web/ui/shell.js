@@ -15,7 +15,8 @@ function syncGeometry(){
  $('n').innerHTML=levels().map((n,i)=>'<option value='+n+'>'+(p.flange?[352,600,896][i]:p.shaft?[256,768,1536][i]:p.link?[320,768,1344][i]:4*n)+' elements</option>').join('')
  $('n').value=p.n
 }
-function tree(){
+function tree(){GFEMFocus.keep($('tree'),buildTree,$('findTree'))}
+function buildTree(){
  const good=state&&!state.blocked
  const names={pin:'Clamp',bushing:p.link?'Bushing':'Elastic mount',clamp:'Fixed support',free:'Free body',slide:'Axial restraint',roller:'X restraint',stroke:'Prescribed motion',custom:'Custom restraint'}
  const loadIcon=k=>k==='total'?'force':k==='bearing'?'pressure':k

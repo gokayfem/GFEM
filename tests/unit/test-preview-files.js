@@ -83,6 +83,36 @@ function checkCycle(name, minWidth, expectedFrames = 150, duration = 600, fixedD
   assert.equal(repeats, 0, name + ' expected infinite loop')
 }
 
+function checkWebP(name, minWidth, expectedFrames = 150, duration = 6000, step = 40) {
+  const data = read(name)
+  assert.equal(data.toString('latin1', 0, 4), 'RIFF', name)
+  assert.equal(data.readUInt32LE(4) + 8, data.length, name + ' container size')
+  assert.equal(data.toString('latin1', 8, 16), 'WEBPVP8X', name)
+  assert(data[20] & 2, name + ' is not animated')
+  const width = data.readUIntLE(24, 3) + 1, height = data.readUIntLE(27, 3) + 1
+  assert(width >= minWidth && height > 1, name + ' canvas')
+  let frames = 0, elapsed = 0, repeats
+  for (let i = 12; i < data.length;) {
+    const tag = data.toString('latin1', i, i + 4), size = data.readUInt32LE(i + 4), body = i + 8
+    assert(body + size <= data.length, name + ' truncated chunk')
+    if (tag === 'ANIM') repeats = data.readUInt16LE(body + 4)
+    if (tag === 'ANMF') {
+      assert(size > 16, name + ' empty frame')
+      const at = offset => data.readUIntLE(body + offset, 3)
+      assert(2 * at(0) + at(6) < width && 2 * at(3) + at(9) < height, name + ' frame bounds')
+      const delay = at(12)
+      // The encoder may merge identical neighbours.
+      assert(delay > 0 && delay % step === 0, name + ' frame ' + frames + ' delay (milliseconds)')
+      elapsed += delay
+      frames++
+    }
+    i = body + size + (size & 1)
+  }
+  assert(frames >= expectedFrames * 0.9 && frames <= expectedFrames, name + ' frame count ' + frames)
+  assert.equal(elapsed, duration, name + ' duration in milliseconds')
+  assert.equal(repeats, 0, name + ' expected infinite loop')
+}
+
 function checkPoster(name) {
   const data = read(name)
   assert.equal(data.toString('hex', 0, 8), '89504e470d0a1a0a', name)
@@ -112,12 +142,12 @@ function checkPoster(name) {
 
 for (const id of ['film', 'enamel']) {
   checkCycle('docs/media/workbench-' + id + '.gif', 1440)
-  checkCycle('web/assets/previews/' + id + '.gif', 1200)
+  checkWebP('web/assets/previews/' + id + '.webp', 1200)
   checkPoster('web/assets/previews/' + id + '-poster.png')
 }
 checkCycle('docs/media/workbench-stress.gif', 1440)
 checkCycle('docs/media/omp-rotor.gif', 1120, 53, 1860, null)
 const readme = read('README.md').toString('utf8')
-assert.match(readme.split('![')[1], /omp-rotor\.gif.*ASSISTANT\.md#recreate-the-rotor-study/)
-assert.match(readme, /workbench-stress\.gif.*#stress/)
+assert.match(readme.split('![')[1], /workbench-stress\.gif.*#stress/)
+assert.match(readme, /omp-rotor\.gif.*ASSISTANT\.md#recreate-the-rotor-study/)
 console.log('The README stress orbit, shader cycles and posters passed.')

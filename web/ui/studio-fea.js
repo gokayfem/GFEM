@@ -18,7 +18,7 @@ globalThis.openStudioFEA=api=>{
  const divisions=node(node(controls,'label','Longest side · divisions'),'input')
  Object.assign(divisions,{type:'number',min:4,max:48,step:1,value:12})
  const material=node(node(controls,'label','Isotropic material'),'select')
- const cards=materialRecords.filter(c=>c.origin===Cards.sources.grades&&['Elastic','Thermoelastic'].includes(Cards.kind(c)))
+ const cards=materialRecords.filter(c=>c.origin===Cards.sources.grades&&c.status!=='provisional'&&['Elastic','Thermoelastic'].includes(Cards.kind(c)))
  cards.forEach((c,i)=>material.add(new Option(c.name,i)))
  const props=node(box,'p'),preview=node(box,'div')
  const warning=node(box,'p','Replace “'+target.name+'” ('+target.count+' studies) with one structural study. Undo restores previous inputs. Assign loads and supports in Elements before solving.')

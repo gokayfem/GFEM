@@ -21,7 +21,7 @@ function box(b,extra,path){
  check(axes.every(i=>b.min[i]<b.max[i]),path+' must have positive extent on every axis.')
 }
 const intersects=(a,b)=>axes.every(i=>a.min[i]<b.max[i]&&b.min[i]<a.max[i])
-function grid(c){
+function grid(c,legacy){
  fields(c,['name','size','boxes','cuts','refinements','planes'],'config')
  const {name,size:h,boxes,cuts=[],refinements=[],planes=[[],[],[]]}=c
  check(name===undefined||typeof name==='string'&&name.trim()&&name.length<=200,'Invalid case name.')
@@ -59,7 +59,8 @@ function grid(c){
    if(!boxes.some(r=>a>=r.min[i]&&b<=r.max[i])){points.push(b);continue}
    let target=h
    for(const r of refinements)if(a>=r.min[i]&&b<=r.max[i])target=Math.min(target,r.size)
-   const n=Math.max(1,Math.ceil((b-a)/target))
+   // Ignore roundoff so a 0.3 span at size 0.1 stays three cells.
+   const ratio=(b-a)/target,n=Math.max(1,Math.ceil(legacy?ratio:ratio-1e-9*Math.max(1,ratio)))
    check(n+points.length<=12000,'Too many subdivisions. Increase size.')
    check((b-a)/n>Math.max(1,Math.abs(a),Math.abs(b))*1e-12,'Nearly coincident planes. Check units, coordinates and size.')
    for(let k=1;k<n;k++)points.push(a+(b-a)*k/n)
@@ -202,10 +203,11 @@ function loadedBore(){
  model.notes='Xmin clamped. Total 1000 N along +X distributed over the entire bore wall. Idealized load without pin contact.'
  return {model,geometry,options:{}}
 }
-function create(config){
+// legacy reproduces the unrounded grid of meshes saved before the tolerance.
+function create(config,legacy=false){
  if(config?.kind==='bore')return bore(config)
  if(config?.kind==='pipe')return pipe(config)
- const points=grid(config),{boxes,cuts=[]}=config
+ const points=grid(config,legacy===true),{boxes,cuts=[]}=config
  const [nx,ny,nz]=points.map(a=>a.length)
  check(nx*ny*nz<=500000,'Cartesian grid too large. Reduce planes or increase size.')
  const cells=new Uint8Array(nx*ny*nz)

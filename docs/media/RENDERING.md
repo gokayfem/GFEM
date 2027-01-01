@@ -1,6 +1,6 @@
-# Field display in GFEM 0.13
+# Field display in GFEM
 
-[Open the rotor demo](../../dist/GFEM.html#rotor) · [Open the standard workbench](../../dist/GFEM.html) · [Raw measurements](../audit/view-0.13.json)
+[Open the rotor demo](https://gokayfem.github.io/GFEM/#rotor) · [Open the standard workbench](https://gokayfem.github.io/GFEM/) · [Raw measurements](../audit/view-0.13.json)
 
 ## Choose the view
 
@@ -34,7 +34,7 @@ The [vertex shader](../../web/shaders/field.vert.glsl) evaluates the deformed su
 
 The shader interpolates the scalar shown in the legend. For displacement this is the nodal magnitude. Quadratic interpolation can overshoot nodal extrema. Colors saturate at the displayed limits. The Project probe reports the interpolated scalar before color clipping. Per-cell peaks, per-face pressures and boundary tags stay constant on their source patch. GPU math uses single precision and coordinates relative to the model center. Solver precision is unchanged.
 
-WebGL context loss switches the finite element viewer to a software preview with approximate triangle colors and painter's ordering. Lighting and contour controls are disabled until the context returns. Use WebGL 2 for quantitative color checks. The [particle guide](PARTICLE-RENDER.md) describes the separate shader, depth handling and limitations. Static Structural also reuses indexed meshes and filters its edges and color bands.
+WebGL context loss switches the finite element viewer to a software preview with approximate triangle colors and painter's ordering. Lighting and contour controls are disabled until the context returns. Use WebGL 2 for quantitative color checks. The Fluids, Surface Meshing, Print and Dynamics viewports rebuild their GPU resources and redraw the same scene when the context returns. The [particle guide](PARTICLE-RENDER.md) describes the separate shader, depth handling and limitations. Static Structural also reuses indexed meshes and filters its edges and color bands.
 
 ## Measured speed
 
@@ -64,7 +64,7 @@ node tests/browser/ui-fluid-gpu.cjs
 node tests/browser/ui-rotor.cjs
 ```
 
-[Raw measurements](../audit/view-0.13.json) include submission p95, animation callback spacing, upload size, triangle count, draw count, renderer identity and source hashes. GPU timings require the browser timer-query extension. The [pixel test](../../tests/browser/ui-field-basis.cjs) checked 21,424 samples across five face types. Unlit quantitative colors agreed with CPU basis evaluation within one 8-bit channel level. See also [browser regressions](../reports/logs/verify-0.13-browser.txt) and [solver regressions](../reports/logs/verify-0.13.txt).
+[Raw measurements](../audit/view-0.13.json) include submission p95, animation callback spacing, upload size, triangle count, draw count, renderer identity and source hashes. GPU timings require the browser timer-query extension. The [pixel test](../../tests/browser/ui-field-basis.cjs) checked 21,424 samples across five face types. Unlit quantitative colors agreed with CPU basis evaluation within one 8-bit channel level. See also [browser regressions](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/verify-0.13-browser.txt) and [solver regressions](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/verify-0.13.txt).
 
 ## Next performance work
 

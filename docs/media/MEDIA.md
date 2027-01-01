@@ -1,6 +1,6 @@
 # GFEM Media
 
-[Try the live rotor](../../dist/GFEM.html#media) or open a model, choose a result and select **Media** from the top bar. This page opens in the workspace. Back returns to the module. The demonstration uses a temporary project with autosave off.
+[Try the live rotor](https://gokayfem.github.io/GFEM/#media) or open a model, choose a result and select **Media** from the top bar. This page opens in the workspace. Back returns to the module. The demonstration uses a temporary project with autosave off.
 
 To reproduce the two 4K rotor stills, open the live demo and pause playback. In **Motion → Load JSON**, choose [Copper](../../examples/shots/Copper.json) or [Field enamel](../../examples/shots/Enamel.json) from the extracted build. In **Photo**, choose **Trace PNG**. These recipes use the demo’s deformed display and its default displacement field. They show the part at the original load with deformation magnified approximately 196.6 times.
 
@@ -40,7 +40,7 @@ Open **Examples** to compare two six-second recordings. **Matte blue** uses a di
 
 For the same lighting on another surface, choose **Surface → Finish → Matte**, disable **PBR lighting** and choose **Frost**. Use **Field mix** to control how much of the numerical result is visible. The earlier **Oxide film** style remains available in **GLSL**.
 
-The [recording workflow](../../.github/workflows/shader-previews.yml) samples the workbench in Fine preview mode at 150 phases. A GitHub-hosted runner encodes the lossless frames as looping GIFs. Playback runs at 25 fps independently of solver speed. Reduced motion and data-saving preferences select a still PNG by default.
+The [recording workflow](../../.github/workflows/shader-previews.yml) samples the workbench in Fine preview mode at 150 phases. A GitHub-hosted runner encodes the lossless frames as looping animated WebP files for the gallery and as GIFs for the README. Playback runs at 25 fps independently of solver speed. Reduced motion and data-saving preferences select a still PNG by default.
 
 | Input | Meaning |
 |---|---|

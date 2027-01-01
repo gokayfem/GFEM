@@ -1,13 +1,13 @@
 {
   "name": "gfem",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "private": true,
   "description": "Mechanical simulation workbench with Blood kernels and WebGL visualization",
   "license": "MIT",
   "repository": "github:gokayfem/GFEM",
   "main": "src/project/project.js",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "assistant": "bun tools/agent/server.mjs",
@@ -17,6 +17,6 @@
     "check": "node scripts/check.js && node tests/unit/test-legacy-import.js",
     "test": "node scripts/verify.js --wasm-only",
     "test:native": "node tests/native/test-cli.js",
-    "test:browser": "node tests/browser/ui-smoke.cjs"
+    "test:browser": "node scripts/browser-tests.js"
   }
 }

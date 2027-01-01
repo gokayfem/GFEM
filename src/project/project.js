@@ -255,10 +255,23 @@ function structural(m,o,rt,sample,solver){
  const history=get('./reactions','GFEMReactions')(m,r,o.origin)
  const frames=r.transient?.frames||r.steps?.frames
  frames?.forEach((v,i)=>sample(history.historyX[i],history.historyX.at(-1),()=>({U:v.U})))
- const summary={'Peak translation · mm':r.U.reduce((v,x)=>Math.max(v,Math.hypot(x[0],x[1],x[2]??0)),0),
+ // The peak covers every solved frame, including those omitted from playback.
+ let peak=0
+ for(const {U} of frames||[r])for(const x of U)peak=Math.max(peak,Math.hypot(x[0],x[1],x[2]??0))
+ const summary={'Peak translation · mm':peak,
   'Solver':r.solver.method,...(r.solver.method==='pcg'?{'Preconditioner':({mg:'Multigrid',schwarz:'Schwarz'})[r.solver.preconditioner]||'Jacobi','PCG iterations':r.solver.iterations,'Relative residual':r.solver.relativeResidual,...(r.solver.levels?{'Levels':r.solver.levels}:{}),...(r.solver.subdomains?{'Subdomains':r.solver.subdomains}:{})}:{}),
   'Energy · N·mm':r.energy,'Free residual · N or N·mm':r.residual,'Elements':m.elements.length}
- return {summary,U:r.U,results:r.results,applied:r.f,reactions:r.R,...history}
+ let warning
+ if(r.transient){
+  // Normalize by the largest energy in the run. A per-frame ratio can be
+  // dominated by an early frame that carries negligible energy.
+  let scale=Math.abs(frames[0].kinetic+frames[0].strain)
+  for(const v of frames)scale=Math.max(scale,Math.abs(v.kinetic)+Math.abs(v.strain),Math.abs(v.work),Math.abs(v.dissipated))
+  const drift=scale?r.transient.maxEnergyResidual/scale:0
+  summary['Relative energy residual']=drift
+  if(drift>.01)warning='Energy residual reaches '+Number((100*drift).toPrecision(3))+'% of the peak energy in this run, above the 1% limit. Reduce the time step and compare results.'
+ }
+ return {summary,U:r.U,results:r.results,applied:r.f,reactions:r.R,...history,...(warning?{warning}:{})}
 }
 // Transport only the selected part, its dependencies and active cases.
 // The editor has already validated the full project and its budgets.

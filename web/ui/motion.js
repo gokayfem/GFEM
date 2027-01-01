@@ -4,7 +4,8 @@ const $=id=>document.getElementById('mot'+id), num=id=>Number($(id).value)
 const text=(id,value)=>$(id).textContent=value
 const c=$('Canvas'),gl=c.getContext('webgl2')
 let data,faces,buf,p,hi,timer,yaw=.62,elev=.38
-let centered,fitMag,radius
+let centered,fitMag,radius,zoom=1,pan=[0,0]
+function init(){
 try {
  if(!gl)throw Error('WebGL2 is unavailable. The response plot remains available.')
  let v=`#version 300 es
@@ -13,11 +14,12 @@ try {
  layout(location=1) in vec3 attrs;
  uniform vec3 eye;
  uniform vec3 scale;
+ uniform vec2 pan;
  out vec3 x,uv;
  `+document.getElementById('cam').textContent.split('/// Focal')[0]+`
  void main(){
  x=vec3(xyz.x,xyz.z,-xyz.y)*cameraMatrix(eye,vec3(0.),0.);
- gl_Position=vec4(x*scale,1.);
+ gl_Position=vec4(x*scale+vec3(pan,0.),1.);
  uv=attrs;
  }`
  let f=`#version 300 es
@@ -45,6 +47,10 @@ try {
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer())
  for(let i of [0,1]){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,24,12*i)}
 }catch(e){p=null;c.hidden=true;$('Fail').textContent=e.message}
+}
+init()
+c.addEventListener('webglcontextlost',e=>{e.preventDefault();p=null})
+c.addEventListener('webglcontextrestored',()=>{init();draw()})
 
 function stop(){
  clearInterval(timer)
@@ -141,8 +147,9 @@ function draw(){
  gl.uniform1f(loc('edges'),+$('Wire').checked)
  gl.uniform3f(loc('eye'),Math.sin(yaw)*Math.cos(elev),Math.sin(elev),Math.cos(yaw)*Math.cos(elev))
  fit(mag)
- const scale=.94/radius,span=scale*Math.min(w,h)
+ const scale=.94/radius,span=zoom*scale*Math.min(w,h)
  gl.uniform3f(loc('scale'),span/w,span/h,scale)
+ gl.uniform2f(loc('pan'),2*pan[0]/c.clientWidth,-2*pan[1]/c.clientHeight)
  gl.drawArrays(gl.TRIANGLES,0,faces.length*6)
 }
 
@@ -187,10 +194,20 @@ if(globalThis.GFEMSources)GFEMSources.motion=({noStream=false}={})=>{
   }}
 }
 function orbit(x,y){yaw+=x;elev=Math.max(-1.48,Math.min(1.48,elev+y));draw()}
-c.onpointerdown=e=>c.setPointerCapture(e.pointerId)
-c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))orbit(-e.movementX*.01,e.movementY*.01)}
-c.onkeydown=e=>{let d={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(d){e.preventDefault();orbit(...d)}}
-$('Reset').onclick=()=>{yaw=.62;elev=.38;draw()}
+let held=null
+c.onpointerdown=e=>{held=e.pointerId;c.setPointerCapture(e.pointerId)}
+c.onpointermove=e=>{if(held===e.pointerId&&c.hasPointerCapture(e.pointerId))orbit(-e.movementX*.01,e.movementY*.01)}
+c.onkeydown=e=>{let d={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(d&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();orbit(...d)}}
+viewInput(c,{
+ pan(dx,dy){pan=[pan[0]+dx,pan[1]+dy];draw()},
+ zoom(factor,x,y){
+  const next=Math.max(.25,Math.min(15,zoom*factor))
+  pan=orthoZoomPan(pan,next/zoom,x-c.clientWidth/2,y-c.clientHeight/2)
+  zoom=next;draw()
+ },
+ begin(){held=null}
+})
+$('Reset').onclick=()=>{yaw=.62;elev=.38;zoom=1;pan=[0,0];draw()}
 
 $('Play').onclick=()=>{
  if(timer)return stop()

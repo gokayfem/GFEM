@@ -277,7 +277,7 @@ function projectGeometry({node,button,dialog,info,row,status,edit,get,set}){
     repair.type='checkbox'
    }
    return async()=>{
-    let model,recipe,removed=0
+    let model,recipe,removed=0,skipped=''
     if(read){
      recipe=read()
      model=GFEMMeshTools.create(recipe)
@@ -289,6 +289,7 @@ function projectGeometry({node,button,dialog,info,row,status,edit,get,set}){
      check(file.files[0]===f&&clean===repair.checked,'File selection changed. Preview again.')
      check(!msh||!clean,'Unused-node removal is available for Elements JSON only.')
      model=msh?readElements(s):JSON.parse(s)
+     if(msh&&model.notes)skipped=model.notes
      if(clean)({model,removed}=GFEMMeshTools.repair(model))
     }
     stillCurrent()
@@ -303,6 +304,7 @@ function projectGeometry({node,button,dialog,info,row,status,edit,get,set}){
       info(preview,'Polygonal volume '+Number(volume.toPrecision(7))+' mm³ · Start at Z = 0 · End at Z = '+length+' mm · Bore and Outside are open-ended walls.')
      }
      if(removed)info(preview,removed+' unused nodes removed.')
+     if(skipped)info(preview,skipped)
      if(staged)for(const text of staged.report)info(preview,text)
      else if(recipe?.kind==='bore')info(preview,'Set the Plate material and conditions in Elements. Bore is the inner wall. Xmin, Xmax, Ymin and Ymax are the four sides. Zmin and Zmax are the bottom and top.')
      else info(preview,recipe?.kind==='pipe'?'Set the Pipe material and assign supports and loads in Elements. Pressure on Bore acts radially outward. End thrust requires a separate load.':'Bonded interfaces share nodes. Set each material and assign supports and loads in Elements before solving.')
@@ -310,7 +312,7 @@ function projectGeometry({node,button,dialog,info,row,status,edit,get,set}){
       stillCurrent()
       if(staged)set(staged.project,id)
       else edit(d=>GFEMProject.addModel(d,model,'structural',{},recipe))
-      status(changing?'Remeshed. Review all assignments before running studies.':'Assembly added. Edit materials and conditions in Elements.')
+      status((changing?'Remeshed. Review all assignments before running studies.':'Assembly added. Edit materials and conditions in Elements.')+(skipped?' '+skipped:''))
      }
     })
    }

@@ -267,7 +267,7 @@ function renderer(gl){
    gl.uniform2i(loc('picked'),pick?3*pick.faceStart:0,pick?3*(pick.faceStart+pick.faceCount):0)
    gl.uniform1f(floorZ,floor)
    if(rendered){
-    if(!env&&globalThis.uploadGFEMEnv){
+    if(!env&&globalThis.uploadGFEMEnv&&(!globalThis.loadGFEMEnv||gfemEnvBytes)){
      env=uploadGFEMEnv(gl)
      gl.uniform1i(loc('hasHall'),1)
     }
@@ -302,6 +302,8 @@ function renderer(gl){
    gl.deleteBuffer(buffer)
    gl.useProgram(null)
    gl.deleteProgram(program)
+   // Browsers cap live contexts. Free this one now instead of evicting another viewport.
+   if(!gl.isContextLost())gl.getExtension('WEBGL_lose_context')?.loseContext()
   }
  }
 }
@@ -362,6 +364,7 @@ globalThis.createGeometryView=function(canvas){
  }
  function draw(){
   frame=0
+  if(style===4&&globalThis.loadGFEMEnv&&!gfemEnvBytes)loadGFEMEnv().then(()=>{if(!events.signal.aborted)refresh()},()=>{})
   paint()
   canvas.dispatchEvent(new CustomEvent('geometry-camera'))
  }
@@ -430,30 +433,60 @@ globalThis.createGeometryView=function(canvas){
   }
   refresh()
  })
+ function zoomBy(factor,px,py){
+  const old=zoom
+  zoom=Math.max(.02,Math.min(100,old*factor))
+  x+=(px*ratio-width/2-x)*(1-zoom/old)
+  y+=(py*ratio-height/2-y)*(1-zoom/old)
+  refresh()
+ }
  listen('wheel',e=>{
   e.preventDefault()
-  const old=zoom
-  zoom=Math.max(.02,Math.min(100,old*Math.exp(-e.deltaY*(e.deltaMode ? .04 : .0015))))
-  x+=(e.offsetX*ratio-width/2-x)*(1-zoom/old)
-  y+=(e.offsetY*ratio-height/2-y)*(1-zoom/old)
-  refresh()
+  zoomBy(Math.exp(-e.deltaY*(e.deltaMode ? .04 : .0015)),e.offsetX,e.offsetY)
+ })
+ if(typeof viewInput==='function')viewInput(canvas,{
+  signal:events.signal,
+  // Edit and sculpt strokes own single touches on this canvas.
+  touch:()=>!['edit','sculpt'].includes(canvas.closest('#geometry')?.querySelector('#geoTool')?.value),
+  orbit(dx,dy){angle-=dx*.009;elev=Math.max(-half,Math.min(half,elev+dy*.009));refresh()},
+  pan(dx,dy){x+=dx*ratio;y+=dy*ratio;refresh()},
+  zoom:zoomBy,
+  begin(){
+   // Releasing capture also drops a pending selection click.
+   if(drag&&canvas.hasPointerCapture(drag.id))canvas.releasePointerCapture(drag.id)
+   drag=null
+  }
  })
  listen('webglcontextlost',e=>e.preventDefault())
  listen('webglcontextrestored',()=>{gpu=renderer(gl);gpu.upload(mesh.data,mesh.quality);refresh()})
+ // Undo and redo revisit the same immutable meshes. Retain a few prepared views.
+ const prepared=new Map()
+ function remember(value,view){
+  prepared.set(value,view)
+  let total=0
+  for(const v of prepared.values())total+=v.count
+  for(const [key,v] of prepared){
+   if(key===value||prepared.size<=6&&total<=900000)break
+   prepared.delete(key);total-=v.count
+  }
+ }
  const observer=new ResizeObserver(resize)
  observer.observe(canvas)
  const touch=canvas.style.touchAction
  canvas.style.touchAction='none'
  resize()
  return {
-  set(value,keepCamera=false){
+  set(value,keepCamera=false,reuse=false){
    picked=null
    const old=mesh
    const useGPU=!!gl&&GFEMStudioCompute.available()
-   mesh=prepare(value||{},useGPU)
+   const cached=reuse&&value&&prepared.get(value)
+   mesh=cached||prepare(value||{},useGPU)
+   if(reuse&&value&&!cached)remember(value,mesh)
    gpu.upload(mesh.data,mesh.quality)
    const target=mesh
    function report(path){
+    target.path=path
     canvas.dataset.graphics=gl?'WebGL2':'Canvas 2D'
     canvas.dataset.compute=path
     canvas.dispatchEvent(new CustomEvent('studio-backend',{detail:{path,graphics:canvas.dataset.graphics,area:target.area,minQuality:target.minQuality}}))
@@ -470,7 +503,7 @@ globalThis.createGeometryView=function(canvas){
      report(result?'WebGPU':'CPU')
      refresh()
     })
-   }else report(mesh.count?'CPU':'Path')
+   }else report(cached?cached.path:mesh.count?'CPU':'Path')
    if(!keepCamera||!old.points.length)return fit()
    const [r,u]=axes(),delta=mesh.center.map((v,i)=>v-old.center[i])
    cx=(cx*old.size-dot(delta,r))/mesh.size
@@ -497,6 +530,7 @@ globalThis.createGeometryView=function(canvas){
    observer.disconnect()
    cancelAnimationFrame(frame)
    canvas.style.touchAction=touch
+   prepared.clear()
    gpu.dispose()
   }
  }

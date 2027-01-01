@@ -11,7 +11,9 @@
       "k": 105,
       "cp": 380
     },
-    "note": "Connector domains. Constant inputs in the 5G cavity filter, with reference temperature 20 °C."
+    "note": "Connector domains. Constant inputs in the 5G cavity filter, with reference temperature 20 °C.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "FR4-like coax dielectric (5G cavity filter)",
@@ -25,7 +27,9 @@
       "k": 0.25,
       "cp": 1350
     },
-    "note": "Illustrative connector dielectric, reference 20 °C. This model approximates FR4 and does not specify a laminate grade."
+    "note": "Illustrative connector dielectric, reference 20 °C. This model approximates FR4 and does not specify a laminate grade.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Brass (transducer membrane)",
@@ -36,7 +40,9 @@
       "nu": 0.3,
       "rho": 8.9e-9
     },
-    "note": "Membrane of the piezoacoustic transducer. Grade unspecified."
+    "note": "Membrane of the piezoacoustic transducer. Grade unspecified.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Silver (heating circuit)",
@@ -50,7 +56,9 @@
       "k": 420,
       "cp": 230
     },
-    "note": "Silver circuit layer on the heating assembly. Layer thickness and electrical model excluded."
+    "note": "Silver circuit layer on the heating assembly. Layer thickness and electrical model excluded.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Nichrome (heating circuit)",
@@ -64,7 +72,11 @@
       "k": 15,
       "cp": 20
     },
-    "note": "Heater layer. The example specifies cp = 20 J/(kg·K). Verify this unusually low input before reuse."
+    "note": "Heater layer. The example specifies cp = 20 J/(kg·K). Verify this unusually low input before reuse.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs",
+    "status": "provisional",
+    "caution": "The specific heat of 20 J/(kg·K) is unusually low for nichrome."
   },
   {
     "name": "Iron (motor shaft)",
@@ -78,7 +90,9 @@
       "k": 76.2,
       "cp": 440
     },
-    "note": "Shaft material in the 2D permanent-magnet motor. Magnetic and electrical data excluded."
+    "note": "Shaft material in the 2D permanent-magnet motor. Magnetic and electrical data excluded.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Silicon (accelerometer)",
@@ -89,7 +103,9 @@
       "nu": 0.28,
       "rho": 2.329e-9
     },
-    "note": "Isotropic approximation for the squeeze-film accelerometer structure. No crystal orientation specified here."
+    "note": "Isotropic approximation for the squeeze-film accelerometer structure. No crystal orientation specified here.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Soft iron (interior PM rotor)",
@@ -100,7 +116,9 @@
       "nu": 0.3,
       "rho": 7.5e-9
     },
-    "note": "Mechanical inputs for the interior permanent-magnet motor stress study."
+    "note": "Mechanical inputs for the interior permanent-magnet motor stress study.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Sintered NdFeB (interior PM rotor)",
@@ -111,7 +129,9 @@
       "nu": 0.24,
       "rho": 7.5e-9
     },
-    "note": "Sintered magnet in the motor stress analysis. Mechanical properties only."
+    "note": "Sintered magnet in the motor stress analysis. Mechanical properties only.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Structural steel (ball check valve)",
@@ -122,7 +142,9 @@
       "nu": 0.3,
       "rho": 7.85e-9
     },
-    "note": "Linear elastic inputs for the ball check valve. No grade or yield strength inferred."
+    "note": "Linear elastic inputs for the ball check valve. No grade or yield strength inferred.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Nylon (ball check valve)",
@@ -133,7 +155,9 @@
       "nu": 0.4,
       "rho": 1.15e-9
     },
-    "note": "Ball check valve material. Moisture condition and polymer grade unspecified."
+    "note": "Ball check valve material. Moisture condition and polymer grade unspecified.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Silicone (receiver tubing)",
@@ -144,7 +168,9 @@
       "nu": 0.47,
       "rho": 1.1e-9
     },
-    "note": "Small-signal vibroacoustic receiver tubing. Nearly incompressible. Check locking."
+    "note": "Small-signal vibroacoustic receiver tubing. Nearly incompressible. Check locking.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Concrete (acoustic transmission)",
@@ -155,7 +181,9 @@
       "nu": 0.2,
       "rho": 2.275e-9
     },
-    "note": "Elastic model for sound transmission. Excludes cracking and damage."
+    "note": "Elastic model for sound transmission. Excludes cracking and damage.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Polyisobutylene (unloaded SAW coating)",
@@ -166,7 +194,9 @@
       "nu": 0.48,
       "rho": 9.18e-10
     },
-    "note": "SAW sensor coating at 25 °C before additional dichloromethane uptake, switch = 0. Frequency-specific context."
+    "note": "SAW sensor coating at 25 °C before additional dichloromethane uptake, switch = 0. Frequency-specific context.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Glass (solar panel model)",
@@ -177,7 +207,11 @@
       "nu": 0.33,
       "rho": 1e-9
     },
-    "note": "Model-specific panel inputs, including E = 35e8 Pa. Do not interpret as bulk glass data."
+    "note": "Model-specific panel inputs, including E = 35e8 Pa. Do not interpret as bulk glass data.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs",
+    "status": "provisional",
+    "caution": "Model-specific panel inputs (E = 3.5 GPa, density 1,000 kg/m³) that do not describe bulk glass."
   },
   {
     "name": "Battery (phone drop model)",
@@ -188,7 +222,9 @@
       "nu": 0.2,
       "rho": 1e-9
     },
-    "note": "Equivalent solid assigned to the battery domain during a phone drop."
+    "note": "Equivalent solid assigned to the battery domain during a phone drop.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Thermoset (accumulator valve seat)",
@@ -199,7 +235,9 @@
       "nu": 0.35,
       "rho": 1.3e-9
     },
-    "note": "Linear elastic valve seat in the axisymmetric diaphragm accumulator model."
+    "note": "Linear elastic valve seat in the axisymmetric diaphragm accumulator model.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "CR-39 (eyeglass lenses)",
@@ -210,7 +248,9 @@
       "nu": 0.4,
       "rho": 1.3e-9
     },
-    "note": "Lens domains in the eyeglass frame fatigue example. Elastic properties only."
+    "note": "Lens domains in the eyeglass frame fatigue example. Elastic properties only.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Titanium (bipolar plate)",
@@ -224,7 +264,9 @@
       "k": 7.5,
       "cp": 710
     },
-    "note": "Bipolar plate and manifold, domains 1 and 2. Model constants, grade unspecified."
+    "note": "Bipolar plate and manifold, domains 1 and 2. Model constants, grade unspecified.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Steel (rate-dependent tensile test)",
@@ -238,7 +280,9 @@
       "k": 44.5,
       "cp": 475
     },
-    "note": "Reference temperature 293.15 K. Elastic and heat inputs only. Johnson–Cook hardening and plastic heating excluded."
+    "note": "Reference temperature 293.15 K. Elastic and heat inputs only. Johnson–Cook hardening and plastic heating excluded.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Steel (brake disc)",
@@ -249,7 +293,9 @@
       "nu": 0.3,
       "rho": 7.85e-9
     },
-    "note": "Disc in the pad wear model. Wear law excluded."
+    "note": "Disc in the pad wear model. Wear law excluded.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Brake pad (wear model)",
@@ -260,7 +306,9 @@
       "nu": 0.1,
       "rho": 2e-9
     },
-    "note": "Brake pad effective elastic inputs. No wear parameters."
+    "note": "Brake pad effective elastic inputs. No wear parameters.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "AISI 4130 steel (mountain bike fork)",
@@ -271,7 +319,9 @@
       "nu": 0.29,
       "rho": 7.8e-9
     },
-    "note": "Elastic inputs for the fork assembly. Heat treatment unspecified."
+    "note": "Elastic inputs for the fork assembly. Heat treatment unspecified.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Magnetostrictive core (transducer)",
@@ -282,7 +332,9 @@
       "nu": 0.45,
       "rho": 7.87e-9
     },
-    "note": "Mechanical part of the nonlinear magnetostriction example. No magnetic coupling."
+    "note": "Mechanical part of the nonlinear magnetostriction example. No magnetic coupling.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Aluminum (phononic crystal)",
@@ -293,7 +345,9 @@
       "nu": 0.3,
       "rho": 2.7e-9
     },
-    "note": "Isotropic aluminum in the periodic cell. Alloy unspecified."
+    "note": "Isotropic aluminum in the periodic cell. Alloy unspecified.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Metglas (cell rover)",
@@ -304,7 +358,9 @@
       "nu": 0.22,
       "rho": 7.9e-9
     },
-    "note": "Piezomagnetic cell rover model. No magnetic coupling or damping."
+    "note": "Piezomagnetic cell rover model. No magnetic coupling or damping.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Epoxy mold compound (pressure sensor)",
@@ -315,7 +371,9 @@
       "nu": 0.4,
       "rho": 1.9e-9
     },
-    "note": "Pressure sensor encapsulant. Mechanical inputs only, without hygroscopic swelling."
+    "note": "Pressure sensor encapsulant. Mechanical inputs only, without hygroscopic swelling.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Flexible foam (shear bender)",
@@ -326,7 +384,9 @@
       "nu": 0.383,
       "rho": 3.2e-11
     },
-    "note": "Lightweight sandwich core in domains 2 and 5."
+    "note": "Lightweight sandwich core in domains 2 and 5.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Modified nylon (snap hook)",
@@ -337,7 +397,9 @@
       "nu": 0.35,
       "rho": 1.15e-9
     },
-    "note": "Elastic snap hook. The mating lock is rigid in the source study."
+    "note": "Elastic snap hook. The mating lock is rigid in the source study.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Beam material (temperature gradients)",
@@ -349,7 +411,9 @@
       "rho": 7.8e-9,
       "alpha": 11
     },
-    "note": "Unspecified beam material with prescribed cross-section temperature gradients."
+    "note": "Unspecified beam material with prescribed cross-section temperature gradients.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Aluminum (composite transducer)",
@@ -360,7 +424,9 @@
       "nu": 0.345,
       "rho": 2.69e-9
     },
-    "note": "Face layers surrounding the adhesive and piezoceramic."
+    "note": "Face layers surrounding the adhesive and piezoceramic.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Adhesive (composite transducer)",
@@ -371,7 +437,9 @@
       "nu": 0.38,
       "rho": 1.7e-9
     },
-    "note": "Bond layer in the composite transducer. Adhesive chemistry unspecified."
+    "note": "Bond layer in the composite transducer. Adhesive chemistry unspecified.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Polysilicon (residual stress resonator)",
@@ -382,7 +450,9 @@
       "nu": 0.23,
       "rho": 2.33e-9
     },
-    "note": "2D resonator cooling from 605 °C to 25 °C. The source uses a thermal expansion expression, omitted here."
+    "note": "2D resonator cooling from 605 °C to 25 °C. The source uses a thermal expansion expression, omitted here.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Copper alloy (crimp wires)",
@@ -393,7 +463,9 @@
       "nu": 0.34,
       "rho": 8.96e-9
     },
-    "note": "Representative wire alloy for cable crimping. Initial elastic response only."
+    "note": "Representative wire alloy for cable crimping. Initial elastic response only.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Copper alloy (crimp terminal)",
@@ -404,7 +476,9 @@
       "nu": 0.35,
       "rho": 8.3e-9
     },
-    "note": "Representative terminal alloy for cable crimping. Initial elastic response only."
+    "note": "Representative terminal alloy for cable crimping. Initial elastic response only.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Nitinol (stent, austenite)",
@@ -416,7 +490,9 @@
       "rho": 6.5e-9,
       "cp": 400
     },
-    "note": "Austenitic phase constants only. No phase transformation or superelasticity."
+    "note": "Austenitic phase constants only. No phase transformation or superelasticity.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Nitinol (stent, martensite)",
@@ -428,7 +504,9 @@
       "rho": 6.5e-9,
       "cp": 400
     },
-    "note": "Martensitic phase constants only. No phase transformation or superelasticity."
+    "note": "Martensitic phase constants only. No phase transformation or superelasticity.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   },
   {
     "name": "Steel approximation (rotor whirl)",
@@ -439,6 +517,8 @@
       "nu": 0.3,
       "rho": 7.8e-9
     },
-    "note": "Rotor shaft parameters chosen to approximate steel. Alloy and treatment unspecified."
+    "note": "Rotor shaft parameters chosen to approximate steel. Alloy and treatment unspecified.",
+    "author": "COMSOL",
+    "license": "No license recorded; cited example inputs"
   }
 ]

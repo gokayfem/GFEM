@@ -84,7 +84,7 @@ Node 24 is the repository’s usual tooling runtime. The companion requires **Bu
 
 For a first sign-in, open [OMP](https://omp.sh/docs/install) in a terminal, enter `/login` there and choose your subscription provider. For example, `/login openai-codex` starts ChatGPT sign-in. Complete the [provider’s sign-in flow](https://omp.sh/docs/providers) in OMP. The GFEM composer only accepts workbench commands and questions.
 
-**Choose the provider before sending a prompt.** The companion uses isolated OMP settings and can choose a different model from your terminal. To select an exact model, set `GFEM_OMP_MODEL` to its full `provider/model` ID in the companion’s environment. The companion checks that OMP selected that ID before sending your prompt. The following PowerShell example uses ChatGPT sign-in and the model tested with this checkout. Run it from the repository root with Bun on your path.
+**Choose the provider before sending a prompt.** The companion uses isolated OMP settings and can choose a different model from your terminal. To select an exact model, set `GFEM_OMP_MODEL` to its full `provider/model` ID in the companion’s environment. The companion checks that OMP selected that ID when you connect. The following PowerShell example uses ChatGPT sign-in and the model tested with this checkout. Run it from the repository root with Bun on your path.
 
 ```powershell
 $env:GFEM_OMP_MODEL = 'openai-codex/gpt-6.1-sol'
@@ -93,9 +93,15 @@ npm run assistant
 
 If you leave the model unset, `npm run assistant` uses OMP’s automatic selection. The companion assembles the workbench from this checkout in memory and prints a private loopback URL. Open that exact URL in one browser window and choose **Connect OMP**. The URL fragment is removed from the address bar. Reopen the original private link after reloading. Close the companion when done to invalidate its pairing key. For a separate document window use another instance on another port via `GFEM_AGENT_PORT`.
 
+**Confirm the provider.** **Connect OMP** pairs the browser with the local companion and starts the OMP session. The companion resolves the model at that point, and the panel shows the provider and model above the composer. Chat stays blocked until they appear. Pressing **Send** after seeing them confirms that your message, context and requested summaries go to that provider. The session cannot switch to another model. To change it, restart the companion with a different `GFEM_OMP_MODEL`.
+
+If OMP cannot start, the panel names the cause: a missing installation (`bun install` in `tools/agent`), an unknown `GFEM_OMP_MODEL`, no signed-in provider, missing credentials for the chosen provider, a reached usage limit or a startup that took longer than 60 seconds. The companion terminal logs only a short code for the failure. Local commands and external MCP access keep working.
+
 If your sign-in has expired, use OMP’s `/login` again. After OMP confirms success, choose **Disconnect** and then **Connect OMP** in GFEM to start a new session. The previous failure remains in the conversation.
 
-**Check the connection.** Connect OMP pairs the browser with the local companion. The first natural-language prompt starts the OMP session. Open **Project**, choose **Ask** and send “Use inspect to tell me the current study name and ID.” Look for **OMP · inspect** and compare the reply with the model outline. Local commands such as `/inspect` work offline and cannot verify provider access. Leave **Allow MCP** in the workbench title bar off if present for this check.
+**Stopping and limits.** **Stop** asks OMP to end the reply. **Send** becomes available again once the companion confirms that the turn ended. Each turn is limited to five minutes and 40 tool calls. If a turn does not stop within ten seconds, the companion closes the connection. When a message is rejected or fails before any reply or tool call, its text and images return to the composer.
+
+**Check the connection.** Open **Project**, choose **Ask** and send “Use inspect to tell me the current study name and ID.” Look for **OMP · inspect** and compare the reply with the model outline. Local commands such as `/inspect` work offline and cannot verify provider access. Leave **Allow MCP** in the workbench title bar off if present for this check.
 
 Example prompts for the connected panel
 
@@ -105,7 +111,7 @@ Example prompts for the connected panel
 >
 > Copy this plate, increase the hole diameter to 24 mm and retain the total force. Compare the two loaded areas.
 
-**Privacy** — The companion runs locally. A remote provider receives your prompts, context and requested tool results, including names, measurements and material information. No automatic connection is made by the standalone file or hosted site. The dock stores width locally. Conversation state is held in memory and is separate from project JSON. Disconnecting ends the OMP session and revokes external access. The current page’s transcript stays visible until you replace the project or leave the page. OMP and the selected provider may have separate diagnostics and retention behavior.
+**Privacy** — The companion runs locally. A remote provider receives your prompts, context and requested tool results, including names, measurements and material information. No automatic connection is made by the standalone file or hosted site. The dock stores width locally. Conversation state is held in memory and is separate from project JSON. Disconnecting ends the OMP session and revokes external access. The companion deletes the session’s temporary folder when you disconnect or stop the companion. The current page’s transcript stays visible until you replace the project or leave the page. OMP and the selected provider may have separate diagnostics and retention behavior.
 
 ## External MCP clients
 
@@ -128,10 +134,10 @@ Example client configuration, assuming the client passes the token through to th
 
 Some clients filter inherited environment variables. Use their secret configuration facility to pass the token. Do not use the private browser URL as the MCP endpoint. The local relay accepts only the exact IPv4 loopback address and port.
 
-Read `describe` then `inspect` to obtain the current document, revision and study. Use `resolve_region`, `focus`, `locate`, `find_material`, `query_result` and `compare_results` for targeted work. `propose` requires the document, base revision, a stable request ID and ordered operations. `review_status` reads the outcome. `request_compute` always reports disabled. See [the tool definitions](../../tools/agent/tools.mjs) for fields and units. The MCP adapter implements the tools-only subset with modern discovery and older initialize-based negotiation. Client compatibility requires runtime verification.
+Read `describe` then `inspect` to obtain the current document, revision and study. Use `resolve_region`, `focus`, `locate`, `find_material`, `query_result` and `compare_results` for targeted work. `propose` requires the document, base revision, a stable request ID and ordered operations. `review_status` reads the outcome. `request_compute` always reports disabled. See [the tool definitions](../../tools/agent/tools.mjs) for fields and units. The MCP adapter implements the tools-only subset with modern discovery and older initialize-based negotiation. It reports the GFEM release from `package.json` as its server version and forwards only the tools it lists. Client compatibility requires runtime verification.
 
 ## Scope and verification
 
 Project accepts reviewed proposals from local commands, OMP and authorized MCP clients. Only OMP in Review mode can stage a Geometry Generation recipe with `stage_geometry`. External MCP clients cannot stage recipes. Other tabs expose bounded context and control highlighting. There is no arbitrary CAD editing, external document access, agent-initiated solve or live result streaming. Keyboard and pointer resize are available on desktop. Narrow screens use a sheet. Model changes invalidate cached evidence through the native Project path.
 
-The [research and roadmap](WORKBENCH-AGENT.md) describe further capabilities. [Regression cases](../../tests/unit/test-assistant.js) cover the staged document workflow. On a suitably authorized development host, also check OMP with a configured provider, two concurrent clients, a disconnected browser, provider failures, a revoked token, tab switching during a turn and a manual edit during review.
+The [research and roadmap](WORKBENCH-AGENT.md) describe further capabilities. [Regression cases](../../tests/unit/test-assistant.js) cover the staged document workflow. [MCP bridge tests](../../tests/unit/test-assistant-mcp.js) run with `npm test`. After `bun install` in `tools/agent`, run `bun test ./tests/agent` from the repository root to check the [companion server](../../tests/agent/server.test.mjs) and [OMP restrictions](../../tests/agent/omp.test.mjs). These tests use a stub session and never prompt a provider. The [assistant workflow](../../.github/workflows/assistant.yml) runs them in CI. On a suitably authorized development host, also check OMP with a configured provider, two concurrent clients, a disconnected browser, provider failures, a revoked token, tab switching during a turn and a manual edit during review.

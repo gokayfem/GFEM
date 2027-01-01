@@ -83,7 +83,8 @@ function project(U,MU,applyK,rt){
   return x
  })
 }
-function run(model,options={},rt){
+// The optional nodal load returns the static field from the same factor.
+function run(model,options={},rt,_sample,load){
  const lib=node?require('../mechanics/elements'):globalThis.ElementLibrary
  check(options&&typeof options==='object'&&!Array.isArray(options),'Supply an options object.')
  for(const key of Object.keys(options))check(['count','tolerance','maxIterations','subspace','hex8iMass'].includes(key),'Unknown option '+key+'.')
@@ -177,7 +178,14 @@ function run(model,options={},rt){
   const summary={'First · Hz':modes[0].frequency,'Last · Hz':modes.at(-1).frequency,'Free coordinates':r,'Modes':k,
    'Subspace':p,'Iterations':step,'Max residual':worst,'Mass orthogonality error':orthogonality,'Factor entries':solver.info.entries}
   if(hex8iMass==='dynamic')summary['Hex8I mass']='Dynamic'
-  return {summary,curves,abscissa:'Mode',modes,U:modes[0].U,totalMass,convergence}
+  const out={summary,curves,abscissa:'Mode',modes,U:modes[0].U,totalMass,convergence}
+  if(load&&k<r){
+   const rhs=zeros(n)
+   index.forEach((row,i)=>{for(let j=0;j<3;j++)if(row[j]>=0)rhs[row[j]]=load[i][j]})
+   out.staticU=expand(solver.solve(rhs,d))
+  }
+  solver.dispose?.()
+  return out
  }
  throw Error('Sparse modes did not converge in '+maxIterations+' iterations. Largest relative residual '+worst.toExponential(3)+'. Increase subspace or iteration limit.')
 }

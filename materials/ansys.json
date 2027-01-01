@@ -2,817 +2,1143 @@
   {
     "name": "ADIPRENE",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "LUCITE",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "NEOPRENE",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "POLYCARB",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "POLYRUBBER",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "POLYRUBBERH",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "POLYSTYRENE",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "RUBBER1",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "RUBBER2",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "RUBBER3",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "EPOXY RES",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "EPOXY RES2",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "PHENOXY",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "PLEXIGLAS",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "POLYURETH",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "NYLONS",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "POLYETHYL",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TEFLON",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TEFLONH",
     "group": "Explicit Materials / Plastics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "CONC 140MPA",
     "group": "Explicit Materials / Sand/Concrete",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "CONC 35 MPA",
     "group": "Explicit Materials / Sand/Concrete",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "CONCRETEL",
     "group": "Explicit Materials / Sand/Concrete",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "INCENDPOWD",
     "group": "Explicit Materials / Sand/Concrete",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "PERICLASE",
     "group": "Explicit Materials / Sand/Concrete",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "SAND",
     "group": "Explicit Materials / Sand/Concrete",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "ANTIMONY",
     "group": "Explicit Materials / Mineral/Element",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "BARIUM",
     "group": "Explicit Materials / Mineral/Element",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "BISMUTH",
     "group": "Explicit Materials / Mineral/Element",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "CALCIUM",
     "group": "Explicit Materials / Mineral/Element",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "GERMANIUM",
     "group": "Explicit Materials / Mineral/Element",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "POTASSIUM",
     "group": "Explicit Materials / Mineral/Element",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "QUARTZ",
     "group": "Explicit Materials / Mineral/Element",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "SODIUM CHLORIDE",
     "group": "Explicit Materials / Mineral/Element",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "SODIUM",
     "group": "Explicit Materials / Mineral/Element",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "SULFUR",
     "group": "Explicit Materials / Mineral/Element",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "VANADIUM",
     "group": "Explicit Materials / Mineral/Element",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "VANADIUM2",
     "group": "Explicit Materials / Mineral/Element",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "BORON CARBIDE",
     "group": "Explicit Materials / Glass/Ceramics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "FLOATGLASB",
     "group": "Explicit Materials / Glass/Ceramics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "FLOATGLASS",
     "group": "Explicit Materials / Glass/Ceramics",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "Parafin",
     "group": "Explicit Materials / Liquid",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "WATER",
     "group": "Explicit Materials / Liquid",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "WATER2",
     "group": "Explicit Materials / Liquid",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "WATER3",
     "group": "Explicit Materials / Liquid",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "AL 1100–O",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "AL 2024",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "AL 2024–T4",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "AL 6061–T6",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "AL 7039",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "AL 7075–T6",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "AL 921–T",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "AL 2024T351",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "AL 203–99.5",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "AL 203–99.7",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "AL203 CERA",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "AL5083H116",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "ALUMINUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "BERYLLIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "BERYLLIUM2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "BRASS",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "CADMIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "CART BRASS",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "CHROMIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "COBALT",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "COPPER",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "COPPER2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "CU OFHC",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "CU OFHC2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "CU-OFHC-F",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "DU-.75TI",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "GOLD",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "GOLD 5%CU",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "GOLD2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "HAFNIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "HAFNIUM–2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "INDIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "IRIDIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "IRON",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "IRON-ARMCO",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "IRON-ARMCO2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "IRON-C.E.",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "LEAD",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "LEAD2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "LEAD3",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "LITHIUIM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "LITHIUM F",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "LITH-MAGN",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "MAG AZ-31B",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "MAGNESIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "MAGNESIUM2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "MERCURY",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "MOLYBDENUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "NICKEL",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "NICKEL ALL",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "NICKEL Z",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "NICKEL-200",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "NICKEL 3",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "NIOBIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "NIOBIUM AL",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "NIOBIUM 2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "PALLADIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "PLATE 20% IR",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "PLATINUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "PLATINUM2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "RHA",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "RHENIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "RHODIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "RUBIDIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "SILVER",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "SILVER2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "SIS 2541–3",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "SS 21–6–9",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "SS 304",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "SS-304",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "STEEL 1006",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "STEEL 4340",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "STEEL S-7",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "STEEL V250",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "STNL. STEEL",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "STRONTIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TANT 10%W",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TANTALUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TANTALLUM2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TANTALLUM3",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "THALLIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "THORIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "THORIUM2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TI 6% AL 4% V",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TIN",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TIN2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TITANIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TITANIUM2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TITANIUM-2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TUNG.ALLOY",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TUNGSTEN",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TUNGSTEN2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "TUNGSTEN3",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "U 0.75% TI",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "U 5% MO",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "U 8% NB3 %ZR",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "U – 0.75% TI",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "U3 WT %MD",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "URANIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "URANIUM2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "URANIUM3",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "W 4% Ni 2%FE",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "ZINC",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "ZIRCONIUM",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "ZIRCONIUM2",
     "group": "Explicit Materials / Metals/Alloys",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/exd_ag/ds_material_library.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "17-4PH Stainless Steel",
     "group": "Additive Manufacturing Materials",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "316 Stainless Steel",
     "group": "Additive Manufacturing Materials",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "AlF357",
     "group": "Additive Manufacturing Materials",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "AlSi10Mg",
     "group": "Additive Manufacturing Materials",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "Co-Cr",
     "group": "Additive Manufacturing Materials",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "Inconel 625",
     "group": "Additive Manufacturing Materials",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "Inconel 718",
     "group": "Additive Manufacturing Materials",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "Ti-6AI-4V",
     "group": "Additive Manufacturing Materials",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/add_ag/def_eng_data_wowiz.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "Aluminum Alloy",
     "group": "General Materials",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/mech_tut/ds_fe_tutorial.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/mech_tut/ds_fe_tutorial.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "Aluminum alloy, wrought, 3105, O",
     "group": "GRANTA Materials Data for Simulation",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/wb_sim/ds_eda_mat_data_pane.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/wb_sim/ds_eda_mat_data_pane.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "Epoxy Carbon UD (395 GPa) Prepreg",
     "group": "Composite Materials",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/acp_tut/acp_tut7_setup.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/acp_tut/acp_tut7_setup.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "Epoxy Carbon Woven (230 GPa) Prepreg",
     "group": "Composite Materials",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/acp_tut/acp_tut7_setup.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/acp_tut/acp_tut7_setup.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "Epoxy Carbon Woven (230 GPa) Wet",
     "group": "Composite Materials",
-    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/acp_tut/acp_tut7_setup.html"
+    "source": "https://ansyshelp.ansys.com/public/Views/Secured/corp/v261/en/acp_tut/acp_tut7_setup.html",
+    "author": "Ansys",
+    "license": "No license recorded; index name only"
   },
   {
     "name": "1_HiSi_Model3_Exhaust Manifold updated",
     "group": "PyAnsys example / Exhaust manifold",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pyansys-workflow/exhaust-manifold/pymechanical/Nonlinear_Material.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pyansys-workflow/exhaust-manifold/pymechanical/Nonlinear_Material.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "2_HiSi_Turbo Housing",
@@ -823,7 +1149,9 @@
       "nu": 0.27502,
       "rho": 7.01592e-09
     },
-    "note": "PyAnsys example at 298.15 K. Isotropic elastic values and density only. Verify before use."
+    "note": "PyAnsys example at 298.15 K. Isotropic elastic values and density only. Verify before use.",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "3_Cylinder Head",
@@ -834,7 +1162,9 @@
       "nu": 0.27848,
       "rho": 7.41602e-09
     },
-    "note": "PyAnsys example at 298.15 K. Isotropic elastic values and density only. Verify before use."
+    "note": "PyAnsys example at 298.15 K. Isotropic elastic values and density only. Verify before use.",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "4_SUS304",
@@ -845,7 +1175,9 @@
       "nu": 0.29631,
       "rho": 7.85462e-09
     },
-    "note": "PyAnsys example at 298.15 K. Isotropic elastic values and density only. Verify before use."
+    "note": "PyAnsys example at 298.15 K. Isotropic elastic values and density only. Verify before use.",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "5_SUH660",
@@ -856,12 +1188,16 @@
       "nu": 0.30204,
       "rho": 7.91583e-09
     },
-    "note": "PyAnsys example at 298.15 K. Isotropic elastic values and density only. Verify before use."
+    "note": "PyAnsys example at 298.15 K. Isotropic elastic values and density only. Verify before use.",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "6_S43C",
     "group": "PyAnsys example / Exhaust manifold",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pyansys-workflow/exhaust-manifold/pymechanical/Nonlinear_Material.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pyansys-workflow/exhaust-manifold/pymechanical/Nonlinear_Material.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "7_SCM435",
@@ -872,7 +1208,9 @@
       "nu": 0.28817,
       "rho": 7.8355e-09
     },
-    "note": "PyAnsys example at 298.15 K. Isotropic elastic values and density only. Verify before use."
+    "note": "PyAnsys example at 298.15 K. Isotropic elastic values and density only. Verify before use.",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "8_SS400",
@@ -883,27 +1221,37 @@
       "nu": 0.28914,
       "rho": 7.83142e-09
     },
-    "note": "PyAnsys example at 298.15 K. Isotropic elastic values and density only. Verify before use."
+    "note": "PyAnsys example at 298.15 K. Isotropic elastic values and density only. Verify before use.",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "Epoxy Carbon UD (230 GPa) Prepreg",
     "group": "PyAnsys example / Composites",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pydpf-composites/harmonic/MatML.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pydpf-composites/harmonic/MatML.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "Epoxy Carbon UD (230 GPa) Prepreg with *MAT_054",
     "group": "PyAnsys example / Composites",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pydpf-composites/lsdyna_bird_strike/MatML.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pydpf-composites/lsdyna_bird_strike/MatML.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "Epoxy Carbon Woven (230 GPa) Prepreg with *MAT_058",
     "group": "PyAnsys example / Composites",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pydpf-composites/lsdyna_bird_strike/MatML.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pydpf-composites/lsdyna_bird_strike/MatML.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "UD_T700",
     "group": "PyAnsys example / Composites",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pydpf-composites/random_vibration/MatML.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pydpf-composites/random_vibration/MatML.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "Corecell_A550",
@@ -914,37 +1262,51 @@
       "nu": 0.3,
       "rho": 7e-11
     },
-    "note": "PyAnsys example at the single tabulated point (approximately 0 °C). Isotropic elastic values and density only. Verify before use."
+    "note": "PyAnsys example at the single tabulated point (approximately 0 °C). Isotropic elastic values and density only. Verify before use.",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "Variable PAGF30",
     "group": "PyAnsys example / Composites",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pydpf-composites/short_fiber/MatML.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pydpf-composites/short_fiber/MatML.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "UD Resin Epoxy/E-Glass",
     "group": "PyAnsys example / Composites",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pydpf-composites/thermal_solid/MatML.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pydpf-composites/thermal_solid/MatML.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "Honeycomb Aluminum Alloy",
     "group": "PyAnsys example / Composites",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pydpf-composites/thermal_solid/MatML.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pydpf-composites/thermal_solid/MatML.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "Boot",
     "group": "PyAnsys example / Mechanical",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/00_basic/example_05_Boot_Mat.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/00_basic/example_05_Boot_Mat.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "Steel",
     "group": "PyAnsys example / Mechanical",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/00_basic/example_06_Mat_Steel.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/00_basic/example_06_Mat_Steel.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "Bullet",
     "group": "PyAnsys example / Mechanical",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/00_basic/example_08_Taylor_Bar_Mat.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/00_basic/example_08_Taylor_Bar_Mat.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "Copper Alloy",
@@ -955,32 +1317,44 @@
       "nu": 0.34,
       "rho": 8.3e-09
     },
-    "note": "PyAnsys example at the single tabulated point (approximately 0 °C). Isotropic elastic values and density only. Verify before use."
+    "note": "PyAnsys example at the single tabulated point (approximately 0 °C). Isotropic elastic values and density only. Verify before use.",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "FR-4",
     "group": "PyAnsys example / Mechanical",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/00_basic/example_09_mat_fr4.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/00_basic/example_09_mat_fr4.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "Air",
     "group": "PyAnsys example / Mechanical",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/embedding/Air-material.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/embedding/Air-material.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "CZM Crack Material",
     "group": "PyAnsys example / Mechanical",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/embedding/Contact_Debonding_Example_Mat1.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/embedding/Contact_Debonding_Example_Mat1.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "Interface Body Material",
     "group": "PyAnsys example / Mechanical",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/embedding/Contact_Debonding_Example_Mat2.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/embedding/Contact_Debonding_Example_Mat2.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "Water Liquid",
     "group": "PyAnsys example / Mechanical",
-    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/embedding/Water-liquid-material.xml"
+    "source": "https://raw.githubusercontent.com/ansys/example-data/f23145746df5a2711d5144bdcecf2bdca01bcdf4/pymechanical/embedding/Water-liquid-material.xml",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "MAT1 (Setup, File1)",
@@ -991,7 +1365,9 @@
       "nu": 0.27,
       "rho": 7.84e-09
     },
-    "note": "PyAnsys example at 22 °C. Isotropic elastic values and density only. Verify before use."
+    "note": "PyAnsys example at 22 °C. Isotropic elastic values and density only. Verify before use.",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "Structural Steel",
@@ -1002,11 +1378,15 @@
       "nu": 0.3,
       "rho": 7.85e-09
     },
-    "note": "PyAnsys example at the single tabulated point (approximately 0 °C). Isotropic elastic values and density only. Verify before use."
+    "note": "PyAnsys example at the single tabulated point (approximately 0 °C). Isotropic elastic values and density only. Verify before use.",
+    "author": "Copyright (c) 2020 - 2026 Synopsys, Inc. and ANSYS, Inc. (example-data)",
+    "license": "MIT"
   },
   {
     "name": "Epoxy E-Glass UD",
     "group": "PyAnsys example / Materials Manager",
-    "source": "https://raw.githubusercontent.com/ansys/pymaterials-manager/efccfc589becae0546af7966e3893df8694e2cf5/tests/data/steel_eglass_air.xml"
+    "source": "https://raw.githubusercontent.com/ansys/pymaterials-manager/efccfc589becae0546af7966e3893df8694e2cf5/tests/data/steel_eglass_air.xml",
+    "author": "Copyright (c) 2022 - 2026 Synopsys, Inc. and ANSYS, Inc. (pymaterials-manager)",
+    "license": "MIT"
   }
 ]

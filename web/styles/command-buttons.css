@@ -160,3 +160,27 @@ main section:not(#lab) .viewBar:has(.cmd-scroll) .expandView{position:static}
 main section:not(#lab) button.cmd-scroll:enabled:hover{background:#c8e1f6}
 #flCase,#rmSource{margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 main :is(#elbar,#fluids .sp-bar,#remesh .sp-bar) .cmd-group:first-of-type{border:0;padding-left:0}
+/* Narrow screens keep the run control pinned to the right edge of its strip. */
+@media(max-width:760px){
+ #lab #ribbon{scroll-padding-inline:130px}
+ #lab #ribbon .group:has(#solve){
+  position:sticky;left:0;right:0;z-index:2;background:var(--c-surface);
+  box-shadow:-1px 0 var(--hair),-10px 0 var(--c-surface),10px 0 var(--c-surface)
+ }
+ main section:not(#lab) :is(#pjCommands,#elbar,.sp-bar,.sTools):has(>.pjRun,>button.primary){scroll-padding-right:150px}
+ main section:not(#lab) :is(#pjCommands,#elbar,.sp-bar,.sTools):has(>button.cmd-scroll){--pin-edge:32px}
+ main section:not(#lab) :is(#elbar,.sp-bar,.sTools)>:is(button.primary,#elcancel,#rmcancel,#prStop),#project #pjCommands>.pjRun{
+  position:sticky;right:var(--pin-edge,0px);z-index:2;margin-left:auto;
+  box-shadow:32px 0 0 40px var(--cmd-wash),31px 0 0 40px var(--cmd-rule);
+  clip-path:inset(-14px -50px -14px -9px)
+ }
+ main section:not(#lab) :is(#pjCommands,#elbar,.sp-bar,.sTools):has(>.pjRun,>button.primary)>button.cmd-scroll:last-child{z-index:3;box-shadow:none}
+ #project #pjCommands>.pjRun{padding-left:0;background:var(--cmd-wash)}
+ main section:not(#lab) :is(#elbar,.sp-bar,.sTools)>button.primary,#project #pjCommands>.pjRun #pjrun{padding-inline:11px;min-width:64px}
+ main section:not(#lab) :is(#elbar,.sp-bar,.sTools)>button.primary:disabled,#project #pjCommands>.pjRun #pjrun:disabled{opacity:1;background:#8fb2cf;color:white}
+ main section:not(#lab) :is(#elbar,.sp-bar)>:is(#elcancel,#rmcancel,#prStop):not([hidden]){
+  background:white;border:1px solid var(--cmd-rule);height:33px;padding-inline:11px
+ }
+ main :is(#elbar,.sp-bar)>:is(#elcancel,#rmcancel,#prStop):not([hidden])+button.primary{display:none}
+ main #printing .sp-bar .casePicker select{width:min(var(--case-width),calc(100vw - 240px))}
+}

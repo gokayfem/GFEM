@@ -27,6 +27,7 @@ globalThis.createGFEMDock=function(){
   <div class="agent-footer">
    <div data-ref="suggestions"></div>
    <button data-ref="critique" class="gs-critique" type="button" hidden title="Attach Front, Right, Top and Iso views to an editable message">Critique / refine · 4 views</button>
+   <div data-ref="provider" role="status" hidden></div>
    <div class="agent-box">
     <input data-ref="files" type="file" multiple hidden accept="image/png,image/jpeg,image/webp" aria-label="Reference images">
     <div data-ref="references" class="agent-images"></div>

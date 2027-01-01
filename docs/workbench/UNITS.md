@@ -1,8 +1,8 @@
-# Working with units in GFEM Mechanical 0.16
+# Working with units in GFEM
 
 ## Try it on the rotor
 
-1. [Open the rotor](../../dist/GFEM.html#rotor) and let the study finish.
+1. [Open the rotor](https://gokayfem.github.io/GFEM/#rotor) and let the study finish.
 2. Set **View units** in the Project status bar to **in · lbf · psi · °F**. The displacement legend, scale bar, peak and reactions change units. Camera, physical deformation, time step and solved data stay the same.
 3. Switch to **mm · kN · MPa · °C**. Select **Force · Drive hole** in the outline, then **Edit load values**. The original load has components of −0.6 and 0.8 kN in Y and Z. The editor shows the equivalents in N.
 4. Use **Force unit** to change the entire vector’s input unit. Or enter `-1200 N` for Y and `1.6 kN` for Z. On the original rotor, these edits double the total force from 1 to 2 kN.

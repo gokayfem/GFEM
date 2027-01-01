@@ -47,9 +47,11 @@ function modify(base,mods=[]){
  if(!Array.isArray(mods)||mods.length>16)throw Error('Use up to 16 modifiers per object.')
  if(base.lines&&mods.length)throw Error('Sweep the path into a surface before adding modifiers.')
  let mesh=base
+ const warnings=[...(base.warnings||[])]
  for(const m of mods){
   if(!m||typeof m!=='object')throw Error('Invalid modifier.')
   if(m.enabled===false)continue
+  const before=mesh
   if(['decimate','bevel','remesh'].includes(m.type)){
    const extra=node?require('./mesh-ops'):globalThis.GFEMMeshOps
    mesh=extra.apply(mesh,m)
@@ -58,8 +60,9 @@ function modify(base,mods=[]){
    mesh=basic.apply(mesh,[m])
   }
   if(mesh.vertices.length>120000||mesh.triangles.length>120000)throw Error('Reduce the modifier count or mesh density.')
+  if(mesh!==before&&mesh.warnings)warnings.push(...mesh.warnings)
  }
- return mesh
+ return mesh!==base&&warnings.length?{...mesh,warnings}:mesh
 }
 function build(scene){
  const {objects,active=0}=scene
@@ -80,7 +83,7 @@ function build(scene){
   total+=local.vertices.length+local.triangles.length
   if(total>240000)throw Error('Reduce scene complexity or remove unused objects.')
   if(xform.hidden){ranges.push(null);continue}
-  if(base.warnings)warnings.push(...base.warnings)
+  if(local.warnings)warnings.push(...local.warnings)
   const start=vertices.length
   ranges.push({start,count:local.vertices.length,faceStart:triangles.length,faceCount:local.triangles.length})
   for(const p of local.vertices)vertices.push(xform.move(p,false))

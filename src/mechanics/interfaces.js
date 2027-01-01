@@ -24,6 +24,9 @@ function interfaceKernel(name,X,pr){
   Math.hypot(...pr.dir)>0,'dir must be a nonzero 3D vector.')
  // Share the linear spring geometry checks and its orientation for coincident nodes.
  const {axes,b}=members[name].make(X,pr)
+ // Opening follows the node order. An opposite dir would be ignored.
+ if(name==='Spring2'&&pr.dir)check(pr.dir.reduce((s,v,i)=>s+v*axes[0][i],0)>0,
+  'dir opposes the first-to-second node axis. Swap the nodes or reverse dir.')
  const x=axes[0],a=Float64Array.from(name==='Spring2'?[...x.map(v=>-v),...x]:x)
  const n=a.length
  function stiffness(t){

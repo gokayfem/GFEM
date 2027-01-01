@@ -79,7 +79,7 @@ function refresh(keep=false,selectionOnly=false){
  const {recipe,mesh}=item,{report,vertices,triangles,lines,dimensions}=mesh
  const reset=solo&&(!keep||pending||!item.mesh.ranges[item.scene.active])
  if(reset)solo=false
- if(!selectionOnly)view.set(mesh,keep)
+ if(!selectionOnly)view.set(mesh,keep,true)
  if(selectionOnly&&!solo)view.flash(mesh.ranges[item.scene.active])
  isolation(!!reset||solo&&selectionOnly)
  show(panel)
@@ -147,6 +147,7 @@ function structuredControls(enabled){
  get('Params').inert=!enabled
 }
 function load(keep=false,selectionOnly=false){
+ cancelCheck()
  structuredControls(true)
  dirty=false;version++
  get('Kind').value=current.key
@@ -155,8 +156,16 @@ function load(keep=false,selectionOnly=false){
  syncJSON();editor();refresh(keep,selectionOnly)
 }
 function remember(list,item){
- list.push({recipe:item.recipe,key:item.key})
+ list.push({recipe:item.recipe,key:item.key,mesh:item.mesh})
  if(list.length>20)list.shift()
+ // Keep recent built meshes for instant undo. Older entries rebuild on demand.
+ let total=0
+ for(let i=list.length-1;i>=0;i--){
+  const mesh=list[i].mesh
+  if(!mesh)continue
+  total+=mesh.vertices.length+(mesh.triangles?.length||0)
+  if(total>600000&&i<list.length-1)delete list[i].mesh
+ }
 }
 function install(item,keep=false){
  if(current)remember(history,current)
@@ -205,7 +214,13 @@ function init(){
 function undo(from,to){
  if(!from.length)return
  guard()
- const item=from.at(-1),next=state(item.recipe,item.key)
+ const item=from.at(-1)
+ let next
+ if(item.mesh){
+  const scene=GFEMScene.normalize(item.recipe)
+  scene.active??=0
+  next={recipe:item.recipe,scene,key:item.key,mesh:item.mesh}
+ }else next=state(item.recipe,item.key)
  remember(to,current);from.pop();current=next;load()
 }
 function guard(){
@@ -215,9 +230,10 @@ function guard(){
 get('Undo').onclick=()=>attempt(()=>undo(history,future))
 get('Redo').onclick=()=>attempt(()=>undo(future,history))
 get('Name').oninput=()=>{draft.name=get('Name').value;changed();syncJSON()}
-get('Recipe').oninput=()=>{
- changed()
- structuredControls(false)
+let checkTimer
+function cancelCheck(){clearTimeout(checkTimer);checkTimer=null}
+function checkRecipe(){
+ cancelCheck()
  attempt(()=>{
   const r=JSON.parse(get('Recipe').value)
   if(!GFEMGeometry.kinds.includes(r?.kind))throw Error('Choose a valid geometry kind.')
@@ -225,7 +241,15 @@ get('Recipe').oninput=()=>{
   draft=r;editor();structuredControls(true)
  })
 }
+get('Recipe').oninput=()=>{
+ changed()
+ structuredControls(false)
+ cancelCheck()
+ checkTimer=setTimeout(checkRecipe,300)
+}
+get('Recipe').onblur=e=>{if(checkTimer&&e.relatedTarget!==get('Build')&&e.relatedTarget!==get('Reset'))checkRecipe()}
 get('Build').onclick=()=>attempt(()=>{
+ cancelCheck()
  const r=JSON.parse(get('Recipe').value)
  install(replaceActive(r,r.kind))
 })
@@ -256,11 +280,13 @@ get('File').onchange=async e=>{
  if(!file)return
  const request=++openRequest
  try{
-  const r=await GFEMGeoIO.read(file)
+  const warnings=[]
+  const r=await GFEMGeoIO.read(file,warnings)
   if(request!==openRequest)return
   guard()
   if(start!==version)throw Error('Geometry changed while opening the file. Open it again.')
   install(state(r))
+  if(warnings.length)status(warnings.join(' ')+' · '+get('Status').textContent)
  }catch(e){if(request===openRequest)status(e.message,true)}
 }
 for(const [id,format] of [['Save','json'],['OBJ','obj'],['STL','stl']])
@@ -399,4 +425,8 @@ globalThis.GFEMGeometryStudio={
  },
  discard(){finish(false)}
 }
+globalThis.GFEMDrafts?.geometry({report:status,
+ read:()=>current&&{recipe:current.recipe,key:current.key,pending:!!pending,edited:history.length>0,text:dirty?get('Recipe').value:null,name:current.scene.name||title(current.scene.objects[current.scene.active].recipe)},
+ load(recipe,key,text){guard();const next=state(recipe,key);if(text!=null||recipe.kind!=='scene')panel='Shape';install(next);if(text!=null){get('Recipe').value=text;changed();structuredControls(false);checkRecipe()}}
+})
 })()

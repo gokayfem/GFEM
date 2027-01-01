@@ -84,13 +84,11 @@ function inspect(prepare){
  }
  const ctx=prepare(add)
  const {m,n,X,cells,expand,f,count}=ctx
+ const validate=typeof module!=='undefined'?require('./contract'):globalThis.validateElementModel
  if(m.transient){
   const transient=typeof module!=='undefined'?require('../solver/transient'):globalThis.solveTransient
   transient.initialize(ctx)
- }else{
-  const validate=typeof module!=='undefined'?require('./contract'):globalThis.validateElementModel
-  validate.history(m)
- }
+ }else validate.history(m)
  const groups=components(ctx)
  const study=m.transient?'Transient':m.steps?'Stepped':m.modal?'Modal':'Linear static'
  const issues=[]
@@ -103,6 +101,18 @@ function inspect(prepare){
  if(bodies.length>1)flag('warning',bodies.length+' mesh components share no nodes. Check each load path, ties and interactions.')
  for(const b of bodies)if(b.rigidDeficit>0&&!m.transient)
   flag('warning','Component at element '+b.firstElement+' has '+b.rigidDeficit+' unrestrained or weakly restrained rigid motion(s). Check supports.')
+ if(m.mode==='axisym'&&!cells.some(c=>c.t.dim===2))
+  flag('warning','model.mode is axisym but no element is planar. The solver ignores this mode and uses global X, Y and Z.')
+ for(const {path,key,types} of validate.unusedDefaults(m,cells)){
+  const hint=key==='area'&&types.some(t=>['Beam2','BeamT2','Frame2'].includes(t))?' Size beams with width and height or a section.':''
+  flag('warning',path+' has no effect on '+types.join(', ')+'.'+hint)
+ }
+ for(const o of ctx.obstacleFacing||[]){
+  const at='Obstacle '+(o.obstacle+1)+' ('+o.group+')'
+  if(o.outward&&!o.inward)flag('warning',at+(o.kind==='plane'?' has a normal pointing out of the part. Reverse the normal so it points into the part.':' pushes out of the part. Check that the pin axis lies outside the solid.'))
+  else if(o.outward)flag('warning',at+' includes faces turned away from the obstacle. Check the selected faces.')
+  else if(!o.inward)flag('warning',at+' acts tangent to the selected faces. Check the obstacle direction.')
+ }
  if(m.contact&&ctx.nonlinear)flag('error','Hard contact requires linear elastic elements.')
  if(m.modal){
   const solve=typeof module!=='undefined'?require('../solver/modes'):globalThis.solveModes
@@ -129,6 +139,14 @@ function inspect(prepare){
   seen.add(k)
  }
  if(overlap.size)flag('warning',overlap.size+' facets carry multiple distributed loads. These loads add together.')
+ // Shared nodes between facets of a group are expected. Only explicit lists count.
+ for(const [i,q] of (m.loads||[]).entries()){
+  if(!q.nodes)continue
+  const ids=new Set(),repeated=new Set()
+  for(const id of q.nodes)(ids.has(id)?repeated:ids).add(id)
+  if(repeated.size)flag('warning','Load '+(i+1)+' repeats node '+[...repeated].slice(0,5).map(id=>id+1).join(', ')+
+   (repeated.size>5?' and '+(repeated.size-5)+' more':'')+'. Each node receives the load once.')
+ }
  let factor=null
  if(study==='Linear static'){
   try{factor=ctx.build(cells.map(c=>c.local.k)).info}

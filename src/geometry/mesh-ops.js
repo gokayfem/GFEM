@@ -123,6 +123,9 @@
       if (vertices.length>limit || triangles.length>limit)
         throw Error('Reduce geometry before beveling to stay within 120,000 vertices and triangles.')
     }
+    if (amount<width*(1-1e-9))
+      return {vertices,triangles,warnings:['Bevel width reduced from '+Number(width.toPrecision(5))+' mm to '+
+        Number(amount.toPrecision(5))+' mm to fit the faces.']}
     return {vertices,triangles}
   }
 
@@ -208,7 +211,7 @@
     switch (modifier.type) {
       case 'bevel': return bevel(mesh,modifier)
       case 'decimate': return decimate(mesh,modifier)
-      case 'remesh': return (typeof module!=='undefined' ? require('./remesh') : globalThis.GFEMRemesh).build(mesh,modifier.resolution)
+      case 'remesh': return (typeof module!=='undefined' ? require('./remesh') : globalThis.GFEMSurfaceRemesh).build(mesh,modifier.resolution)
       default: throw Error('Unknown mesh operation.')
     }
   }

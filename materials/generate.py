@@ -1,5 +1,5 @@
 """Rebuild the open numerical subsets from the inputs in LIBRARY.md."""
-import json, math, sys, shutil, gzip, hashlib
+import json, math, re, sys, shutil, gzip, hashlib
 from pathlib import Path
 from urllib.parse import quote
 
@@ -10,6 +10,14 @@ def save(key,rows):
 
 def norm(x):
     return float('%.10g'%x)
+
+def credit(g):
+    # Carry attribution sentences from the card description verbatim.
+    text=' '.join(str(g.get('Description','')).split())
+    kept=[s for s in re.split(r'(?<=[.!?])\s+',text) if re.search(r'\b(credit|permission|courtesy|copyright)\b|©',s,re.I)]
+    if not kept:return ''
+    ref=' '.join(str(g[k]) for k in ('ReferenceSource','SourceURL') if g.get(k))
+    return ' Source card credit: '+' '.join(kept)+(' Reference: '+ref if ref else '')
 
 def cards():
     import yaml
@@ -41,8 +49,12 @@ def cards():
             val,un=a['ShearModulus'].split()
             G=float(val)*{'MPa':1,'GPa':1000}[un]
             if G>0:
-                p['nu']=norm(p['E']/(2*G)-1)
-                derived=' Poisson ratio derived from E and G assuming isotropy.'
+                nu=norm(p['E']/(2*G)-1)
+                if 'Metal' in f.relative_to(path).parts and not 0.25<=nu<=0.40:
+                    derived=' Poisson ratio %.3f derived from E and G withheld because it lies outside the plausible 0.25–0.40 range for metals.'%nu
+                else:
+                    p['nu']=nu
+                    derived=' Poisson ratio derived from E and G assuming isotropy.'
         if 'nu' in p and not -1<p['nu']<0.5:
             del p['nu']
             derived=' No stable isotropic Poisson ratio available.'
@@ -52,8 +64,12 @@ def cards():
         if p.get('yield',0)>p.get('uts',float('inf')):
             del p['yield'],p['uts']
             derived+=' Both strengths withheld because the source lists yield above ultimate.'
+        caution=''
+        if 'not named in source' in str(g.get('Description','')):
+            caution='The source card says this alloy is not named in its reference and the designation is only the closest match.'
         if name in ('S235JO','S275JO','S335JO','S335JR','S335N'):
             # Keep exact source spelling. Do not infer another grade.
+            caution='The source designation conflicts with the material number. Only common elastic constants remain.'
             derived+=' Verify designation. The source spelling conflicts with the material number. Common elastic constants only.'
             p.pop('yield',None)
             p.pop('uts',None)
@@ -64,8 +80,9 @@ def cards():
             shutil.copyfile(f,dst)
         code=' '.join(str(a.get(k,'')) for k in ('StandardCode','MaterialNumber')).strip()
         rows.append(dict(name=name,group=r.parts[-2],source=url+quote(r.as_posix()),
-             note=(code+' · ' if code else '')+'Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.'+derived,
+             note=(code+' · ' if code else '')+'Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.'+derived+credit(g),
              author=g.get('Author','FreeCAD'),license=g['License'],props=p))
+        if caution:rows[-1].update(status='provisional',caution=caution)
     save('freecad',rows)
 
 def crystals():
@@ -88,12 +105,14 @@ def crystals():
         element=getattr(pt,next(iter(elems))).name.title()+' / ' if len(elems)==1 else ''
         rows.append(dict(name=element+d['formula']+' · '+d['material_id'],group='Calculated crystal aggregate',
            source='https://doi.org/10.5061/dryad.h505v',
-           note='de Jong et al. (2015) · space group '+str(d['space_group'])+'. DFT estimate at 0 K. Isotropic polycrystal from Hill bulk and shear moduli. Density from cell mass and volume. Single-crystal directionality is lost.',props=p))
+           note='de Jong et al. (2015) · space group '+str(d['space_group'])+'. DFT estimate at 0 K. Isotropic polycrystal from Hill bulk and shear moduli. Density from cell mass and volume. Single-crystal directionality is lost.',
+           author='de Jong et al. (2015)',license='CC0 1.0',props=p))
     save('crystals',rows)
 
 def fluids():
     import CoolProp.CoolProp as C
     rows=[]
+    credit=dict(author='CoolProp (Bell et al. 2014)',license='Computed output of MIT-licensed CoolProp')
     for name in sorted(C.FluidsList()):
         for t in [20,5,40,60,80]:
             args=('T',273.15+t,'P',101325,name)
@@ -110,7 +129,7 @@ def fluids():
             fluid=phase=='liquid'
             rows.append(dict(name=name+' · '+str(t)+' °C',group='Liquids' if fluid else 'Gases',
                 phase=phase,source='https://coolprop.org/fluid_properties/PurePseudoPure.html',
-                note='CoolProp '+C.get_global_param_string('version')+' HEOS · '+phase.replace('_',' ')+' · '+str(t)+' °C, 101325 Pa. Constant state. Acoustic speed is for reference only.',props=p))
+                note='CoolProp '+C.get_global_param_string('version')+' HEOS · '+phase.replace('_',' ')+' · '+str(t)+' °C, 101325 Pa. Constant state. Acoustic speed is for reference only.',**credit,props=p))
     # Additional incompressible engineering fluids. Mass fractions only.
     products={'DSF':'Dynalene SF','DowJ':'Dowtherm J','DowQ':'Dowtherm Q',
         'PMS1':'Baysilone KT3 (silicone oil)','HFE':'Novec HFE-7100',
@@ -134,7 +153,7 @@ def fluids():
             p['visc']=norm(p['mu']/(p['rho']*1e12))
             rows.append(dict(name=name+' · '+str(t)+' °C',group='Heat transfer fluids',phase='liquid',
                 source='https://coolprop.org/fluid_properties/Incompressibles.html',
-                note='CoolProp '+C.get_global_param_string('version')+' · INCOMP::'+code+' · '+str(t)+' °C, 101325 Pa. Constant liquid state.',props=p))
+                note='CoolProp '+C.get_global_param_string('version')+' · INCOMP::'+code+' · '+str(t)+' °C, 101325 Pa. Constant liquid state.',**credit,props=p))
     save('fluids',rows)
 
 if __name__=='__main__':

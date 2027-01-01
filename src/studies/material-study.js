@@ -84,6 +84,11 @@ function fit(samples){
  const linear=data.reduce((s,[x,y])=>s+x*y,0)/data.reduce((s,[x])=>s+x*x,0)
  const linearError=data.reduce((s,[x,y])=>s+(linear*x-y)**2,0)
  check(best.error<linearError,'A single elastic slope already fits as well as the bilinear law.')
+ check(E-Et>=.1*E,'The fitted slope drop is below 10%. Yielding is not resolved.')
+ // Upper tail of the F(2, n-3) test for the two extra parameters. The level
+ // tightens with the number of searched splits and is relaxed for few samples.
+ const dof=data.length-3,level=Math.min(.1,Math.max(.001,.05/dof))
+ check((best.error/linearError)**(dof/2)<=level,'Yielding does not improve significantly on a single elastic slope. Supply more or less noisy samples.')
  return {E,plastic:{yield:E*split,H:Et/(1-Et/E)}}
 }
 function bracket(axis,value,label,log){

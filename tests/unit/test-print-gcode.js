@@ -25,7 +25,7 @@ const inches=read('G20\nG1 X1 F60\nG21\nG91\nG1 Y1')
 assert.deepEqual(inches.layers[0].travel,[[[0,0],[25.4,0]],[[25.4,0],[25.4,1]]])
 
 const bad=read('G2 X7 Y7\nM104 S200\nG1 X9 Ebad\nG1 X5 F0\nG1 X1 E1')
-assert.deepEqual(bad.layers[0].segments,[[[0,0],[1,0]]])
+assert.deepEqual(bad.layers[0].segments,[[[7,7],[1,7]]])
 assert.equal(bad.seconds,0)
 assert.ok(bad.warnings.some(w=>w.includes('G2')))
 assert.ok(bad.warnings.some(w=>w.includes('feed rate')))

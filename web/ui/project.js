@@ -15,7 +15,7 @@ const history=[],cache=new Map(),chart=projectChart($('plot'),$('readout'))
 let idle,retire,visibleNodes
 function release(){clearTimeout(retire);idle?.terminate();idle=null}
 window.addEventListener('pagehide',release)
-let p,id,view,tab='details',worker,owner,loadedKey='',storeOK=true,visiblePart
+let p,id,view,tab='details',worker,owner,visiblePart
 // The project file's seq allocates IDs. It does not change on every edit.
 let docKey,revision=0
 const notifyAssistant=()=>queueMicrotask(()=>window.dispatchEvent(new Event('gfem:project')))
@@ -66,6 +66,7 @@ function measured(parent,label,value,kind=U.dimension(label)){
 function kv(parent,label,value){node(row(parent,label),'span',fmt(value))}
 function dialog(title,action,build){
  const origin=document.activeElement,original=p,active=id
+ GFEMFocus.remember($('panel'))
  if($('dialog'))return
  for(const sheet of $('work').querySelectorAll('.viewOptions:not([hidden])'))sheet.closeDock()
  const box=node($('work'),'dialog')
@@ -98,7 +99,7 @@ function dialog(title,action,build){
   box.close();box.remove()
   commands.inert=$('focus').disabled=$('Units').disabled=false
   if(preview){$('field').disabled=false;if(p===original&&id===active)render()}
-  ;(origin?.isConnected?origin:document.getElementById(origin?.id)||$('details')).focus({preventScroll:true})
+  ;(origin?.isConnected?origin:document.getElementById(origin?.id)||GFEMFocus.find(origin)||$('details')).focus({preventScroll:true})
  }
  button(bar,'Cancel',close)
  const ok=button(bar,action,async()=>{
@@ -119,16 +120,11 @@ function dialog(title,action,build){
  body.querySelector('input:not([hidden]):not([disabled]),select,textarea')?.focus({preventScroll:true})
  if(innerWidth<=760)box.scrollIntoView({block:'nearest'})
 }
-function store(s){
- try{
-  if(adaptiveDemo||mediaDemo||stressDemo)return
-  if(!storeOK||P.storedValue(localStorage,storage)!==loadedKey)throw Error()
-  localStorage.setItem(storage,s);loadedKey=s
-  $('storage').textContent='Inputs saved in browser'
- }catch{
-  $('storage').textContent='Autosave unavailable · Save project'
- }
-}
+const autosave=projectStorage({key:storage,persist:!(adaptiveDemo||mediaDemo||stressDemo),indicator:$('storage'),
+ report:(s,show)=>show?status(s,true):messages.record(s,true,p?.name||'Project'),
+ restore:(doc,k)=>{set(doc,doc.studies.some(q=>q.id===k)?k:undefined,true,true);status('Restored previous project · '+doc.name)},
+ current:()=>p,download:()=>$('save').click()})
+const store=autosave.write
 let cancelPreview
 function stop(){
  cancelPreview?.()
@@ -141,6 +137,7 @@ function pick(n){
  render();status('Structural units · mm, N, s, tonne, MPa. Heat data use the units in Setup.')
 }
 function set(next,sid,save=true,newDocument=false){
+ if(autosave.loading)throw Error('The saved project is still loading. Try again in a moment.')
  P.snapshot(next)
  const serialized=json(next)
  if(new Blob([serialized]).size>32*1024*1024)throw Error('Project exceeds the 32 MiB file limit. Split it into smaller projects before adding more data.')
@@ -152,6 +149,7 @@ function set(next,sid,save=true,newDocument=false){
  for(const k of cache.keys()){
   if(!next.studies.some(s=>s.id===k)||!P.sameInputs(p,next,k))cache.delete(k)
  }
+ if(newDocument)autosave.replaced(p,id,serialized,!save)
  p=next
  if(newDocument)docKey=undefined
  ++revision
@@ -220,11 +218,15 @@ function open(){
   $('probe').textContent=['Element '+(i+1),e.type,e.material,...labels,sample].filter(Boolean).join('  /  ')
  })
  menu($('type'),Object.entries(P.types))
- try{
-  if(mediaDemo||adaptiveDemo||stressDemo)storeOK=false
-  else loadedKey=P.storedValue(localStorage,storage)
-  if(loadedKey)p=P.parse(loadedKey)
- }catch{storeOK=false}
+ p=autosave.open(doc=>{
+  p=doc;docKey=undefined;++revision
+  begin()
+ })
+ if(autosave.loading){p=P.empty('Loading saved project…');pick();return}
+ begin()
+}
+function begin(){
+ const loadedKey=autosave.restored,storeOK=autosave.ok
  if(!p){
   p=P.empty(adaptiveDemo?'Adaptive Tet4 cantilever':rotorDemo?'Rotor under eccentric load':'Thermal expansion study')
   id=addExample(p,adaptiveDemo?'adaptive':rotorDemo?'rotor':'thermal')
@@ -608,7 +610,8 @@ function pause(){
  cancelAnimationFrame(playbackFrame);playbackFrame=null
  $('play').textContent='Play'
 }
-function render(){
+function render(){GFEMFocus.keep([$('panel'),$('tasks')],draw,$('details'))}
+function draw(){
  notifyAssistant()
  cancelPreview?.()
  if(tab==='results')inspection=null
@@ -883,10 +886,10 @@ $('add').onclick=safe(()=>edit(d=>{
  return idx
 }))
 $('undo').onclick=safe(()=>{const [old,k,previous]=history.pop();set(old,k,false,previous!==docKey);status('Restored previous inputs.')})
-$('new').onclick=()=>set(P.empty(),null,true,true)
+$('new').onclick=safe(()=>set(P.empty(),null,true,true))
 $('build').onclick=safe(()=>geometry.build())
 $('take').onclick=safe(()=>{const m=projectEditor.take();edit(d=>P.addModel(d,m))})
-$('save').onclick=()=>downloadText('gfem-project.json',json(p))
+$('save').onclick=()=>{const s=json(p);downloadText('gfem-project.json',s);autosave.exported(s)}
 $('open').onclick=()=>$('file').click()
 $('file').onchange=async e=>{
  const f=e.target.files[0],original=p
@@ -906,7 +909,7 @@ function readForAssistant(){
   key:inspection.key,label:inspection.label,
   group:inspection.value?.group??(inspection.key.startsWith('region:')?inspection.key.slice(7):undefined)
  }:null
- return {document:docKey,revision,project:p,studyId:id??null,selection,busy:!!(worker||cancelPreview),
+ return {document:docKey,revision,project:p,studyId:id??null,selection,busy:!!(worker||cancelPreview||autosave.loading),
   dirty:!!$('dialog')||$('name').value!==p.name||!!globalThis.projectEditor?.hasPendingLink?.(p)}
 }
 function studioTarget(){
@@ -916,7 +919,8 @@ function studioTarget(){
  }
  const source=readForAssistant()
  if(source.dirty||source.busy)throw Error('Finish the active Project edit or study first.')
- if(storeOK&&P.storedValue(localStorage,storage)!==loadedKey)throw Error('Saved Project changed in another window. Reload before replacing it.')
+ if(autosave.loading)throw Error('The saved Project is still loading. Try again in a moment.')
+ if(autosave.stale())throw Error('Saved Project changed in another window. Reload before replacing it.')
  return {document:source.document,revision,name:p.name,count:p.studies.length}
 }
 globalThis.GFEMStudioProject=Object.freeze({
@@ -940,7 +944,7 @@ globalThis.GFEMAgentProject=Object.freeze({
   if(source.dirty||source.busy)throw Error('Finish the active edit or study before applying changes.')
   if(target!=null)P.resolve(candidate,target)
   set(candidate,target)
-  status(storeOK?'Applied reviewed inputs. Use Undo to restore them.':'Applied in memory. Save Project to keep your changes.')
+  status(autosave.ok?'Applied reviewed inputs. Use Undo to restore them.':'Applied in memory. Save Project to keep your changes.')
  },
  focus(studyId,group){
   const source=readForAssistant()

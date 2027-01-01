@@ -6,7 +6,7 @@ Use Node from the GFEM directory. List study IDs with `node tools/cli/gfem-run.j
 node tools/cli/gfem-stream.js project.json 2 fields.ndjson
 ```
 
-The default runtime is native/gfem.wasm. Append `--native` for the Windows DLL with the same prerequisites as tools/cli/gfem-run.js. To try the bundled moving-fluid example in a new project, run these commands.
+The default runtime is native/gfem.wasm. Add `--native` in any position for the native library with the same prerequisites as tools/cli/gfem-run.js. To try the bundled moving-fluid example in a new project, run these commands.
 
 ```sh
 node -e "const P=require('./src/project/project'),p=P.empty(),e=P.example('moving');P.addModel(p,e.model,'moving',e.options);require('node:fs').writeFileSync('moving.json',JSON.stringify(p),{flag:'wx'})"
@@ -27,6 +27,6 @@ Read one UTF-8 JSON object per line in file order.
 
 The exporter writes one record synchronously at a time. Extra memory scales with the largest record, including the project header. Solvers still retain their normal histories and preview data. Allow disk space for every emitted frame.
 
-The destination directory must exist and support hard links. GFEM flushes and closes a temporary file there before linking it to the requested filename. Existing files are preserved, including files created during the solve. Solver or write errors remove the temporary file and return a nonzero exit code. A forced termination can leave a hidden-by-name `.gfem-*.tmp` file.
+The destination directory must exist and support hard links. GFEM flushes and closes a temporary file there before linking it to the requested filename. Existing files are preserved, including files created during the solve. The destination is checked before solving. Solver or write errors remove the temporary file and return exit code 2 when the study did not converge, or 1 otherwise. Run with `--help` for usage. A forced termination can leave a hidden-by-name `.gfem-*.tmp` file.
 
 Run `node tests/unit/test-gfem-stream.js` to compare all 361 example frames with the solver and exercise failure handling.

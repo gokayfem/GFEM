@@ -115,7 +115,86 @@ function solveNonlinear(ctx,onFrame){
     if(Math.abs(reduced[j])>limits[j]+floor){ok=false;break}
    }
   }
-  return {v,load,internal,residual,norm,scale,mats,states,ok}
+  return {v,load,internal,residual,norm,scale,mats,states,ok,reduced,tolerance:1e-10*scale+1e-12*peak+roundoff}
+ }
+ // Element size for the absolute roundoff of constitutive laws that
+ // evaluate strains in finite precision, such as F = I + grad u.
+ const reach=cells.map(({ns,local})=>{
+  if(!local.response||!local.volume||!ns||!ctx.X)return 0
+  const o=ctx.X[ns[0]]
+  let size=0
+  for(const i of ns)size=Math.max(size,Math.hypot(...ctx.X[i].map((x,j)=>x-o[j])))
+  return size
+ })
+ // Worst ratio of residual to local allowance on equations far softer
+ // than the global scale, including those driven only by supports.
+ // Each element lends its largest force to all of its equations, so a
+ // quiet direction inside a loaded element is not refined.
+ function imbalance({v,load,mats,states,reduced,tolerance,norm}){
+  if(!norm)return 0
+  const own=Float64Array.from(load,Math.abs),near=own.slice(),noise=new Float64Array(n)
+  cells.forEach(({h,local},c)=>{
+   const k=mats[c],state=states[c],size=h.length,row=new Float64Array(size)
+   let top=0,stiff=0
+   for(let i=0;i<size;i++){
+    let x=state?state.force[i]:-(local.b?.[i]??0),sum=0
+    for(let j=0;j<size;j++){
+     const term=k[i*size+j]*v[h[j]]
+     sum+=Math.abs(term)
+     if(!state)x+=term
+    }
+    row[i]=Math.abs(x)
+    top=Math.max(top,row[i],sum)
+    stiff=Math.max(stiff,Math.abs(k[i*size+i]))
+   }
+   const floor=256*Number.EPSILON*(top+stiff*reach[c]+(local.gapScale??0))
+   for(let i=0;i<size;i++){
+    own[h[i]]+=row[i]
+    near[h[i]]=Math.max(near[h[i]],top)
+    noise[h[i]]+=floor
+   }
+  })
+  const limit=new Float64Array(reduced.length),level=new Float64Array(reduced.length)
+  for(let i=0;i<n;i++){
+   const a=1e-10*own[i]+noise[i]
+   if(T)for(const [j,w] of T.rows[i]){
+    limit[j]+=Math.abs(w)*a
+    level[j]=Math.max(level[j],Math.abs(w)*near[i])
+   }else if(!fixed[i]){limit[i]=a;level[i]=near[i]}
+  }
+  let worst=0
+  for(let j=0;j<reduced.length;j++){
+   // Above this level the global test already resolves the equation to 1e-7.
+   if(1e-7*level[j]>=tolerance||!reduced[j])continue
+   worst=Math.max(worst,Math.abs(reduced[j])/Math.max(limit[j],Number.MIN_VALUE))
+  }
+  return worst
+ }
+ // Refine an accepted state. If refinement stalls, keep the best state
+ // that met the global test, so this pass cannot fail a solvable step.
+ function refine(q,solver,s,stats){
+  let worst=imbalance(q)
+  for(let j=0;worst>1&&j<maxIterations;j++){
+   let next
+   try{
+    const du=solver.solve(q.residual,zero,0)
+    for(let t=1;t>=1/64;t*=.5){
+     let trial
+     try{trial=evaluate(impose(q.v.map((x,i)=>fixed[i]?x:x+t*du[i]),s),q.load)}catch{continue}
+     if(!trial.ok)continue
+     const ratio=imbalance(trial)
+     if(ratio<=1||ratio<.9*worst){
+      solver=build(trial.mats)
+      next=trial;worst=ratio
+      break
+     }
+    }
+   }catch{break}
+   if(!next)break
+   q=next
+   stats.iterations++
+  }
+  return q
  }
  if('restart' in p){
   const r=p.restart
@@ -149,7 +228,7 @@ function solveNonlinear(ctx,onFrame){
    const solver=build(q.mats)
    if(q.ok){
     info=solver.info
-    return q
+    return refine(q,solver,s,stats)
    }
    check(j<maxIterations,'Newton iteration limit reached.')
    stats.iterations++

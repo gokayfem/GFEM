@@ -198,6 +198,8 @@ Preserve the [standalone offline application](../../README.md). A connected laun
 
 See [MCP security guidance](https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices), [authorization](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) and [OMP discovery behavior](https://github.com/can1357/oh-my-pi/blob/ec57302d1316dac599fd11610135eebd3095c6b1/docs/mcp-config.md). These controls are proposed implementation requirements. No security audit has been performed.
 
+**Current behavior** — The [companion](../../tools/agent/companion.mjs) resolves the OMP model when the browser pairs. The dock shows the provider and model before the first prompt, and each prompt must name that model. OMP model fallback is disabled. Turns are capped at five minutes and 40 tool calls, and the dock waits for the companion to confirm a stop. The temporary session folder is removed on disconnect and shutdown. See [Assistant setup](ASSISTANT.md#set-up-omp).
+
 ## 5. Tool contract
 
 ### Small shared vocabulary
@@ -351,7 +353,7 @@ Each increment produces a usable capability. Names in the “proposed work” co
 
 ## 9. Acceptance cases
 
-The following are proposed tests. Existing files are sources for expected behavior. They were read as text and were not run for this research.
+The following are proposed tests. Existing files are sources for expected behavior. They were read as text and were not run for this research. Implemented coverage for parts of the interoperability and trust cases lives in the [MCP bridge tests](../../tests/unit/test-assistant-mcp.js), the [companion tests](../../tests/agent/server.test.mjs) and the [dock test](../../tests/browser/ui-assistant.cjs).
 
 | Test | Required observation |
 | --- | --- |

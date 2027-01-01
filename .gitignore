@@ -5,6 +5,7 @@
 *.exe
 *.lib
 *.so
+*.dylib
 *.obj
 *.pdb
 *.o
@@ -15,3 +16,4 @@ __pycache__/
 .env.*
 *.project.json
 /.site/
+/dist/GFEM.html

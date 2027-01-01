@@ -18,7 +18,11 @@ function validate(input){
  if(!Array.isArray(input)||input.length>2500)throw Error('Expected an array with at most 2,500 cards.')
  return input.map(r=>{
   const {name,group='Imported',source,props,note,phase}=r
-  const c=check({name,group,origin:'Personal',source,props,note,phase})
+  const c={name,group,origin:'Personal',source,props,note,phase}
+  // These fields were ignored before, so unrelated values must not block an import.
+  for(const key of ['author','license'])if(typeof r[key]==='string'&&r[key].trim())c[key]=r[key]
+  if(r.status==='provisional')Object.assign(c,{status:r.status,caution:r.caution})
+  check(c)
   if(kind(c)==='Reference')throw Error(name+' lacks a complete elastic, directional or liquid property set.')
   return c
  })
@@ -59,7 +63,7 @@ function page(i){
  rows.replaceChildren()
  for(const m of list){
   const r=node(rows,'tr'),c=m.c
-  node(r,'td',c.name);node(r,'td',c.origin);node(r,'td',m.type)
+  node(r,'td',c.name);node(r,'td',c.origin);node(r,'td',m.type+(c.status?' · provisional':''))
   r.tabIndex=-1
   r.onclick=()=>choose(m.c,r)
   r.onkeydown=e=>{
@@ -83,10 +87,20 @@ function reason(){
  const target=selectTarget()
  return target?target.check(picked):'Choose a solver and region to assign this material.'
 }
+// Inline confirmation for provisional records.
+const review=document.createElement('div'),warning='background:#fff4e4;color:#5c3b00;border:1px solid #e2c18c;padding:8px 10px;overflow-wrap:anywhere'
+review.id='mcReview';review.hidden=true;review.setAttribute('role','group');review.setAttribute('aria-label','Confirm provisional material')
+review.style.cssText=warning+';display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 14px'
+const reviewText=node(review,'span');reviewText.setAttribute('role','status');reviewText.style.flex='1 1 280px'
+const reviewBack=node(review,'button','Go back'),reviewApply=node(review,'button','Apply provisional material')
+reviewBack.id='mcReviewBack';reviewApply.id='mcReviewApply'
+q('Apply').parentElement.after(review)
+function closeReview(){review.hidden=true}
 function status(){
  const issue=reason()
+ closeReview()
  q('Apply').disabled=!!issue
- q('Reason').textContent=issue||selectTarget()?.hint?.(picked)||'Applies all six thermal and elastic constants.'
+ q('Reason').textContent=issue||(picked.status?'Provisional record. Confirmation required. ':'')+(selectTarget()?.hint?.(picked)||'Applies all six thermal and elastic constants.')
 }
 function choose(c,row){
  q('DeleteRow').hidden=true
@@ -102,6 +116,11 @@ function choose(c,row){
  if(!c){node(detail,'p','Try a shorter grade or clear the filters.');return}
  node(detail,'div',c.origin+'  /  '+c.group).className='mcMeta'
  node(detail,'h3',c.name)
+ if(c.status){
+  const flag=node(detail,'p')
+  flag.id='mcCaution';flag.style.cssText=warning
+  node(flag,'b','Provisional. ');flag.append(c.caution)
+ }
  node(detail,'p',c.note||(kind(c)==='Behavior'?'Behavior name in the published documentation.':'Published material name. Check the source for its formulation and conditions.'))
  const props=c.props
  if(Object.keys(props).length){
@@ -118,7 +137,10 @@ function choose(c,row){
   const link=node(detail,'a','Open source ↗')
   link.href=c.source;link.target='_blank';link.rel='noopener noreferrer';link.title=c.source
  }else node(detail,'p',c.source)
- if(c.license)node(detail,'small',(c.author||'')+' · '+c.license+' · normalized units')
+ if(c.author||c.license){
+  const adapted=c.origin!=='Personal'&&Object.keys(props).length?'adapted for GFEM':''
+  node(detail,'small',[c.author,c.license,adapted].filter(Boolean).join(' · ')).id='mcCredit'
+ }
  if(kind(c)==='Reference'&&!c.phase){
   const search=node(detail,'button','Find other records')
   search.onclick=()=>{
@@ -149,6 +171,15 @@ q('Target').onchange=status
 q('Prev').onclick=()=>page(start-limit)
 q('Next').onclick=()=>page(start+limit)
 q('Apply').onclick=()=>{
+ if(reason())return status()
+ if(picked.status!=='provisional')return apply()
+ reviewText.textContent='Apply '+picked.name+' to '+selectTarget().label()+'? '+picked.caution
+ review.hidden=false
+ reviewBack.focus()
+}
+reviewBack.onclick=()=>{closeReview();q('Apply').focus()}
+reviewApply.onclick=()=>{if(!review.hidden)apply()}
+function apply(){
  if(reason())return status()
  try{
   const key=q('Target').value
@@ -188,7 +219,10 @@ q('Keep').onclick=()=>{
  q('Remove').focus()
 }
 modal.oncancel=e=>{
- if(!q('DeleteRow').hidden){
+ if(!review.hidden){
+  e.preventDefault()
+  reviewBack.click()
+ }else if(!q('DeleteRow').hidden){
   e.preventDefault()
   q('Keep').click()
  }

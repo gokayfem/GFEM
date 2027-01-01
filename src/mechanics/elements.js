@@ -432,14 +432,15 @@ function sameOperator(a,b,root=false){
 // transient or nonlinear update. A failed solve clears the cache.
 function session(rt){
  let saved,stats
- function clear(){saved=null;stats=null}
+ function clear(){saved?.factor.dispose();saved=null;stats=null}
  function solve(m){
   const old=saved
-  clear()
+  saved=null;stats=null
   if(!Array.isArray(m?.elements)||['modal','steps','transient','obstacles','contact','equations'].some(k=>k in m)||
-     m.solver==='multiplier'||!m.elements.every(e=>types[e?.type]?.dim===3))return solveElements(m,rt)
+     m.solver==='multiplier'||!m.elements.every(e=>types[e?.type]?.dim===3)){old?.factor.dispose();return solveElements(m,rt)}
   const start=performance.now()
   const reused=!!old&&sameOperator(m,old.ctx.m,true)
+  if(!reused)old?.factor.dispose()
   let ctx,factor
   if(reused){
    ctx=old.ctx
@@ -456,6 +457,7 @@ function session(rt){
   // still solve normally without retaining the operator between runs.
   const entries=factor.info.entries*2+(factor.info.extraEntries||0)+ctx.cells.reduce((a,c)=>a+c.h.length**2*(ctx.mass?2:1),0)
   if(entries<=16000000)saved={ctx,factor}
+  else factor.dispose()
   stats={reused,retained:!!saved,prepareMs:prepared-start,buildMs:built-prepared,recoverMs:performance.now()-built}
   return r
  }

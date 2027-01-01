@@ -61,8 +61,13 @@ function addObstacles(ctx,bounds,samples){
  if(!('obstacles' in m))return
  check(Array.isArray(m.obstacles)&&m.obstacles.length,'expected a nonempty array.')
  const byCell=new Map(),seen=new Set()
+ // Area split by orientation for Model Check. Boundary faces wind outward,
+ // so a normal that pushes into the body opposes the face normal.
+ ctx.obstacleFacing=[]
  for(const [obstacle,o] of m.obstacles.entries()){
   const at=geometry(o,hard),{group,penalty}=o
+  const facing={obstacle,group,kind:o.kind,inward:0,outward:0,tangent:0}
+  ctx.obstacleFacing.push(facing)
   check(typeof group==='string'&&group.trim()&&Object.hasOwn(m.groups||{},group)&&m.groups[group].length,
    'expected a named nonempty face group.')
   for(const face of m.groups[group]){
@@ -79,9 +84,11 @@ function addObstacles(ctx,bounds,samples){
    for(const [w,N] of samples(nc,inds.length)){
     const interpolate=k=>base.map((x,j)=>inds.reduce((s,id,i)=>s+N[i][k]*(X[id][j]-x),0))
     const point=interpolate(0).map((x,j)=>x+base[j])
-    const area=w*Math.hypot(...cross(interpolate(1),interpolate(2)))
+    const outward=cross(interpolate(1),interpolate(2)),size=Math.hypot(...outward),area=w*size
     check(positive(area)&&vector(point),'degenerate contact face.')
     const {normal,g0:meshGap}=at(point),B=[]
+    const cosine=dot(outward,normal)/size
+    facing[cosine<-.1?'inward':cosine>.1?'outward':'tangent']+=area
     // Only the initial clearance changes. Normals, area weights, lever
     // arms and virtual displacements still come from the reference mesh.
     const g0=o.boreRadius?o.boreRadius-o.radius:meshGap
@@ -109,6 +116,8 @@ function addObstacles(ctx,bounds,samples){
  for(const [{local},points] of byCell){
   const solid=local.response||((u,old)=>linearResponse(local,u,old))
   local.response=(u,old)=>response(solid(u,old),points,u)
+  // Force scale of the initial gap, whose roundoff enters the contact force.
+  local.gapScale=points.reduce((s,q)=>s+q.penalty*q.area*Math.abs(q.g0),0)
  }
 }
 if(typeof module!=='undefined')module.exports=addObstacles

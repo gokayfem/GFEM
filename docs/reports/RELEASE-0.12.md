@@ -1,6 +1,6 @@
 # GFEM Mechanical 0.12
 
-[Open GFEM](../../dist/GFEM.html) · [Source and build notes](../../README.md) · [Project workflow](../workbench/PROJECT.md) · [Windows and WebAssembly tests](logs/verify-0.12.txt) · [Edge tests](logs/verify-0.12-browser.txt)
+[Open GFEM](https://gokayfem.github.io/GFEM/) · [Source and build notes](../../README.md) · [Project workflow](../workbench/PROJECT.md) · [Windows and WebAssembly tests](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/verify-0.12.txt) · [Edge tests](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/verify-0.12-browser.txt)
 
 Open **Project** in the standalone HTML. Pick an example from the toolbar, click **Add example**, then **Run study**. To inspect an earlier state, drag the frame slider or click a point on the plot. The blue marker follows the nearest saved field frame. Hover shows numerical curve samples, which can be more frequent than frames. Use **True scale** for physical motion. Mode shapes have arbitrary amplitude.
 

@@ -493,7 +493,7 @@ canvas.onpointerdown=e=>{
  if(e.button===2)return
  if(document.activeElement?.matches('#detailsBody input'))document.activeElement.blur()
  clearHover()
- e.preventDefault();drag={x:e.clientX,y:e.clientY,angle,elev,pan,moved:false,move:e.shiftKey||e.button===1||interaction==='pan'}
+ canvas.focus({preventScroll:true});e.preventDefault();drag={x:e.clientX,y:e.clientY,angle,elev,pan,moved:false,move:e.shiftKey||e.button===1||interaction==='pan'}
  canvas.setPointerCapture(e.pointerId)
 }
 canvas.onpointermove=e=>{
@@ -522,6 +522,51 @@ canvas.onwheel=e=>{
  e.preventDefault();clearHover()
  zoomBy(orthoWheel(e),e.offsetX-partCenterX,e.offsetY-canvas.clientHeight/2)
 }
+// Keyboard probing reaches every element, including interior cells.
+const probedText=()=>$('probed').firstChild?.textContent.replace(/\s+/g,' ')+' · U = ('+state.U[probeHit.i].map(fmt).join(', ')+') mm · Peak von Mises '+fmt(Math.max(...state.vm.slice(probeHit.q.elem*8,probeHit.q.elem*8+8)))+' MPa'
+function probeReady(){
+ if(!state||state.blocked)return false
+ if(!+$('field').value)focusPane('stress')
+ return !!projectNode
+}
+viewInput(canvas,{
+ orbit(dx,dy){
+  clearHover()
+  angle-=dx*.008
+  elev=Math.max(-1.57079,Math.min(1.57079,elev+dy*.008))
+  $('orient').value='user';paint()
+ },
+ pan(dx,dy){pan=[pan[0]+dx,pan[1]+dy];paint()},
+ zoom(factor,x,y){clearHover();zoomBy(factor,x-partCenterX,y-canvas.clientHeight/2)},
+ begin(){if(drag)drag.moved=true},
+ probe:{
+  count:()=>state&&!state.blocked?state.m.H.length:0,
+  current:()=>probeHit?probeHit.q.elem:-1,
+  center(){
+   if(!probeReady())return
+   let x=partCenterX,y=canvas.clientHeight/2,q=pick(x,y)
+   if(!q){
+    let best=Infinity
+    for(const f of state.m.Q){
+     const a=projectNode(f.nodes[0]),d=Math.hypot(a[0]-partCenterX,a[1]-canvas.clientHeight/2)
+     if(d<best){best=d;q=f;x=a[0];y=a[1]}
+    }
+   }
+   if(!q)return
+   const dist=i=>Math.hypot(projectNode(i)[0]-x,projectNode(i)[1]-y)
+   inspect(q,q.nodes.reduce((a,b)=>dist(a)<dist(b)?a:b))
+   return {index:q.elem,text:probedText()}
+  },
+  select(e){
+   if(!probeReady()||!state.m.H[e])return
+   let q,depth=Infinity
+   for(const f of state.m.Q)if(f.elem===e&&projectNode(f.nodes[0])[2]<depth){q=f;depth=projectNode(f.nodes[0])[2]}
+   q??={elem:e,nodes:state.m.H[e].slice(0,4),side:-1}
+   inspect(q,q.nodes[0])
+   return probedText()
+  }
+ }
+})
 $('image').onclick=()=>{
  paint()
  const out=document.createElement('canvas');out.width=canvas.width;out.height=canvas.height

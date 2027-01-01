@@ -1,0 +1,84 @@
+name: Bug report
+description: Report an incorrect result, a failed solve or a problem in the interface.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Keep confidential models and unlicensed data out of this report. For a security vulnerability, use [private vulnerability reporting](https://github.com/gokayfem/GFEM/security/advisories/new).
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the problem and include any error message.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Project and load the attached case.
+        2. Select Run study.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: For a numerical problem, give the expected value with its units and where it comes from, such as an analytical solution or another solver.
+    validations:
+      required: true
+  - type: textarea
+    id: units
+    attributes:
+      label: Units
+      description: State the units of the model and of any values you quote. Mention the View units preset if you changed it.
+      placeholder: mm, N, s, tonne, MPa
+    validations:
+      required: true
+  - type: textarea
+    id: case
+    attributes:
+      label: Sample case
+      description: Attach or paste the smallest saved project, case or mesh that shows the problem, or name the built-in example. Zip files that GitHub does not accept. If no model is involved, say so.
+      placeholder: bracket.gfem.json attached, study 2
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Project
+        - Geometry Generation
+        - Elements
+        - Static Structural
+        - Particle Fluids
+        - Surface Meshing
+        - Print
+        - Imported Mesh
+        - Dynamics, Thermal, Plasticity, Materials or Cyclic Loading
+        - Media
+        - Material library
+        - Assistant
+        - Command-line tools
+        - Build or native kernels
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: GFEM version
+      placeholder: 0.19.0 or a commit hash
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, browser or Node.js version, and whether you used the hosted site, the offline file or a local build.
+      placeholder: macOS, Chrome, hosted site
+    validations:
+      required: true

@@ -62,7 +62,7 @@ async function main(){
   const tab=name=>page.locator('#mediaStudio [data-tab='+name+']').click()
   const select=(id,n)=>el(id).selectOption(String(n))
   const set=(id,v)=>el(id).fill(String(v))
-  const settle=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))))
+  const settle=()=>require('./settle-preview.cjs')(page)
   const photos=process.argv[3]
   if(photos)fs.mkdirSync(photos,{recursive:true})
   async function shot(label,threshold){

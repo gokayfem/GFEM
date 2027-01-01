@@ -1,6 +1,6 @@
 # GFEM 0.17 performance trial
 
-[Try the rotor](../../dist/GFEM.html#media) · [Measurements](logs/trial-benchmarks.txt) · [Regression log](logs/trial-regressions.txt)
+[Try the rotor](https://gokayfem.github.io/GFEM/#media) · [Measurements](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/trial-benchmarks.txt) · [Regression log](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/trial-regressions.txt)
 
 The trial changes Media rendering only. GFEM 0.17, the Blood solver binaries, shaders, worker stepping, project formats and export resolutions are unchanged. The changes are original implementations informed by a review of selected [SamG-Coder](https://github.com/SamG-Coder) repositories.
 
@@ -41,11 +41,11 @@ Use Node, Edge and Playwright. Set PLAYWRIGHT_MODULE if Playwright is installed 
 
 ```sh
 node scripts/build-web.js
-node tests/browser/ui-perf-fields.cjs dist/GFEM.html
-node tests/browser/ui-perf-fields.cjs dist/GFEM.html --large
-node tests/browser/ui-perf-shadow.cjs dist/GFEM.html ../GFEM-0.17/web/media-render.js
-node tests/browser/ui-perf-trace.cjs dist/GFEM.html ../GFEM-0.17/GFEM.html
-node tests/browser/ui-perf-adapt.cjs
+node tests/benchmarks/ui-perf-fields.cjs dist/GFEM.html
+node tests/benchmarks/ui-perf-fields.cjs dist/GFEM.html --large
+node tests/benchmarks/ui-perf-shadow.cjs dist/GFEM.html ../GFEM-0.17/web/media-render.js
+node tests/benchmarks/ui-perf-trace.cjs dist/GFEM.html ../GFEM-0.17/GFEM.html
+node tests/benchmarks/ui-perf-adapt.cjs
 ```
 
-Keep trials sequential when comparing timing, as in [three-runtime-benchmarks](https://github.com/SamG-Coder/three-runtime-benchmarks). Run the original Media regression suites after changing render paths. The original version's verification logs in this archive document the baseline only. Trial results are recorded in the two logs linked above.
+Keep trials sequential when comparing timing, as in [three-runtime-benchmarks](https://github.com/SamG-Coder/three-runtime-benchmarks). Run the original Media regression suites after changing render paths. The original version's [verification logs](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/verify-0.17-browser.txt) document the baseline only. Trial results are recorded in the two logs linked above.

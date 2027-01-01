@@ -3,6 +3,8 @@ const fs=require('node:fs')
 const path=require('node:path')
 const {randomUUID,createHash}=require('node:crypto')
 const P=require('../../src/project/project')
+const cli=require('./cli-args')
+const usage='Usage: node tools/cli/gfem-stream.js project.json study-id new-fields.ndjson [--native]'
 
 function encode(key,value){
  if(typeof value==='number'&&!Number.isFinite(value))throw Error('Nonfinite result in '+key)
@@ -11,7 +13,7 @@ function encode(key,value){
 
 // Blocking writes put backpressure directly on the synchronous solver.
 function publish(output,produce){
- if(fs.existsSync(output))throw Error('Output already exists. Choose a new file.')
+ cli.newOutput(output)
  const temp=path.join(path.dirname(output),'.gfem-'+randomUUID()+'.tmp')
  const fd=fs.openSync(temp,'wx',0o600)
  function write(record){
@@ -35,17 +37,13 @@ function publish(output,produce){
 }
 
 function main(args){
- const native=args.at(-1)==='--native'
- const [filename,id,output]=args
- if(args.length!==(native?4:3)||!Number.isSafeInteger(Number(id))||Number(id)<1||!output)
-  throw Error('Usage: node tools/cli/gfem-stream.js project.json study-id new-fields.ndjson [--native]')
- const stat=fs.statSync(filename)
- if(!stat.isFile()||stat.size>32*1024*1024)throw Error('Use a project file up to 32 MiB.')
- const input=fs.readFileSync(filename)
+ const {args:[filename,id,output],native}=cli.parse(args,usage,{min:3,native:true})
+ const studyId=cli.studyId(id)
+ const input=cli.input(filename)
  const project=P.parse(input.toString('utf8').replace(/^\uFEFF/,''))
- const {study,model}=P.resolve(project,Number(id))
+ const {study,model}=P.resolve(project,studyId)
  return publish(output,write=>{
-  const runtime=native?'gfem.dll':'gfem.wasm'
+  const runtime=native?require('../../src/solver/native-elements').library:'gfem.wasm'
   const digest=data=>createHash('sha256').update(data).digest('hex')
   const binary=fs.readFileSync(path.join(__dirname,'../../native',runtime))
   const rt=native?require('../../src/solver/native-elements')():require('../../src/solver/bridge')(binary)
@@ -58,7 +56,7 @@ function main(args){
     write({type:'frame',index:frames,...frame})
     frames++
    })
-   if(result.summary.converged===false)throw Error('Study did not converge.')
+   if(result.summary.converged===false)throw cli.missed()
    if(!frames)throw Error('Study emitted no field frames. Use tools/cli/gfem-run.js for a single result.')
    const {summary,warning,abscissa='Time · s'}=result
    write({type:'end',frames,abscissa,summary,warning})
@@ -66,11 +64,9 @@ function main(args){
   }finally{rt.close?.()}
  })
 }
-if(require.main===module){
- try{
-  const {frames,abscissa,warning}=main(process.argv.slice(2))
-  console.log(`Wrote ${frames} frames (${abscissa}) to ${process.argv[4]}`)
-  if(warning)console.warn(warning)
- }catch(e){console.error(e.message);process.exitCode=1}
-}
+if(require.main===module)cli.run(usage,args=>{
+ const {frames,abscissa,warning}=main(args)
+ console.log(`Wrote ${frames} frames (${abscissa}) to ${args.filter(arg=>arg!=='--native')[2]}`)
+ if(warning)console.warn(warning)
+})
 module.exports=main

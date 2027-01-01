@@ -15,9 +15,18 @@ function toNative(p,s){
 if(typeof module!=='undefined'){
  module.exports=toNative
  if(require.main===module){
-  const {preset,solve}=require('../models/model')
-  const p=process.argv[2]?.endsWith('.json')?JSON.parse(require('fs').readFileSync(process.argv[2])):preset(Number(process.argv[2]||0))
-  if(process.argv[3])p.n=Number(process.argv[3])
-  process.stdout.write(toNative(p,solve(p)))
+  const args=process.argv.slice(2),[input='0',n]=args
+  const usage='Usage: node src/io/case.js [preset 0-11 | case.json] [divisions 4|8|12|24|48|96]'
+  const file=/\.json$/i.test(input)
+  if(args.length===1&&(input==='--help'||input==='-h'))console.log(usage)
+  else if(args.length>2||!file&&!/^(?:\d|1[01])$/.test(input)||n!==undefined&&!/^(?:4|8|12|24|48|96)$/.test(n)){
+   console.error('Invalid arguments: '+args.join(' ')+'\n'+usage)
+   process.exitCode=1
+  }else{
+   const {preset,solve}=require('../models/model')
+   const p=file?JSON.parse(require('fs').readFileSync(input)):preset(Number(input))
+   if(n)p.n=Number(n)
+   process.stdout.write(toNative(p,solve(p)))
+  }
  }
 }

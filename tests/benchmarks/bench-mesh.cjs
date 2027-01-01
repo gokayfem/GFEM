@@ -64,6 +64,8 @@ function compare(name){
    ms[index]=performance.now()-start
   }
   const data=name==='topology'?results.map(topologyData):results
+  // Older readers stored an unused thickness on solid materials.
+  if(name==='readElements')for(const r of data)for(const p of Object.values(r.materials))delete p.thickness
   assert.deepStrictEqual(data[1],data[0])
   if(i<warmups)continue
   a.push(ms[0])

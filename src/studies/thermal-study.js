@@ -520,6 +520,7 @@ function run(model,options,rt,sampleField){
    break
   }
  }
+ solver?.dispose?.()
  const summary={'Mean · °C':mean(old),'Minimum · °C':Math.min(...old),'Maximum · °C':Math.max(...old),
   'Run minimum · °C':minimum,'Run maximum · °C':maximum,'Volume · mm³':volume,'Max balance error · W':maxError,
   'Temperature BC heat · W':history.at(-1).temperatureW,'Surface heat · W':history.at(-1).surfaceW,'Iterations':totalIterations}

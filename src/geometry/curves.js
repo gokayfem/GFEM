@@ -49,6 +49,7 @@
     return path
   }
 
+  const miterLimit=4
   function sweep(path,profile) {
     if (!Array.isArray(profile) || profile.length>512 || profile.length*path.length>500000)
       throw Error('Invalid sweep profile or sweep size limit exceeded')
@@ -62,7 +63,7 @@
     const reverse=(b[0]-a[0])*(c[1]-a[1])<(b[1]-a[1])*(c[0]-a[0])
     const vertices=[], triangles=[]
     const edges=path.slice(1).map((p,i)=>unit(sub(p,path[i])))
-    let previous,u
+    let previous,u,clamped=0
     for (let i=0;i<path.length;i++) {
       const t=i===0 ? edges[0] : i===edges.length ? edges[i-1] :
         unit(edges[i].map((x,k)=>x+edges[i-1][k]))
@@ -79,7 +80,17 @@
       u=cross(v,t)
       previous=t
       const base=vertices.length
-      for (const [x,y] of rim) vertices.push(path[i].map((p,k)=>p+x*u[k]+y*v[k]))
+      // Stretch interior rings within the bend plane to keep the section width.
+      const half=i && i<edges.length ? dot(t,edges[i]) : 1
+      if (half<1-1e-12) {
+        const bend=unit(sub(edges[i],edges[i-1]))
+        if (half*miterLimit<1) clamped++
+        const stretch=Math.min(miterLimit,1/half)-1
+        for (const [x,y] of rim) {
+          const o=u.map((a,k)=>x*a+y*v[k]), s=stretch*dot(o,bend)
+          vertices.push(path[i].map((p,k)=>p+o[k]+s*bend[k]))
+        }
+      } else for (const [x,y] of rim) vertices.push(path[i].map((p,k)=>p+x*u[k]+y*v[k]))
       if (i) {
         for (let j=0;j<n;j++) {
           const left=base+j, right=base+(j+1)%n
@@ -90,6 +101,7 @@
     }
     const last=vertices.length-n
     for (const [i,j,k] of caps) triangles.push([i,k,j],[last+i,last+j,last+k])
+    if (clamped) return {vertices,triangles,warnings:['Sweep miter limited at '+clamped+' sharp '+(clamped>1?'corners':'corner')+'. The section narrows there.']}
     return {vertices,triangles}
   }
 

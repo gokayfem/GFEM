@@ -13,13 +13,12 @@ main :is(#ribbon,#pjCommands,#elbar,.sp-bar,.sTools){
  flex:0 0 var(--commands);height:var(--commands);min-height:0;
  align-items:center;flex-wrap:nowrap;white-space:nowrap;
  padding:4px 10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;
- scrollbar-color:#acbdcb transparent;background:#f7f9fb;border-bottom:1px solid var(--rule)
+ scrollbar-color:#acbdcb transparent;background:var(--c-surface);border-bottom:1px solid var(--rule)
 }
 main :is(#elbar,.sp-bar,.sTools)>*,#project #pjCommands>*{flex:none}
 #lab #ribbon .group{height:61px;justify-content:center}
 #lab #ribbon .group>span{line-height:15px;color:#496077}
 #lab #ribbon button{height:46px;gap:0;font-size:12px}
-#lab #ribbon .cases{padding-bottom:0;gap:3px}
 #lab #example{height:28px;width:var(--case-width)}
 #project #pjCommands{align-items:center;flex-wrap:nowrap;padding:4px 10px}
 #project .pjTools{flex-wrap:nowrap}
@@ -27,7 +26,7 @@ main :is(#elbar,.sp-bar,.sTools)>*,#project #pjCommands>*{flex:none}
 #project .combo label{display:block;font-size:12px}
 #project .pjRun{padding-left:4px}
 main .casePicker{display:grid;gap:3px;border-right:1px solid var(--line);padding-right:12px;margin-right:6px}
-main :is(#elbar,.sp-bar) .casePicker>strong,#lab #ribbon .cases label,#project .combo label{
+main :is(#elbar,.sp-bar) .casePicker>strong,#project .combo label{
  font:600 12px/16px var(--font-ui);color:#39526a
 }
 main :is(#elbar,.sp-bar) .casePicker select{width:var(--case-width);height:28px;min-width:0}
@@ -63,7 +62,6 @@ main :is(#foot,#pjfoot,#elfoot,.spatial footer){
  min-height:var(--status);flex:none;padding-block:3px;font:12px/1.3 var(--font-ui)
 }
 #lab #expandTree{margin-left:auto}
-#lab #ribbon .cases{padding-left:0}
 #elbar #elsolve,.spatial .sp-bar button.primary{min-width:86px;height:36px}
 @media(max-width:760px){
  #lab #graphics,#project #pjscene,#elements #elscene,.spatial .sp-main article{

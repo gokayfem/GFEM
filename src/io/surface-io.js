@@ -2,6 +2,8 @@
 ;(()=>{
 'use strict'
 const defaultLimit={count:30000,label:'30,000'},geometryLimit={count:120000,label:'120,000'}
+// Grouping and display records carry no geometry.
+const objMetadata=new Set(['','o','g','s','mg','mtllib','usemtl','usemap','maplib','bevel','c_interp','d_interp','lod','shadow_obj','trace_obj','ctech','stech'])
 const vertexLimit=options=>options?.geometry===true?geometryLimit:defaultLimit
 function check(ok,message){if(!ok)throw Error(message)}
 function validate({vertices,faces},limit){
@@ -16,6 +18,7 @@ function validate({vertices,faces},limit){
 function readOBJ(source,options){
  const limit=vertexLimit(options)
  const vertices=[],faces=[]
+ const skipped=new Map()
  let textures=0,normals=0,line=0
  for(const raw of source.split(/\r\n?|\n/)){
   line++
@@ -51,10 +54,14 @@ function readOBJ(source,options){
    })
    check(new Set(face).size===face.length,at+'repeated face index.')
    faces.push(face)
+  }else if(!objMetadata.has(kind)){
+   const name=skipped.size<8||skipped.has(kind)?kind.slice(0,24):'other'
+   skipped.set(name,(skipped.get(name)||0)+1)
   }
  }
  const mesh={vertices,faces}
  validate(mesh,limit)
+ if(skipped.size)mesh.warnings=['Skipped unsupported OBJ records: '+[...skipped].map(([k,c])=>k+' ×'+c).join(', ')+'. Only faces were imported.']
  return mesh
 }
 function writeOBJ(mesh,options){
@@ -96,11 +103,12 @@ function asShell(mesh,options){
   for(const f of splitFace(face.map(j=>map[j]),nodes,i+1))
    elements.push({type:'Shell'+f.length,nodes:f})
  })
+ if(vertexLimit(options)===defaultLimit)check(nodes.length<=12000&&elements.length<=10000,'Shell model exceeds 12,000 nodes or 10,000 elements. Use a larger target edge length.')
  const split=elements.length-mesh.faces.length
  return {name:'Surface shell',mode:'stress',nodes,elements,groups:{Surface:elements.map(e=>e.nodes.slice())},
   props:{E:210000,nu:.3,thickness:1},loads:[],supports:[],
   notes:'Coordinates assumed in mm. Verify placeholder elastic properties and 1 mm thickness. Check face orientation and add supports and loads before solving.'+
-   (split?' Quads split into triangles for shell compatibility: '+split+'.':'')}
+   (split?' Quads split into triangles for shell compatibility: '+split+'.':'')+(mesh.warnings?.length?' '+mesh.warnings.join(' '):'')}
 }
 const api={readOBJ,writeOBJ,asShell}
 globalThis.surfaceIO=api

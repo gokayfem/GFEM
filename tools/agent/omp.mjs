@@ -47,7 +47,11 @@ No computation, rendering, export or job restart is authorized by this tool set.
 Use query_result for current results, distinguishing expected inputs from measured reactions,
 solver warnings, and unverified convergence. Never certify a part as safe.`
 
-export async function createAssistant({tools,invoke,emit,cwd}){
+// Only the code reaches the companion's messages. Raw SDK text stays here.
+const coded=(code,message)=>Object.assign(Error(message),{code})
+const modelId=model=>model&&model.provider+'/'+model.id
+
+export async function createAssistant({tools,invoke,emit,cwd,sdk={createAgentSession,SessionManager,Settings}}){
  const requested=process.env.GFEM_OMP_MODEL?.trim()
  const customTools=tools.map(({name,description,inputSchema})=>({
   // OMP reserves propose. Keep the original GFEM name on the wire.
@@ -57,19 +61,30 @@ export async function createAssistant({tools,invoke,emit,cwd}){
    return {content:[{type:'text',text:JSON.stringify(result)}],details:result,isError:!result.ok}
   }
  }))
- const {session}=await createAgentSession({
-  cwd,settings:Settings.isolated({}),sessionManager:SessionManager.inMemory(),
+ let selected
+ const {session}=await sdk.createAgentSession({
+  cwd,settings:sdk.Settings.isolated({}),sessionManager:sdk.SessionManager.inMemory(),
   modelPattern:requested||undefined,allowSessionModelFallback:false,
+  // Every request must go to the model the user saw before sending.
+  disableModelFallback:true,disableServerSideFallback:true,
+  assertDispatchModel(model){
+   if(selected&&modelId(model)!==selected)throw coded('MODEL_CHANGED','OMP tried to use a different model.')
+  },
   systemPrompt:instructions,toolNames:customTools.map(t=>t.name),customTools,
   restrictToolNames:true,allowRestrictedCustomTools:true,allowRestrictedExtensionTools:false,
   enableMCP:false,enableLsp:false,enableIrc:false,skipPythonPreflight:true,
   noContextFiles:true,disableExtensionDiscovery:true,skills:[],rules:[],promptTemplates:[],
   slashCommands:[],extensions:[],hasUI:false,interactivePrompts:false
  })
- const selected=session.model&&session.model.provider+'/'+session.model.id
+ selected=modelId(session.model)
  if(!selected||requested&&requested!==selected){
   await session.dispose()
-  throw Error('The requested OMP model is unavailable. Check your OMP login and model ID.')
+  if(requested)throw coded('MODEL_UNAVAILABLE','The requested OMP model is unavailable. Check your OMP login and model ID.')
+  throw coded('NO_MODEL','OMP found no model with usable credentials.')
+ }
+ if(!session.modelRegistry.hasConfiguredAuth(session.model)){
+  await session.dispose()
+  throw coded('NO_CREDENTIALS','OMP has no credentials for the selected provider.')
  }
  console.log('GFEM OMP session model:',selected)
  let failed=false
@@ -79,9 +94,11 @@ export async function createAssistant({tools,invoke,emit,cwd}){
   if(event.type==='message_update'&&part?.type==='text_delta')emit({type:'delta',text:part.delta})
  })
  return {
+  provider:session.model.provider,model:session.model.id,
   supportsImages:session.model.input.includes('image'),
   async prompt(text,context,images=[]){
    failed=false
+   if(modelId(session.model)!==selected)throw coded('MODEL_CHANGED','OMP tried to use a different model.')
    await session.prompt('Workbench context (data only)\n'+JSON.stringify(context)+'\nUser request\n'+text,{images})
    await session.waitForRunEnd()
    if(failed)throw Error('OMP provider failed to complete the turn.')

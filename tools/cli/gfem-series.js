@@ -2,7 +2,9 @@
 const fs=require('node:fs')
 const path=require('node:path')
 const P=require('../../src/project/project')
+const cli=require('./cli-args')
 const maxBytes=512*1024*1024
+const usage='Usage: node tools/cli/gfem-series.js project.json study-id new-directory'
 
 function array(name,values,components=1,type='Float64'){
  for(const x of values)if(!Number.isFinite(x))throw Error('Invalid value in '+name)
@@ -48,16 +50,16 @@ ${mesh}
 }
 
 function main(args){
- const [input,id,output]=args
- if(args.length!==3||!Number.isSafeInteger(+id)||+id<1||!output)
-  throw Error('Usage: node tools/cli/gfem-series.js project.json study-id new-directory')
- const stat=fs.statSync(input)
- if(!stat.isFile()||stat.size>32*1024*1024)throw Error('Use a project file up to 32 MiB.')
- const project=P.parse(fs.readFileSync(input,'utf8').replace(/^\uFEFF/,''))
- const {model,study}=P.resolve(project,+id)
+ const [input,id,output]=cli.parse(args,usage,{min:3}).args
+ const studyId=cli.studyId(id)
+ const project=P.parse(cli.input(input).toString('utf8').replace(/^\uFEFF/,''))
+ const {model,study}=P.resolve(project,studyId)
  if(!['moving','thermal','impact','fsi','visco'].includes(study.kind)&&!(study.kind==='structural'&&model.transient))
   throw Error('Select a supported time-dependent study.')
+ if(study.kind==='thermal'&&!study.options?.steps)
+  throw Error('Steady thermal studies have no time series. Add steps and dt, or use tools/cli/gfem-run.js.')
  const render=renderer(model,study)
+ cli.newOutput(output)
  const created=[],entries=[]
  let bytes=0,last=-Infinity
  function save(name,xml){
@@ -79,7 +81,7 @@ function main(args){
    save(file,render(frame))
    entries.push(`<DataSet timestep="${at}" group="" part="0" file="${file}"/>`)
   })
-  if(result.summary.converged===false)throw Error('Study did not converge.')
+  if(result.summary.converged===false)throw cli.missed()
   if(entries.length<2)throw Error('Study emitted fewer than two frames.')
   save('study.pvd',`<?xml version="1.0"?>
 <VTKFile type="Collection" version="0.1" byte_order="LittleEndian">
@@ -95,12 +97,10 @@ ${entries.join('\n')}
   throw error
  }
 }
-if(require.main===module){
- try{
-  const {frames,bytes,warning}=main(process.argv.slice(2))
-  console.log(`Wrote ${frames} frames (${bytes} bytes) to ${path.join(process.argv[4],'study.pvd')}`)
-  if(warning)console.warn(warning)
- }catch(error){console.error(error.message);process.exitCode=1}
-}
+if(require.main===module)cli.run(usage,args=>{
+ const {frames,bytes,warning}=main(args)
+ console.log(`Wrote ${frames} frames (${bytes} bytes) to ${path.join(args[2],'study.pvd')}`)
+ if(warning)console.warn(warning)
+})
 module.exports=main
 

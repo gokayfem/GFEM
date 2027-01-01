@@ -71,6 +71,6 @@ for(const solver of ['pcg','sparse']){
 }
 console.log('PCG WebAssembly passed sparse parity, scaling, support rank and breakdown checks.')
 if(process.env.KOFFI_MODULE||process.argv.includes('--native')){
- const native=require('../../src/solver/native-elements').makeNative(join(base,'gfem.dll'))
+ const native=require('../../src/solver/native-elements').makeNative(join(base,require('../../src/solver/native-elements').library))
  try{test(native);console.log('PCG Windows DLL passed the same checks.')}finally{native.close()}
 }

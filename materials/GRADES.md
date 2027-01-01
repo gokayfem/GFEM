@@ -38,7 +38,7 @@ These values support preliminary modeling. Check stock condition, test method, t
 
 ## Interpretation limits
 
-* The 4130, 4140 and 8620 sheets report conventional steel stiffness and a calculated Poisson ratio. Their matching values do not establish interchangeable properties. The indexed ASM M862AR excerpt supplied the 8620 constants and 1.9 mm case depth. Direct retrieval of the ASM page timed out.
-* The two AZoM C93200 articles report 100 and 117 GPa for Young’s modulus. Neither establishes why the values differ. Keep each article’s data together and verify the selected value with the casting supplier.
+* The 4130, 4140 and 8620 sheets report conventional steel stiffness and a calculated Poisson ratio. Their matching values do not establish interchangeable properties. The indexed ASM M862AR excerpt supplied the 8620 constants and 1.9 mm case depth. Direct retrieval of the ASM page timed out, so the 8620 record is marked provisional.
+* The two AZoM C93200 articles report 100 and 117 GPa for Young’s modulus. Neither establishes why the values differ. Keep each article’s data together and verify the selected value with the casting supplier. Both records are marked provisional.
 * The Special Metals measurements distinguish annealed and solution-treated Inconel 625. The conductivity data have their own heat-treatment condition, so these records omit conductivity.
 * The Element Six diamond entry uses one scalar pair from the handbook. Crystal-specific calculations require additional directional information. The reported modulus is 1,050 GPa. Respect any solver-specific input limits.

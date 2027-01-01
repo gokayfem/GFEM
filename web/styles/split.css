@@ -1,11 +1,11 @@
 #pjwork aside{min-width:0;border-right:0}
 #pjwork #pjtasks{flex:0 1 auto;min-height:90px;height:var(--tree-track);max-height:60%}
 #pjwork #pjpanel{min-height:72px}
-#pjwork .pjsplit{display:grid;place-items:center;background:#dfe8ef;touch-action:none;user-select:none;color:#7893a9}
+#pjwork .pjsplit{display:grid;place-items:center;background:var(--c-split);touch-action:none;user-select:none;color:#7893a9}
 #pjwork .pjsplit::before{content:"";background:currentColor;border-radius:2px}
-#pjwidth{width:var(--divider);cursor:col-resize;border-inline:1px solid #b7cad9}
+#pjwidth{width:var(--divider);cursor:col-resize;border-inline:1px solid var(--c-split-edge)}
 #pjwidth::before{width:2px;height:32px}
-#pjheight{height:6px;flex:none;cursor:row-resize;border-block:1px solid #b7cad9}
+#pjheight{height:6px;flex:none;cursor:row-resize;border-block:1px solid var(--c-split-edge)}
 #pjheight::before{height:2px;width:32px}
 #pjwork .pjsplit:is(:hover,:focus-visible,.dragging){background:#83afd1;border-color:#6194ba;color:#143e60}
 #pjwork .pjsplit:focus-visible{outline:2px solid #155989;outline-offset:-2px}
