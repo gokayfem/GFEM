@@ -28785,7 +28785,8 @@ for(const panel of document.querySelectorAll('.sSettings,.sp-main aside')){
   more.onclick=toggle
   grip.ondblclick=()=>size(0)
   grip.onkeydown=e=>{
-   const next={ArrowUp:height+12,ArrowDown:height-12,Home:0,End:limit(grip)}[e.key]
+   const actual=body.offsetHeight
+   const next={ArrowUp:actual+12,ArrowDown:actual-12,Home:0,End:limit(grip)}[e.key]
    if(e.key==='Enter')toggle()
    else if(Number.isFinite(next))size(Math.min(limit(grip),next))
    else return
@@ -28803,8 +28804,9 @@ for(const panel of document.querySelectorAll('.sSettings,.sp-main aside')){
   grip.onlostpointercapture=()=>size(height<24?0:height)
   new ResizeObserver(()=>{
    if(!scene.clientHeight)return
-   grip.setAttribute('aria-valuemax',limit(grip))
-   grip.setAttribute('aria-valuenow',current)
+   const max=limit(grip)
+   grip.setAttribute('aria-valuemax',max)
+   grip.setAttribute('aria-valuenow',Math.min(height,max))
   }).observe(scene)
   // A requested probe, solver message or new result must remain reachable.
   for(const item of watch)new MutationObserver(()=>{
