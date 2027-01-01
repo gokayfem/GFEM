@@ -9,16 +9,19 @@
   return element
  }
  const key='gfem-results-height'
- let height=0,lastHeight=230
+ let height=0,lastHeight=260
  try{height=Math.max(0,Math.min(1200,Number(localStorage.getItem(key))||0))}catch{}
  const panes=[]
  function size(px,save=true){
   height=Math.max(0,Math.round(px))
   if(height)lastHeight=height
+  // Read the active pane once before writing layout during a drag.
+  const visible=panes.find(({section})=>!section.hidden)
+  const current=visible?Math.min(height,limit(visible.grip)):height
   main.style.setProperty('--results-height',height+'px')
   for(const {grip,more,body} of panes){
    body.hidden=!height
-   grip.setAttribute('aria-valuenow',Math.min(height,limit(grip)))
+   grip.setAttribute('aria-valuenow',current)
    more.setAttribute('aria-expanded',String(!!height))
   }
   if(save){
@@ -51,6 +54,16 @@
   more.type='button'
   more.setAttribute('aria-controls',body.id)
   more.textContent=({motion:'Tip history',coupon:'Stress–strain'})[id]||'Details'
+  if(id==='lab')get('docks').addEventListener('click',()=>{
+   if(!height&&!get('deck').hidden)size(Math.min(limit(grip),lastHeight))
+  })
+  if(id==='project')get('pjmessages').addEventListener('click',e=>{
+   if(!height&&!get('pjlog').hidden){
+    e.stopImmediatePropagation()
+    size(Math.min(limit(grip),lastHeight))
+    get('pjlog').querySelector('.pjlogscroll').focus({preventScroll:true})
+   }
+  },true)
   const summary=make('resultSummary')
   const take=(...items)=>summary.append(...items)
   const watch=[]
@@ -135,7 +148,7 @@
   grip.setAttribute('aria-controls',body.id)
   grip.setAttribute('aria-valuemin',0)
   grip.title='Drag or use arrow keys to resize results. Double-click to collapse.'
-  panes.push({grip,more,body})
+  panes.push({section,grip,more,body})
   const toggle=()=>size(height?0:Math.min(limit(grip),lastHeight))
   more.onclick=toggle
   grip.ondblclick=()=>size(0)
@@ -159,11 +172,11 @@
   new ResizeObserver(()=>{
    if(!scene.clientHeight)return
    grip.setAttribute('aria-valuemax',limit(grip))
-   grip.setAttribute('aria-valuenow',Math.min(height,limit(grip)))
+   grip.setAttribute('aria-valuenow',current)
   }).observe(scene)
   // A requested probe, solver message or new result must remain reachable.
   for(const item of watch)new MutationObserver(()=>{
-   if(item.hidden||section.hidden)return
+   if(item.hidden||section.hidden||item.closest('main').hidden)return
    if(!height)size(Math.min(limit(grip),lastHeight))
    body.scrollTop=item.offsetTop
    if(item.id==='pjlog')item.querySelector('.pjlogscroll').focus({preventScroll:true})

@@ -190,7 +190,7 @@ svg.ico{display:block;flex:none}
 #outline{
   flex:none;width:var(--sidebar);
   display:grid;grid-template-columns:minmax(0,1fr);
-  grid-template-rows:var(--heading) 30px minmax(0,min(var(--tree,clamp(281px,39%,445px)),100% - 175px)) 5px 27px minmax(0,1fr);
+  grid-template-rows:var(--heading) 30px var(--tree-track) var(--divider) var(--heading) minmax(0,1fr);
   background:white;min-height:0
 }
 #outline .bar{
@@ -1080,7 +1080,7 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
 #gfemCommands .fcFooter {justify-content:space-between;border-top:1px solid #d5e0e9;background:#f3f7fa;padding:7px 14px;font-size:12px;color:#445f77}
 
 #pjwork aside{min-width:0;border-right:0}
-#pjwork #pjtasks{flex:0 1 auto;min-height:90px;height:var(--pj-height,37%);max-height:60%}
+#pjwork #pjtasks{flex:0 1 auto;min-height:90px;height:var(--tree-track);max-height:60%}
 #pjwork #pjpanel{min-height:72px}
 #pjwork .pjsplit{display:grid;place-items:center;background:#dfe8ef;touch-action:none;user-select:none;color:#7893a9}
 #pjwork .pjsplit::before{content:"";background:currentColor;border-radius:2px}
@@ -1605,6 +1605,7 @@ main .studyScene>.viewBar .expandView{color:#274c67}
 
 /* A single property sheet for forms, computed values and model details. */
 main{
+ --tree-track:clamp(90px,var(--tree-height,37%),min(60%,100% - 175px));
  --field-row:32px;--property-columns:50% minmax(0,1fr);
  --cell-padding:10px;--field-line:#d6e0e8;--cell-ink:#193c58
 }
@@ -1658,6 +1659,11 @@ main .inspector :is(.panel,.propertySheet)>button,main .inspector .panel :is(#mo
 main .inspector .panel label:not(:has(input,select),.nums label){padding:5px var(--cell-padding);margin:0}
 main .inspector .panel :is(#htMethod,#ptModel,input[type=range]){margin:0 10px 6px;width:calc(100% - 20px)}
 main .propertySheet small:empty{display:none}
+#project .inspector .pjname,#project .inspector #pjfilter,#project .inspector #pjtabs{
+ flex:none;height:var(--heading);min-height:0;flex-wrap:nowrap
+}
+#project .inspector #pjtabs button{height:100%}
+#project .inspector #pjfilter:not([hidden])+.pjname{display:none}
 /* A common scroll region also keeps the tools reachable on short screens. */
 @media(max-width:760px){
  main{--inspector-height:clamp(480px,72dvh,680px)}
@@ -16780,20 +16786,6 @@ all('[data-dock]').forEach(b=>b.onclick=()=>{
  showDock(id)
 })
 $('help').onclick=()=>GFEMPages.open($('about'),'About GFEM')
-function treeHeight(){
- const handle=$('vsplit'),root=$('workspace')
- const coord=e=>e.clientY
- const now=()=>$('tree').offsetHeight
- const set=value=>root.style.setProperty('--tree',Math.round(Math.max(65,Math.min(value,root.offsetHeight-175)))+'px')
- handle.onpointerdown=e=>{
-  const offset=now()-coord(e)
-  handle.setPointerCapture(e.pointerId)
-  handle.onpointermove=e=>{if(handle.hasPointerCapture(e.pointerId))set(offset+coord(e))}
- }
- handle.ondblclick=()=>root.style.removeProperty('--tree')
- handle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();set(now()+(['ArrowLeft','ArrowUp'].includes(e.key)?-12:12))}}
-}
-treeHeight()
 document.addEventListener('keydown',e=>{
  if($('lab').hidden||document.querySelector('dialog[open]')||e.altKey)return
  const k=e.key.toLowerCase(),edit=e.target.matches('input,select')
@@ -28534,14 +28526,14 @@ const outline=document.getElementById('pjtasks')
 if(!aside.id)aside.id='pjsidebar'
 
 // All vertical dividers share one width. Keep the previous Project key so
-// saved layouts survive the transition. Outline heights stay view-specific.
+// saved layouts survive the transition. The two model trees share their split.
 function splitter(panel,vertical,label,min,existing){
  const handle=existing||document.createElement('div')
- const container=vertical?panel.parentElement:work
+ const container=panel.parentElement
  const axis=vertical?'width':'height',pointer=vertical?'clientX':'clientY'
  const previous=vertical?'ArrowLeft':'ArrowUp',next=vertical?'ArrowRight':'ArrowDown'
- const owner=vertical?work.closest('main'):work
- const prop=vertical?'--pane':'--pj-height'
+ const owner=work.closest('main')
+ const prop=vertical?'--pane':'--tree-height'
  const key='gfem-project-split-'+axis
  if(!existing){
   handle.id=vertical?'pjwidth':'pjheight'
@@ -28562,9 +28554,8 @@ function splitter(panel,vertical,label,min,existing){
   // Leave room for the scene when the window narrows. The stacked outline
   // uses its sidebar as the available height, excluding the scene below it.
   const w=container.clientWidth
-  const setup=document.getElementById('pjpanel')
-  const room=vertical?w-366:panel.offsetHeight+setup.offsetHeight-parseFloat(getComputedStyle(setup).minHeight)
-  max=Math.max(min,Math.round(Math.min((vertical?w:aside.clientHeight)*.6,room)))
+  const room=vertical?w-366:container.clientHeight-175
+  max=Math.max(min,Math.round(Math.min((vertical?w:container.clientHeight)*.6,room)))
   const actual=size()
   handle.setAttribute('aria-valuemax',max)
   handle.setAttribute('aria-valuenow',actual)
@@ -28572,7 +28563,7 @@ function splitter(panel,vertical,label,min,existing){
  }
  function resize(value){
   const amount=Math.max(min,Math.min(max,value))
-  owner.style.setProperty(prop,vertical?amount+'px':100*amount/aside.clientHeight+'%')
+  owner.style.setProperty(prop,vertical?amount+'px':100*amount/container.clientHeight+'%')
  }
  function save(){
   const value=owner.style.getPropertyValue(prop)
@@ -28620,10 +28611,11 @@ function splitter(panel,vertical,label,min,existing){
  const observer=new ResizeObserver(sync)
  observer.observe(container)
  observer.observe(panel)
- if(!vertical)observer.observe(document.getElementById('pjpanel'))
+ if(!vertical)observer.observe(document.getElementById(panel===outline?'pjpanel':'detailsBody'))
 }
 splitter(aside,true,'Sidebar width',295)
 splitter(outline,false,'Outline height',90)
+splitter(document.getElementById('tree'),false,'Resize details panel',90,document.getElementById('vsplit'))
 splitter(document.getElementById('outline'),true,'Resize model builder',295,document.getElementById('hsplit'))
 splitter(document.getElementById('elsettings'),true,'Resize editor',295,document.getElementById('elgrip'))
 for(const panel of document.querySelectorAll('.sp-main aside')){
@@ -28649,16 +28641,19 @@ for(const panel of document.querySelectorAll('.sSettings,.sp-main aside')){
   return element
  }
  const key='gfem-results-height'
- let height=0,lastHeight=230
+ let height=0,lastHeight=260
  try{height=Math.max(0,Math.min(1200,Number(localStorage.getItem(key))||0))}catch{}
  const panes=[]
  function size(px,save=true){
   height=Math.max(0,Math.round(px))
   if(height)lastHeight=height
+  // Read the active pane once before writing layout during a drag.
+  const visible=panes.find(({section})=>!section.hidden)
+  const current=visible?Math.min(height,limit(visible.grip)):height
   main.style.setProperty('--results-height',height+'px')
   for(const {grip,more,body} of panes){
    body.hidden=!height
-   grip.setAttribute('aria-valuenow',Math.min(height,limit(grip)))
+   grip.setAttribute('aria-valuenow',current)
    more.setAttribute('aria-expanded',String(!!height))
   }
   if(save){
@@ -28691,6 +28686,16 @@ for(const panel of document.querySelectorAll('.sSettings,.sp-main aside')){
   more.type='button'
   more.setAttribute('aria-controls',body.id)
   more.textContent=({motion:'Tip history',coupon:'Stress–strain'})[id]||'Details'
+  if(id==='lab')get('docks').addEventListener('click',()=>{
+   if(!height&&!get('deck').hidden)size(Math.min(limit(grip),lastHeight))
+  })
+  if(id==='project')get('pjmessages').addEventListener('click',e=>{
+   if(!height&&!get('pjlog').hidden){
+    e.stopImmediatePropagation()
+    size(Math.min(limit(grip),lastHeight))
+    get('pjlog').querySelector('.pjlogscroll').focus({preventScroll:true})
+   }
+  },true)
   const summary=make('resultSummary')
   const take=(...items)=>summary.append(...items)
   const watch=[]
@@ -28775,7 +28780,7 @@ for(const panel of document.querySelectorAll('.sSettings,.sp-main aside')){
   grip.setAttribute('aria-controls',body.id)
   grip.setAttribute('aria-valuemin',0)
   grip.title='Drag or use arrow keys to resize results. Double-click to collapse.'
-  panes.push({grip,more,body})
+  panes.push({section,grip,more,body})
   const toggle=()=>size(height?0:Math.min(limit(grip),lastHeight))
   more.onclick=toggle
   grip.ondblclick=()=>size(0)
@@ -28799,11 +28804,11 @@ for(const panel of document.querySelectorAll('.sSettings,.sp-main aside')){
   new ResizeObserver(()=>{
    if(!scene.clientHeight)return
    grip.setAttribute('aria-valuemax',limit(grip))
-   grip.setAttribute('aria-valuenow',Math.min(height,limit(grip)))
+   grip.setAttribute('aria-valuenow',current)
   }).observe(scene)
   // A requested probe, solver message or new result must remain reachable.
   for(const item of watch)new MutationObserver(()=>{
-   if(item.hidden||section.hidden)return
+   if(item.hidden||section.hidden||item.closest('main').hidden)return
    if(!height)size(Math.min(limit(grip),lastHeight))
    body.scrollTop=item.offsetTop
    if(item.id==='pjlog')item.querySelector('.pjlogscroll').focus({preventScroll:true})

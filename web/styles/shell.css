@@ -91,7 +91,7 @@ svg.ico{display:block;flex:none}
 #outline{
   flex:none;width:var(--sidebar);
   display:grid;grid-template-columns:minmax(0,1fr);
-  grid-template-rows:var(--heading) 30px minmax(0,min(var(--tree,clamp(281px,39%,445px)),100% - 175px)) 5px 27px minmax(0,1fr);
+  grid-template-rows:var(--heading) 30px var(--tree-track) var(--divider) var(--heading) minmax(0,1fr);
   background:white;min-height:0
 }
 #outline .bar{

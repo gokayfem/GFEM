@@ -1,5 +1,5 @@
 #pjwork aside{min-width:0;border-right:0}
-#pjwork #pjtasks{flex:0 1 auto;min-height:90px;height:var(--pj-height,37%);max-height:60%}
+#pjwork #pjtasks{flex:0 1 auto;min-height:90px;height:var(--tree-track);max-height:60%}
 #pjwork #pjpanel{min-height:72px}
 #pjwork .pjsplit{display:grid;place-items:center;background:#dfe8ef;touch-action:none;user-select:none;color:#7893a9}
 #pjwork .pjsplit::before{content:"";background:currentColor;border-radius:2px}

@@ -1,5 +1,6 @@
 /* A single property sheet for forms, computed values and model details. */
 main{
+ --tree-track:clamp(90px,var(--tree-height,37%),min(60%,100% - 175px));
  --field-row:32px;--property-columns:50% minmax(0,1fr);
  --cell-padding:10px;--field-line:#d6e0e8;--cell-ink:#193c58
 }
@@ -53,6 +54,11 @@ main .inspector :is(.panel,.propertySheet)>button,main .inspector .panel :is(#mo
 main .inspector .panel label:not(:has(input,select),.nums label){padding:5px var(--cell-padding);margin:0}
 main .inspector .panel :is(#htMethod,#ptModel,input[type=range]){margin:0 10px 6px;width:calc(100% - 20px)}
 main .propertySheet small:empty{display:none}
+#project .inspector .pjname,#project .inspector #pjfilter,#project .inspector #pjtabs{
+ flex:none;height:var(--heading);min-height:0;flex-wrap:nowrap
+}
+#project .inspector #pjtabs button{height:100%}
+#project .inspector #pjfilter:not([hidden])+.pjname{display:none}
 /* A common scroll region also keeps the tools reachable on short screens. */
 @media(max-width:760px){
  main{--inspector-height:clamp(480px,72dvh,680px)}

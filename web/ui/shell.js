@@ -167,20 +167,6 @@ all('[data-dock]').forEach(b=>b.onclick=()=>{
  showDock(id)
 })
 $('help').onclick=()=>GFEMPages.open($('about'),'About GFEM')
-function treeHeight(){
- const handle=$('vsplit'),root=$('workspace')
- const coord=e=>e.clientY
- const now=()=>$('tree').offsetHeight
- const set=value=>root.style.setProperty('--tree',Math.round(Math.max(65,Math.min(value,root.offsetHeight-175)))+'px')
- handle.onpointerdown=e=>{
-  const offset=now()-coord(e)
-  handle.setPointerCapture(e.pointerId)
-  handle.onpointermove=e=>{if(handle.hasPointerCapture(e.pointerId))set(offset+coord(e))}
- }
- handle.ondblclick=()=>root.style.removeProperty('--tree')
- handle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();set(now()+(['ArrowLeft','ArrowUp'].includes(e.key)?-12:12))}}
-}
-treeHeight()
 document.addEventListener('keydown',e=>{
  if($('lab').hidden||document.querySelector('dialog[open]')||e.altKey)return
  const k=e.key.toLowerCase(),edit=e.target.matches('input,select')
