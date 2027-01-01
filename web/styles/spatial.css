@@ -12,7 +12,7 @@
 .sp-bar>strong{font-size:15px;margin-right:6px}
 .sp-bar select{min-width:194px}.spatial select{width:auto}
 .sp-tools label{display:flex;align-items:center;gap:5px}.sp-tools input{margin:0}.sp-tools small{padding:0}
-.sp-main{display:flex;flex:1;min-height:0}.sp-main aside{width:324px;overflow:auto;scrollbar-width:thin;border-right:4px solid #d2dee9;background:white;padding:0}
+.sp-main{display:flex;flex:1;min-height:0}.sp-main aside{width:calc(var(--sidebar) + var(--divider));flex:none;overflow:auto;scrollbar-width:thin;border-right:var(--divider) solid #dfe8ef;background:white;padding:0}
 .sp-main aside h3{font-weight:600;padding:6px 10px;background:#e4ecf5;border-block:1px solid #c8d5e2}
 .sp-main aside label{display:grid;grid-template-columns:52% 48%;align-items:center;border-bottom:1px solid #dce4ed}
 .sp-main aside span{padding:5px 10px;overflow-wrap:anywhere}
@@ -23,4 +23,4 @@
 .spatial footer{justify-content:space-between;background:#165c91;color:white;font:12px var(--font-ui);padding:6px 12px}
 .spatial footer.error{background:#943c24}
 #flTime,#rmview{margin-left:auto}
-@media(max-width:740px){.spatial{height:auto}.sp-main{flex-direction:column-reverse}.sp-main aside{width:100%}.sp-view{min-height:max(50dvh,310px)}.spatial footer{position:sticky;bottom:0}}
+@media(max-width:760px){.spatial{height:auto}.sp-main{flex-direction:column-reverse}.sp-main aside{width:100%;border-right:0}.sp-view{min-height:max(50dvh,310px)}.spatial footer{position:sticky;bottom:0}}

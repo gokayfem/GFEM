@@ -135,7 +135,7 @@ function build(directory) {
       (_, file) => 'data:font/woff2;base64,' + base64('web/assets/fonts/' + file)) + style('base').replace(/svg/g, 'svg:not(.ico)'),
     SHELL: ['shell', 'secondary', 'bore', 'elements', 'spatial', 'catalog', 'check-ui',
             'guide', 'project', 'legacy-desktop', 'workbench', 'project-log', 'commands',
-            'split', 'subpages', 'material-units', 'measure', 'convert', 'media', 'shader-gallery'].map(style).join('\n'),
+            'split', 'subpages', 'material-units', 'measure', 'convert', 'media', 'shader-gallery', 'layout'].map(style).join('\n'),
     CAMERA: shader('camera').split('/// Focal')[0],
     CATALOG: template('catalog'),
     CONTENT: tabs.map(template).join('\n'),

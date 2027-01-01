@@ -89,9 +89,9 @@ svg.ico{display:block;flex:none}
 #ribbon .cases label{font-size:12px;color:#496073}
 #workspace{flex:1;display:flex;min-height:0}
 #outline{
-  flex:none;width:clamp(265px,var(--pane,304px),55%);
+  flex:none;width:var(--sidebar);
   display:grid;grid-template-columns:minmax(0,1fr);
-  grid-template-rows:27px 30px minmax(0,min(var(--tree,clamp(281px,39%,445px)),100% - 175px)) 5px 27px minmax(0,1fr);
+  grid-template-rows:var(--heading) 30px minmax(0,min(var(--tree,clamp(281px,39%,445px)),100% - 175px)) 5px 27px minmax(0,1fr);
   background:white;min-height:0
 }
 #outline .bar{
@@ -113,7 +113,7 @@ svg.ico{display:block;flex:none}
 #tree .leaf.selected{color:#0b3659;background:var(--chosen);border-color:#a0c5e4}
 #workspace .split{background:#e2e8f0;touch-action:none}
 #workspace .split:hover,#workspace .split:active{background:#8fbadb}
-#hsplit{width:5px;flex:none;border-inline:1px solid #c1cedb;cursor:col-resize}
+#hsplit{width:var(--divider);flex:none;border-inline:1px solid #c1cedb;cursor:col-resize}
 #vsplit{border-block:1px solid #c1cedb;cursor:row-resize}
 #detailsBody .captionRow,#stats::before{
   display:block;background:#eff3f8;color:#324d67;font-weight:600;
@@ -208,7 +208,7 @@ svg.ico{display:block;flex:none}
   #deck td:first-child{background:#f5f8fb}
   #deck th:first-child{z-index:2}
 }
-@media(max-width:700px){
+@media(max-width:760px){
   #lab{height:auto;overflow:visible}
   #titlebar .version{display:none}
   #workspace{display:flex;flex-direction:column-reverse}

@@ -169,15 +169,16 @@ all('[data-dock]').forEach(b=>b.onclick=()=>{
 $('help').onclick=()=>GFEMPages.open($('about'),'About GFEM')
 function separator(id,horiz){
  const handle=$(id),root=$('workspace'),prop=horiz?'--pane':'--tree'
+ const owner=horiz?root.closest('main'):root
  const coord=e=>horiz?e.clientX:e.clientY
  const now=()=>horiz?$('outline').offsetWidth:$('tree').offsetHeight
- const set=value=>root.style.setProperty(prop,Math.round(Math.max(horiz?265:65,Math.min(value,horiz?root.offsetWidth*.55:root.offsetHeight-175)))+'px')
+ const set=value=>owner.style.setProperty(prop,Math.round(Math.max(horiz?295:65,Math.min(value,horiz?Math.min(root.offsetWidth*.6,root.offsetWidth-366):root.offsetHeight-175)))+'px')
  handle.onpointerdown=e=>{
   const offset=now()-coord(e)
   handle.setPointerCapture(e.pointerId)
   handle.onpointermove=e=>{if(handle.hasPointerCapture(e.pointerId))set(offset+coord(e))}
  }
- handle.ondblclick=()=>root.style.removeProperty(prop)
+ handle.ondblclick=()=>owner.style.removeProperty(prop)
  handle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();set(now()+(['ArrowLeft','ArrowUp'].includes(e.key)?-12:12))}}
 }
 separator('hsplit',true);separator('vsplit',false)

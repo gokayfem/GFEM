@@ -27,14 +27,14 @@ section.secondary {
 .secondary .sMethod {padding-left:12px; margin-left:6px; border-left:1px solid var(--border); color:var(--caption)}
 .secondary .options {margin:0 0 0 auto}
 .secondary .layout {
- display:grid; align-items:stretch; gap:0; margin:5px;
- grid-template-columns:min(var(--pane,342px),50%) 6px minmax(0,1fr);
+ display:grid; align-items:stretch; gap:0; margin:0;
+ grid-template-columns:var(--sidebar) var(--divider) minmax(0,1fr);
  grid-template-rows:minmax(0,1fr);
  flex:1; min-height:0;
 }
 .secondary .sSettings, .secondary .stage, .secondary .sMesh {
  display:flex; flex-direction:column; min-height:0; min-width:0;
- background:white; border:1px solid var(--border); border-radius:0; color:var(--ink);
+ background:white; border:0; border-radius:0; color:var(--ink);
 }
 .secondary .sHeading, .secondary .stage > .row:first-child {
  background:var(--metal); padding:5px 12px; font-weight:600; min-height:33px;
@@ -143,9 +143,9 @@ section.secondary {
 #cycle .stage > .row, #cpRead + .row {justify-content:flex-start; gap:16px}
 #cycle .stage > .row span:first-child {color:#1265ad!important}
 #cycle .stage > .row span:last-child {color:#ca5117!important}
-@media(max-width:740px) {
+@media(max-width:760px) {
  .secondary .sMethod, .secondary .sDivider {display:none}
- .secondary .layout {display:flex; flex-direction:column; flex:none; gap:6px}
+ .secondary .layout {display:flex; flex-direction:column-reverse; flex:none; gap:0}
  .secondary .sSettings {max-height:42dvh}
  .secondary .layout > .stage, .secondary .sMesh {height:max(65dvh,350px)}
  :is(#motion,#coupon) .layout > .stage {height:max(70dvh,610px)}

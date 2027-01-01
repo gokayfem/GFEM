@@ -3,14 +3,14 @@
 #pjwork #pjpanel{min-height:72px}
 #pjwork .pjsplit{display:grid;place-items:center;background:#dfe8ef;touch-action:none;user-select:none;color:#7893a9}
 #pjwork .pjsplit::before{content:"";background:currentColor;border-radius:2px}
-#pjwidth{width:6px;cursor:col-resize;border-inline:1px solid #b7cad9}
+#pjwidth{width:var(--divider);cursor:col-resize;border-inline:1px solid #b7cad9}
 #pjwidth::before{width:2px;height:32px}
 #pjheight{height:6px;flex:none;cursor:row-resize;border-block:1px solid #b7cad9}
 #pjheight::before{height:2px;width:32px}
 #pjwork .pjsplit:is(:hover,:focus-visible,.dragging){background:#83afd1;border-color:#6194ba;color:#143e60}
 #pjwork .pjsplit:focus-visible{outline:2px solid #155989;outline-offset:-2px}
 @media(min-width:761px){
- #pjwork{grid-template-columns:clamp(295px,var(--pj-width,clamp(316px,24vw,380px)),min(60%,100% - 366px)) 6px minmax(0,1fr)}
+ #pjwork{grid-template-columns:var(--sidebar) var(--divider) minmax(0,1fr)}
  #pjwork:has(> #pjdialog){grid-template-columns:clamp(395px,39vw,600px) 1fr}
 }
 #pjwork:has(> #pjdialog) .pjsplit{display:none}

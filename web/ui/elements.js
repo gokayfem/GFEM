@@ -728,8 +728,8 @@ for(const [name,sym] of Object.entries({solve:'solve',save:'save',open:'open',re
  el(name).insertAdjacentHTML('afterbegin',icon(sym,16))
 const grip=el('grip')
 grip.onpointerdown=e=>grip.setPointerCapture(e.pointerId)
-grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))el('work').style.setProperty('--elwidth',e.clientX+'px')}
-grip.ondblclick=()=>el('work').style.removeProperty('--elwidth')
+grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))el('work').closest('main').style.setProperty('--pane',Math.max(295,Math.min(e.clientX,el('work').clientWidth*.6,el('work').clientWidth-366))+'px')}
+grip.ondblclick=()=>el('work').closest('main').style.removeProperty('--pane')
 document.querySelector('[data-page=elements]').addEventListener('click',()=>{
  if(!view){view=makeElementView(el,probe);el('type').value='Lug';example()}else show()
 })

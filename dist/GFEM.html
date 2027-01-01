@@ -188,9 +188,9 @@ svg.ico{display:block;flex:none}
 #ribbon .cases label{font-size:12px;color:#496073}
 #workspace{flex:1;display:flex;min-height:0}
 #outline{
-  flex:none;width:clamp(265px,var(--pane,304px),55%);
+  flex:none;width:var(--sidebar);
   display:grid;grid-template-columns:minmax(0,1fr);
-  grid-template-rows:27px 30px minmax(0,min(var(--tree,clamp(281px,39%,445px)),100% - 175px)) 5px 27px minmax(0,1fr);
+  grid-template-rows:var(--heading) 30px minmax(0,min(var(--tree,clamp(281px,39%,445px)),100% - 175px)) 5px 27px minmax(0,1fr);
   background:white;min-height:0
 }
 #outline .bar{
@@ -212,7 +212,7 @@ svg.ico{display:block;flex:none}
 #tree .leaf.selected{color:#0b3659;background:var(--chosen);border-color:#a0c5e4}
 #workspace .split{background:#e2e8f0;touch-action:none}
 #workspace .split:hover,#workspace .split:active{background:#8fbadb}
-#hsplit{width:5px;flex:none;border-inline:1px solid #c1cedb;cursor:col-resize}
+#hsplit{width:var(--divider);flex:none;border-inline:1px solid #c1cedb;cursor:col-resize}
 #vsplit{border-block:1px solid #c1cedb;cursor:row-resize}
 #detailsBody .captionRow,#stats::before{
   display:block;background:#eff3f8;color:#324d67;font-weight:600;
@@ -307,7 +307,7 @@ svg.ico{display:block;flex:none}
   #deck td:first-child{background:#f5f8fb}
   #deck th:first-child{z-index:2}
 }
-@media(max-width:700px){
+@media(max-width:760px){
   #lab{height:auto;overflow:visible}
   #titlebar .version{display:none}
   #workspace{display:flex;flex-direction:column-reverse}
@@ -364,14 +364,14 @@ section.secondary {
 .secondary .sMethod {padding-left:12px; margin-left:6px; border-left:1px solid var(--border); color:var(--caption)}
 .secondary .options {margin:0 0 0 auto}
 .secondary .layout {
- display:grid; align-items:stretch; gap:0; margin:5px;
- grid-template-columns:min(var(--pane,342px),50%) 6px minmax(0,1fr);
+ display:grid; align-items:stretch; gap:0; margin:0;
+ grid-template-columns:var(--sidebar) var(--divider) minmax(0,1fr);
  grid-template-rows:minmax(0,1fr);
  flex:1; min-height:0;
 }
 .secondary .sSettings, .secondary .stage, .secondary .sMesh {
  display:flex; flex-direction:column; min-height:0; min-width:0;
- background:white; border:1px solid var(--border); border-radius:0; color:var(--ink);
+ background:white; border:0; border-radius:0; color:var(--ink);
 }
 .secondary .sHeading, .secondary .stage > .row:first-child {
  background:var(--metal); padding:5px 12px; font-weight:600; min-height:33px;
@@ -480,9 +480,9 @@ section.secondary {
 #cycle .stage > .row, #cpRead + .row {justify-content:flex-start; gap:16px}
 #cycle .stage > .row span:first-child {color:#1265ad!important}
 #cycle .stage > .row span:last-child {color:#ca5117!important}
-@media(max-width:740px) {
+@media(max-width:760px) {
  .secondary .sMethod, .secondary .sDivider {display:none}
- .secondary .layout {display:flex; flex-direction:column; flex:none; gap:6px}
+ .secondary .layout {display:flex; flex-direction:column-reverse; flex:none; gap:0}
  .secondary .sSettings {max-height:42dvh}
  .secondary .layout > .stage, .secondary .sMesh {height:max(65dvh,350px)}
  :is(#motion,#coupon) .layout > .stage {height:max(70dvh,610px)}
@@ -540,7 +540,7 @@ section.secondary {
 #elbar{padding:9px 12px}
 #elbar strong{font-size:15px;margin-right:6px}#elements #elsolve{margin-left:auto;background:#145a92;color:white;padding:5px 15px}
 #eltype{min-width:174px}#elwork{display:flex;min-height:0;flex:1}
-#elsettings{width:clamp(284px,var(--elwidth,335px),52%);display:flex;flex:none;flex-direction:column}
+#elsettings{width:var(--sidebar);display:flex;flex:none;flex-direction:column}
 #elregions .regionNotice{padding:7px 10px;background:#fffae6;border-left:4px solid #e4bd28;margin:3px 9px 9px;font-variant-numeric:tabular-nums}
 #elregions .regionNotice.error{background:#fff2e9;border-color:#a93822;color:#872f23}
 #elements #rgCreate:enabled{color:white;background:#145a92}
@@ -551,7 +551,7 @@ section.secondary {
 #elbody{overflow:auto;flex:1;min-height:0;scrollbar-width:thin}#elements .ecap{font-weight:600;padding:6px 10px;background:#e4ecf5;border-block:1px solid #c8d5e2}
 #elbody .ecap{margin-top:4px;padding:4px 10px;background:#eef3f8}
 #elsettings .econtrol button{flex:1}
-#elgrip{width:5px;background:#e2eaf2;border-inline:1px solid #bfd0df;cursor:col-resize;touch-action:none}
+#elgrip{width:var(--divider);background:#e2eaf2;border-inline:1px solid #bfd0df;cursor:col-resize;touch-action:none}
 #elscene{flex:1;min-width:0;display:flex;flex-direction:column}
 #elview{position:relative;min-height:0;flex:1;background:linear-gradient(#cedff2,#fafcff)}
 #elview canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -574,7 +574,7 @@ section.secondary {
 #elements .efreq{display:grid;grid-template-columns:1fr 1.7fr repeat(3,1fr);font-variant-numeric:tabular-nums;text-align:right;gap:2px;width:100%;padding:6px 12px 6px 8px;border:0;border-bottom:1px solid #dce4ed;border-radius:0;font-size:12px}
 #elements .efreq[aria-pressed=true]{background:#d6eafb;color:#104976;box-shadow:inset 3px 0 #165c91;font-weight:600}
 #elfoot.error{background:#8c3425}
-@media(max-width:740px){
+@media(max-width:760px){
  #elements{height:auto}#elwork{display:flex;flex-direction:column-reverse}#elgrip{display:none}
  #elscene{height:max(55dvh,390px);flex:none}#elsettings{width:100%}#elfoot{position:sticky;bottom:0}
 }
@@ -593,7 +593,7 @@ section.secondary {
 .sp-bar>strong{font-size:15px;margin-right:6px}
 .sp-bar select{min-width:194px}.spatial select{width:auto}
 .sp-tools label{display:flex;align-items:center;gap:5px}.sp-tools input{margin:0}.sp-tools small{padding:0}
-.sp-main{display:flex;flex:1;min-height:0}.sp-main aside{width:324px;overflow:auto;scrollbar-width:thin;border-right:4px solid #d2dee9;background:white;padding:0}
+.sp-main{display:flex;flex:1;min-height:0}.sp-main aside{width:calc(var(--sidebar) + var(--divider));flex:none;overflow:auto;scrollbar-width:thin;border-right:var(--divider) solid #dfe8ef;background:white;padding:0}
 .sp-main aside h3{font-weight:600;padding:6px 10px;background:#e4ecf5;border-block:1px solid #c8d5e2}
 .sp-main aside label{display:grid;grid-template-columns:52% 48%;align-items:center;border-bottom:1px solid #dce4ed}
 .sp-main aside span{padding:5px 10px;overflow-wrap:anywhere}
@@ -604,7 +604,7 @@ section.secondary {
 .spatial footer{justify-content:space-between;background:#165c91;color:white;font:12px var(--font-ui);padding:6px 12px}
 .spatial footer.error{background:#943c24}
 #flTime,#rmview{margin-left:auto}
-@media(max-width:740px){.spatial{height:auto}.sp-main{flex-direction:column-reverse}.sp-main aside{width:100%}.sp-view{min-height:max(50dvh,310px)}.spatial footer{position:sticky;bottom:0}}
+@media(max-width:760px){.spatial{height:auto}.sp-main{flex-direction:column-reverse}.sp-main aside{width:100%;border-right:0}.sp-view{min-height:max(50dvh,310px)}.spatial footer{position:sticky;bottom:0}}
 
 #titlebar button[data-catalog]{border:1px solid #7595b2;color:white;background:#264b6c;font:inherit;padding:2px 10px;border-radius:2px}
 #materialCatalog,#mcCreate,#mcCredits{color:#203751;background:#fff;font:13px/1.4 var(--font-ui);padding:0}
@@ -845,7 +845,7 @@ section.secondary{--ink:var(--ui);--rule:var(--line);background:#dfe8ef}
 #workspace .split:is(:hover,:focus-visible),#elgrip:is(:hover,:focus-visible),
 .secondary .sDivider:is(:hover,:focus-visible){background:#83afd1}
 #elgrip,#workspace #vsplit{display:grid}
-@media(min-width:701px){#workspace #hsplit{display:grid}}
+@media(min-width:761px){#workspace #hsplit{display:grid}}
 #view,.sp-view,.secondary :is(#miView,#motCanvas,#cpSolid){
  background:linear-gradient(#dae4ed,#fcfdfe)
 }
@@ -853,7 +853,7 @@ section.secondary{--ink:var(--ui);--rule:var(--line);background:#dfe8ef}
 #elstatus,.spatial footer span,.secondary .panel,.secondary .stage>.row{overflow-wrap:anywhere}
 .secondary .panel,.secondary .stage,.secondary .sMesh{scrollbar-width:thin}
 .secondary .options,.secondary .stage .row label{min-width:0;max-width:100%}
-@media(max-width:740px){
+@media(max-width:760px){
  #elgrip{display:none}
  #elbar,.spatial .sp-bar,.secondary .sTools{padding:5px 7px;gap:4px}
  #elements #elbar :is(button,select),.spatial :is(.sp-bar,.sp-tools) :is(button,select){
@@ -864,7 +864,6 @@ section.secondary{--ink:var(--ui);--rule:var(--line);background:#dfe8ef}
  #elements #eltools,.spatial .sp-tools{font-size:12px;padding:4px 6px}
  .sp-main aside{border-right:0;border-top:1px solid var(--edge)}
  .secondary .sSettings{max-height:max(42dvh,245px)}
- .secondary .layout{margin:3px;gap:4px}
  #elfoot,.spatial footer{padding:5px 8px;gap:4px;max-height:25dvh;overflow:auto}
 }
 @media(max-width:420px){
@@ -1085,14 +1084,14 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
 #pjwork #pjpanel{min-height:72px}
 #pjwork .pjsplit{display:grid;place-items:center;background:#dfe8ef;touch-action:none;user-select:none;color:#7893a9}
 #pjwork .pjsplit::before{content:"";background:currentColor;border-radius:2px}
-#pjwidth{width:6px;cursor:col-resize;border-inline:1px solid #b7cad9}
+#pjwidth{width:var(--divider);cursor:col-resize;border-inline:1px solid #b7cad9}
 #pjwidth::before{width:2px;height:32px}
 #pjheight{height:6px;flex:none;cursor:row-resize;border-block:1px solid #b7cad9}
 #pjheight::before{height:2px;width:32px}
 #pjwork .pjsplit:is(:hover,:focus-visible,.dragging){background:#83afd1;border-color:#6194ba;color:#143e60}
 #pjwork .pjsplit:focus-visible{outline:2px solid #155989;outline-offset:-2px}
 @media(min-width:761px){
- #pjwork{grid-template-columns:clamp(295px,var(--pj-width,clamp(316px,24vw,380px)),min(60%,100% - 366px)) 6px minmax(0,1fr)}
+ #pjwork{grid-template-columns:var(--sidebar) var(--divider) minmax(0,1fr)}
  #pjwork:has(> #pjdialog){grid-template-columns:clamp(395px,39vw,600px) 1fr}
 }
 #pjwork:has(> #pjdialog) .pjsplit{display:none}
@@ -1426,6 +1425,74 @@ body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
  #shaderGallery .sgToolbar span{margin:0 auto 0 0}
 }
 
+/* One work area across the eleven study types. Only the contents scroll. */
+main{
+ --commands:72px;
+ --view-tools:40px;
+ --heading:30px;
+ --status:34px;
+ --divider:6px;
+ --sidebar:clamp(295px,var(--pane,clamp(310px,24vw,360px)),min(60%,100% - 366px));
+ --mobile-view:max(390px,55dvh)
+}
+main :is(#ribbon,#pjCommands,#elbar,.sp-bar,.sTools){
+ flex:0 0 var(--commands);height:var(--commands);min-height:0;
+ align-items:center;flex-wrap:nowrap;white-space:nowrap;
+ padding:4px 10px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;
+ scrollbar-color:#acbdcb transparent;background:#f7f9fb;border-bottom:1px solid var(--rule)
+}
+main :is(#elbar,.sp-bar,.sTools)>*,#project #pjCommands>*{flex:none}
+#lab #ribbon .group{height:61px;justify-content:center}
+#lab #ribbon .group>span{line-height:15px;color:#496077}
+#lab #ribbon button{height:46px;gap:0;font-size:12px}
+#lab #ribbon .cases{padding-bottom:0;gap:3px}
+#lab #example{height:28px}
+#project #pjCommands{align-items:center;flex-wrap:nowrap;padding:4px 10px}
+#project .pjTools{flex-wrap:nowrap}
+#project .combo{display:grid;grid-template-columns:minmax(120px,clamp(126px,14vw,218px)) max-content;gap:3px 5px}
+#project .combo label{display:block;font-size:12px}
+#project .pjRun{padding-left:4px}
+main .casePicker{display:grid;gap:3px;border-right:1px solid var(--line);padding-right:12px;margin-right:6px}
+main .casePicker>strong,#lab #ribbon .cases label,#project .combo label{
+ font:600 12px/16px var(--font-ui);color:#39526a
+}
+main :is(#elbar,.sp-bar) .casePicker select{width:clamp(184px,17vw,260px);height:28px;min-width:0}
+.secondary .sTools .studyTitle{display:grid;gap:2px}
+.secondary .studyTitle .sMethod{display:block;border:0;margin:0;padding:0;font-size:13px}
+.secondary .studyTitle h1{font:600 16px/20px var(--font-ui)}
+.secondary .sTools :is(.options,.actions){flex-wrap:nowrap}
+main :is(#viewTools,#eltools,.sp-tools),#project #pjscene>.pjbar:first-child,
+main section.secondary .stage>.row:first-of-type{
+ flex:0 0 var(--view-tools);min-height:0;height:var(--view-tools);padding:4px 8px;
+ display:flex;align-items:center;flex-wrap:nowrap;white-space:nowrap;
+ overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#acbdcb transparent;
+ background:white;border-top:0;border-bottom:1px solid var(--rule);font:13px/1.3 var(--font-ui)
+}
+main :is(#viewTools,#eltools,.sp-tools)>*,#project #pjscene>.pjbar:first-child>*,
+main section.secondary .stage>.row:first-of-type>*{flex-shrink:0}
+main :is(#viewTools,#eltools,.sp-tools) :is(button,select),
+#project #pjscene>.pjbar:first-child :is(button,select){
+ height:28px;font:13px/1.25 var(--font-ui);padding-block:3px
+}
+#project #pjscene>.pjbar:first-child label{font-size:13px}
+#project .dock-head,#elements #eltitle,.spatial .sp-main aside h3,.secondary .sHeading,#outline .bar{
+ height:var(--heading);min-height:var(--heading);display:flex;align-items:center;
+ padding-block:0;font:600 13px/1.3 var(--font-ui)
+}
+main :is(#foot,#pjfoot,#elfoot,.spatial footer){
+ min-height:var(--status);flex:none;padding-block:3px;font:12px/1.3 var(--font-ui)
+}
+@media(max-width:760px){
+ #lab #graphics,#project #pjscene,#elements #elscene,.spatial .sp-main article{
+  flex:none;height:var(--mobile-view)
+ }
+ .spatial .sp-view{min-height:0}
+ .secondary .layout>.stage,.secondary .layout>.sMesh{height:var(--mobile-view)}
+ .secondary .layout>.sSettings{max-height:none}
+ .secondary .sTools .studyTitle{white-space:normal;max-width:82vw}
+ #project.expanded #pjscene{height:calc(100dvh - 64px - var(--status))}
+}
+
 </style>
 <div id=titlebar><svg class=ico width=22 height=24 viewBox="0 0 22 24" aria-hidden="true"><path fill="#fff" d="M11 0 21 6 17 8.4 11 4.8 5 8.4 5 15.6 11 19.2 11 24 1 18 1 6Z"/><path fill="#65c8ff" d="M11 12 21 9 21 18 11 24 11 19.2 17 15.6 17 14.4 11 16.2Z"/></svg>
 <b>GFEM Mechanical</b><span id=titleContext></span><button id="gfemFind" title="Find commands, modules and examples (Ctrl+K)">Find command <kbd>Ctrl K</kbd></button><span class=version>Blood Engine &ensp; / &ensp; 0.18</span><button data-catalog="active">Material library</button><button id=examplesOpen aria-label="Examples" title="Explore shader examples"><svg class=ico width=15 height=15 aria-hidden=true viewBox="0 0 16 16"><path fill="currentColor" d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/></svg><span>Examples</span></button><button id=mediaOpen title="Render and animate simulation data">Media</button><button id=unitConvert title="Convert engineering units">Units</button><button id=studyHelp title="Available workflows and missing capabilities">Study guide</button><button id=help title="Controls, solver limits and licenses">?</button></div>
@@ -1722,7 +1789,7 @@ SOFTWARE.
 
 <section hidden id=elements>
 <div id=elbar>
- <strong>Element library</strong><select id=eltype aria-label="Example by element type"></select>
+ <div class="casePicker"><strong>Element library</strong><select id=eltype aria-label="Example by element type"></select></div>
  <select id=elmode aria-label="2D formulation"><option value=stress>Plane stress</option><option value=strain>Plane strain</option><option value=axisym>Axisymmetric</option></select>
  <button id=elopen>Open mesh / case</button><input hidden id=elfile type=file accept=".msh,.json">
  <button id=elremesh title="Transfer settings onto a replacement mesh">Remesh</button><button id=elskin title="Open a copy of the exterior geometry in Surface Meshing">Surface</button><button id=elsave>Save case</button><button id=elresults>Results JSON</button><button id=elmeshOut>Gmsh</button>
@@ -1754,7 +1821,7 @@ SOFTWARE.
 
 <section hidden id=fluids class=spatial>
 <div class=sp-bar>
-<strong>Particle Fluids</strong><select id=flPreset aria-label="Fluid case"><option value=dam>Dam break</option><option value=collision>Colliding sheets</option><option value=drop>Drop impact</option><option value=file disabled>Imported case</option></select>
+<div class="casePicker"><strong>Particle Fluids</strong><select id=flPreset aria-label="Fluid case"><option value=dam>Dam break</option><option value=collision>Colliding sheets</option><option value=drop>Drop impact</option><option value=file disabled>Imported case</option></select></div>
 <button id=flOpen>Open case</button><input hidden type=file id=flFile accept=".json,application/json">
 <button id=flSave disabled>Save case</button>
 <button id=flCSV disabled>Export CSV</button>
@@ -1801,8 +1868,8 @@ SOFTWARE.
 
 <section hidden id=remesh class=spatial>
  <div class=sp-bar>
-  <strong>Surface Meshing</strong>
-  <select id=rmexample aria-label="Source surface"></select>
+  <div class="casePicker"><strong>Surface Meshing</strong>
+  <select id=rmexample aria-label="Source surface"></select></div>
   <button id=rmopen>Open OBJ</button><input hidden id=rmfile type=file accept=".obj">
   <button id=rmsave disabled>Export OBJ</button>
   <button id=rmshell disabled>Send to Elements</button>
@@ -1947,7 +2014,7 @@ SOFTWARE.
 <p>Heat the left end while the right end stays at 20 °C. Follow the temperature through the bar and compare free expansion with the force required to hold its length fixed.</p>
 <div class=layout>
 <div class=stage>
-<div id=htRange role=status hidden style="background:#fff4cd;color:#684509;padding:8px 12px;margin:0 0 8px;border-left:4px solid #d39c00"></div>
+<aside id=htRange role=status hidden style="background:#fff4cd;color:#684509;padding:8px 12px;margin:0 0 8px;border-left:4px solid #d39c00"></aside>
 <div class=row><span>Section mean temperature · °C</span><span style="color:#516579">┄ Steady state</span></div>
 <canvas id=htPlot role=img aria-label="Cross-section mean temperature along the bar"></canvas>
 <div class=row><button id=htPlay>Play</button><input id=htTime type=range min=0 max=180 value=12 aria-label="Elapsed seconds"><output id=htClock for=htTime></output></div>
@@ -16537,15 +16604,16 @@ all('[data-dock]').forEach(b=>b.onclick=()=>{
 $('help').onclick=()=>GFEMPages.open($('about'),'About GFEM')
 function separator(id,horiz){
  const handle=$(id),root=$('workspace'),prop=horiz?'--pane':'--tree'
+ const owner=horiz?root.closest('main'):root
  const coord=e=>horiz?e.clientX:e.clientY
  const now=()=>horiz?$('outline').offsetWidth:$('tree').offsetHeight
- const set=value=>root.style.setProperty(prop,Math.round(Math.max(horiz?265:65,Math.min(value,horiz?root.offsetWidth*.55:root.offsetHeight-175)))+'px')
+ const set=value=>owner.style.setProperty(prop,Math.round(Math.max(horiz?295:65,Math.min(value,horiz?Math.min(root.offsetWidth*.6,root.offsetWidth-366):root.offsetHeight-175)))+'px')
  handle.onpointerdown=e=>{
   const offset=now()-coord(e)
   handle.setPointerCapture(e.pointerId)
   handle.onpointermove=e=>{if(handle.hasPointerCapture(e.pointerId))set(offset+coord(e))}
  }
- handle.ondblclick=()=>root.style.removeProperty(prop)
+ handle.ondblclick=()=>owner.style.removeProperty(prop)
  handle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();set(now()+(['ArrowLeft','ArrowUp'].includes(e.key)?-12:12))}}
 }
 separator('hsplit',true);separator('vsplit',false)
@@ -22288,8 +22356,8 @@ for(const [name,sym] of Object.entries({solve:'solve',save:'save',open:'open',re
  el(name).insertAdjacentHTML('afterbegin',icon(sym,16))
 const grip=el('grip')
 grip.onpointerdown=e=>grip.setPointerCapture(e.pointerId)
-grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))el('work').style.setProperty('--elwidth',e.clientX+'px')}
-grip.ondblclick=()=>el('work').style.removeProperty('--elwidth')
+grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))el('work').closest('main').style.setProperty('--pane',Math.max(295,Math.min(e.clientX,el('work').clientWidth*.6,el('work').clientWidth-366))+'px')}
+grip.ondblclick=()=>el('work').closest('main').style.removeProperty('--pane')
 document.querySelector('[data-page=elements]').addEventListener('click',()=>{
  if(!view){view=makeElementView(el,probe);el('type').value='Lug';example()}else show()
 })
@@ -25023,7 +25091,9 @@ function makeElementView(el,probe){
   if (id === "cycle") name.textContent = "Cyclic loading"
   if (id === "coupon") panel.querySelector("form > strong").remove()
   const tools = block("sTools")
-  tools.append(name, block("sMethod", method))
+  const heading = block("studyTitle")
+  heading.append(name, block("sMethod", method))
+  tools.append(heading)
   section.querySelector(".kicker").replaceWith(tools)
   if (id === "import") {
    tools.append(section.querySelector(".options"))
@@ -25046,15 +25116,16 @@ function makeElementView(el,probe){
   split.setAttribute("aria-controls", settings.id)
   split.setAttribute("aria-label", "Settings width")
   split.title = "Drag or use arrow keys to resize. Double-click to reset."
+  const maxWidth = () => Math.floor(Math.min(layout.clientWidth*.6,layout.clientWidth-366))
   const updateSize = () => {
    if (!split.offsetWidth) return
-   split.setAttribute("aria-valuemin", "284")
-   split.setAttribute("aria-valuemax", Math.round(layout.clientWidth / 2))
+   split.setAttribute("aria-valuemin", "295")
+   split.setAttribute("aria-valuemax", maxWidth())
    split.setAttribute("aria-valuenow", settings.offsetWidth)
   }
   new ResizeObserver(updateSize).observe(layout)
   function resize(px) {
-   layout.style.setProperty("--pane", Math.min(layout.clientWidth/2, Math.max(284,px)) + "px")
+   layout.closest("main").style.setProperty("--pane", Math.min(maxWidth(), Math.max(295,px)) + "px")
    updateSize()
   }
   const redraw = () => window.dispatchEvent(new Event("resize"))
@@ -25066,7 +25137,7 @@ function makeElementView(el,probe){
   })
   split.addEventListener("lostpointercapture", redraw)
   split.addEventListener("dblclick", () => {
-   layout.style.removeProperty("--pane")
+   layout.closest("main").style.removeProperty("--pane")
    updateSize()
    redraw()
   })
@@ -28314,7 +28385,8 @@ function splitter(panel,vertical,label,min){
  const handle=document.createElement('div')
  const axis=vertical?'width':'height',pointer=vertical?'clientX':'clientY'
  const previous=vertical?'ArrowLeft':'ArrowUp',next=vertical?'ArrowRight':'ArrowDown'
- const prop=vertical?'--pj-width':'--pj-height'
+ const owner=vertical?work.closest('main'):work
+ const prop=vertical?'--pane':'--pj-height'
  const key='gfem-project-split-'+axis
  handle.id=vertical?'pjwidth':'pjheight'
  handle.className='pjsplit'
@@ -28343,10 +28415,10 @@ function splitter(panel,vertical,label,min){
  }
  function resize(value){
   const amount=Math.max(min,Math.min(max,value))
-  work.style.setProperty(prop,vertical?amount+'px':100*amount/aside.clientHeight+'%')
+  owner.style.setProperty(prop,vertical?amount+'px':100*amount/aside.clientHeight+'%')
  }
  function save(){
-  const value=work.style.getPropertyValue(prop)
+  const value=owner.style.getPropertyValue(prop)
   try{
    // An empty current value records a reset and hides any older divider.
    localStorage.setItem(key,value)
@@ -28354,9 +28426,9 @@ function splitter(panel,vertical,label,min){
  }
  try{
   const value=GFEMProject.storedValue(localStorage,key)
-  if(value && (vertical?/^\d+(\.\d+)?px$/:/^\d+(\.\d+)?%$/).test(value))work.style.setProperty(prop,value)
+  if(value && (vertical?/^\d+(\.\d+)?px$/:/^\d+(\.\d+)?%$/).test(value))owner.style.setProperty(prop,value)
  }catch{}
- function reset(){work.style.removeProperty(prop);save()}
+ function reset(){owner.style.removeProperty(prop);save()}
  handle.ondblclick=reset
  handle.onkeydown=e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return

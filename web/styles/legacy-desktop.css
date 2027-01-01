@@ -64,7 +64,7 @@ section.secondary{--ink:var(--ui);--rule:var(--line);background:#dfe8ef}
 #workspace .split:is(:hover,:focus-visible),#elgrip:is(:hover,:focus-visible),
 .secondary .sDivider:is(:hover,:focus-visible){background:#83afd1}
 #elgrip,#workspace #vsplit{display:grid}
-@media(min-width:701px){#workspace #hsplit{display:grid}}
+@media(min-width:761px){#workspace #hsplit{display:grid}}
 #view,.sp-view,.secondary :is(#miView,#motCanvas,#cpSolid){
  background:linear-gradient(#dae4ed,#fcfdfe)
 }
@@ -72,7 +72,7 @@ section.secondary{--ink:var(--ui);--rule:var(--line);background:#dfe8ef}
 #elstatus,.spatial footer span,.secondary .panel,.secondary .stage>.row{overflow-wrap:anywhere}
 .secondary .panel,.secondary .stage,.secondary .sMesh{scrollbar-width:thin}
 .secondary .options,.secondary .stage .row label{min-width:0;max-width:100%}
-@media(max-width:740px){
+@media(max-width:760px){
  #elgrip{display:none}
  #elbar,.spatial .sp-bar,.secondary .sTools{padding:5px 7px;gap:4px}
  #elements #elbar :is(button,select),.spatial :is(.sp-bar,.sp-tools) :is(button,select){
@@ -83,7 +83,6 @@ section.secondary{--ink:var(--ui);--rule:var(--line);background:#dfe8ef}
  #elements #eltools,.spatial .sp-tools{font-size:12px;padding:4px 6px}
  .sp-main aside{border-right:0;border-top:1px solid var(--edge)}
  .secondary .sSettings{max-height:max(42dvh,245px)}
- .secondary .layout{margin:3px;gap:4px}
  #elfoot,.spatial footer{padding:5px 8px;gap:4px;max-height:25dvh;overflow:auto}
 }
 @media(max-width:420px){

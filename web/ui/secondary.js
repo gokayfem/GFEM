@@ -23,7 +23,9 @@
   if (id === "cycle") name.textContent = "Cyclic loading"
   if (id === "coupon") panel.querySelector("form > strong").remove()
   const tools = block("sTools")
-  tools.append(name, block("sMethod", method))
+  const heading = block("studyTitle")
+  heading.append(name, block("sMethod", method))
+  tools.append(heading)
   section.querySelector(".kicker").replaceWith(tools)
   if (id === "import") {
    tools.append(section.querySelector(".options"))
@@ -46,15 +48,16 @@
   split.setAttribute("aria-controls", settings.id)
   split.setAttribute("aria-label", "Settings width")
   split.title = "Drag or use arrow keys to resize. Double-click to reset."
+  const maxWidth = () => Math.floor(Math.min(layout.clientWidth*.6,layout.clientWidth-366))
   const updateSize = () => {
    if (!split.offsetWidth) return
-   split.setAttribute("aria-valuemin", "284")
-   split.setAttribute("aria-valuemax", Math.round(layout.clientWidth / 2))
+   split.setAttribute("aria-valuemin", "295")
+   split.setAttribute("aria-valuemax", maxWidth())
    split.setAttribute("aria-valuenow", settings.offsetWidth)
   }
   new ResizeObserver(updateSize).observe(layout)
   function resize(px) {
-   layout.style.setProperty("--pane", Math.min(layout.clientWidth/2, Math.max(284,px)) + "px")
+   layout.closest("main").style.setProperty("--pane", Math.min(maxWidth(), Math.max(295,px)) + "px")
    updateSize()
   }
   const redraw = () => window.dispatchEvent(new Event("resize"))
@@ -66,7 +69,7 @@
   })
   split.addEventListener("lostpointercapture", redraw)
   split.addEventListener("dblclick", () => {
-   layout.style.removeProperty("--pane")
+   layout.closest("main").style.removeProperty("--pane")
    updateSize()
    redraw()
   })

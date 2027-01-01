@@ -30,6 +30,31 @@ async function run(){
   await settle()
   assert.deepEqual(await boxes(selector),before)
  }
+ // Compare actual model and chart origins, including the canvas inside its toolbar.
+ async function geometry(id){
+  return page.locator('main>#'+id).evaluate(section=>{
+   const find=q=>section.querySelector(q).getBoundingClientRect()
+   const commands=find('#ribbon,#pjCommands,#elbar,.sp-bar,.sTools')
+   const sidebar=find('#outline,#pjwork aside,#elsettings,.sp-main aside,.sSettings')
+   const scene=find('#view,#pjview,#elview,.sp-view,.stage canvas')
+   return [commands.top,commands.height,sidebar.x,sidebar.width,sidebar.y,scene.x,scene.y].map(n=>Math.round(n))
+  })
+ }
+ async function allViews(modules,width){
+  const results={}
+  for(const id of modules){
+   await tab(id).evaluate(b=>b.click())
+   await settle()
+   results[id]=await geometry(id)
+   if(directory&&width===1440)
+    await page.screenshot({path:join(directory,'layout-'+id+'.png'),clip:{x:0,y:0,width,height:248}})
+  }
+  console.log('Workspace positions at '+width,JSON.stringify(results))
+  for(const [id,coords] of Object.entries(results)){
+   if(width>760)assert.deepEqual(coords,results.lab,id+' workspace at '+width)
+   else assert.deepEqual(coords.slice(-2),results.lab.slice(-2),id+' mobile canvas')
+  }
+ }
  try{
   await page.goto(pathToFileURL(join(__dirname,'../../dist/GFEM.html')).href)
   await page.evaluate(()=>document.fonts.ready)
@@ -105,6 +130,19 @@ async function run(){
    await settle()
    assert.equal(await tab('lab').getAttribute('aria-current'),'page')
    assert.equal(await page.locator('#pages').evaluate(el=>el.scrollLeft),0)
+  }
+  for(const width of [1440,940,390]){
+   await page.setViewportSize({width,height:900})
+   await allViews(modules,width)
+   if(width===1440){
+    await tab('lab').click()
+    const before=await geometry('lab')
+    await page.locator('#hsplit').press('ArrowRight')
+    assert.equal((await geometry('lab'))[3],before[3]+12)
+    await allViews(modules,width)
+    await tab('lab').click()
+    await page.locator('#hsplit').dblclick()
+   }
   }
   assert.deepEqual(errors,[])
  }catch(e){

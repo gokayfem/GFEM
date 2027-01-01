@@ -10,7 +10,7 @@
 #elbar{padding:9px 12px}
 #elbar strong{font-size:15px;margin-right:6px}#elements #elsolve{margin-left:auto;background:#145a92;color:white;padding:5px 15px}
 #eltype{min-width:174px}#elwork{display:flex;min-height:0;flex:1}
-#elsettings{width:clamp(284px,var(--elwidth,335px),52%);display:flex;flex:none;flex-direction:column}
+#elsettings{width:var(--sidebar);display:flex;flex:none;flex-direction:column}
 #elregions .regionNotice{padding:7px 10px;background:#fffae6;border-left:4px solid #e4bd28;margin:3px 9px 9px;font-variant-numeric:tabular-nums}
 #elregions .regionNotice.error{background:#fff2e9;border-color:#a93822;color:#872f23}
 #elements #rgCreate:enabled{color:white;background:#145a92}
@@ -21,7 +21,7 @@
 #elbody{overflow:auto;flex:1;min-height:0;scrollbar-width:thin}#elements .ecap{font-weight:600;padding:6px 10px;background:#e4ecf5;border-block:1px solid #c8d5e2}
 #elbody .ecap{margin-top:4px;padding:4px 10px;background:#eef3f8}
 #elsettings .econtrol button{flex:1}
-#elgrip{width:5px;background:#e2eaf2;border-inline:1px solid #bfd0df;cursor:col-resize;touch-action:none}
+#elgrip{width:var(--divider);background:#e2eaf2;border-inline:1px solid #bfd0df;cursor:col-resize;touch-action:none}
 #elscene{flex:1;min-width:0;display:flex;flex-direction:column}
 #elview{position:relative;min-height:0;flex:1;background:linear-gradient(#cedff2,#fafcff)}
 #elview canvas{position:absolute;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -44,7 +44,7 @@
 #elements .efreq{display:grid;grid-template-columns:1fr 1.7fr repeat(3,1fr);font-variant-numeric:tabular-nums;text-align:right;gap:2px;width:100%;padding:6px 12px 6px 8px;border:0;border-bottom:1px solid #dce4ed;border-radius:0;font-size:12px}
 #elements .efreq[aria-pressed=true]{background:#d6eafb;color:#104976;box-shadow:inset 3px 0 #165c91;font-weight:600}
 #elfoot.error{background:#8c3425}
-@media(max-width:740px){
+@media(max-width:760px){
  #elements{height:auto}#elwork{display:flex;flex-direction:column-reverse}#elgrip{display:none}
  #elscene{height:max(55dvh,390px);flex:none}#elsettings{width:100%}#elfoot{position:sticky;bottom:0}
 }

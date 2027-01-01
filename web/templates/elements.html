@@ -1,6 +1,6 @@
 <section hidden id=elements>
 <div id=elbar>
- <strong>Element library</strong><select id=eltype aria-label="Example by element type"></select>
+ <div class="casePicker"><strong>Element library</strong><select id=eltype aria-label="Example by element type"></select></div>
  <select id=elmode aria-label="2D formulation"><option value=stress>Plane stress</option><option value=strain>Plane strain</option><option value=axisym>Axisymmetric</option></select>
  <button id=elopen>Open mesh / case</button><input hidden id=elfile type=file accept=".msh,.json">
  <button id=elremesh title="Transfer settings onto a replacement mesh">Remesh</button><button id=elskin title="Open a copy of the exterior geometry in Surface Meshing">Surface</button><button id=elsave>Save case</button><button id=elresults>Results JSON</button><button id=elmeshOut>Gmsh</button>

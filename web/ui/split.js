@@ -8,7 +8,8 @@ function splitter(panel,vertical,label,min){
  const handle=document.createElement('div')
  const axis=vertical?'width':'height',pointer=vertical?'clientX':'clientY'
  const previous=vertical?'ArrowLeft':'ArrowUp',next=vertical?'ArrowRight':'ArrowDown'
- const prop=vertical?'--pj-width':'--pj-height'
+ const owner=vertical?work.closest('main'):work
+ const prop=vertical?'--pane':'--pj-height'
  const key='gfem-project-split-'+axis
  handle.id=vertical?'pjwidth':'pjheight'
  handle.className='pjsplit'
@@ -37,10 +38,10 @@ function splitter(panel,vertical,label,min){
  }
  function resize(value){
   const amount=Math.max(min,Math.min(max,value))
-  work.style.setProperty(prop,vertical?amount+'px':100*amount/aside.clientHeight+'%')
+  owner.style.setProperty(prop,vertical?amount+'px':100*amount/aside.clientHeight+'%')
  }
  function save(){
-  const value=work.style.getPropertyValue(prop)
+  const value=owner.style.getPropertyValue(prop)
   try{
    // An empty current value records a reset and hides any older divider.
    localStorage.setItem(key,value)
@@ -48,9 +49,9 @@ function splitter(panel,vertical,label,min){
  }
  try{
   const value=GFEMProject.storedValue(localStorage,key)
-  if(value && (vertical?/^\d+(\.\d+)?px$/:/^\d+(\.\d+)?%$/).test(value))work.style.setProperty(prop,value)
+  if(value && (vertical?/^\d+(\.\d+)?px$/:/^\d+(\.\d+)?%$/).test(value))owner.style.setProperty(prop,value)
  }catch{}
- function reset(){work.style.removeProperty(prop);save()}
+ function reset(){owner.style.removeProperty(prop);save()}
  handle.ondblclick=reset
  handle.onkeydown=e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return
