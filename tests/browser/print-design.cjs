@@ -25,6 +25,16 @@ module.exports=async function(page,shot){
   orthotropic:[2500,2500,1500,.32,.25,.25,2500/(2*1.32),650,650,1,0,0,0,1,0,0,0,1]
  })
 
+ // A separate Elements copy receives the stiffness, leaving the active lug untouched.
+ await page.locator('[data-page=elements]').click()
+ await page.locator('[data-page=printing]').click()
+ await tab('Study')
+ const file=page.waitForEvent('download')
+ await study.getByRole('button',{name:'Download Elements copy'}).click()
+ const copy=JSON.parse((await buffer(await (await file).createReadStream())).toString())
+ assert.equal(copy.materials['Printed solid'].orthotropic.length,18)
+ assert.equal(copy.elements[0].material,'Printed solid')
+ assert.equal(await page.evaluate(()=>projectEditor.take().materials.Steel.E),210000)
  async function generate(button,name){
   await design.getByRole('button',{name:button}).click()
   await id('Name').filter({hasText:name}).waitFor({timeout:31000})

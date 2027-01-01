@@ -49,12 +49,19 @@
     <div id="prEstimate"></div>
    </div>
    <div id="prCheck" hidden>
+    <div id="prPaths" hidden>
+     <h3>G-code · independent file</h3>
+     <div id="prMoves"></div><div id="prWarnings"></div>
+     <small>Time uses linear moves at the programmed feed rate. Waits, acceleration and unsupported commands are excluded. Return to Solid to review the reference geometry.</small>
+    </div>
+    <div id="prGeometry">
     <h3>Geometry and build fit</h3>
     <div id="prStats"></div>
     <div id="prIssues"></div>
     <h3>Build direction comparison</h3>
     <div id="prRank"></div>
     <small>Projected support volume can double-count overlapping surfaces. Wall thickness is sampled. Confirm toolpaths and supports in a slicer.</small>
+    </div>
    </div>
    <div id="prStudy" hidden></div><div id="prDesign" hidden></div>
   </aside>

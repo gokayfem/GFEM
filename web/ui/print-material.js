@@ -24,6 +24,15 @@ function printedModel(orthotropic){
  }
  const target=named??base
  target.orthotropic=orthotropic
+ if(named){
+  let label='Printed solid'
+  while(Object.hasOwn(model.materials,label))label+='*'
+  model.materials[label]=named
+  delete model.materials[name]
+  for(const e of model.elements)e.material=label
+ }
+ model.name=(model.name||'Elements')+' · Printed solid'
+ model.notes='Printed stiffness applied to a copy. Verify density, loads and supports for the new material.'
  ElementLibrary.topology(model)
  validateElementModel.history(model)
  return model

@@ -13,7 +13,7 @@
 #prLegend.stress::after{content:'';display:block;height:7px;margin-top:4px;background:linear-gradient(90deg,#1748af,#0086eb,#00bfc6,#48cb83,#d6df44,#ffaf30,#e34420)}
 #prRank{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:8px}
 #prRank button{padding:4px;font-size:12px}
-#prIssues .bad{color:#963316;background:#fff4ed}
+#prIssues .bad,#prWarnings .bad{color:#963316;background:#fff4ed}
 #prRail,#prCursor{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
 #prIndex{flex:1}
 #prDepth{white-space:nowrap}

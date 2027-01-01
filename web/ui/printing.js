@@ -91,34 +91,38 @@ function request(data){
  }
  return new Promise((resolve,reject)=>{
   const finish=(error,value)=>{
+   if(job?.resolve!==resolve)return
    clearTimeout(job.timer)
    job=null
    if(error){interrupt();reject(Error(error))}
    else resolve(value)
   }
-  job={reject,timer:setTimeout(()=>finish('Print operation timed out. Try a smaller mesh.'),30000)}
+  job={resolve,reject,timer:setTimeout(()=>finish('Print operation timed out. Try a smaller mesh.'),30000)}
   worker.onmessage=e=>finish(e.data.error,e.data.value)
   worker.onerror=e=>finish(e.message||'Print worker failed.')
-  worker.postMessage(data)
+  try{worker.postMessage(data)}catch(e){finish(e.message)}
  })
 }
 function buttons(){
  const valid=!!report&&!busy,toolpath=el('View').value==='paths'
  el('3MF').disabled=el('STL').disabled=!valid||!report.ready||toolpath
- el('Auto').disabled=!valid
- el('Repair').disabled=busy||!source||!!undo
- el('Undo').disabled=busy||!undo
+ el('Auto').disabled=!valid||toolpath
+ el('Repair').disabled=busy||!source||!!undo||toolpath
+ el('Undo').disabled=busy||!undo||toolpath
  el('Stop').hidden=!busy
  el('View').disabled=!valid
  for(const id of ['Fit','Reset','Wire','Bed'])el(id).disabled=!valid||!el('Section').hidden
 }
 function pause(){clearInterval(play);play=null;text('Play','Play')}
-function clear(){
+function clear(keepView=false){
  pause()
  report=section=null
  for(const id of ['Stats','Rank','Issues','Estimate','Size','Brief','Legend'])el(id).replaceChildren()
- el('Cursor').hidden=el('Section').hidden=true
- root.querySelector('.sp-view').classList.add('prEmpty')
+ el('Cursor').hidden=true
+ if(!keepView){
+  el('Section').hidden=true
+  root.querySelector('.sp-view').classList.add('prEmpty')
+ }
  el('Study').inert=el('Design').inert=true
 }
 async function action(message,fn,invalidate=false){
@@ -151,6 +155,8 @@ function inspect(auto=false,fit=false,changes=[]){
  },true)
 }
 function load(input,changes=[],original=null){
+ el('Paths').hidden=true
+ el('Geometry').hidden=false
  const next=triangles(input)
  source=next
  dirty=true
@@ -251,6 +257,8 @@ function render(fit=false){
  const {pose,mesh,wall,audit,crossings}=report
  const view=el('View').value,toolpath=view==='paths',flat=toolpath||view==='layers'
  root.querySelector('.sp-view').classList.remove('prEmpty')
+ el('Geometry').hidden=toolpath
+ el('Paths').hidden=!toolpath
  el('Section').hidden=el('Cursor').hidden=!flat
  buttons()
  el('Legend').className=''
@@ -290,13 +298,21 @@ function open(file){
    const data=await request({task:'paths',text:new TextDecoder().decode(bytes)})
    if(!current())return
    if(!data.layers.length)throw Error('No linear toolpaths found.')
+   // Frame actual extrusion, so an initial move from machine zero cannot
+   // make a small print disappear. Travel-only files use their full extent.
    const bounds=[Infinity,Infinity,-Infinity,-Infinity]
-   for(const layer of data.layers)for(const moves of [layer.segments,layer.travel])
-    for(const move of moves)for(const point of move)for(let k=0;k<2;k++){
+   const extrusion=data.layers.some(l=>l.segments.length)
+   for(const layer of data.layers)for(const move of (extrusion?layer.segments:layer.travel))for(const point of move)for(let k=0;k<2;k++){
      bounds[k]=Math.min(bounds[k],point[k])
      bounds[k+2]=Math.max(bounds[k+2],point[k])
     }
    paths={...data,name:file.name,bounds}
+   rows('Moves',[['File',file.name],['Layers',data.layers.length],
+    ['Est. filament',fmt(data.metres)+' m'],['Est. motion',fmt(data.seconds/60)+' min'],
+    ['XY path span',fmt(bounds[2]-bounds[0])+' × '+fmt(bounds[3]-bounds[1])+' mm']])
+   el('Warnings').replaceChildren()
+   for(const msg of data.warnings)note(el('Warnings'),msg,true)
+   tab('Check')
    el('View').querySelector('[value=paths]').disabled=false
    el('View').value='paths'
    el('Index').value=1
@@ -385,11 +401,12 @@ el('Setup').oninput=e=>{
  revision++
  if(job)interrupt()
  busy=false
- clear()
+ clear(true)
  buttons()
  status('Finish editing the setup to recheck the part.')
 }
 el('Setup').onchange=e=>{
+ if(el('View').value==='paths')el('View').value='solid'
  if(e.target===el('Pattern')){
   el('PatternNote').hidden=el('Pattern').value!=='stress'
   el('View').value='layers'
