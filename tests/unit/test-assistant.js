@@ -80,3 +80,17 @@ const old={summary:{converged:false,'Peak · mm':3},reason:'Target missed'}
 assert.equal(query(old).review,true)
 assert.equal(compare(old,{summary:{'Peak · mm':4}}).secondMinusFirst['Peak · mm'],1)
 console.log('Assistant proposal, scope and result checks passed')
+
+// Scale the unloaded rotor first. The reviewed operations supply all assignments.
+const rotorOp={op:'part.create',geometry:{kind:'rotor',diameter:190,depth:24}}
+const blankRotor=plan(P.empty(),null,[rotorOp]).project.parts[0].model
+assert.deepEqual(blankRotor.supports,[])
+assert.deepEqual(blankRotor.loads,[])
+near(Math.max(...blankRotor.nodes.map(p=>p[0])),95)
+near(Math.min(...blankRotor.nodes.map(p=>p[1])),-24)
+const drive=plan(P.empty(),null,[rotorOp,{op:'support.add',group:'Hub bore',values:[0,0,0]},
+ {op:'force.add',group:'Drive hole',vector:[0,-600,800]}])
+const driveForce=inspect(drive.project,drive.studyId).applied.forceN
+driveForce.forEach((v,i)=>near(v,[0,-600,800][i]))
+assert.equal(require('../../examples/rotor.gfem.json').nodes[0][0],76)
+assert.throws(()=>plan(P.empty(),null,[{...rotorOp,geometry:{...rotorOp.geometry,depth:0}}]),/depth/)

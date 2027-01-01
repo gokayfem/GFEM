@@ -13,6 +13,7 @@ const dimensions=keys=>Object.fromEntries(keys.split(' ').map(k=>[k,num(k+' in m
 const divisions={hoop:integer(8),axial:integer(1),radial:integer(1)}
 const box={min:vec('mm'),max:vec('mm')}
 const geometry={oneOf:[
+ obj({kind:{const:'rotor'},...dimensions('diameter depth')}),
  obj({kind:{const:'bore'},name,...dimensions('width height thickness radius'),...divisions},['kind','width','height','thickness','radius','hoop','axial','radial']),
  obj({kind:{const:'pipe'},name,...dimensions('innerRadius outerRadius length'),...divisions},['kind','innerRadius','outerRadius','length','hoop','axial','radial']),
  obj({name,size:num('Mesh spacing in mm'),boxes:array(obj({id:str('Body and material identifier',48),...box}),1,64),

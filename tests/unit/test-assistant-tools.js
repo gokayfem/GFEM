@@ -29,6 +29,9 @@ async function test(){
  const force={op:'force.add',group:'Bore',vector:[1000,0,0]}
  const bore={op:'part.create',geometry:{kind:'bore',width:80,height:50,thickness:6,radius:10,hoop:32,radial:4,axial:2}}
  assert(validCall('propose',proposal(bore,clamp,force)))
+ const rotor={op:'part.create',geometry:{kind:'rotor',diameter:190,depth:24}}
+ assert(validCall('propose',proposal(rotor)))
+ assert(!validCall('propose',proposal({...rotor,geometry:{kind:'rotor',diameter:190}})))
  assert(validCall('propose',proposal({op:'case.capture',name:'Trial'},{op:'load.set',index:1,value:.08})))
  assert(!validCall('propose',proposal()))
  assert(!validCall('propose',proposal(...Array(17).fill(clamp))))

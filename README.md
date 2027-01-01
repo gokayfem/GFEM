@@ -2,12 +2,18 @@
 
 [Shader examples](https://gokayfem.github.io/GFEM/#examples) · [Six-spoke rotor](https://gokayfem.github.io/GFEM/#rotor) · [Adaptive cantilever](https://gokayfem.github.io/GFEM/#adaptive) · [Print preparation](https://gokayfem.github.io/GFEM/#print) · [Documentation](docs/README.md)
 
+[![GFEM and OMP creating a six-spoke rotor study, reviewing the fixed hub and drive load, then checking displacement, von Mises stress and reactions](docs/media/omp-rotor.gif)](docs/development/ASSISTANT.md#recreate-the-rotor-study)
+
+**From OMP chat to a solved rotor.** OMP scales the six-spoke mesh to Ø190 × 24 mm, clamps the hub bore and distributes a 1,000 N force over the drive hole. Review the proposal, select **Apply**, then **Run study** in GFEM. OMP can read the solved results and check the reactions.
+
+[Recreate the study with OMP](docs/development/ASSISTANT.md#recreate-the-rotor-study) · [Download the Project inputs](https://raw.githubusercontent.com/gokayfem/GFEM/main/examples/omp-rotor.gfem.json) · [Open GFEM](https://gokayfem.github.io/GFEM/)
+
+<details>
+<summary>Original Ø152 mm rotor · Stress, matte blue and displacement</summary>
+
 [![GFEM showing peak von Mises stress in MPa on a loaded six-spoke rotor](docs/media/workbench-stress.gif)](https://gokayfem.github.io/GFEM/#stress)
 
 [**Open the stress study**](https://gokayfem.github.io/GFEM/#stress) to inspect the rotor under an eccentric drive load. The camera orbits a single solved load case. Colors show each element’s peak von Mises stress in MPa. The view magnifies deformation ×196.6.
-
-<details>
-<summary>More rotor views · Matte blue and displacement</summary>
 
 [**Matte blue**](https://gokayfem.github.io/GFEM/#examples/film) shows the shape under soft, diffuse lighting. [**Displacement**](https://gokayfem.github.io/GFEM/#examples/enamel) maps motion in millimetres. Both Media recordings cycle the solved linear response from 0 to 200% load.
 

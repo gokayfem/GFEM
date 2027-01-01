@@ -69,3 +69,14 @@ const peak=Math.max(...result.U.map(u=>Math.hypot(...u)))
 assert(peak>.04&&peak<.065)
 console.log('Rotor',model.elements.length,'Tet10, max |u|',peak.toPrecision(6),'mm, reaction N',reaction.slice(0,3).map(Math.round))
 
+
+// Reproduce the scaled OMP study from the README with the packaged inputs.
+const project=require('../../examples/omp-rotor.gfem.json')
+const recorded=require('../../src/project/project').resolve(project,project.studies[0].id)
+const rerun=solve(recorded.model,rt)
+close(Math.max(...rerun.U.map(u=>Math.hypot(...u))),.05986,.000005)
+close(Math.max(...rerun.results.map(e=>e.peak)),59.33,.005)
+for(const [i,load] of [0,-600,800].entries()){
+ close(rerun.f.reduce((sum,f)=>sum+f[i],0),load,1e-6)
+ close(rerun.R.reduce((sum,r)=>sum+r[i],0),-load,1e-6)
+}

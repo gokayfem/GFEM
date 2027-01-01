@@ -11,12 +11,34 @@ The **Assistant** button in the title bar opens one resizable conversation acros
 - Ask about the visible workspace and its available settings. In Review mode the assistant can point out an exposed control on screen. It never activates an unopened tab to inspect it.
 - Open [Geometry Generation](GEOMETRY.md) to design a path or triangulated surface in millimetres. Keep it visible and choose **Ask OMP** in **Review** mode. Inspect the preview, then choose **Use geometry** or **Discard** in that workspace. Geometry has its own undo history and creates no Project study or volume mesh.
 - Open **Project** manually for model editing. Click a named region, support, load or tree entry, then use **+** beside the selection in the dock to attach it. The target shows the project, study number and input revision even when you visit the Material library or another tab.
-- Create a bored plate, sleeve or bonded box assembly from a recipe. Add the loaded plate or bracket example. Edit supported linear static materials, named translational supports, total forces, traction and pressure. Copy or resize eligible generated bores and sleeves. Capture a case, duplicate a study and combine compatible cases.
+- Create a scaled six-spoke rotor, bored plate, sleeve or bonded box assembly from a recipe. Add the loaded plate or bracket example. Edit supported linear static materials, named translational supports, total forces, traction and pressure. Copy or resize eligible generated bores and sleeves. Capture a case, duplicate a study and combine compatible cases.
 - Inspect existing results and compare compatible cached studies. An input force preview is an expected load, not a measured reaction. Displayed settings outside Project may reflect pending edits. Verify scope, units, equilibrium and convergence before interpreting any result.
 
 **Ask** permits reads. **Review** permits proposed edits and visual hints. The agent cannot apply an edit. For Project edits, check each target and unit in the card, then choose **Apply** or **Discard**. One accepted card makes one Project undo entry. A competing edit can expire a card. To undo, use **Project → Undo**. Effects on shared cases are real. Capture a separate case before editing shared loads. Duplicating a study alone shares the same inputs.
 
 The assistant cannot launch a simulation, rendering, recording, export, shell command, arbitrary script, or file transfer. Some workspaces automatically run calculations when you open them.
+
+## Recreate the rotor study
+
+Start the [local companion](#set-up-omp) and connect OMP. In **Project**, select **Assistant → Review** and send this prompt.
+
+> Create a six-spoke steel rotor, Ø190 mm × 24 mm deep. Clamp the hub bore. Apply a total force of −600 N in Y and +800 N in Z at the drive hole.
+
+1. Check the preview for a fixed **Hub bore** and a single distributed total on **Drive hole**. Choose **Apply**. For the same inputs without OMP, save the [recorded Project](../../examples/omp-rotor.gfem.json) and use **Project → Open**.
+2. Select **Run study**. Compare **Displacement** and **Peak von Mises**. The GIF magnifies displacement 212.7×. Use **True scale** for physical movement.
+3. Ask OMP to check the applied and support force vectors against the cached result. Compare with **Results → Final resultants**.
+
+The recording combines the viewport and conversation from a local OMP session, with captions and waiting time trimmed. The rotor recipe scales the [original Tet10 mesh](../../examples/rotor.gfem.json) in XZ by 190/152 and along Y by 24/22. It clears existing assignments before adding the requested restraints and force. The steel model uses E = 210,000 MPa and ν = 0.30.
+
+| Linear static result | Recorded value |
+| --- | ---: |
+| Nodes / Tet10 elements | 3,650 / 1,661 |
+| Peak displacement | 0.05986 mm |
+| Peak von Mises stress | 59.33 MPa |
+| Hub reaction (X, Y, Z) | ≈ (0, +600, −800) N |
+| Net force magnitude | < 5 × 10⁻⁹ N |
+
+This case omits rotation, contact and bolt preload. The force balance checks equilibrium. Peak stress still needs a mesh convergence study, especially near sharp corners and the clamp.
 
 ## Following a selection across tabs
 

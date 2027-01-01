@@ -6,7 +6,7 @@ const path = require('node:path')
 
 const read = name => fs.readFileSync(path.resolve(__dirname, '../..', name))
 
-function checkCycle(name, minWidth) {
+function checkCycle(name, minWidth, expectedFrames = 150, duration = 600, fixedDelay = 4) {
   const data = read(name)
   let pos = 0
   function take(count) {
@@ -35,7 +35,7 @@ function checkCycle(name, minWidth) {
   take(2) // background index and pixel aspect ratio
   palette(screen)
 
-  let frames = 0, delay, repeats
+  let frames = 0, elapsed = 0, delay, repeats
   for (let tag = byte(); tag !== 0x3b; tag = byte()) {
     if (tag === 0x21) {
       const label = byte()
@@ -70,13 +70,16 @@ function checkCycle(name, minWidth) {
     const codeSize = byte()
     assert(codeSize >= 2 && codeSize <= 8, name)
     assert(subBlocks() > 0, name + ' empty image')
-    assert.equal(delay, 4, name + ' frame ' + frames + ' delay (centiseconds)')
+    assert(delay > 0, name + ' missing delay')
+    if (fixedDelay) assert.equal(delay, fixedDelay, name + ' frame ' + frames + ' delay (centiseconds)')
+    elapsed += delay
     delay = undefined
     frames++
   }
   assert.equal(pos, data.length, name + ' data after trailer')
   assert.equal(delay, undefined, name + ' missing final frame')
-  assert.equal(frames, 150, name + ' expected six seconds at 25 fps')
+  assert.equal(frames, expectedFrames, name + ' frame count')
+  assert.equal(elapsed, duration, name + ' duration in centiseconds')
   assert.equal(repeats, 0, name + ' expected infinite loop')
 }
 
@@ -113,5 +116,8 @@ for (const id of ['film', 'enamel']) {
   checkPoster('web/assets/previews/' + id + '-poster.png')
 }
 checkCycle('docs/media/workbench-stress.gif', 1440)
-assert.match(read('README.md').toString('utf8').split('![')[1], /workbench-stress\.gif.*#stress/)
+checkCycle('docs/media/omp-rotor.gif', 1120, 53, 1860, null)
+const readme = read('README.md').toString('utf8')
+assert.match(readme.split('![')[1], /omp-rotor\.gif.*ASSISTANT\.md#recreate-the-rotor-study/)
+assert.match(readme, /workbench-stress\.gif.*#stress/)
 console.log('The README stress orbit, shader cycles and posters passed.')
