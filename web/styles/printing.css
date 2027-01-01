@@ -20,4 +20,5 @@
 #printing [hidden]{display:none!important}
 #printing footer span:last-child{flex:none}
 @media(max-width:1050px){#prRail:has(#prCursor:not([hidden])) #prBrief,#prSize{display:none}}
+#printing .inspector #prDesign input[type=checkbox]{width:16px;height:16px;margin:0 10px;justify-self:start}
 #printing .prEmpty canvas{visibility:hidden}

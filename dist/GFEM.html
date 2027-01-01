@@ -1699,6 +1699,7 @@ main .propertySheet small:empty{display:none}
 #printing [hidden]{display:none!important}
 #printing footer span:last-child{flex:none}
 @media(max-width:1050px){#prRail:has(#prCursor:not([hidden])) #prBrief,#prSize{display:none}}
+#printing .inspector #prDesign input[type=checkbox]{width:16px;height:16px;margin:0 10px;justify-self:start}
 #printing .prEmpty canvas{visibility:hidden}
 
 </style>
@@ -2374,7 +2375,7 @@ SOFTWARE.
    </select>
   </div>
   <button id="prUse">Load part</button>
-  <button id="prOpen">Open file</button><input type="file" id="prFile" accept=".stl,.3mf,.obj,.gcode,.gco" hidden>
+  <button id="prOpen" title="Open STL, 3MF, OBJ or read-only G-code">Open file</button><input type="file" id="prFile" accept=".stl,.3mf,.obj,.gcode,.gco" hidden>
   <button id="prRepair" disabled>Repair</button><button id="prUndo" disabled>Undo repair</button>
   <button id="prAuto" disabled>Find orientation</button>
   <button id="prStop" hidden>Cancel</button>
@@ -2403,6 +2404,8 @@ SOFTWARE.
     <label><span>Layer · mm</span><input id="prLayer" type="number" min=".02" max="4" step="any" value=".2" required></label>
     <label><span>Perimeters</span><input id="prWalls" type="number" min="1" max="50" value="3" required></label>
     <label><span>Infill · %</span><input id="prFill" type="number" min="0" max="100" step="1" value="20" required></label>
+    <label><span>Section infill</span><select id="prPattern"><option value="uniform">Uniform</option><option disabled value="stress">Stress weighted</option></select></label>
+    <small id="prPatternNote" hidden>Section preview only. Projected stress can double the local infill density. Mass estimates use uniform infill.</small>
     <label title="Minimum angle measured up from the horizontal plane"><span>Overhang limit · °</span><input id="prAngle" type="number" min="0" max="90" step="any" value="45" required></label>
     <label><span>Min. wall · mm</span><input id="prWall" type="number" min=".01" max="100" step="any" value=".8" required></label>
     <small>Use your slicer’s line width and overhang settings. Geometry exports use millimetres and the selected build direction.</small>
@@ -16913,6 +16916,129 @@ if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.PrintLa
 })()
 
 ;
+// Illustrative preview only. Project triangle centroids through all Z onto XY,
+// keeping the largest relative von Mises value per cell. Flood empty cells
+// from their nearest seeds in Manhattan distance. This is not a volume solve.
+;(()=>{
+'use strict'
+const layers=typeof module!=='undefined'&&module.exports?require('./layers'):globalThis.PrintLayers
+const size=32
+function field({vertices,faces},stress,peak){
+ let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity
+ for(const f of faces)for(const i of f){
+  const [x,y]=vertices[i]
+  x0=Math.min(x0,x);x1=Math.max(x1,x)
+  y0=Math.min(y0,y);y1=Math.max(y1,y)
+ }
+ const dx=(x1-x0)/size,dy=(y1-y0)/size
+ if(!(dx>0&&dy>0&&Number.isFinite(dx+dy)))throw RangeError('Invalid stress projection bounds.')
+ const clamp=t=>Math.max(0,Math.min(size-1,Math.floor(t)))
+ const index=(x,y)=>clamp((x-x0)/dx)+size*clamp((y-y0)/dy)
+ const values=new Float64Array(size*size).fill(-1),queue=[]
+ faces.forEach(([i,j,k],f)=>{
+  const a=vertices[i],b=vertices[j],c=vertices[k]
+  const cell=index(a[0]/3+b[0]/3+c[0]/3,a[1]/3+b[1]/3+c[1]/3)
+  if(values[cell]<0)queue.push(cell)
+  values[cell]=Math.max(values[cell],stress[f]/peak)
+ })
+ function extend(from,to){
+  if(values[to]<0){values[to]=values[from];queue.push(to)}
+ }
+ for(let i=0;i<queue.length;i++){
+  const cell=queue[i]
+  if(cell%size)extend(cell,cell-1)
+  if(cell%size<size-1)extend(cell,cell+1)
+  if(cell>=size)extend(cell,cell-size)
+  if(cell<size*(size-1))extend(cell,cell+size)
+ }
+ return {dx,dy,sample:(x,y)=>values[index(x,y)]}
+}
+
+// Bit-reversed thresholds distribute retained rows evenly at half density
+// and progressively insert intermediate rows as the local stress increases.
+function threshold(row){
+ let value=0
+ for(let bit=.5;row>0;row>>=1,bit/=2)if(row&1)value+=bit
+ return value
+}
+function slice(mesh,z,{spacing=0,angle=0,stress=null,nozzle=.4}={}){
+ if(!Number.isFinite(nozzle)||nozzle<=0)throw RangeError('Expected a positive nozzle diameter.')
+ if(!Number.isFinite(spacing)||spacing<0)throw RangeError('Expected non-negative hatch spacing.')
+ const base=spacing?Math.max(nozzle,spacing):0
+ let peak=0
+ if(stress!=null){
+  if(!(Array.isArray(stress)||ArrayBuffer.isView(stress))||stress.length!==mesh.faces.length||stress.length>200000)
+   throw Error('Expected one stress per triangle.')
+  for(const value of stress){
+   if(!Number.isFinite(value)||value<0)throw Error('Expected non-negative finite von Mises stress in MPa.')
+   peak=Math.max(peak,value)
+  }
+ }
+ const pitch=peak&&base?Math.max(nozzle,base/2):base
+ const layer=layers.slice(mesh,z,{spacing:pitch,angle})
+ if(pitch===base||!layer.hatch.length)return layer
+ const {dx,dy,sample}=field(mesh,stress,peak)
+ const theta=(angle%180)*Math.PI/180,c=Math.cos(theta),s=Math.sin(theta)
+ const [x0,y0]=layer.hatch[0][0],hatch=[]
+ let budget=1000000
+ for(const [a,b] of layer.hatch){
+  const row=Math.round(((a[1]-y0)*c-(a[0]-x0)*s)/pitch)
+  const cut=threshold(row)
+  if(cut<pitch/base){hatch.push([a,b]);continue}
+  // Only shorten already clipped chords, never bridge holes or islands.
+  const u=b[0]-a[0],v=b[1]-a[1]
+  const n=Math.max(1,Math.ceil(Math.abs(u)/dx+Math.abs(v)/dy))
+  if(!Number.isFinite(n)||(budget-=n)<0)throw RangeError('Adaptive hatch sampling limit exceeded.')
+  const point=i=>i===0?a:i===n?b:[a[0]+u*(i/n),a[1]+v*(i/n)]
+  let start=null
+  for(let i=0;i<=n;i++){
+   const t=(i+.5)/n
+   if(i<n&&cut<(pitch/base)*(1+sample(a[0]+u*t,a[1]+v*t))){
+    start??=point(i)
+   }else if(start){
+    hatch.push([start,point(i)])
+    start=null
+   }
+  }
+  if(hatch.length>50000)throw RangeError('Adaptive hatch segment limit exceeded.')
+ }
+ if(hatch.length>50000)throw RangeError('Adaptive hatch segment limit exceeded.')
+ return {...layer,hatch}
+}
+globalThis.PrintAdaptive={slice}
+if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.PrintAdaptive
+})()
+
+;
+// Transversely isotropic layers. All elastic and shear moduli are in MPa.
+;(()=>{
+'use strict'
+function card({plane,normal,nu,nuThrough,shear,up}={}){
+ if(typeof up!=='string'||!/^[-+][XYZ]$/.test(up))throw Error('Print orthotropy: unknown up axis')
+ if(![plane,normal,shear].every(x=>Number.isFinite(x)&&x>0))
+  throw Error('Print orthotropy: expected positive finite moduli in MPa')
+ if(![nu,nuThrough].every(Number.isFinite))throw Error('Print orthotropy: invalid Poisson ratio')
+ // nuThrough measures normal contraction under in-plane loading.
+ // Reversing the loading and contraction axes preserves nu_ij / E_i.
+ const reverse=nuThrough*(normal/plane),g=plane/(2*(1+nu))
+ // Permute properties into global axes. Reversing the layer normal has no effect.
+ // Blood expects E1 E2 E3 nu12 nu23 nu13 G12 G23 G13 then a row-major frame.
+ const p=up[1]==='X'?[normal,plane,plane,reverse,nu,reverse,shear,g,shear]:
+         up[1]==='Y'?[plane,normal,plane,nuThrough,reverse,nu,shear,shear,g]:
+                     [plane,plane,normal,nu,nuThrough,nuThrough,g,shear,shear]
+ // Match the scaled compliance Cholesky pivots in native/ortho.blood.
+ const [a,b,c]=p.slice(0,3).map(Math.sqrt)
+ const x=p[3]*(b/a),y=p[4]*(c/b),z=p[5]*(c/a)
+ const pivot=1-x*x,w=(y+z*x)/Math.sqrt(pivot)
+ if(!(p.every(Number.isFinite)&&g>0&&pivot>1e-14&&1-z*z-w*w>1e-14))
+  throw Error('Print orthotropy: compliance must be positive definite')
+ return [...p,1,0,0,0,1,0,0,0,1]
+}
+globalThis.PrintOrthotropic={card}
+if(typeof module!=='undefined'&&module.exports)module.exports=globalThis.PrintOrthotropic
+})()
+
+;
 // Illustrative FFF dimensions in mm and filament densities in g/cm³.
 ;(()=>{
 'use strict'
@@ -17614,7 +17740,7 @@ function run(data){
   case 'lattice':return {surface:PrintLattice.make(data.params)}
   case 'repair':return PrintRepair.repair(data.source)
   case 'paths':return PrintGCode.read(data.text)
-  case 'slice':return PrintLayers.slice(mesh,data.z,data)
+  case 'slice':return data.adaptive?PrintAdaptive.slice(mesh,data.z,{...data,stress:source.stress}):PrintLayers.slice(mesh,data.z,data)
   case 'export':{
    if(!ready)throw Error('Check the part before export.')
    if(data.format==='3mf')return Print3MF.write(mesh)
@@ -31001,6 +31127,107 @@ globalThis.printStudy=state=>{
 ;
 ;(()=>{
 'use strict'
+// take() returns a detached model and rejects uncommitted editor changes.
+function printedModel(orthotropic){
+ const model=projectEditor.take()
+ if(model.steps?.restart||model.transient?.restart)throw Error('Remove the restart state before changing stiffness.')
+ const name=model.elements[0]?.material
+ const named=name==null?null:model.materials?.[name]
+ if(name!=null&&!named)throw Error('Unknown Elements material.')
+ const base=(model.props??={})
+ const shared={...base,...named}
+ for(const e of model.elements){
+  if(e.material!==name||['E','nu','rho','orthotropic','catalog'].some(k=>e.props?.[k]!=null))
+   throw Error('Use one material assignment without per-element material overrides.')
+  const p={...shared,...e.props}
+  if(ElementLibrary.types[e.type]?.dim!==3||e.type==='Hex8I'||p.bbar||p.mixed)
+   throw Error('Use standard 3D solids without mean strain, incompatible modes or mixed pressure.')
+  if(p.layers||p.plastic||p.hyperelastic||p.interface||p.viscosity||p.section)
+   throw Error('Use a linear elastic solid without layers, interfaces or viscosity.')
+ }
+ // Remove inherited stiffness and stale catalog provenance, retaining density.
+ for(const props of named?[base,named]:[base]){
+  for(const key of ['E','nu','orthotropic','catalog'])delete props[key]
+ }
+ const target=named??base
+ target.orthotropic=orthotropic
+ ElementLibrary.topology(model)
+ validateElementModel.history(model)
+ return model
+}
+function create(parent){
+ const root=document.createElement('section')
+ parent.append(root)
+ const inputs={}
+ let up
+ function add(tag,text=''){
+  const el=document.createElement(tag)
+  el.textContent=text
+  root.append(el)
+  return el
+ }
+ function field(key,title,value){
+  const label=add('label'),span=document.createElement('span'),input=document.createElement('input')
+  span.textContent=title
+  Object.assign(input,{type:'number',required:true,step:'any',value})
+  input.addEventListener('input',refresh)
+  label.append(span,input)
+  inputs[key]=input
+ }
+ add('h3','Printed solid stiffness')
+ add('small','Illustrative values assume uniform layers and isotropic in-plane stiffness. Use measured properties for your process and infill.')
+ field('plane','In-plane E · MPa',2500)
+ field('normal','Build E · MPa',1500)
+ field('nu','In-plane ν',0.32)
+ field('nuThrough','Through-layer ν',0.25)
+ field('shear','Through-layer G · MPa',650)
+ add('small','Through-layer ν measures contraction along the build axis under in-plane tension.')
+ const status=add('small')
+ status.setAttribute('role','status')
+ function card(){
+  const values=Object.fromEntries(Object.entries(inputs).map(([k,input])=>[k,input.valueAsNumber]))
+  return PrintOrthotropic.card({...values,up})
+ }
+ function button(title,filename,data){
+  const el=add('button',title)
+  el.type='button'
+  el.addEventListener('click',()=>{
+   try{
+    downloadText(filename,JSON.stringify(data(card()),null,2))
+    result.textContent='Exported '+filename
+   }catch(error){result.textContent=error.message}
+  })
+  return el
+ }
+ const material=button('Download material JSON','printed-material.json',orthotropic=>({orthotropic}))
+ add('small','The model download applies this global build axis to the current Elements solid, independently of the print preview. Density is unchanged. Open the copy in Elements to solve again.')
+ const model=button('Download Elements copy','printed-elements.json',printedModel)
+ const result=add('small')
+ result.setAttribute('role','status')
+ function refresh(){
+  result.textContent=''
+  try{
+   const values=card()
+   const inPlaneG=values[{X:7,Y:8,Z:6}[up[1]]]
+   status.textContent='Build '+up+' · In-plane G '+Number(inPlaneG.toPrecision(5))+' MPa'
+   material.disabled=model.disabled=false
+  }catch(error){
+   status.textContent=error.message
+   material.disabled=model.disabled=true
+  }
+ }
+ return state=>{up=state.up;refresh()}
+}
+let inspector
+globalThis.printMaterial=state=>{
+ if(!inspector)inspector=create(document.getElementById('prStudy'))
+ inspector(state)
+}
+})()
+
+;
+;(()=>{
+'use strict'
 let inspector
 
 // Map the source's full X extent to the eight columns of the example plate.
@@ -31251,6 +31478,9 @@ function load(input,changes=[],original=null){
  paths=null
  el('View').querySelector('[value=paths]').disabled=true
  el('View').querySelector('[value=stress]').disabled=!source.stress
+ el('Pattern').querySelector('[value=stress]').disabled=!source.stress
+ if(!source.stress)el('Pattern').value='uniform'
+ el('PatternNote').hidden=el('Pattern').value!=='stress'
  el('View').value='overhang'
  text('Name',source.name)
  return inspect(false,true,changes)
@@ -31292,6 +31522,7 @@ function details(changes){
  }
  status(errors[0]||changes[0]||'Checked · Review walls, supports and slicer settings before printing.',!ready)
  printStudy({source,pose:p,up:report.up,options:settings})
+ printMaterial({source,up:report.up})
  printDesign({source,generate})
 }
 function generate(task,params){
@@ -31322,7 +31553,7 @@ async function slice(){
  }
  if(job||dirty)return
  try{
-  const data=await request({task:'slice',z,spacing:settings.fill?100*settings.nozzle/settings.fill:0,angle:i%2?45:-45})
+  const data=await request({task:'slice',z,adaptive:el('Pattern').value==='stress',nozzle:settings.nozzle,spacing:settings.fill?100*settings.nozzle/settings.fill:0,angle:i%2?45:-45})
   if(el('View').value!=='layers')return
   if(i!==+el('Index').value)return slice()
   section={data,bounds}
@@ -31479,6 +31710,10 @@ el('Setup').oninput=e=>{
  status('Finish editing the setup to recheck the part.')
 }
 el('Setup').onchange=e=>{
+ if(e.target===el('Pattern')){
+  el('PatternNote').hidden=el('Pattern').value!=='stress'
+  el('View').value='layers'
+ }
  if(e.target===el('Profile')){
   const p=PrintProfiles.printers[e.target.selectedIndex]
   if(p){

@@ -129,6 +129,8 @@ async function run(){
   await shot('gcode')
   await view('solid')
   await exportsEnabled(true)
+  await require('./print-3mf.cjs')(page)
+  await require('./print-design.cjs')(page,shot)
   assert.deepEqual(errors,[])
  }catch(error){
   await shot('error')

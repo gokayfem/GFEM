@@ -33,7 +33,7 @@ function run(data){
   case 'lattice':return {surface:PrintLattice.make(data.params)}
   case 'repair':return PrintRepair.repair(data.source)
   case 'paths':return PrintGCode.read(data.text)
-  case 'slice':return PrintLayers.slice(mesh,data.z,data)
+  case 'slice':return data.adaptive?PrintAdaptive.slice(mesh,data.z,{...data,stress:source.stress}):PrintLayers.slice(mesh,data.z,data)
   case 'export':{
    if(!ready)throw Error('Check the part before export.')
    if(data.format==='3mf')return Print3MF.write(mesh)

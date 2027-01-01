@@ -158,6 +158,9 @@ function load(input,changes=[],original=null){
  paths=null
  el('View').querySelector('[value=paths]').disabled=true
  el('View').querySelector('[value=stress]').disabled=!source.stress
+ el('Pattern').querySelector('[value=stress]').disabled=!source.stress
+ if(!source.stress)el('Pattern').value='uniform'
+ el('PatternNote').hidden=el('Pattern').value!=='stress'
  el('View').value='overhang'
  text('Name',source.name)
  return inspect(false,true,changes)
@@ -199,6 +202,7 @@ function details(changes){
  }
  status(errors[0]||changes[0]||'Checked · Review walls, supports and slicer settings before printing.',!ready)
  printStudy({source,pose:p,up:report.up,options:settings})
+ printMaterial({source,up:report.up})
  printDesign({source,generate})
 }
 function generate(task,params){
@@ -229,7 +233,7 @@ async function slice(){
  }
  if(job||dirty)return
  try{
-  const data=await request({task:'slice',z,spacing:settings.fill?100*settings.nozzle/settings.fill:0,angle:i%2?45:-45})
+  const data=await request({task:'slice',z,adaptive:el('Pattern').value==='stress',nozzle:settings.nozzle,spacing:settings.fill?100*settings.nozzle/settings.fill:0,angle:i%2?45:-45})
   if(el('View').value!=='layers')return
   if(i!==+el('Index').value)return slice()
   section={data,bounds}
@@ -386,6 +390,10 @@ el('Setup').oninput=e=>{
  status('Finish editing the setup to recheck the part.')
 }
 el('Setup').onchange=e=>{
+ if(e.target===el('Pattern')){
+  el('PatternNote').hidden=el('Pattern').value!=='stress'
+  el('View').value='layers'
+ }
  if(e.target===el('Profile')){
   const p=PrintProfiles.printers[e.target.selectedIndex]
   if(p){

@@ -12,7 +12,7 @@
    </select>
   </div>
   <button id="prUse">Load part</button>
-  <button id="prOpen">Open file</button><input type="file" id="prFile" accept=".stl,.3mf,.obj,.gcode,.gco" hidden>
+  <button id="prOpen" title="Open STL, 3MF, OBJ or read-only G-code">Open file</button><input type="file" id="prFile" accept=".stl,.3mf,.obj,.gcode,.gco" hidden>
   <button id="prRepair" disabled>Repair</button><button id="prUndo" disabled>Undo repair</button>
   <button id="prAuto" disabled>Find orientation</button>
   <button id="prStop" hidden>Cancel</button>
@@ -41,6 +41,8 @@
     <label><span>Layer · mm</span><input id="prLayer" type="number" min=".02" max="4" step="any" value=".2" required></label>
     <label><span>Perimeters</span><input id="prWalls" type="number" min="1" max="50" value="3" required></label>
     <label><span>Infill · %</span><input id="prFill" type="number" min="0" max="100" step="1" value="20" required></label>
+    <label><span>Section infill</span><select id="prPattern"><option value="uniform">Uniform</option><option disabled value="stress">Stress weighted</option></select></label>
+    <small id="prPatternNote" hidden>Section preview only. Projected stress can double the local infill density. Mass estimates use uniform infill.</small>
     <label title="Minimum angle measured up from the horizontal plane"><span>Overhang limit · °</span><input id="prAngle" type="number" min="0" max="90" step="any" value="45" required></label>
     <label><span>Min. wall · mm</span><input id="prWall" type="number" min=".01" max="100" step="any" value=".8" required></label>
     <small>Use your slicer’s line width and overhang settings. Geometry exports use millimetres and the selected build direction.</small>

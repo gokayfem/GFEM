@@ -1,0 +1,47 @@
+'use strict'
+const assert=require('node:assert/strict')
+const {buffer}=require('node:stream/consumers')
+
+module.exports=async function(page,shot){
+ const id=name=>page.locator('#pr'+name)
+ const tab=name=>page.locator('#printing [data-pr='+name+']').click()
+ const checked=()=>page.locator('#prView:enabled').waitFor()
+ const study=id('Study'),design=id('Design')
+
+ await id('Source').selectOption('lab')
+ await id('Use').click()
+ await checked()
+ await tab('Study')
+ assert.match(await study.textContent(),/peak utilization/)
+ await study.getByRole('button',{name:'Run thermal screen'}).click()
+ assert.match(await study.textContent(),/Bottom [\d.]+ °C · Top [\d.]+ °C · Free contraction [\d.]+ mm · Bow [\d.]+ mm/)
+
+ const pending=page.waitForEvent('download')
+ await study.getByRole('button',{name:'Download material JSON'}).click()
+ const download=await pending
+ assert.equal(download.suggestedFilename(),'printed-material.json')
+ const bytes=await buffer(await download.createReadStream())
+ assert.deepEqual(JSON.parse(bytes.toString()),{
+  orthotropic:[2500,2500,1500,.32,.25,.25,2500/(2*1.32),650,650,1,0,0,0,1,0,0,0,1]
+ })
+
+ async function generate(button,name){
+  await design.getByRole('button',{name:button}).click()
+  await id('Name').filter({hasText:name}).waitFor({timeout:31000})
+  await checked()
+  assert.equal(await id('3MF').isEnabled(),true,await id('Issues').textContent())
+ }
+ await tab('Design')
+ const weighted=design.getByRole('checkbox',{name:'Use source stress'})
+ await weighted.check()
+ await generate('Generate lattice','Stress-weighted lattice')
+ assert.equal(await id('Size').textContent(),'65 × 33 × 3 mm')
+ await shot('lattice')
+
+ await tab('Design')
+ assert(await weighted.isDisabled())
+ assert.equal(await weighted.isChecked(),false)
+ await generate('Generate cantilever','SIMP surface')
+ assert.match(await id('Issues').textContent(),/Normalized compliance/)
+ await shot('topology')
+}

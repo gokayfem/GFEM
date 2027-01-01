@@ -16,6 +16,7 @@ Select **Examples** in the title bar to compare the [matte blue rotor](https://g
 | --- | --- |
 | Bring in geometry | [STEP assemblies](workbench/CAD-IMPORT.md) · [Bored plates](workbench/STEP-BORE.md) · [Transform a case](workbench/TRANSFORM.md) |
 | Build or replace a mesh | [Mesh tools](workbench/MESH-TOOLS.md) · [Surface remeshing](physics/SPATIAL.md) · [Transfer assignments](workbench/PROJECT-REMESH.md) |
+| Prepare a 3D print | [Print preparation, analysis and slicer exchange](workbench/PRINT.md) |
 | Choose a material | [Material library](../materials/LIBRARY.md) · [Property sources and licenses](../materials/NOTICES.md) · [Material response](physics/MATERIAL-STUDY.md) |
 | Set loads and units | [Workspace controls](workbench/WORKSPACE.md) · [Pressure maps](workbench/PRESSURE-MAP.md) · [Unit symbols](workbench/QUANTITIES.md) · [SI case conversion](physics/MIXED-SI.md) |
 

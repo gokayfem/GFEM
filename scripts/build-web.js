@@ -120,7 +120,7 @@ function renderer(directory) {
     ...['shot', 'effects', 'env', 'bvh', 'trace', 'visibility', 'temporal',
         'render', 'bake', 'topology', 'glb', 'export'].map(media),
     read('web/media/media.js'), ui('commands'), ui('workbench'), ui('split'), ui('workspace'),
-    ...['print-preview', 'print-section', 'print-study', 'print-design', 'printing'].map(ui),
+    ...['print-preview', 'print-section', 'print-study', 'print-material', 'print-design', 'printing'].map(ui),
     'const gfemGalleryAssets=' + safe(galleryAssets(directory)), ui('shader-gallery')
   ])
 }

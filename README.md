@@ -1,6 +1,6 @@
 # GFEM
 
-[Shader examples](https://gokayfem.github.io/GFEM/#examples) · [Six-spoke rotor](https://gokayfem.github.io/GFEM/#rotor) · [Adaptive cantilever](https://gokayfem.github.io/GFEM/#adaptive) · [Documentation](docs/README.md)
+[Shader examples](https://gokayfem.github.io/GFEM/#examples) · [Six-spoke rotor](https://gokayfem.github.io/GFEM/#rotor) · [Adaptive cantilever](https://gokayfem.github.io/GFEM/#adaptive) · [Print preparation](https://gokayfem.github.io/GFEM/#print) · [Documentation](docs/README.md)
 
 [![GFEM showing peak von Mises stress in MPa on a loaded six-spoke rotor](docs/media/workbench-stress.gif)](https://gokayfem.github.io/GFEM/#stress)
 
@@ -37,6 +37,7 @@ For offline use, download [GFEM.html](https://raw.githubusercontent.com/gokayfem
 | Combine loads, restraints and material assignments | [Project](docs/workbench/PROJECT.md), [materials](materials/LIBRARY.md) and [units](docs/workbench/UNITS.md) |
 | Examine time histories, impact and plastic deformation | [Studies](docs/physics/STUDIES.md) and [worked examples](docs/GUIDE.md) |
 | Inspect refinement, modes and convergence | [Convergence](docs/physics/CONVERGENCE.md) and [iterative solvers](docs/physics/PCG.md) |
+| Orient a part, inspect layers and export to a slicer | [3D printing and design examples](docs/workbench/PRINT.md) |
 | Simulate particle fluids, optimize a 2D cantilever or visualize solved fields | [Spatial tools](docs/physics/SPATIAL.md) and [Media](docs/media/MEDIA.md) |
 
 This is research software. Check model assumptions, units, reactions and mesh convergence before interpreting results. The [guide](docs/GUIDE.md) describes limitations and which workflows use saved results. Large studies and high-quality rendering can place sustained loads on a computer.

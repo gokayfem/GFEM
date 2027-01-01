@@ -7,6 +7,8 @@
   "src/print/pose.js",
   "src/print/thickness.js",
   "src/print/layers.js",
+  "src/print/adaptive.js",
+  "src/print/orthotropic.js",
   "src/print/profiles.js",
   "src/print/repair.js",
   "src/print/strength.js",

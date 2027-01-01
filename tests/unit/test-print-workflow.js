@@ -51,7 +51,7 @@ const lattice=run({task:'lattice',params:{pitch:4,wall:2}})
 const grid=inspect(lattice.surface)
 assert.equal(grid.ready,true)
 assert.deepEqual(grid.pose.size,[34,18,3])
-assert.equal(run({task:'slice',z:1}).area,34*18-32*4)
+assert.equal(run({task:'slice',z:1.5}).area,34*18-32*4)
 
 // A fully dense design gives a known envelope after thresholding.
 const design=run({task:'topology',params:{fraction:1,iterations:1,threshold:.5,cell:2}})
