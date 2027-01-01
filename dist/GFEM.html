@@ -28256,7 +28256,7 @@ for(const [d,name] of [[-1,'Previous modules'],[1,'More modules']]){
   // Keep a complete label at the leading edge of each new group.
   const next=d>0?tabs.find(t=>t.getBoundingClientRect().right>strip.right)
                 :tabs.reverse().find(t=>t.getBoundingClientRect().left<strip.left)
-  if(!next)return
+  if(!next){pages.scrollLeft=d>0?pages.scrollWidth:0;return}
   const box=next.getBoundingClientRect()
   pages.scrollLeft+=d>0?Math.floor(box.left-strip.left):Math.ceil(box.right-strip.right)
  }
@@ -28276,7 +28276,9 @@ function updateStrip(){
 // the target underneath a pointer, even when its label is partially visible.
 function reveal(button){
  const box=button.getBoundingClientRect(),strip=pages.getBoundingClientRect()
- if(box.left<strip.left)pages.scrollLeft+=Math.floor(box.left-strip.left)
+ if(button===pages.firstElementChild)pages.scrollLeft=0
+ else if(button===pages.lastElementChild)pages.scrollLeft=pages.scrollWidth
+ else if(box.left<strip.left)pages.scrollLeft+=Math.floor(box.left-strip.left)
  else if(box.right>strip.right)pages.scrollLeft+=Math.ceil(box.right-strip.right)
 }
 pages.addEventListener('click',e=>{

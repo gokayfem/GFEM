@@ -104,6 +104,7 @@ async function run(){
    await page.keyboard.press('Enter')
    await settle()
    assert.equal(await tab('lab').getAttribute('aria-current'),'page')
+   assert.equal(await page.locator('#pages').evaluate(el=>el.scrollLeft),0)
   }
   assert.deepEqual(errors,[])
  }catch(e){
