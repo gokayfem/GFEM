@@ -4,7 +4,10 @@
  if(!gl)throw Error('This viewport requires WebGL 2.')
  const palette=['#1748af','#0086eb','#00bfc6','#48cb83','#d6df44','#ffaf30','#e34420']
  const colors=[...palette,'#abc5d9','#334f69','#da491c','#bed2df','#547792']
- const program=gl.createProgram()
+ let program,buffers,flat=0
+ const uniforms=new Map()
+ function init(){
+ program=gl.createProgram()
  function shader(type,source){
   const s=gl.createShader(type)
   gl.shaderSource(s,'#version 300 es\n'+source)
@@ -76,18 +79,20 @@
   }`)
  gl.linkProgram(program)
  if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
- const uniforms=new Map()
- function loc(name){
-  if(!uniforms.has(name))uniforms.set(name,gl.getUniformLocation(program,name))
-  return uniforms.get(name)
- }
+ uniforms.clear()
  gl.useProgram(program)
  gl.uniform3fv(loc('colors[0]'),colors.flatMap(c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255)))
  gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
  gl.enable(gl.DEPTH_TEST)
  gl.depthFunc(gl.LEQUAL)
  gl.enableVertexAttribArray(0)
- const buffers=[gl.createBuffer(),gl.createBuffer(),gl.createBuffer()]
+ buffers=[gl.createBuffer(),gl.createBuffer(),gl.createBuffer()]
+ }
+ function loc(name){
+  if(!uniforms.has(name))uniforms.set(name,gl.getUniformLocation(program,name))
+  return uniforms.get(name)
+ }
+ init()
  const frame=orthoFit()
  let batches=[],center,extent,depthSpan,legend,yaw=.52,pitch=.49,zoom=1,pan=[0,0]
  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
@@ -104,9 +109,10 @@
   if(!data.length)return
   if(batches.length===buffers.length)buffers.push(gl.createBuffer())
   const buffer=buffers[batches.length]
+  const array=data instanceof Float32Array?data:new Float32Array(data)
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer)
-  gl.bufferData(gl.ARRAY_BUFFER,data instanceof Float32Array?data:new Float32Array(data),gl.DYNAMIC_DRAW)
-  batches.push({buffer,count:data.length/4,mode,bias,radius})
+  gl.bufferData(gl.ARRAY_BUFFER,array,gl.DYNAMIC_DRAW)
+  batches.push({buffer,data:array,count:data.length/4,mode,bias,radius})
  }
  function put(data,p,value){
   data.push(p[0]-center[0],p[1]-center[1],p[2]-center[2],value)
@@ -157,7 +163,7 @@
   }
   for(let i=0;i<n;i++)particles[4*i+3]=6*(values[i]-min)/(max-min||1)
   gl.bufferSubData(gl.ARRAY_BUFFER,0,particles,0,4*n)
-  batches[1]={buffer,count:n,mode:gl.TRIANGLE_STRIP,bias:0,radius:scene.spacing*.5}
+  batches[1]={buffer,data:particles,count:n,mode:gl.TRIANGLE_STRIP,bias:0,radius:scene.spacing*.5}
   legend=[{speed:'Speed (m/s)',pressure:'Pressure (Pa)',density:'Density (kg/m³)'}[quantity],min,max]
   draw()
  }
@@ -211,7 +217,7 @@
  }
  function draw(){
   const w=canvas.clientWidth,h=canvas.clientHeight,d=devicePixelRatio||1
-  if(!extent||!w||!h)return
+  if(!extent||!w||!h||!program||gl.isContextLost())return
   for(const c of [canvas,overlay]){
    if(c.width!==Math.round(w*d))c.width=Math.round(w*d)
    if(c.height!==Math.round(h*d))c.height=Math.round(h*d)
@@ -277,21 +283,48 @@
   drag={yaw,pitch,pan,x:e.clientX,y:e.clientY,shift:e.shiftKey||e.button!==0}
  }
  overlay.onpointermove=e=>{
-  if(!overlay.hasPointerCapture(e.pointerId))return
+  if(!drag||!overlay.hasPointerCapture(e.pointerId))return
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y
   if(drag.shift)pan=[drag.pan[0]+dx,drag.pan[1]+dy]
   else{yaw=drag.yaw+dx*.008;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,drag.pitch+dy*.008))}
   draw()
  }
- overlay.onwheel=e=>{
-  e.preventDefault()
-  const next=Math.max(.1,Math.min(50,zoom*orthoWheel(e)))
-  pan=orthoZoomPan(pan,next/zoom,e.offsetX-overlay.clientWidth/2,e.offsetY-overlay.clientHeight/2)
+ function zoomBy(factor,x,y){
+  const next=Math.max(.1,Math.min(50,zoom*factor))
+  pan=orthoZoomPan(pan,next/zoom,x-overlay.clientWidth/2,y-overlay.clientHeight/2)
   zoom=next;draw()
  }
+ overlay.onwheel=e=>{
+  e.preventDefault()
+  zoomBy(orthoWheel(e),e.offsetX,e.offsetY)
+ }
+ viewInput(overlay,{
+  label:canvas.getAttribute('aria-label'),
+  orbit(dx,dy){yaw+=dx*.008;pitch=Math.max(-Math.PI/2,Math.min(Math.PI/2,pitch+dy*.008));draw()},
+  pan(dx,dy){pan=[pan[0]+dx,pan[1]+dy];draw()},
+  zoom:zoomBy,
+  begin(){drag=null}
+ })
  new ResizeObserver(draw).observe(canvas)
+ // Keep the uploaded arrays so a restored context shows the same scene.
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();program=null})
+ canvas.addEventListener('webglcontextrestored',()=>{
+  init()
+  gl.uniform1i(loc('unlit'),flat)
+  batches.forEach((b,i)=>{
+   b.buffer=buffers[i]??=gl.createBuffer()
+   gl.bindBuffer(gl.ARRAY_BUFFER,b.buffer)
+   gl.bufferData(gl.ARRAY_BUFFER,b.data,gl.DYNAMIC_DRAW)
+  })
+  if(values.length&&!batches[1]){
+   gl.bindBuffer(gl.ARRAY_BUFFER,buffers[1])
+   gl.bufferData(gl.ARRAY_BUFFER,particles.byteLength,gl.DYNAMIC_DRAW)
+  }
+  draw()
+ })
  function unlit(enabled){
-  gl.uniform1i(loc('unlit'),enabled?1:0)
+  flat=enabled?1:0
+  if(program)gl.uniform1i(loc('unlit'),flat)
   draw()
  }
  return {fluid,mesh,fit,reset,unlit}

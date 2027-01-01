@@ -17,7 +17,9 @@
         7170
       ],
       "rho": 1.54e-9
-    }
+    },
+    "author": "Gök (2026)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Carbon epoxy UD prepreg (turboexpander)",
@@ -37,7 +39,9 @@
         4700
       ],
       "rho": 1.49e-9
-    }
+    },
+    "author": "Gad-el-Hak (2019)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "CFRP (unidirectional lap joint)",
@@ -57,7 +61,9 @@
         4360
       ],
       "rho": 1.24e-9
-    }
+    },
+    "author": "Takamura et al. (2025)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Apuleia leiocarpa (P26N)",
@@ -77,7 +83,9 @@
         1193
       ],
       "rho": 8.02e-10
-    }
+    },
+    "author": "Bertoldo et al. (2023)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Apuleia leiocarpa (P26A)",
@@ -97,7 +105,9 @@
         1191
       ],
       "rho": 8.02e-10
-    }
+    },
+    "author": "Bertoldo et al. (2023)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Apuleia leiocarpa (P18)",
@@ -117,7 +127,9 @@
         1130
       ],
       "rho": 8.02e-10
-    }
+    },
+    "author": "Bertoldo et al. (2023)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Dinizia excelsa (P26N)",
@@ -137,7 +149,9 @@
         1496
       ],
       "rho": 1.083e-9
-    }
+    },
+    "author": "Bertoldo et al. (2023)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Dinizia excelsa (P26A)",
@@ -157,7 +171,9 @@
         1422
       ],
       "rho": 1.083e-9
-    }
+    },
+    "author": "Bertoldo et al. (2023)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Dinizia excelsa (P18)",
@@ -177,7 +193,9 @@
         1430
       ],
       "rho": 1.083e-9
-    }
+    },
+    "author": "Bertoldo et al. (2023)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Cedrelinga catenaeformis (P26N)",
@@ -197,7 +215,9 @@
         602
       ],
       "rho": 5.01e-10
-    }
+    },
+    "author": "Bertoldo et al. (2023)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Cedrelinga catenaeformis (P26A)",
@@ -217,7 +237,9 @@
         618
       ],
       "rho": 5.01e-10
-    }
+    },
+    "author": "Bertoldo et al. (2023)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Cedrelinga catenaeformis (P18)",
@@ -237,7 +259,9 @@
         643
       ],
       "rho": 5.01e-10
-    }
+    },
+    "author": "Bertoldo et al. (2023)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Resonant spruce (acoustic grade A)",
@@ -257,7 +281,11 @@
         937.12
       ],
       "rho": 4.38e-10
-    }
+    },
+    "author": "Dinulică et al. (2021)",
+    "license": "CC BY 4.0",
+    "status": "provisional",
+    "caution": "The published radial–tangential Poisson ratio is negative and some specific moduli disagree with the published means."
   },
   {
     "name": "Sycamore maple (acoustic grade A)",
@@ -277,7 +305,11 @@
         1560
       ],
       "rho": 6.1e-10
-    }
+    },
+    "author": "Dinulica et al. (2023)",
+    "license": "CC BY 4.0",
+    "status": "provisional",
+    "caution": "Published shear moduli repeat across grades and some disagree with the density-normalized values."
   },
   {
     "name": "Resonant spruce (acoustic grade B)",
@@ -297,7 +329,11 @@
         735.15
       ],
       "rho": 3.81e-10
-    }
+    },
+    "author": "Dinulică et al. (2021)",
+    "license": "CC BY 4.0",
+    "status": "provisional",
+    "caution": "The published radial–tangential Poisson ratio is negative and some specific moduli disagree with the published means."
   },
   {
     "name": "Sycamore maple (acoustic grade B)",
@@ -317,7 +353,11 @@
         1560
       ],
       "rho": 6.01e-10
-    }
+    },
+    "author": "Dinulica et al. (2023)",
+    "license": "CC BY 4.0",
+    "status": "provisional",
+    "caution": "Published shear moduli repeat across grades and some disagree with the density-normalized values."
   },
   {
     "name": "Resonant spruce (acoustic grade C)",
@@ -337,7 +377,11 @@
         898.57
       ],
       "rho": 4.46e-10
-    }
+    },
+    "author": "Dinulică et al. (2021)",
+    "license": "CC BY 4.0",
+    "status": "provisional",
+    "caution": "The published radial–tangential Poisson ratio is negative and some specific moduli disagree with the published means."
   },
   {
     "name": "Sycamore maple (acoustic grade C)",
@@ -357,7 +401,11 @@
         1560
       ],
       "rho": 5.92e-10
-    }
+    },
+    "author": "Dinulica et al. (2023)",
+    "license": "CC BY 4.0",
+    "status": "provisional",
+    "caution": "Published shear moduli repeat across grades and some disagree with the density-normalized values."
   },
   {
     "name": "Resonant spruce (acoustic grade D)",
@@ -377,7 +425,11 @@
         845.08
       ],
       "rho": 3.94e-10
-    }
+    },
+    "author": "Dinulică et al. (2021)",
+    "license": "CC BY 4.0",
+    "status": "provisional",
+    "caution": "The published radial–tangential Poisson ratio is negative and some specific moduli disagree with the published means."
   },
   {
     "name": "Sycamore maple (acoustic grade D)",
@@ -397,7 +449,11 @@
         1560
       ],
       "rho": 6.24e-10
-    }
+    },
+    "author": "Dinulica et al. (2023)",
+    "license": "CC BY 4.0",
+    "status": "provisional",
+    "caution": "Published shear moduli repeat across grades and some disagree with the density-normalized values."
   },
   {
     "name": "IM7/8552 (guided-wave benchmark)",
@@ -417,7 +473,9 @@
         5290
       ],
       "rho": 1.57e-9
-    }
+    },
+    "author": "Leckey et al. (NASA NTRS 20190025948)",
+    "license": "No license recorded; NASA NTRS marks the manuscript Public Use Permitted"
   },
   {
     "name": "T700/2500 CFRP (hole drilling)",
@@ -437,7 +495,9 @@
         5220
       ],
       "rho": 1.525e-9
-    }
+    },
+    "author": "Ammar et al. (2021)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Kevlar epoxy (vibration study)",
@@ -457,7 +517,9 @@
         2200
       ],
       "rho": 1.381e-9
-    }
+    },
+    "author": "Mat Norman and Mahmud (2021)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "Glass epoxy (vibration study)",
@@ -477,7 +539,9 @@
         5263
       ],
       "rho": 2.081e-9
-    }
+    },
+    "author": "Mat Norman and Mahmud (2021)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "E-glass epoxy woven (plate model)",
@@ -497,7 +561,11 @@
         5000
       ],
       "rho": 2e-9
-    }
+    },
+    "author": "AlOmari et al. (2020)",
+    "license": "CC BY 4.0",
+    "status": "provisional",
+    "caution": "The paper labels these plies woven but assigns unequal in-plane moduli. Verify orientation and stiffness."
   },
   {
     "name": "Carbon epoxy woven (plate model)",
@@ -517,7 +585,11 @@
         6000
       ],
       "rho": 1.54e-9
-    }
+    },
+    "author": "AlOmari et al. (2020)",
+    "license": "CC BY 4.0",
+    "status": "provisional",
+    "caution": "The paper labels these plies woven but assigns unequal in-plane moduli. Verify orientation and stiffness."
   },
   {
     "name": "Nomex ECA-R 4.8-29 (minimum)",
@@ -537,7 +609,9 @@
         14.6
       ],
       "rho": 2.9e-11
-    }
+    },
+    "author": "Gornet et al. (2006)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Nomex ECA-R 4.8-29 (typical)",
@@ -557,7 +631,9 @@
         23.9
       ],
       "rho": 2.9e-11
-    }
+    },
+    "author": "Gornet et al. (2006)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Nomex ECA-R 4.8-48 (minimum)",
@@ -577,7 +653,9 @@
         33.3
       ],
       "rho": 4.8e-11
-    }
+    },
+    "author": "Gornet et al. (2006)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Nomex ECA-R 4.8-48 (typical)",
@@ -597,7 +675,9 @@
         42.4
       ],
       "rho": 4.8e-11
-    }
+    },
+    "author": "Gornet et al. (2006)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Nomex ECA-R 4.8-64 (minimum)",
@@ -617,7 +697,9 @@
         42.7
       ],
       "rho": 6.4e-11
-    }
+    },
+    "author": "Gornet et al. (2006)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Nomex ECA-R 4.8-64 (typical)",
@@ -637,6 +719,8 @@
         50.1
       ],
       "rho": 6.4e-11
-    }
+    },
+    "author": "Gornet et al. (2006)",
+    "license": "CC BY 4.0"
   }
 ]

@@ -62,18 +62,81 @@ function section({vertices,faces},z){
 }
 
 // Even-odd containment handles holes and islands without relying on face winding.
+function crosses(a,b,x,y){
+ return (a[1]>y)!==(b[1]>y)&&x-a[0]<(b[0]-a[0])*((y-a[1])/(b[1]-a[1]))
+}
 function netArea(loops){
  let area=0,budget=5000000
- for(const loop of loops){
-  const [x,y]=loop[0]
-  let twice=0,hole=false
-  for(const other of loops){
-   if((budget-=other.length)<0)throw RangeError('Layer containment work limit exceeded.')
-   let a=other[other.length-1]
-   for(const b of other){
-    if(loop===other)twice+=(a[0]-x)*(b[1]-y)-(a[1]-y)*(b[0]-x)
-    else if((a[1]>y)!==(b[1]>y)&&x-a[0]<(b[0]-a[0])*((y-a[1])/(b[1]-a[1])))hole=!hole
+ if(!loops.length)return area
+ let left=Infinity,bottom=Infinity,right=-Infinity,top=-Infinity
+ const boxes=loops.map(loop=>{
+  const box={loop,x0:Infinity,y0:Infinity,x1:-Infinity,y1:-Infinity,rows:null}
+  for(const [x,y] of loop){
+   if(x<box.x0)box.x0=x
+   if(x>box.x1)box.x1=x
+   if(y<box.y0)box.y0=y
+   if(y>box.y1)box.y1=y
+  }
+  left=Math.min(left,box.x0);right=Math.max(right,box.x1)
+  bottom=Math.min(bottom,box.y0);top=Math.max(top,box.y1)
+  return box
+ })
+ // Bucket loop bounds on a uniform grid. Loops spanning many cells are always candidates.
+ const n=Math.max(1,Math.min(128,Math.ceil(Math.sqrt(loops.length))))
+ const cell=(v,low,high)=>high>low?Math.max(0,Math.min(n-1,Math.floor((v-low)/(high-low)*n)))||0:0
+ const grid=Array.from({length:n*n},()=>[]),wide=[]
+ for(const box of boxes){
+  const i0=cell(box.x0,left,right),i1=cell(box.x1,left,right)
+  const j0=cell(box.y0,bottom,top),j1=cell(box.y1,bottom,top)
+  if((i1-i0+1)*(j1-j0+1)>16){wide.push(box);continue}
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)grid[j*n+i].push(box)
+ }
+ const spend=work=>{if((budget-=work)<0)throw RangeError('Layer containment work limit exceeded.')}
+ function inside(box,x,y){
+  const {loop,y0,y1}=box
+  let odd=false
+  if(loop.length<=64){
+   spend(loop.length)
+   let a=loop[loop.length-1]
+   for(const b of loop){
+    if(crosses(a,b,x,y))odd=!odd
     a=b
+   }
+   return odd
+  }
+  // Long outlines around many holes are queried repeatedly, so index their edges by row.
+  const count=Math.min(256,Math.ceil(loop.length/4))
+  const row=v=>Math.max(0,Math.min(count-1,Math.floor((v-y0)/(y1-y0)*count)))||0
+  if(!box.rows){
+   box.rows=Array.from({length:count},()=>[])
+   let a=loop[loop.length-1]
+   for(let k=0;k<loop.length;k++){
+    const b=loop[k]
+    if(a[1]!==b[1]){
+     const first=row(Math.min(a[1],b[1])),last=row(Math.max(a[1],b[1]))
+     spend(last-first+1)
+     for(let r=first;r<=last;r++)box.rows[r].push(k)
+    }
+    a=b
+   }
+  }
+  const edges=box.rows[row(y)]
+  spend(edges.length+1)
+  for(const k of edges)if(crosses(loop[k?k-1:loop.length-1],loop[k],x,y))odd=!odd
+  return odd
+ }
+ for(const {loop} of boxes){
+  const [x,y]=loop[0]
+  let twice=0,hole=false,a=loop[loop.length-1]
+  for(const b of loop){
+   twice+=(a[0]-x)*(b[1]-y)-(a[1]-y)*(b[0]-x)
+   a=b
+  }
+  for(const list of [wide,grid[cell(y,bottom,top)*n+cell(x,left,right)]]){
+   spend(list.length)
+   for(const box of list){
+    if(box.loop===loop||x<box.x0||x>box.x1||y<box.y0||y>=box.y1)continue
+    if(inside(box,x,y))hole=!hole
    }
   }
   area+=(hole?-1:1)*Math.abs(twice)/2

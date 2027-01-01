@@ -469,7 +469,7 @@ function makeElementView(el,probe){
  function projectAll(){
   for(let i=0;i<verts.length;i++)project(i)
  }
- function pick(x,y){
+ function pick(x,y,report=probe){
   if(!camera)return
   let depth=-Infinity,id=-1,ns,nodal
   for(const {e,inds,nc,internal} of skins){
@@ -523,7 +523,7 @@ function makeElementView(el,probe){
    const t=Math.max(0,Math.min(1,(u*r+v*s)/(u*u+v*v||1)))
    if(Math.hypot(r-t*u,s-t*v)<8){id=rod.i;ns=undefined;nodal=undefined;break}
   }
-  probe(id,ns,nodal)
+  report(id,ns,nodal)
  }
  function fit(){frame.reset();zoom=1;pan=[0,0];draw()}
  function reset(){
@@ -537,7 +537,7 @@ function makeElementView(el,probe){
  let drag,raf
  ink.onpointerdown=e=>{ink.setPointerCapture(e.pointerId);drag={ang,elev,pan,x:e.clientX,y:e.clientY,shift:e.shiftKey||e.button===1}}
  ink.onpointermove=e=>{
-  if(!ink.hasPointerCapture(e.pointerId))return
+  if(!drag||!ink.hasPointerCapture(e.pointerId))return
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y
   if(!drag.move&&Math.hypot(dx,dy)<4)return
   drag.move=true
@@ -545,13 +545,60 @@ function makeElementView(el,probe){
   else{ang=drag.ang+dx*.008;elev=drag.elev+dy*.008}
   if(!raf)raf=requestAnimationFrame(()=>{draw();raf=0})
  }
- ink.onpointerup=e=>{if(!drag.move&&e.button===0)pick(e.offsetX,e.offsetY)}
- ink.onwheel=e=>{
-  e.preventDefault()
-  const z=Math.max(.25,Math.min(15,zoom*orthoWheel(e)))
-  pan=orthoZoomPan(pan,z/zoom,e.offsetX-pivotX,e.offsetY-ink.clientHeight/2)
+ ink.onpointerup=e=>{if(drag&&!drag.move&&e.button===0)pick(e.offsetX,e.offsetY)}
+ function zoomBy(factor,x,y){
+  const z=Math.max(.25,Math.min(15,zoom*factor))
+  pan=orthoZoomPan(pan,z/zoom,x-pivotX,y-ink.clientHeight/2)
   zoom=z;draw()
  }
+ ink.onwheel=e=>{
+  e.preventDefault()
+  zoomBy(orthoWheel(e),e.offsetX,e.offsetY)
+ }
+ function probed(id,ns,nodal){
+  probe(id,ns,nodal)
+  const out=el('probe')
+  return (out.querySelector('strong')||out).textContent.trim()||'Element '+(id+1)
+ }
+ function probeCell(id){
+  const cell=top.cells[id]
+  if(!cell||!camera)return
+  let face,depth=-Infinity
+  for(const f of skins)if(f.e.id===id){
+   const d=f.inds.slice(0,f.nc).reduce((s,n)=>s+project(n)[2],0)/f.nc
+   if(d>depth){depth=d;face=f}
+  }
+  if(!face&&cell.t.dim===2)for(const f of top.bounds.values())if(f.e.id===id){face=f;break}
+  const ns=face&&face.e.t.dim!==2&&!face.internal?face.inds:undefined
+  const nodes=face?face.inds.slice(0,face.nc):cell.ns.slice(0,cell.t.corners||cell.ns.length)
+  const nodal=qty==='u'&&nodes.length?nodes.reduce((s,n)=>s+fieldValues[n],0)/nodes.length:undefined
+  return probed(id,ns,nodal)
+ }
+ if(typeof viewInput==='function')viewInput(ink,{
+  orbit(dx,dy){ang+=dx*.008;elev+=dy*.008;draw()},
+  pan(dx,dy){pan=[pan[0]+dx,pan[1]+dy];draw()},
+  zoom:zoomBy,
+  begin(){if(drag)drag.move=true},
+  probe:{
+   count:()=>model&&camera?top.cells.length:0,
+   current:()=>picked>=0?picked:undefined,
+   select:id=>model?probeCell(id):undefined,
+   center(){
+    if(!model||!camera)return
+    let hit
+    pick(pivotX,camera.h/2,(...args)=>hit=args)
+    if(!(hit[0]>=0)){
+     // Holes and frames can leave the center empty. Use the nearest drawn cell.
+     let best=Infinity,id=-1
+     const near=(i,n)=>{const a=project(n),d=Math.hypot(a[0]-pivotX,a[1]-camera.h/2);if(d<best){best=d;id=i}}
+     for(const f of skins)near(f.e.id,f.inds[0])
+     for(const r of rods)near(r.i,r.ns[0])
+     return id<0?undefined:{index:id,text:probeCell(id)}
+    }
+    return {index:hit[0],text:probed(...hit)}
+   }
+  }
+ })
  new ResizeObserver(draw).observe(el('view'))
  function refreshUnits(){
   if(!model)return

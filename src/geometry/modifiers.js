@@ -166,22 +166,27 @@
     }
     checkSize(2*n,2*(m+rim.length))
 
-    // Accumulate area-weighted normals, then move the second sheet inward.
-    const normals = vertices.map(() => [0,0,0])
+    // Accumulate angle-weighted normals, then move the second sheet inward.
+    const normals = vertices.map(() => [0,0,0]), weights = new Float64Array(n)
     for (const face of triangles) {
-      const [a,b,c] = face.map(i => vertices[i])
-      const [x,y,z] = b.map((v,j) => v-a[j])
-      const [u,v,w] = c.map((s,j) => s-a[j])
-      for (const i of face) {
-        normals[i][0] += y*w-z*v
-        normals[i][1] += z*u-x*w
-        normals[i][2] += x*v-y*u
-      }
+      const edges = face.map((i,k) => vertices[face[(k+1)%3]].map((v,j) => v-vertices[i][j]))
+      const [[x,y,z],[u,v,w]] = edges
+      const cross = [y*w-z*v,z*u-x*w,x*v-y*u], area = Math.hypot(...cross)
+      if (!area) continue
+      face.forEach((i,k) => {
+        const next = edges[k], prev = edges[(k+2)%3]
+        const angle = Math.atan2(area,-(next[0]*prev[0]+next[1]*prev[1]+next[2]*prev[2]))
+        for (let j=0; j<3; j++) normals[i][j] += angle*cross[j]/area
+        weights[i] += angle
+      })
     }
     for (let i=0; i<n; i++) {
       const normal = normals[i], length = Math.hypot(...normal)
-      if (!length) throw Error('Solidify requires a defined normal at each vertex.')
-      vertices.push(vertices[i].map((x,j) => x-thickness*normal[j]/length))
+      if (!(length > 1e-9*weights[i])) throw Error('Solidify requires a defined normal at each vertex.')
+      // The mean cosine between the vertex and face normals sets the offset
+      // that keeps the wall thickness at folds. Cap it on very sharp folds.
+      const ratio = weights[i]/length, offset = thickness*(ratio > 1+1e-12 ? Math.min(4,ratio) : 1)
+      vertices.push(vertices[i].map((x,j) => x-offset*normal[j]/length))
     }
     for (let i=0; i<m; i++) {
       const [a,b,c] = triangles[i]

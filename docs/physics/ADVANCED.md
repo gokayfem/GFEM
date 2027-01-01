@@ -1,4 +1,4 @@
-# GFEM 0.7 advanced Elements JSON
+# Advanced Elements JSON
 
 Use [Elements](ELEMENTS.md) for mesh connectivity, boundary groups and basic loads. All examples below use mm, N, MPa, seconds, tonnes and radians unless indicated. Node and component indices start at zero. Component order is `[ux,uy,uz,rx,ry,rz]`. In support `values`, zero fixes a component and `null` leaves it free.
 
@@ -61,7 +61,7 @@ Choose one top-level history object. Omit both for single-step linear statics. B
 {"steps":{"factors":[0.5,1,0.5,0],"maxIterations":30,"maxCuts":8}}
 ```
 
-For Newton stepping, start from zero load and motion unless restarting. Supply 1–10,001 finite targets. Here `supportFactors` defaults to `factors`. Newton iterations use backtracking and can bisect a failed increment. The example shows the default iteration limit (1–100) and maximum bisection depth (0–16). Only accepted substeps advance history. Each requested target produces one `steps.frames` entry with U, R, factors, residual and iteration statistics.
+For Newton stepping, start from zero load and motion unless restarting. Supply 1–10,001 finite targets. Here `supportFactors` defaults to `factors`. Newton iterations use backtracking and can bisect a failed increment. The example shows the default iteration limit (1–100) and maximum bisection depth (0–16). Only accepted substeps advance history. After the global residual test passes, equations whose forces are far below the global scale, including those driven only by supports, receive further Newton corrections against a local tolerance. If these corrections stall, the solver keeps the best globally converged state. Each requested target produces one `steps.frames` entry with U, R, factors, residual and iteration statistics.
 
 Resume by passing the entire unmodified `steps.checkpoint` as `steps.restart` with **new absolute targets**. Keep the model outside `steps`, `maxIterations` and `maxCuts` unchanged. The solver checks identity, checksum, prescriptions and equilibrium. Only Newton stepping supports restart. Hard contact accepts only `factors`, `supportFactors` and `loadFactors` in `steps`.
 
@@ -78,13 +78,15 @@ const unloading = solve({...coupon, steps:{restart:first.steps.checkpoint, facto
 {"transient":{"dt":0.00001,"factors":[0,1,0,0],"alpha":0,"beta":0}}
 ```
 
-Supply positive `dt` and 2–10,001 samples **including time zero**. Frame j occurs at j dt. Here `supportFactors` defaults to all ones. For a moving support, sample a smooth displacement history. Initial support acceleration uses the first second difference divided by dt² (zero for two samples). Default support velocity uses the first forward difference divided by dt minus half that acceleration times dt.
+Supply positive `dt` and 2–10,001 samples **including time zero**. Frame j occurs at j dt. Here `supportFactors` defaults to all ones. For a moving support, sample a smooth displacement history. Initial support acceleration uses the first second difference divided by dt² (zero for two samples). Default support velocity uses the first forward difference divided by dt minus half that acceleration times dt. If the first two support factors are equal, the support starts from rest with zero velocity and acceleration. Optional `supportRate` sets the initial rate of change of the support factor per second and requires `supportFactors`. The initial acceleration then follows from that rate and the first interval.
 
 Optional `displacement` and `velocity` each require one six-number row per node. Inactive entries must be zero and initial prescribed displacement must match the first support sample. With equations or local axes, initial displacement and velocity must satisfy the constraints at the initial support factor and its initial rate. Independent components default to rest at zero displacement. The solver computes initial free acceleration from equilibrium.
 
-Average-acceleration Newmark uses γ = 1/2 and β = 1/4. Nonnegative Rayleigh inputs give C = αM + βK₀ with the initial tangent frozen for damping. Both default to zero. Nonlinear steps use at most 30 Newton updates with backtracking. Reduce dt and resample the history if convergence fails.
+Average-acceleration Newmark uses γ = 1/2 and β = 1/4. Nonnegative Rayleigh inputs give C = αM + βK₀ with the initial tangent frozen for damping. Both default to zero. Nonlinear steps use at most 30 Newton updates with backtracking, followed by the soft-equation refinement described for stepped equilibrium. Reduce dt and resample the history if convergence fails.
 
 Inspect `transient.frames` for U, V, A, R and residual. The energy residual equals the change in kinetic plus strain energy, plus dissipation, minus work. Work includes prescribed reactions and constant equivalent eigenstrain loads. Nonlinear frames separate damping loss and material loss since initialization. Check `maxRelativeEnergyResidual` under time refinement. Top-level element results describe the final frame.
+
+In a Project structural study, **Peak translation** is the largest nodal translation over all solved frames of a stepped or transient history. Transient studies also report **Relative energy residual**, the largest absolute energy residual divided by the largest energy reached in the run. Above 1% the result carries a `warning`.
 
 All histories allow 200,000 node-frame pairs. Newton and transient analyses allow 100 million local matrix entries summed over requested frames. Nonlinear evaluations are limited to 100,000 and 500 million accumulated local matrix entries. Reduced static tangents and effective dynamic systems must remain positive definite.
 
@@ -118,7 +120,7 @@ Use distinct master and slave nodes. Limits are 50,000 equations and 100,000 ter
 {"obstacles":[{"kind":"plane","group":"Floor","origin":[0,0,0],"normal":[0,0,1],"penalty":28000}]}
 ```
 
-Use 1–100 fixed obstacles with stepped or transient analysis. Select distinct complete exterior faces of linear 3D solids or small-strain J2 solids. Each face can occur only once. A plane has initial gap g₀ = (X − origin)·n. For `"kind":"pin"`, replace `normal` with `axis` and positive `radius`. The infinite cylinder uses outward radial n and g₀ = distance to axis − radius. Directions are normalized. Keep pin quadrature points off the axis.
+Use 1–100 fixed obstacles with stepped or transient analysis. Select distinct complete exterior faces of linear 3D solids or small-strain J2 solids. Each face can occur only once. A plane has initial gap g₀ = (X − origin)·n. For `"kind":"pin"`, replace `normal` with `axis` and positive `radius`. The infinite cylinder uses outward radial n and g₀ = distance to axis − radius. Directions are normalized. Keep pin quadrature points off the axis. Point n into the body, for example upward for a floor and downward for a ceiling. Model Check warns when n points out of the selected faces or runs along them.
 
 Optional pin `boreRadius` replaces the interpolated radial distance in g₀. Each selected face node must match this positive radius to within one part per million. Normals and quadrature areas still use the mesh.
 
@@ -146,7 +148,7 @@ Supply total force F, optional absolute global application point P (default patc
 
 ## Axial interfaces
 
-Set positive `k` in N/mm and an `interface` object on Spring2 or Ground1. Use stepped or transient analysis. Opening δ is the axial projection of second minus first displacement, or the ground spring node displacement. A separated spring follows its first-to-second axis. For coincident nodes or ground, `dir` sets the axis and defaults to +X.
+Set positive `k` in N/mm and an `interface` object on Spring2 or Ground1. Use stepped or transient analysis. Opening δ is the axial projection of second minus first displacement, or the ground spring node displacement. A separated spring follows its first-to-second axis, and an opposing `dir` is rejected. For coincident nodes or ground, `dir` sets the axis and defaults to +X.
 
 | `interface` | Axial force |
 | --- | --- |

@@ -289,6 +289,9 @@ function fencePreview(){
   gl.flush()
  }
 }
+// The hosted page fetches the environment map on first use.
+const envMissing=s=>s?.env&&globalThis.loadGFEMEnv&&!gfemEnvBytes
+let envWait
 function previewNow(force=false){
  if(!view.open||!source()||busy&&force!==true)return
  if(waiting)return
@@ -308,6 +311,10 @@ function previewNow(force=false){
    }
   }
   const {s,t}=session
+  if(envMissing(s)&&!source().chart){
+   envWait??=loadGFEMEnv().then(()=>{envWait=null;update(force===true)},e=>{envWait=null;pause();info(e.message,true)})
+   return
+  }
   const [w,h]=dimensions(s),ratio=Math.min(box.clientWidth/w,box.clientHeight/h)
   if(!ratio)return
   preview.style.width=Math.floor(w*ratio)+'px';preview.style.height=Math.floor(h*ratio)+'px'
@@ -449,6 +456,7 @@ async function trace(save){
    g.drawImage(canvas,0,0,preview.width,preview.height)
    caption(g,preview.width,preview.height,src,s,p,data,sess.field)
   }
+  if(envMissing(s)){await loadGFEMEnv();check()}
   await gfemTraceFrame({canvas,scene,pose:p,s,palette,samples:s.samples,signal,progress})
   check();sess.traced=true
   if(save){
@@ -540,6 +548,7 @@ $('save').onclick=()=>task(async(sess,signal,check)=>{
  const canvas=document.createElement('canvas')
  let blob
  info('Preparing export…')
+ if(ext!=='glb'&&!src.chart&&envMissing(s)){await loadGFEMEnv();check()}
  if(ext==='glb'){
   const p=pose(s,src,t)
   if(s.influence)throw Error('Turn off Scale applied loads to export the original GLB geometry.')

@@ -105,7 +105,12 @@ globalThis.createGFEMReferences=function(ui,note){
   e.preventDefault();e.stopPropagation();add([...e.dataTransfer.files])
  }
  function clear(){generation++;images.length=0;refresh()}
- return {clear,get busy(){return busy},get count(){return images.length},take(parent){
+ function restore(items){
+  if(busy||images.length+items.length>3)return false
+  images.unshift(...items);refresh()
+  return true
+ }
+ return {clear,restore,get busy(){return busy},get count(){return images.length},take(parent){
   const items=images.slice()
   if(items.length){
    const strip=document.createElement('div')

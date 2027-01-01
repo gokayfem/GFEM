@@ -24,7 +24,7 @@ function create(reviews){
     for(const c of materialRecords){
      if(!Cards.compact(c.name).includes(query))continue
      const {E,nu,rho}=c.props
-     cards.push({name:c.name,origin:c.origin,E,nu,rho,source:c.source})
+     cards.push({name:c.name,origin:c.origin,E,nu,rho,source:c.source,...(c.status?{status:c.status,caution:c.caution}:{})})
      if(cards.length===8)break
     }
     return {ok:true,cards,units:{E:'MPa',rho:'tonne/mm³'},scope:'Built-in cards. Confirm the exact source and suitability before assigning.'}

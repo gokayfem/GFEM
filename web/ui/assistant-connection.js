@@ -41,11 +41,11 @@ function create({onState,onEvent,onCall}){
      if(JSON.stringify(result).length>48000)result={ok:false,code:'LIMIT',message:'Narrow the query to a specific item.'}
     }catch{result={ok:false,code:'REQUEST_FAILED',message:'GFEM could not complete the request.'}}
     if(socket===ws&&ws.readyState===WebSocket.OPEN)write({type:'reply',id,result})
-   }else if(ready&&['delta','done','error'].includes(msg.type))onEvent(msg)
+   }else if(ready&&['model','delta','done','error'].includes(msg.type))onEvent(msg)
   }
  }
  return {available:!!key,connect,disconnect,
-  prompt({turnId,text,context,images}){write({type:'prompt',turnId,text,context,images})},
+  prompt({turnId,text,context,images,model}){write({type:'prompt',turnId,text,context,images,model})},
   abort(){if(ready)write({type:'abort'})},
   allowExternal(enabled){external=enabled===true;write({type:'external',enabled:external})}
  }

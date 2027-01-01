@@ -191,7 +191,18 @@ function changed(){
  resetResult();el('source').value=JSON.stringify(model,null,2)
  message('Inputs changed. Select Solve to update the solution.')
  show()
+ kept.edited()
 }
+const kept=GFEMDrafts.elements({read:()=>({model,type:el('type').value,link:linked}),report:message,focus:()=>el('solve').focus({preventScroll:true}),
+ load(item,link){
+  if(draft.pending())throw Error('Create or clear the draft region before restoring another model.')
+  const m=JSON.parse(item.text)
+  ready(m,true);linked=link??null
+  el('type').value=item.type;if(!el('type').value)el('type').value='user'
+  props();changeTab('props')
+  message('Restored '+(m.name||'model')+'. Select Solve to update the solution.')
+  if(item.pending!=null){changeTab('json');el('source').value=item.pending;jsonDirty=true;resetResult();show();message('Restored unapplied JSON edits. Select Solve.')}
+ }})
 const globalAxes=[1,0,0,0,1,0,0,0,1]
 const materialKeys=['E','nu','rho','orthotropic']
 function checkCard(c){
@@ -236,7 +247,7 @@ function applyCard(c){
  const replacement=ortho?{orthotropic:[...ortho,...globalAxes],rho}:{E,nu,rho}
  const next={...data}
  for(const key of materialKeys)delete next[key]
- Object.assign(next,replacement,{catalog:{name:c.name,origin:c.origin??'',source:c.source??'',note:c.note??'',values:[...(replacement.orthotropic??[E,nu]),rho]}})
+ Object.assign(next,replacement,{catalog:{name:c.name,origin:c.origin??'',source:c.source??'',note:c.note??'',...Cards.credits(c),values:[...(replacement.orthotropic??[E,nu]),rho]}})
  const base=material==='*'
  const candidate=base?{...model,props:next}:{...model,materials:{...model.materials,[material]:next}}
  const updated=topology(candidate)
@@ -302,7 +313,7 @@ function props(){
     try{
      const next=GFEMRegions.remesh(model,localMeshes[+v],topology)
      next.name=model.name;next.notes=model.notes
-     ready(next);run()
+     ready(next,true);kept.edited();run()
     }catch(e){props();message('Mesh unchanged. '+e.message,true)}
    })
   }
@@ -521,11 +532,12 @@ function changeTab(k){
  el('body').scrollTop=0
 }
 let linked=null
-function ready(m){
+function ready(m,same=false){
  clearEditedCards(m)
  const t=topology(m)
  m.supports??=[];m.loads??=[]
  if(!Array.isArray(m.supports)||!Array.isArray(m.loads)||!m.supports.every(a=>Array.isArray(a.values))||!m.loads.every(a=>a.kind==='pressure'||Array.isArray(a.vector)))throw Error('Invalid restraint or load definitions')
+ if(!same)kept.replaced()
  linked=null;model=m;top=t;jsonDirty=false;loadIndex=supportIndex=0;material=Object.keys(m.materials??{})[0]||'*'
  resetResult();props();conditions();el('source').value=JSON.stringify(m,null,2);show();view.reset()
 }
@@ -542,7 +554,7 @@ function run(){
    if(draft.pending()){message('Create the draft region or clear it before solving.',true);return}
    changeTab('props')
   }
-  if(jsonDirty){const token=linked;ready(JSON.parse(el('source').value));linked=token;el('type').value='user';props()}
+  if(jsonDirty){const token=linked;ready(JSON.parse(el('source').value),true);linked=token;el('type').value='user';props();kept.edited()}
   resetResult();top=topology(model)
   clearTimeout(retire)
   if(model.nodes.length<1000&&!model.modal&&!model.steps&&!model.transient){
@@ -644,7 +656,7 @@ function probe(i,face){
  if(r?.resultants?.length)make(p,'small','Section or connector resultants · '+JSON.stringify(r.resultants,(k,v)=>typeof v==='number'?+val(v):v))
 }
 all('[data-model]').forEach(b=>b.onclick=()=>changeTab(b.dataset.model))
-el('source').oninput=()=>{jsonDirty=true;resetResult();message('Unapplied JSON edits. Select Solve.');show()}
+el('source').oninput=()=>{jsonDirty=true;resetResult();message('Unapplied JSON edits. Select Solve.');show();kept.typing(el('source'))}
 el('type').onchange=el('mode').onchange=example
 let replaceMesh=false
 el('open').onclick=()=>{replaceMesh=false;el('file').click()}
@@ -659,16 +671,17 @@ el('file').onchange=async a=>{
   if(file.size>8388608)throw Error('Model size limit is 8 MiB.')
   const s=await file.text(),mesh=file.name.toLowerCase().endsWith('.msh')
   const m=mesh?readElements(s):JSON.parse(s)
+  const skipped=mesh&&m.notes?' '+m.notes:''
   if(model!==prior||editor!==el('source').value||draft.pending())throw Error('The case changed while reading the file. Finish your edits and reopen the file.')
   if(replacing){
    const transfer=GFEMRegions.remesh(model,m,topology)
-   transfer.name=model.name||file.name;transfer.notes=model.notes||''
-   ready(transfer);el('type').value='user';props();changeTab('bc')
-   message('Transferred by name and geometry. Inspect the highlighted regions, then select Solve to confirm.');return
+   transfer.name=model.name||file.name;transfer.notes=(model.notes||'')+(model.notes?.includes(skipped.trim())?'':skipped)
+   ready(transfer);el('type').value='user';props();kept.edited();changeTab('bc')
+   message('Transferred by name and geometry. Inspect the highlighted regions, then select Solve to confirm.'+skipped);return
   }
-  if(mesh){m.name=file.name;m.notes='Set material properties and add restraints and loads in Conditions. Imported properties are placeholders.'}
-  ready(m);el('type').value='user';props();changeTab('props')
-  if(mesh)message('Mesh loaded. Assign material, restraints and loads.');else run()
+  if(mesh){m.name=file.name;m.notes='Set material properties and add restraints and loads in Conditions. Imported properties are placeholders.'+skipped}
+  ready(m);el('type').value='user';props();kept.edited();changeTab('props')
+  if(mesh)message('Mesh loaded. Assign material, restraints and loads.'+skipped);else run()
  }catch(e){
   if(model===prior)message('File rejected. Previous case retained. '+e.message,true)
   else message('File operation interrupted. '+e.message,true)
@@ -680,7 +693,7 @@ globalThis.openShellModel=m=>{
  if(jsonDirty)throw Error('Apply or save pending JSON edits in Elements first.')
  document.querySelector('[data-page=elements]').click()
  el('type').value='user'
- ready(m)
+ ready(m);kept.edited()
  changeTab('props')
  message('New surface model. Confirm shell thickness and material, then assign restraints and loads.')
 }
@@ -703,6 +716,7 @@ el('project').onclick=()=>{
  try{
   const m=projectEditor.take()
   globalThis.toProject(m,linked)
+  kept.settled()
  }catch(e){message(e.message,true)}
 }
 el('skin').onclick=()=>{
@@ -722,13 +736,14 @@ el('save').onclick=()=>{
   }catch{} // Preserve an unfinished JSON draft.
  }
  downloadText('elements.json',jsonDirty?text:JSON.stringify(model,null,2))
+ kept.exported()
 }
 el('results').onclick=()=>downloadText('results.json',JSON.stringify({model,result}))
 el('meshOut').onclick=()=>downloadText('results.msh',elementMSH(model,result))
 for(const [name,sym] of Object.entries({solve:'solve',save:'save',open:'open',results:'table',meshOut:'mesh',fit:'fit',reset:'iso'}))
  el(name).insertAdjacentHTML('afterbegin',icon(sym,16))
 document.querySelector('[data-page=elements]').addEventListener('click',()=>{
- if(!view){view=makeElementView(el,probe);el('type').value='Lug';example()}else show()
+ if(!view){view=makeElementView(el,probe);el('type').value='Lug';example();kept.start()}else show()
 })
 })()
 

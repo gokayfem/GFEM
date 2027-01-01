@@ -76,6 +76,13 @@ async function run(){
   const target=await sample(),reference=await png()
   await seek(1000)
   await clock('0.60 s')
+  // Let any queued redraw of the same pose finish before counting draws.
+  await page.evaluate(async()=>{
+   for(let last=-1;last!==probe.draws;){
+    last=probe.draws
+    for(let i=0;i<8;i++)await new Promise(requestAnimationFrame)
+   }
+  })
   const initial=await sample()
   assert.notEqual(initial.hash,target.hash)
   assert.equal(initial.active,1)

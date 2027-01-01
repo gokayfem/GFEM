@@ -1,28 +1,24 @@
 // Local input only. No evaluation of expressions, scripts or URLs from cases.
 'use strict'
-const P=require('../../src/project/project'),fs=require('node:fs')
-function main(args){
- const native=args.at(-1)==='--native'
- if(native)args.pop()
- if(!args[0]||args.length>3)throw Error('Usage: node tools/cli/gfem-run.js project.json [study-id] [new-result.json] [--native]')
- const [filename,id,output]=args
- if(fs.statSync(filename).size>32*1024*1024)throw Error('Maximum project size is 32 MiB.')
- const p=P.parse(fs.readFileSync(filename,'utf8').replace(/^\uFEFF/,''))
+const P=require('../../src/project/project'),cli=require('./cli-args')
+const usage='Usage: node tools/cli/gfem-run.js project.json [study-id] [new-result.json] [--native]'
+function main(argv){
+ const {args:[filename,id,output],native}=cli.parse(argv,usage,{min:1,max:3,native:true})
+ const study=id===undefined?undefined:cli.studyId(id)
+ if(output)cli.newOutput(output)
+ const p=P.parse(cli.input(filename,undefined,'Maximum project size is 32 MiB.').toString('utf8').replace(/^\uFEFF/,''))
  if(id===undefined){
   console.log(JSON.stringify(p.studies.map(({id,part,kind,name})=>({id,part,kind,name})),null,2))
   return
  }
  const rt=native?require('../../src/solver/native-elements')():undefined
  try{
-  const result=P.execute(p,Number(id),rt)
-  const text=JSON.stringify({project:p,study:Number(id),result})+'\n'
-  if(output)fs.writeFileSync(output,text,{flag:'wx'})
+  const result=P.execute(p,study,rt)
+  const text=JSON.stringify({project:p,study,result})+'\n'
+  if(output)cli.writeNew(output,text)
   else process.stdout.write(text)
-  if(result.summary.converged===false)process.exitCode=2
+  if(result.summary.converged===false)process.exitCode=cli.MISSED
  }finally{rt?.close()}
 }
-if(require.main===module){
- try{main(process.argv.slice(2))}
- catch(e){console.error(e.message);process.exitCode=1}
-}
+if(require.main===module)cli.run(usage,main)
 module.exports=main

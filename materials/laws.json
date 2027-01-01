@@ -2,511 +2,715 @@
   {
     "name": "Isotropic linear elasticity",
     "group": "Elasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-linearelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-linearelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Transversely isotropic elasticity",
     "group": "Elasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-linearelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-linearelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Orthotropic linear elasticity",
     "group": "Elasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-linearelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-linearelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Fully anisotropic elasticity",
     "group": "Elasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-linearelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-linearelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Tension-only elasticity",
     "group": "Elasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nocompnoten.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nocompnoten.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Compression-only elasticity",
     "group": "Elasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nocompnoten.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nocompnoten.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Porous elasticity",
     "group": "Elasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-elasticporous.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-elasticporous.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Hypoelasticity",
     "group": "Elasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hypoelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hypoelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Superelasticity",
     "group": "Elasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-superelasticity.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-superelasticity.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Arruda–Boyce",
     "group": "Hyperelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Hencky",
     "group": "Hyperelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Marlow",
     "group": "Hyperelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Mooney–Rivlin",
     "group": "Hyperelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Neo-Hookean",
     "group": "Hyperelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Ogden",
     "group": "Hyperelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Polynomial hyperelasticity",
     "group": "Hyperelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Reduced polynomial hyperelasticity",
     "group": "Hyperelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Valanis–Landel",
     "group": "Hyperelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Van der Waals",
     "group": "Hyperelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Yeoh",
     "group": "Hyperelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Generalized Fung",
     "group": "Anisotropic hyperelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-anisohyperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-anisohyperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Holzapfel–Gasser–Ogden",
     "group": "Anisotropic hyperelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-anisohyperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-anisohyperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Holzapfel–Ogden",
     "group": "Anisotropic hyperelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-anisohyperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-anisohyperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Kaliske–Schmidt",
     "group": "Anisotropic hyperelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-anisohyperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-anisohyperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Mullins softening",
     "group": "Elastomers",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-mullins.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-mullins.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Permanent set",
     "group": "Elastomers",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-permanentset.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-permanentset.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Hyperelastic foam",
     "group": "Foams",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperfoam.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperfoam.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Elastomeric foam softening",
     "group": "Foams",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-foamdissipation.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-foamdissipation.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Low-density foam",
     "group": "Foams",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-lowdensfoam.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-lowdensfoam.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Crushable foam with volumetric hardening",
     "group": "Foams",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-crushfoam.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-crushfoam.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Crushable foam with isotropic hardening",
     "group": "Foams",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-crushfoam.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-crushfoam.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Linear time-domain viscoelasticity",
     "group": "Viscoelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-timevisco.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-timevisco.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Linear frequency-domain viscoelasticity",
     "group": "Viscoelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-freqvisco.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-freqvisco.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Glass structural relaxation",
     "group": "Viscoelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-structrelaxation.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-structrelaxation.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Elastomer hysteresis",
     "group": "Viscoelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hysteresis.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hysteresis.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Parallel rheological framework",
     "group": "Viscoelasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nonlinvisco.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nonlinvisco.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Von Mises plasticity",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-metalplastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-metalplastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Perfect plasticity",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-metalplastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-metalplastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Isotropic hardening",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-metalplastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-metalplastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Linear kinematic hardening",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hardening.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hardening.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Multilinear kinematic hardening",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hardening.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hardening.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Combined nonlinear isotropic and kinematic hardening",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hardening.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hardening.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Rate-dependent yielding",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedependent.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedependent.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Hill anisotropic yield and creep",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-anisoyield.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-anisoyield.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Tresca yield",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nonquadraticyield.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nonquadraticyield.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Hosford yield",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nonquadraticyield.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nonquadraticyield.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Barlat Yld91",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nonquadraticyield.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nonquadraticyield.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Barlat Yld2000-2d",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nonquadraticyield.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nonquadraticyield.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Johnson–Cook plasticity",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-johnsoncook.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-johnsoncook.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Porous metal plasticity",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-pormetalplas.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-pormetalplas.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Cast iron plasticity",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-castironplasticity.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-castironplasticity.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Two-layer viscoplasticity",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscous.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscous.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "ORNL plasticity and creep",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ornl.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ornl.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Deformation plasticity",
     "group": "Metal plasticity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-deformationplast.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-deformationplast.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Time-hardening creep",
     "group": "Creep and swelling",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Strain-hardening creep",
     "group": "Creep and swelling",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Time power law creep",
     "group": "Creep and swelling",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Power law creep",
     "group": "Creep and swelling",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Hyperbolic sine creep",
     "group": "Creep and swelling",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Anand model",
     "group": "Creep and swelling",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Darveaux model",
     "group": "Creep and swelling",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Double power creep",
     "group": "Creep and swelling",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Volumetric swelling",
     "group": "Creep and swelling",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Anisotropic swelling",
     "group": "Creep and swelling",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Extended Drucker–Prager",
     "group": "Geomaterials",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-druckerprager.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-druckerprager.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Modified Drucker–Prager cap",
     "group": "Geomaterials",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-capplastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-capplastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Soft rock plasticity",
     "group": "Geomaterials",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-softrockplasticity.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-softrockplasticity.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Mohr–Coulomb",
     "group": "Geomaterials",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-mohrcoulomb.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-mohrcoulomb.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Critical state clay plasticity",
     "group": "Geomaterials",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-clayplastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-clayplastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Jointed material",
     "group": "Geomaterials",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-jointedmat.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-jointedmat.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Smeared cracking",
     "group": "Concrete",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-concrete.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-concrete.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Brittle cracking",
     "group": "Concrete",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-cracking.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-cracking.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Concrete damaged plasticity",
     "group": "Concrete",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-concretedamaged.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-concretedamaged.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Fabric behavior",
     "group": "Other mechanical models",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-fabric.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-fabric.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Plasticity of superelastic materials",
     "group": "Other mechanical models",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-plastsuperelastic.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-plastsuperelastic.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Bidirectional fabric composite plasticity",
     "group": "Other mechanical models",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-plastplyfabric.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-plastplyfabric.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Paperboard",
     "group": "Other mechanical models",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-paperboard.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-paperboard.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Ductile fracture criterion",
     "group": "Metal damage",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Shear fracture criterion",
     "group": "Metal damage",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Forming limit diagram (FLD)",
     "group": "Metal damage",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Forming limit stress diagram (FLSD)",
     "group": "Metal damage",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Marciniak–Kuczynski criterion",
     "group": "Metal damage",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Müschenborn–Sonne criterion",
     "group": "Metal damage",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Ductile low-cycle fatigue damage",
     "group": "Metal damage",
-    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEMATRefMap/simamat-c-damagefatigue.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEMATRefMap/simamat-c-damagefatigue.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Hashin criterion",
     "group": "Composite damage",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitfibercomposite.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitfibercomposite.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "LaRC05 criterion",
     "group": "Composite damage",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitfibercomposite.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitfibercomposite.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Ply fabric damage criterion",
     "group": "Composite damage",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitfibercomposite.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitfibercomposite.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Multiscale fiber composite damage",
     "group": "Composite damage",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damagefibercompositemfh.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damagefibercompositemfh.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Cohesive traction–separation",
     "group": "Interfaces",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEELMRefMap/simaelm-c-cohesivebehavior.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEELMRefMap/simaelm-c-cohesivebehavior.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Mie–Grüneisen",
     "group": "Equation of state",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-eos.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-eos.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Tabulated equation of state",
     "group": "Equation of state",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-eos.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-eos.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "P–alpha",
     "group": "Equation of state",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-eos.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-eos.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Ideal gas",
     "group": "Equation of state",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-eos.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-eos.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Newtonian",
     "group": "Viscosity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Power law viscosity",
     "group": "Viscosity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Carreau–Yasuda",
     "group": "Viscosity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Cross viscosity",
     "group": "Viscosity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Herschel–Bulkley",
     "group": "Viscosity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Bingham plastic",
     "group": "Viscosity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Powell–Eyring",
     "group": "Viscosity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Ellis–Meter",
     "group": "Viscosity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Tabulated viscosity",
     "group": "Viscosity",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   }
 ]

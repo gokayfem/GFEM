@@ -16,11 +16,13 @@ The regression failed before the change. It now checks compression, reversal and
 
 **Remaining exposure.** Rows with zero projected load at both endpoints still use the global criterion. The line search still uses a global infinity norm. Pure support-driven problems, mixed moments and forces, near-cancelling loads on the same equation and path-dependent unloading deserve separate checks. The independent static, hard-contact, transient and specialized [J2 brick driver](../../src/solver/newton.js) paths do not all use this new convergence guard.
 
+**0.18 update.** After the global test passes, the continuation solver and nonlinear transient trials refine equations whose local force scale is far below the global scale, including unloaded rows driven by supports. The local allowance uses the forces of the attached elements. A stalled refinement keeps the best globally converged state without a separate diagnostic. The regression now covers support-driven, tied, rotated and transient cases.
+
 ### A stationary restraint developed acceleration
 
 The direct support path in [src/solver/transient.js](../../src/solver/transient.js) let an initial velocity overwrite the velocity implied by a prescribed support history. With the [impact model](../../examples/impact.json), zero motion on Y, initial Y velocity 1 mm/s and dt = 0.01 s, the first three Y velocities were 1, −1, 1 mm/s and accelerations were 0, −400, 800 mm/s². All three reported Y displacements were zero. Consistent mass coupling can transmit the error to free coordinates.
 
-The [transient regression](../../tests/unit/test-transient.js) initially failed because no exception was thrown. Direct prescribed velocities now have to match the same estimated initial support rate used by affine constraints, within 10⁻¹⁰ times the greater of 1 and the magnitude of the target rate. The solver retains the exact computed target. A compatible unit ramp passes. This tightens input handling for callers that previously supplied an independent initial support rate. The estimate uses the first three displacement factors, or a secant for two samples. Abrupt changes still warrant time refinement.
+The [transient regression](../../tests/unit/test-transient.js) initially failed because no exception was thrown. Direct prescribed velocities now have to match the same estimated initial support rate used by affine constraints, within 10⁻¹⁰ times the greater of 1 and the magnitude of the target rate. The solver retains the exact computed target. A compatible unit ramp passes. This tightens input handling for callers that previously supplied an independent initial support rate. The estimate uses the first three displacement factors, or a secant for two samples. Abrupt changes still warrant time refinement. Since 0.18 a hold over the first interval starts from rest, and `supportRate` can set the initial rate explicitly.
 
 ## Numerical coverage and boundaries
 

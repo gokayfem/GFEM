@@ -35,10 +35,13 @@ const signatures = {
   gfem_rhs: "ddudddD"
 }
 let active = false
+const libraries = {win32: "gfem.dll", linux: "libgfem.so", darwin: "libgfem.dylib"}
+const library = libraries[process.platform] || "gfem.dll"
 
-function makeNative(libpath = path.join(__dirname, "../../native/gfem.dll")) {
-  if (process.platform !== "win32" || process.arch !== "x64")
-    throw Error("The bundled native engine requires Windows x64 and x64 Node.js")
+function makeNative(libpath = path.join(__dirname, "../../native", library)) {
+  const windows = process.platform === "win32"
+  if (!Object.hasOwn(libraries, process.platform) || !(process.arch === "x64" || (!windows && process.arch === "arm64")))
+    throw Error("The native engine requires 64-bit Node.js on Windows x64, Linux or macOS")
   if (active) throw Error("Close the active native runtime first")
   const koffi = require(process.env.KOFFI_MODULE || "koffi")
   const dll = fs.realpathSync(libpath)
@@ -54,8 +57,14 @@ function makeNative(libpath = path.join(__dirname, "../../native/gfem.dll")) {
   }
   // Windows thread-exit callbacks can outlive Koffi's module handle.
   // Keep the code mapped until process termination, even after leave().
-  const pin = koffi.load("kernel32.dll").func("int GetModuleHandleExW(uint32_t, const char16_t *, void **)")
-  if (!pin(1, dll, new BigUint64Array(1))) throw Error("Unable to retain the Blood DLL")
+  if (windows) {
+    const pin = koffi.load("kernel32.dll").func("int GetModuleHandleExW(uint32_t, const char16_t *, void **)")
+    if (!pin(1, dll, new BigUint64Array(1))) throw Error("Unable to retain the Blood DLL")
+  } else {
+    // RTLD_NOW | RTLD_NODELETE keeps the same guarantee on Unix.
+    const pin = koffi.load(null).func("void *dlopen(const char *, int)")
+    if (!pin(dll, 2 | (process.platform === "darwin" ? 0x80 : 0x1000))) throw Error("Unable to retain the Blood library")
+  }
   if (enter() !== 0) throw Error("Blood thread registration failed")
   active = true
   let live = true
@@ -117,6 +126,7 @@ function run(input, output) {
 
 module.exports = makeNative
 module.exports.makeNative = makeNative
+module.exports.library = library
 if (require.main === module) {
   try {
     if (process.argv.length !== 4) throw Error("Usage: node src/solver/native-elements.js case.json results.json")

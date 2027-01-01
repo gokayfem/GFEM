@@ -83,13 +83,13 @@
    worker.onmessage=({data})=>{
     if(job!==worker)return
     stop()
-    if(data.error)return message(data.error)
+    if(data.error)return message(data.error+(input.warnings?.length?' · '+input.warnings.join(' '):''))
     publish(data.mesh)
     const {passes,usedTarget,sampleMax,conforming,deviationLimit}=data.mesh.stats
     const attempts=passes?' · '+passes+' passes · final target '+fmt(usedTarget)+' mm':''
     const shape=deviationLimit?' · '+(conforming?'Source contours retained':'Target mesh accepted')+' · Sampled limit '+fmt(deviationLimit)+' mm':''
     const caution=sampleMax>.2*length||data.mesh.quality.some(q=>q<.2)?' · Inspect geometry and face quality before analysis':''
-    message('Remeshed in '+Math.round(performance.now()-start)+' ms'+attempts+shape+caution)
+    message('Remeshed in '+Math.round(performance.now()-start)+' ms'+attempts+shape+caution+(input.warnings?.length?' · '+input.warnings.join(' '):''))
    }
    rm('run').disabled=true
    rm('cancel').hidden=false
@@ -162,7 +162,7 @@
   catch(err){message(err.message)}
  }
  rm('shell').onclick=()=>{
-  try{globalThis.openShellModel(surfaceIO.asShell(result))}
+  try{globalThis.openShellModel(surfaceIO.asShell(input.warnings?.length?{...result,warnings:input.warnings}:result))}
   catch(err){message(err.message)}
  }
  for(const id of ['mode','preserve','length','limit','crease','iterations'])rm(id).oninput=()=>{

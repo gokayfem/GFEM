@@ -117,7 +117,7 @@ async function main(){
     assert.equal(result.summary.Solver,'pcg')
     await pj('field').selectOption('vm')
     await click('fit')
-    await page.screenshot({path:join(__dirname,'../../dist','GFEM-bracket.png')})
+    if(process.env.GFEM_PREVIEW_DIR)await page.screenshot({path:join(process.env.GFEM_PREVIEW_DIR,'GFEM-bracket.png')})
     await click('details')
     await click('origin')
     await pj('OriginZ').fill('10')
@@ -132,7 +132,7 @@ async function main(){
     await pj('field').selectOption('t')
     await click('fit')
     await pj('plot').hover()
-    await page.screenshot({path:join(__dirname,'../../dist','GFEM-project.png')})
+    if(process.env.GFEM_PREVIEW_DIR)await page.screenshot({path:join(process.env.GFEM_PREVIEW_DIR,'GFEM-project.png')})
    }
    if(['thermal','calibration','tabulated','softening'].includes(key)){
     const prop=key==='thermal'?'temperature':'material'

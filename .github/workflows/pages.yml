@@ -9,7 +9,11 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/verify.yml
   build:
+    needs: verify
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
@@ -22,9 +26,8 @@ jobs:
       - name: Build and verify the public files
         run: |
           npm run check
-          npm run build
-          git diff --exit-code -- dist/GFEM.html
           npm run build:site
+          test -s .site/index.html && test -s .site/GFEM.html
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: .site

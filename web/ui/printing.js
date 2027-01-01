@@ -267,7 +267,7 @@ function render(fit=false){
   if(toolpath){
    text('Brief',paths.name+' · '+fmt(paths.metres)+' m · ~'+fmt(paths.seconds/60)+' min')
    text('Size','Read-only · '+paths.warnings.length+' warnings')
-   status(paths.warnings[0]||'Linear moves only · Time excludes waits and acceleration. No printer commands are sent.')
+   status(paths.warnings[0]||'Linear and XY arc moves · Time excludes waits and acceleration. No printer commands are sent.')
   }
   if(dirty&&!toolpath)return inspect()
   slice()
@@ -296,7 +296,7 @@ function open(file){
    if(!report)throw Error('Load a reference part before previewing G-code.')
    const data=await request({task:'paths',text:new TextDecoder().decode(bytes)})
    if(!current())return
-   if(!data.layers.length)throw Error('No linear toolpaths found.')
+   if(!data.layers.length)throw Error('No supported toolpaths found.')
    // Frame actual extrusion, so an initial move from machine zero cannot
    // make a small print disappear. Travel-only files use their full extent.
    const bounds=[Infinity,Infinity,-Infinity,-Infinity]
@@ -323,7 +323,7 @@ function open(file){
   else if(ext==='stl')input=PrintSTL.read(bytes)
   else if(ext==='obj')input=surfaceIO.readOBJ(new TextDecoder().decode(bytes))
   else throw Error('Select STL, OBJ, 3MF or G-code.')
-  if(current())load({...input,name:file.name})
+  if(current())load({...input,name:file.name},ext==='obj'?input.warnings:[])
  })
 }
 function download(format){

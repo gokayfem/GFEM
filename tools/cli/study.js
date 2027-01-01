@@ -1,6 +1,8 @@
 "use strict"
 const fs=require('node:fs'),path=require('node:path')
 const {readMSH}=require('../../src/io/msh'),{runImported}=require('../../src/mesh/imported'),toVTU=require('../../src/io/vtu')
+const cli=require('./cli-args')
+const usage='Usage: node tools/cli/study.js mesh.msh params.json new_output_directory'
 const check=(ok,msg)=>{if(!ok)throw Error(msg)}
 const array=n=>new Float64Array(n)
 
@@ -17,7 +19,29 @@ function product(M,w,x){
  return y
 }
 function study(mesh,config,directory){
- const {steps,dt,stride,curves}=config.dynamic||{}
+ const created=[]
+ let made=false
+ function open(){fs.mkdirSync(directory);made=true}
+ function save(file,data){
+  const target=path.join(directory,file),fd=fs.openSync(target,'wx')
+  created.push(target)
+  try{fs.writeFileSync(fd,data)}finally{fs.closeSync(fd)}
+ }
+ try{return solve(mesh,config,directory,open,save)}
+ catch(err){
+  // Remove only what this run created.
+  for(const file of created)try{fs.unlinkSync(file)}catch{}
+  if(made)try{fs.rmdirSync(directory)}catch{}
+  throw err
+ }
+}
+function solve(mesh,config,directory,open,save){
+ check(config&&typeof config==='object'&&!Array.isArray(config),'Expected an object at config.')
+ const dynamic=config.dynamic||{}
+ check(typeof dynamic==='object'&&!Array.isArray(dynamic),'Expected an object at config.dynamic.')
+ for(const key of Object.keys(dynamic))
+  check(['steps','dt','stride','curves'].includes(key),'Unsupported field config.dynamic.'+key+'.')
+ const {steps,dt,stride,curves}=dynamic
  check(Number.isInteger(steps)&&steps>=1&&steps<=100000&&Number.isInteger(stride)&&stride>=1&&
   Number.isFinite(dt)&&dt>0&&Number.isFinite(dt*steps),'Invalid steps, stride or dt')
  check(Array.isArray(curves)&&curves.length===config.loads?.length,'Supply one curve per load')
@@ -27,6 +51,7 @@ function study(mesh,config,directory){
    c.at(-1)[0]===steps,'Expected increasing [step, multiplier] knots from [0,0] through the final step')
  }
  check(!fs.existsSync(directory),'Output directory already exists')
+ cli.newOutput(directory)
  const runtime=require('../../src/solver/bridge')(fs.readFileSync(path.join(__dirname,'../../native/gfem.wasm')))
  const {m,patterns,fixed,prescribed,k,mass,h,props,g,vectors,bandwidth:w}=runImported(runtime,mesh,config,{assembleDynamic:true})
  check(m.material.every(p=>p[2]===0&&p[3]>0)&&!prescribed.some(v=>v!==0),
@@ -45,8 +70,7 @@ function study(mesh,config,directory){
   }
  })
  runtime.call('gfem_dynamic',k,mass,fixed,forces,dt,states)
- fs.mkdirSync(directory)
- const save=(file,data)=>fs.writeFileSync(path.join(directory,file),data,{flag:'wx'})
+ open()
  const entries=[],csv=['step,time_s,work_Nmm,kinetic_Nmm,strain_Nmm,error_Nmm,free_residual_N,Rx_N,Ry_N,Rz_N']
  let work=0,total=0,maxError=0
  for(let t=0;t<=steps;t++){
@@ -83,9 +107,9 @@ function study(mesh,config,directory){
  return {frames,maxError_Nmm:maxError}
 }
 module.exports={study}
-if(require.main===module)try{
- const [mesh,json,out]=process.argv.slice(2)
- check(process.argv.length===5,'Usage: node tools/cli/study.js mesh.msh params.json new_output_directory')
- check(fs.statSync(mesh).size<=16*1024**2&&fs.statSync(json).size<=1024**2,'Input file too large')
- console.log(study(readMSH(fs.readFileSync(mesh,'utf8')),JSON.parse(fs.readFileSync(json,'utf8')),out))
-}catch(err){console.error(err.message);process.exitCode=1}
+if(require.main===module)cli.run(usage,args=>{
+ const [mesh,json,out]=cli.parse(args,usage,{min:3}).args
+ const source=cli.input(mesh,16*1024**2,'Input file too large').toString('utf8')
+ const config=cli.input(json,1024**2,'Input file too large').toString('utf8').replace(/^\uFEFF/,'')
+ console.log(study(readMSH(source),JSON.parse(config),out))
+})

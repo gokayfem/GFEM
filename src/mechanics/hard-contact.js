@@ -142,6 +142,7 @@ function solveHardContact(ctx){
     faceMean:[...patches.values()].map(q=>({face:q.face,value:q.force/q.area}))}})
   previous=u
  }
+ solver.dispose?.()
  return {u,lastF,info:solver.info,extraInternal,faces,steps:{frames,method:'hard',tolerance:tol}}
 }
 if(typeof module!=='undefined')module.exports=solveHardContact

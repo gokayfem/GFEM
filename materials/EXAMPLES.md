@@ -22,7 +22,7 @@ These seven examples have all six constants in the same source. In the cavity fi
 - [Titanium (bipolar plate)](https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.bipolar_plate/bipolar_plate.html)
 - [Steel (rate-dependent tensile test)](https://doc.comsol.com/6.4/doc/com.comsol.help.models.nsm.strain_rate_dependent_plasticity/strain_rate_dependent_plasticity.html)
 
-The heating circuit specifies an unusually low specific heat of 20 J/(kg·K) for nichrome. The solar panel represents glass with a modulus of 3.5 GPa and density of 1,000 kg/m³. Both entries preserve the tutorial inputs. Check independent data before reusing them.
+The heating circuit specifies an unusually low specific heat of 20 J/(kg·K) for nichrome. The solar panel represents glass with a modulus of 3.5 GPa and density of 1,000 kg/m³. Both entries preserve the tutorial inputs and are marked provisional. Check independent data before reusing them.
 
 ## Limits
 

@@ -2,11 +2,12 @@
 'use strict'
 const maxBytes=32*1024*1024
 const objOptions={geometry:true}
-function readSurface(source,name){
+function readSurface(source,name,warnings){
  let count=0
  for(const match of source.matchAll(/^[ \t]*f(?=\s)/gm))
   if(++count>120000)throw Error('OBJ exceeds 120,000 faces.')
  const obj=surfaceIO.readOBJ(source,objOptions)
+ if(obj.warnings)warnings.push(...obj.warnings)
  // Use the shell importer to select a valid diagonal for concave or warped quads.
  const {nodes,elements}=surfaceIO.asShell(obj,objOptions)
  const triangles=[]
@@ -17,12 +18,12 @@ function readSurface(source,name){
  }
  return {kind:'mesh',name,vertices:nodes,triangles}
 }
-async function read(file){
+async function read(file,warnings=[]){
  if(!file||!file.size||file.size>maxBytes)throw Error('Choose a nonempty file up to 32 MiB.')
  const name=file.name.replace(/\.[^.]*$/,'').slice(0,120)
  let recipe
  if(/\.json$/i.test(file.name))recipe=JSON.parse(await file.text())
- else if(/\.obj$/i.test(file.name))recipe=readSurface(await file.text(),name)
+ else if(/\.obj$/i.test(file.name))recipe=readSurface(await file.text(),name,warnings)
  else if(/\.stl$/i.test(file.name)){
   const {vertices,faces}=PrintSTL.read(new Uint8Array(await file.arrayBuffer()))
   recipe={kind:'mesh',name,vertices,triangles:faces}

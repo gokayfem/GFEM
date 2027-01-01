@@ -143,5 +143,5 @@
 
   const api = {build}
   if (typeof module !== 'undefined') module.exports = api
-  else globalThis.GFEMRemesh = api
+  else globalThis.GFEMSurfaceRemesh = api
 })()

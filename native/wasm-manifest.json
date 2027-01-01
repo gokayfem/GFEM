@@ -1,0 +1,6 @@
+{
+  "algorithm": "sha256",
+  "sourceFiles": 67,
+  "sources": "c9abc1ca0304b54b1e4ecc74a3d2c0e2caa349e704fe70a9457caa179f79e63e",
+  "wasm": "e75eb343b29e28c9de457500166420b1e601f066db24e6bac4fa56c4da3add04"
+}

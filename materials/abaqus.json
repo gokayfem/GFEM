@@ -8,12 +8,16 @@
       "nu": 0.33,
       "rho": 2.672e-9
     },
-    "note": "Shell benchmark, T6 temper. Elastic inputs only. The example also models plastic flow."
+    "note": "Shell benchmark, T6 temper. Elastic inputs only. The example also models plastic flow.",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; cited example inputs via Virginia Tech mirror"
   },
   {
     "name": "EN AW-7108 T6 extruded aluminum",
     "group": "Aluminum alloys",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEEXARefMap/simaexa-c-failurealuminumextrusion.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEEXARefMap/simaexa-c-failurealuminumextrusion.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Astroloy (inertia welding)",
@@ -24,7 +28,9 @@
       "nu": 0.3,
       "rho": 7.8e-9
     },
-    "note": "Constant elastic and density inputs for the example pipes. Flow stress and thermal properties omitted."
+    "note": "Constant elastic and density inputs for the example pipes. Flow stress and thermal properties omitted.",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; cited example inputs via Virginia Tech mirror"
   },
   {
     "name": "IN625 (powder bed fusion, 21 °C)",
@@ -35,7 +41,9 @@
       "nu": 0.278,
       "rho": 8.44e-9
     },
-    "note": "Solid build and plate, Table 1 at 21 °C with the example's constant density. No temperature interpolation or plastic anisotropy."
+    "note": "Solid build and plate, Table 1 at 21 °C with the example's constant density. No temperature interpolation or plastic anisotropy.",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; cited example inputs via Virginia Tech mirror"
   },
   {
     "name": "Copper (Taylor rod)",
@@ -46,32 +54,44 @@
       "nu": 0.3,
       "rho": 8.97e-9
     },
-    "note": "Rod impact benchmark. Grade and temper unspecified. Elastic inputs only."
+    "note": "Rod impact benchmark. Grade and temper unspecified. Elastic inputs only.",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; cited example inputs via Virginia Tech mirror"
   },
   {
     "name": "Type 304 stainless steel",
     "group": "Steel",
-    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAECAERefMap/simacae-t-prpmechanicalplasticplasticornl.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAECAERefMap/simacae-t-prpmechanicalplasticplasticornl.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Type 316 stainless steel",
     "group": "Steel",
-    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAECAERefMap/simacae-t-prpmechanicalplasticplasticornl.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAECAERefMap/simacae-t-prpmechanicalplasticplasticornl.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Aluminum-killed steel (cup drawing)",
     "group": "Steel",
-    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEEXARefMap/simaexa-c-deepdrawcup.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEEXARefMap/simaexa-c-deepdrawcup.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "T300/976 graphite-epoxy",
     "group": "Composites",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEEXARefMap/simaexa-c-damagefailcomplate.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEEXARefMap/simaexa-c-damagefailcomplate.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Unidirectional graphite-epoxy (cylindrical panel)",
     "group": "Composites",
-    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEEXARefMap/simaexa-c-laminpanel.htm"
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEEXARefMap/simaexa-c-laminpanel.htm",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; index name only via Virginia Tech mirror"
   },
   {
     "name": "Glass (DEM 1)",
@@ -82,7 +102,9 @@
       "nu": 0.2,
       "rho": 2.8e-9
     },
-    "note": "Table 2, DEM 1. Idealized particle inputs. Grade and thermal condition unspecified."
+    "note": "Table 2, DEM 1. Idealized particle inputs. Grade and thermal condition unspecified.",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; cited example inputs via Virginia Tech mirror"
   },
   {
     "name": "Limestone (DEM 1)",
@@ -93,7 +115,9 @@
       "nu": 0.25,
       "rho": 2.5e-9
     },
-    "note": "Table 2, DEM 1. Idealized particle inputs. Grade and thermal condition unspecified."
+    "note": "Table 2, DEM 1. Idealized particle inputs. Grade and thermal condition unspecified.",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; cited example inputs via Virginia Tech mirror"
   },
   {
     "name": "Aluminum alloy (DEM 2)",
@@ -104,7 +128,9 @@
       "nu": 0.3,
       "rho": 2.699e-9
     },
-    "note": "Table 2, DEM 2. Idealized particle inputs. Grade and thermal condition unspecified."
+    "note": "Table 2, DEM 2. Idealized particle inputs. Grade and thermal condition unspecified.",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; cited example inputs via Virginia Tech mirror"
   },
   {
     "name": "Magnesium alloy (DEM 2)",
@@ -115,7 +141,9 @@
       "nu": 0.35,
       "rho": 1.8e-9
     },
-    "note": "Table 2, DEM 2. Idealized particle inputs. Grade and thermal condition unspecified."
+    "note": "Table 2, DEM 2. Idealized particle inputs. Grade and thermal condition unspecified.",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; cited example inputs via Virginia Tech mirror"
   },
   {
     "name": "Steel (DEM 3)",
@@ -126,7 +154,9 @@
       "nu": 0.3,
       "rho": 7.85e-9
     },
-    "note": "Table 2, DEM 3. Idealized particle inputs. Grade and thermal condition unspecified."
+    "note": "Table 2, DEM 3. Idealized particle inputs. Grade and thermal condition unspecified.",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; cited example inputs via Virginia Tech mirror"
   },
   {
     "name": "Polyethylene (DEM 3)",
@@ -137,7 +167,11 @@
       "nu": 0.4,
       "rho": 1.4e-9
     },
-    "note": "Table 2, DEM 3. Idealized particle inputs. Grade and thermal condition unspecified."
+    "note": "Table 2, DEM 3. Idealized particle inputs. Grade and thermal condition unspecified.",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; cited example inputs via Virginia Tech mirror",
+    "status": "provisional",
+    "caution": "The benchmark density of 1,400 kg/m³ is well above that of unfilled polyethylene."
   },
   {
     "name": "Aluminum alloy (DEM 4)",
@@ -148,7 +182,9 @@
       "nu": 0.33,
       "rho": 2.7e-9
     },
-    "note": "Table 2, DEM 4. Idealized particle inputs. Grade and thermal condition unspecified."
+    "note": "Table 2, DEM 4. Idealized particle inputs. Grade and thermal condition unspecified.",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; cited example inputs via Virginia Tech mirror"
   },
   {
     "name": "Copper (DEM 4)",
@@ -159,7 +195,9 @@
       "nu": 0.35,
       "rho": 8.9e-9
     },
-    "note": "Table 2, DEM 4. Idealized particle inputs. Grade and thermal condition unspecified."
+    "note": "Table 2, DEM 4. Idealized particle inputs. Grade and thermal condition unspecified.",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; cited example inputs via Virginia Tech mirror"
   },
   {
     "name": "Nylon (DEM 5, small sphere)",
@@ -170,7 +208,9 @@
       "nu": 0.4,
       "rho": 1e-9
     },
-    "note": "Table 2, DEM 5. Small sphere only. Idealized particle inputs. Grade and thermal condition unspecified."
+    "note": "Table 2, DEM 5. Small sphere only. Idealized particle inputs. Grade and thermal condition unspecified.",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; cited example inputs via Virginia Tech mirror"
   },
   {
     "name": "Polyethylene (DEM 6–7)",
@@ -181,6 +221,10 @@
       "nu": 0.42,
       "rho": 1.4e-9
     },
-    "note": "Table 2, DEM 6–7. Idealized particle inputs. Grade and thermal condition unspecified."
+    "note": "Table 2, DEM 6–7. Idealized particle inputs. Grade and thermal condition unspecified.",
+    "author": "Dassault Systèmes (Abaqus documentation)",
+    "license": "No license recorded; cited example inputs via Virginia Tech mirror",
+    "status": "provisional",
+    "caution": "The benchmark density of 1,400 kg/m³ is well above that of unfilled polyethylene."
   }
 ]

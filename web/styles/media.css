@@ -14,7 +14,7 @@
 }
 
 #gfemSubpages #mediaStudio[open]{
- --line:#bfccd7;--blue:#1763a3;--soft:#edf3f8;--ink:#20374b;
+ --line:#bfccd7;--blue:var(--focus);--soft:#edf3f8;--ink:#20374b;
  display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
  padding:0;overflow:hidden;color:var(--ink)
 }
@@ -67,7 +67,7 @@
 #msStageBox{position:relative;min-width:0;min-height:0;overflow:hidden;background:#1c232b;contain:size layout}
 #msPreview{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:auto;cursor:grab;touch-action:none}
 #msPreview:active{cursor:grabbing}
-#mediaStudio .msPlayerBar{background:#f7f9fb;border-top:1px solid var(--line)}
+#mediaStudio .msPlayerBar{background:var(--c-surface);border-top:1px solid var(--line)}
 #mediaStudio #msClock{white-space:nowrap;color:#3d5971;font-size:12px}
 #mediaStudio #msPlay{min-width:75px}
 #mediaStudio #msSeek{flex:1}

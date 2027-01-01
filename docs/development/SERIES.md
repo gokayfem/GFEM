@@ -17,4 +17,6 @@ The exporter reruns one study and writes every frame emitted by the solver, incl
 
 For moving fluid, threshold cell is_fluid to 1 before plotting pressure. Solid cells carry a zero placeholder. The separate FSI study emits solid motion only. A structural study linked to a thermal solution exports its motion history only.
 
-The parent directory must exist. Existing destinations are refused. ASCII XML output is capped at 512 MiB total and 50,000 frames, with a 32 MiB project input limit. The index is written last. On error the exporter attempts to remove files it created and the empty directory. An interrupted process can leave partial files. Wait for a successful exit before opening the collection.
+Steady thermal studies, which omit `steps`, are refused before solving. Use tools/cli/gfem-run.js for their single result.
+
+The parent directory must exist. Existing destinations are refused. Run with `--help` for usage. Exit code 0 indicates success, 2 a study that did not converge and 1 any other error. ASCII XML output is capped at 512 MiB total and 50,000 frames, with a 32 MiB project input limit. The index is written last. On error the exporter attempts to remove files it created and the empty directory. An interrupted process can leave partial files. Wait for a successful exit before opening the collection.

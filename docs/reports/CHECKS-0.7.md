@@ -1,6 +1,6 @@
 # Mechanical checks for GFEM 0.7
 
-The [verification log](logs/verify-0.7.txt) records numerical tests and the browser checks in Edge. Agreement across native and WebAssembly builds tests portability. The independent comparisons below have a narrower purpose. No measurements from a physical assembly were used.
+The [verification log](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/verify-0.7.txt) records numerical tests and the browser checks in Edge. Agreement across native and WebAssembly builds tests portability. The independent comparisons below have a narrower purpose. No measurements from a physical assembly were used.
 
 ## Pin reaction and pressure
 

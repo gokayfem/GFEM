@@ -106,7 +106,7 @@ async function inflate(data, size) {
   return result
 }
 
-async function unpack(bytes) {
+function directory(bytes) {
   const decoder = utf8()
   if (bytes instanceof ArrayBuffer) bytes = new Uint8Array(bytes)
   check(bytes instanceof Uint8Array && bytes.length <= MAX_TOTAL, 'invalid or oversized archive')
@@ -156,15 +156,33 @@ async function unpack(bytes) {
   check(c === end)
   files.sort((a, b) => a.p - b.p)
   for (let i = 1; i < files.length; i++) check(files[i].p >= files[i - 1].finish, 'overlapping entries')
+  return { bytes, files }
+}
+function store(result, { path, size, crc }, value) {
+  check(value.length === size && crc32(value) === crc, 'CRC or size mismatch')
+  if (!path.endsWith('/')) result[path] = value
+}
+
+async function unpack(archive) {
+  const { bytes, files } = directory(archive)
   const result = Object.create(null)
-  for (const { path, start, packed, size, method, crc } of files) {
-    const data = bytes.subarray(start, start + packed)
-    const value = method === 8 ? await inflate(data, size) : new Uint8Array(data)
-    check(value.length === size && crc32(value) === crc, 'CRC or size mismatch')
-    if (!path.endsWith('/')) result[path] = value
+  for (const file of files) {
+    const data = bytes.subarray(file.start, file.start + file.packed)
+    store(result, file, file.method === 8 ? await inflate(data, file.size) : new Uint8Array(data))
+  }
+  return result
+}
+function unpackSync(archive) {
+  const { bytes, files } = directory(archive)
+  const result = Object.create(null)
+  for (const file of files) {
+    const data = bytes.subarray(file.start, file.start + file.packed)
+    store(result, file, file.method === 8
+      ? new Uint8Array(require('node:zlib').inflateRawSync(data, { maxOutputLength: file.size || 1 }))
+      : new Uint8Array(data))
   }
   return result
 }
 globalThis.PrintZip = { pack, unpack }
-if (typeof module !== 'undefined' && module.exports) module.exports = globalThis.PrintZip
+if (typeof module !== 'undefined' && module.exports) module.exports = { pack, unpack, unpackSync }
 })()

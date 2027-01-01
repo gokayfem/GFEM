@@ -127,9 +127,12 @@ function allowed(m){
  check(names.size===Object.keys(m.materials||{}).length,'Each material must own a named body.')
 }
 function reproduce(m,geometry){
- const generated=get('../mesh/mesh-tools','GFEMMeshTools').create(geometry)
+ const tools=get('../mesh/mesh-tools','GFEMMeshTools')
+ let generated=tools.create(geometry)
  const signature=a=>JSON.stringify([a.nodes,a.elements.map(e=>[e.type,e.material,e.nodes])])
- check(signature(generated)===signature(m),'Geometry description does not reproduce the mesh.')
+ const saved=signature(m)
+ if(signature(generated)!==saved&&!geometry.kind)try{generated=tools.create(geometry,true)}catch(e){}
+ check(signature(generated)===saved,'Geometry description does not reproduce the mesh.')
  return generated
 }
 function recipe(m,geometry){

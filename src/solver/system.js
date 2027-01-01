@@ -55,6 +55,52 @@ function pcgGraph(n,blocks){
  columns.forEach((set,i)=>col.set([...set].sort((a,b)=>a-b),ptr[i]))
  return {ptr,col,perm}
 }
+// Reused direct factors stay in Wasm memory. The JS arrays remain the
+// authoritative copy, so eviction only costs one more upload. Each runtime
+// holds a bounded set, least recently used first.
+const residents=new WeakMap(),residentLimit=4,residentBytes=2**27
+const release=()=>{}
+function evict(cache,entry){
+ if(!cache.delete(entry))return
+ const handles=entry.handles
+ entry.handles=null
+ for(const h of handles)h.dispose()
+}
+function resident(rt,arrays){
+ const alloc=rt.alloc
+ const bytes=arrays.reduce((s,a)=>s+a.byteLength,0)
+ if(typeof alloc!=='function'||bytes>residentBytes)return {get:()=>arrays,dispose:release}
+ let cache=residents.get(alloc)
+ if(!cache)residents.set(alloc,cache=new Set())
+ // The cache entry holds no JS arrays, so abandoned factors can be collected.
+ const entry={handles:null,bytes}
+ let used=false
+ return {get(){
+  // Single-use factors keep the one-copy path.
+  if(!used){used=true;return arrays}
+  if(entry.handles){
+   cache.delete(entry);cache.add(entry)
+   return entry.handles
+  }
+  let total=bytes
+  for(const e of cache)total+=e.bytes
+  for(const e of cache){
+   if(cache.size<residentLimit&&total<=residentBytes)break
+   total-=e.bytes
+   evict(cache,e)
+  }
+  const handles=[]
+  try{for(const a of arrays)handles.push(alloc(a))}
+  catch(e){
+   for(const h of handles)h.dispose()
+   if(!(e instanceof RangeError))throw e
+   return arrays
+  }
+  entry.handles=handles
+  cache.add(entry)
+  return handles
+ },dispose(){evict(cache,entry);used=false}}
+}
 function mechanicalSystem(ctx){
  const {n,w,m,rt,cells,fixed}=ctx
  const pcg=['pcg','pcg-mg','pcg-schwarz'].includes(m.solver)
@@ -164,7 +210,7 @@ function mechanicalSystem(ctx){
    for(const [a,v] of terms)K[(n+j)*size+a]=K[a*size+n+j]=v
   })
   const info={method:'multiplier',entries:K.length,free:count}
-  return {info,solve(rhs,d,offsetScale=1){
+  return {info,dispose:release,solve(rhs,d,offsetScale=1){
    const x=Z(size),offset=T?T.offset.map(v=>offsetScale*v):d
    x.set(rhs)
    C.forEach(([i],j)=>x[n+j]=offset[i])
@@ -192,13 +238,14 @@ function mechanicalSystem(ctx){
      K[h[i]*w+h[i]-h[j]]+=a[i*h.length+j]
    })
    try{rt.call('gfem_prepare',K,fixed,fac)}catch(e){singular(e)}
-   return {info:{method:'band',entries:K.length,free:count},solve(rhs,d){
+   const kept=resident(rt,[K,fac,fixed,zero])
+   return {info:{method:'band',entries:K.length,free:count},dispose:kept.dispose,solve(rhs,d){
     const x=Z(n)
-    rt.call('gfem_rhs',K,fac,fixed,zero,rhs,d,x)
+    rt.call('gfem_rhs',...kept.get(),rhs,d,x)
     return x
    }}
   }
-  if(!count)return {info:{method:'prescribed',entries:0,free:0},
+  if(!count)return {info:{method:'prescribed',entries:0,free:0},dispose:release,
    solve:(rhs,d,offsetScale=1)=>T?T.offset.map(v=>offsetScale*v):d.slice()}
   graph??=pattern()
   const {ptr,col,perm,add}=graph
@@ -249,13 +296,14 @@ function mechanicalSystem(ctx){
     try{if(iterative)iterative.solve(q,out);else rt.call('gfem_pcg',ptr,col,L,q,out,Z(count),Z(count),Z(count))}
     catch(e){throw Error('PCG failed. Check conditioning and restraints or select Sparse. '+e.message)}
     info.iterations=out[count];info.relativeResidual=out[count+1]
-   }else rt.call('gfem_sparse_solve',ptr,col,L,q)
+   }else rt.call('gfem_sparse_solve',...kept.get(),q)
    for(let i=0;i<n;i++)if(slot[i]!==count)x[i]=out[slot[i]]
    return x
   }
-  if(pcg)return {info,solve:solveCartesian}
+  if(pcg)return {info,dispose:release,solve:solveCartesian}
   const factor=T?L.slice():L
   try{rt.call('gfem_sparse_factor',ptr,col,factor,Z(count))}catch(e){singular(e)}
+  const kept=resident(rt,[ptr,col,factor])
   // Contact compliance columns have zero prescribed displacements.
   // Project B straight into reduced coordinates, then lift each solution.
   function columns(batch){
@@ -263,18 +311,18 @@ function mechanicalSystem(ctx){
    batch.forEach((B,k)=>{
     for(const [i,v] of B)for(const [a,s] of rows[i])Y[r*perm[a]+k]+=s*v
    })
-   rt.call('gfem_sparse_multi',ptr,col,factor,Y)
+   rt.call('gfem_sparse_multi',...kept.get(),Y)
    rows.forEach((row,i)=>{
     for(const [a,s] of row)for(let k=0;k<r;k++)X[k][i]+=s*Y[r*perm[a]+k]
    })
    return X
   }
-  if(!T)return {columns,info,solve:solveCartesian}
-  return {columns,info,solve(rhs,d,offsetScale=1){
+  if(!T)return {columns,info,dispose:kept.dispose,solve:solveCartesian}
+  return {columns,info,dispose:kept.dispose,solve(rhs,d,offsetScale=1){
    const x=T.offset.map(v=>offsetScale*v)
    const q=restrict(apply(mats,x).map((v,i)=>rhs[i]-v)),y=Z(count)
    for(let i=0;i<count;i++)y[perm[i]]=q[i]
-   rt.call('gfem_sparse_solve',ptr,col,factor,y)
+   rt.call('gfem_sparse_solve',...kept.get(),y)
    rows.forEach((r,i)=>{for(const [a,s] of r)x[i]+=s*y[perm[a]]})
    return x
   }}

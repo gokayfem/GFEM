@@ -26,6 +26,7 @@ function fields(obj,allowed){
  check(obj&&typeof obj==='object'&&!Array.isArray(obj),'Expected an object.')
  for(const key of Object.keys(obj))check(allowed.includes(key),'Unsupported field '+key)
 }
+const crowd=8
 const sides=[[0,2,1],[0,1,3],[0,3,2],[1,2,3]]
 const key=a=>a.slice().sort((i,j)=>i-j).join(',')
 function blocks(twoStrikers){
@@ -161,12 +162,13 @@ function prepare(model,options){
   check(l.kind==='pressure'&&finite(l.value),'Require constant pressure loads.')
   return {faces:surface(l.group),p:l.value}
  })
- let contactBound=0,queries=0,pointCount=0
+ let contactBound=0,queries=0,pointCount=0,crowded=false
  const contacts=[]
  for(const {master,slave,penalty,friction=0} of specs){
   check(finite(penalty)&&penalty>0,'Require positive contact penalty.')
   const faces=surface(master),slaveFaces=surface(slave),points=[...new Set(slaveFaces.flat())]
-  queries+=faces.length*points.length
+  // Estimated cost of refitting the hierarchy and one descent per slave node.
+  queries+=Math.min(faces.length*points.length,faces.length+points.length*(8+2*Math.ceil(Math.log2(faces.length+1))))
   check(queries<=1e7,'Contact search exceeds step budget.')
   pointCount+=points.length
   const target=new Set(faces.flat())
@@ -181,10 +183,13 @@ function prepare(model,options){
     'Reciprocal contact pairs would count the same interface twice.')
   }
   const inv=ids=>Math.max(...ids.map(i=>1/mass[i]))
-  contactBound+=penalty*(inv(points)+points.length*inv([...target]))
+  // Larger surfaces assume limited crowding per master node. Active
+  // contacts then raise the bound wherever more nodes actually meet.
+  if(points.length>crowd)crowded=true
+  contactBound+=penalty*(inv(points)+Math.min(points.length,crowd)*inv([...target]))
   contacts.push({faces,points,penalty,friction,masterFaces,slaveFaces,slaveNodes,previous:new Map()})
  }
- return {X,mass,cells,pressure,contacts,h,contactBound,opposite,queries,pointCount,sliding}
+ return {X,mass,cells,pressure,contacts,h,contactBound,crowded,opposite,queries,pointCount,sliding}
 }
 function triangle(ids){
  return {ids,A:null,u:zero(),v:zero(),n:zero(),area2:0}
@@ -211,6 +216,105 @@ function project(p,tris){
  }
  return best&&distance<0?{gap:distance,n:best.n,ids:best.ids,weights:[wa,wb,wc]}:null
 }
+// Bounding-volume hierarchy over master triangles. The split is fixed on the
+// reference mesh and bounds are refitted after every drift. A projection inside
+// a triangle lies in its box and in its normal prism, so pruning is exact.
+function hierarchy(x,tris){
+ const order=tris.map((_,i)=>i),center=tris.map(({ids})=>[0,1,2].map(j=>(x[ids[0]][j]+x[ids[1]][j]+x[ids[2]][j])/3))
+ const tree=[]
+ function build(lo,hi){
+  const at=tree.length,node={lo,hi,left:-1,right:-1,box:new Float64Array(6),axis:zero(),spread:0}
+  tree.push(node)
+  if(hi-lo<=4)return at
+  const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity]
+  for(let i=lo;i<hi;i++)for(let j=0;j<3;j++){
+   const c=center[order[i]][j]
+   min[j]=Math.min(min[j],c);max[j]=Math.max(max[j],c)
+  }
+  const span=sub(max,min),axis=span.indexOf(Math.max(...span))
+  const part=order.slice(lo,hi).sort((a,b)=>center[a][axis]-center[b][axis]||a-b)
+  for(let i=lo;i<hi;i++)order[i]=part[i-lo]
+  const mid=(lo+hi)>>1
+  node.left=build(lo,mid);node.right=build(mid,hi)
+  return at
+ }
+ build(0,tris.length)
+ const chord=(a,b)=>Math.sqrt((a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2)
+ function refit(){
+  for(let t=tree.length-1;t>=0;t--){
+   const node=tree[t],{lo,hi,left,right,box,axis}=node
+   axis[0]=axis[1]=axis[2]=0
+   if(left>=0){
+    const a=tree[left].box,b=tree[right].box
+    for(let j=0;j<3;j++){box[j]=Math.min(a[j],b[j]);box[j+3]=Math.max(a[j+3],b[j+3])}
+    add(add(axis,tree[left].axis),tree[right].axis)
+   }else{
+    box[0]=box[1]=box[2]=Infinity;box[3]=box[4]=box[5]=-Infinity
+    for(let i=lo;i<hi;i++){
+     const {ids,n}=tris[order[i]]
+     add(axis,n)
+     for(const id of ids)for(let j=0;j<3;j++){
+      const v=x[id][j]
+      if(v<box[j])box[j]=v
+      if(v>box[j+3])box[j+3]=v
+     }
+    }
+    let scale=0
+    for(let j=0;j<6;j++)scale=Math.max(scale,Math.abs(box[j]))
+    const pad=1e-9*(box[3]-box[0]+box[4]-box[1]+box[5]-box[2])+1e-12*scale
+    for(let j=0;j<3;j++){box[j]-=pad;box[j+3]+=pad}
+   }
+   // spread bounds the chord between axis and every normal below.
+   const size=norm(axis)
+   node.spread=0
+   if(size<1e-6){node.spread=Infinity;continue}
+   for(let j=0;j<3;j++)axis[j]/=size
+   if(left>=0)node.spread=Math.max(tree[left].spread+chord(axis,tree[left].axis),tree[right].spread+chord(axis,tree[right].axis))
+   else for(let i=lo;i<hi;i++)node.spread=Math.max(node.spread,chord(axis,tris[order[i]].n))
+  }
+ }
+ const reach=(box,p)=>{
+  let s=0
+  for(let j=0;j<3;j++){
+   const d=p[j]<box[j]?box[j]-p[j]:p[j]>box[j+3]?p[j]-box[j+3]:0
+   s+=d*d
+  }
+  return s
+ }
+ function outside({box,axis,spread},p){
+  if(!(spread<.5))return false
+  const hx=.5*(box[3]-box[0]),hy=.5*(box[4]-box[1]),hz=.5*(box[5]-box[2])
+  const a=p[0]-box[0]-hx,b=p[1]-box[1]-hy,c=p[2]-box[2]-hz
+  const along=axis[0]*a+axis[1]*b+axis[2]*c,all=a*a+b*b+c*c
+  const room=Math.sqrt(hx*hx+hy*hy+hz*hz)+2*(spread+1e-9)*Math.sqrt(all)
+  return all-along*along>room*room
+ }
+ const stack=new Int32Array(128),w=zero(),tmp=zero()
+ // Same choice as project(), including the earliest triangle on ties.
+ function find(p){
+  let best=-1,distance=0,limit=Infinity,wa,wb,wc,top=0
+  stack[top++]=0
+  while(top){
+   const node=tree[stack[--top]],{lo,hi,left,right}=node
+   if(reach(node.box,p)>limit||outside(node,p))continue
+   if(left>=0){
+    const first=reach(tree[left].box,p)<=reach(tree[right].box,p)
+    stack[top++]=first?right:left;stack[top++]=first?left:right
+    continue
+   }
+   for(let i=lo;i<hi;i++){
+    const index=order[i],{A,u,v,n,area2}=tris[index]
+    w[0]=p[0]-A[0];w[1]=p[1]-A[1];w[2]=p[2]-A[2]
+    const gap=dot(w,n),size=Math.abs(gap)
+    if(best>=0&&(size>Math.abs(distance)||size===Math.abs(distance)&&index>best))continue
+    const b=dot(cross(w,v,tmp),n)/area2,c=dot(cross(u,w,tmp),n)/area2,a=1-b-c
+    if(Math.min(a,b,c)>=-1e-12){best=index;distance=gap;limit=gap*gap*(1+1e-12);wa=a;wb=b;wc=c}
+   }
+  }
+  return best>=0&&distance<0?{gap:distance,n:tris[best].n,ids:tris[best].ids,weights:[wa,wb,wc]}:null
+ }
+ return {refit,find}
+}
 // Apply the tangential reaction at the slave point. Applying it at the
 // projected point instead would introduce a penetration-dependent torque.
 function tangentPair(x,mass,i,{ids,n},opposite,force){
@@ -235,7 +339,7 @@ function checksum(payload){
  return value>>>0
 }
 function run(model,options,rt,sampleField){
- const {X,mass,cells,pressure,contacts,h,contactBound,opposite,queries,pointCount,sliding}=prepare(model,options)
+ const {X,mass,cells,pressure,contacts,h,contactBound,crowded,opposite,queries,pointCount,sliding}=prepare(model,options)
  const {duration,maxDt}=options
  const {pauseAfter=0,restart,...inputs}=options
  check(Number.isInteger(pauseAfter)&&pauseAfter>=0&&pauseAfter<=20000,'pauseAfter must be an absolute step from 0 to 20000.')
@@ -250,6 +354,8 @@ function run(model,options,rt,sampleField){
   if(!masters.has(ids))masters.set(ids,triangle(ids))
   return masters.get(ids)
  })
+ for(const pair of contacts)if(pair.tris.length>16)pair.search=hierarchy(x,pair.tris)
+ const load=crowded?new Float64Array(x.length):null
  let external=x.map(zero),priorExternal=pressure.length?x.map(zero):null
  let minJ=1,facetChanges=0
  function evaluate(){
@@ -298,12 +404,24 @@ function run(model,options,rt,sampleField){
   }
   const pairs=[],readings=[]
   for(const tri of masters.values())updateTriangle(x,tri)
-  for(const {tris,points,previous,penalty,friction} of contacts){
+  let active=0
+  if(load)load.fill(0)
+  for(const {tris,search,points,previous,penalty,friction} of contacts){
    const reading={normal:0,depth:0}
+   search?.refit()
    for(const i of points){
-    const hit=project(x[i],tris)
+    const hit=search?search.find(x[i]):project(x[i],tris)
     if(!hit){previous.delete(i);continue}
     const {gap,n,ids,weights}=hit
+    if(load){
+     // Each contact adds k (gᵀ M⁻¹ g) to the nodes it touches. The largest
+     // nodal sum bounds the squared frequency of the contact stiffness.
+     let rate=1/mass[i]
+     for(let j=0;j<3;j++)rate+=weights[j]*weights[j]/mass[ids[j]]
+     rate*=penalty
+     active=Math.max(active,load[i]+=rate)
+     for(let j=0;j<3;j++)active=Math.max(active,load[ids[j]]+=rate)
+    }
     if(previous.has(i)&&previous.get(i)!==ids)facetChanges++
     previous.set(i,ids)
     const force=-penalty*gap
@@ -324,7 +442,7 @@ function run(model,options,rt,sampleField){
    check(vector(a),'Nonfinite mechanical state.')
   }
   check(finite(elastic+contact+normal+bound),'Nonfinite mechanical state.')
-  return {elastic,contact,normal,depth,external,acc:f,pairs,readings,limit:.7/Math.sqrt(bound+contactBound)}
+  return {elastic,contact,normal,depth,external,acc:f,pairs,readings,limit:.7/Math.sqrt(bound+Math.max(contactBound,active))}
  }
  function totals(){
   let kinetic=0

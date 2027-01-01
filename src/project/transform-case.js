@@ -12,7 +12,8 @@ function reason(m){
   return 'Use Tet4, Hex8, Wedge6 or Pyramid5 solid elements.'
  for(const k of ['steps','transient','modal','obstacles','contact','inertia','equations'])
   if(k in m)return 'Use linear static solids without '+k+'.'
- const allowed=['E','nu','rho','eigen','bbar','catalog']
+ // Older Gmsh imports stored an unused thickness on solids.
+ const allowed=['E','nu','rho','eigen','bbar','catalog','thickness']
  for(const p of [m.props,...Object.values(m.materials||{}),...m.elements.map(e=>e.props)])
   for(const k of Object.keys(p||{}))if(!allowed.includes(k))return 'Use isotropic elastic properties without '+k+'.'
  if(['pcg','pcg-mg','pcg-schwarz','band'].includes(m.solver)&&m.supports?.some(s=>!full(s)))

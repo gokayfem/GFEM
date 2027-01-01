@@ -2,7 +2,7 @@
 
 ## Try a second load
 
-1. Open [the six-spoke rotor](../../dist/GFEM.html#rotor). It runs a 1,661-element quadratic tetrahedral model and displays the displacement magnitude. Choose **True scale** to see the physical displacement.
+1. Open [the six-spoke rotor](https://gokayfem.github.io/GFEM/#rotor). It runs a 1,661-element quadratic tetrahedral model and displays the displacement magnitude. Choose **True scale** to see the physical displacement.
 2. Select **Setup → Edit load values…**. Double both nonzero components of the drive force, then choose **Apply changes → Run study**. The peak translation should rise from 0.05179 mm to 0.10359 mm.
 3. Open **Run time** in Results. An eligible second run shows **reused linear system**. Compare the applied forces and moments with support reactions. Undo restores the inputs. Run again to recompute invalidated results.
 
@@ -63,7 +63,7 @@ Windows x64 · AMD Ryzen 7 5800X 8-Core Processor · Node v24.15.0 · Edge 159.0
 
 ## Verification boundaries
 
-The [regression log](logs/verify-0.14.txt), [Blood VM log](logs/verify-blood-0.14.txt) and [Edge log](logs/verify-0.14-browser.txt) cover this build. Differential checks of malformed kernel inputs found two cases in which multiple errors changed the first reported code. Both inputs remain invalid. The Wasm bridge rejects reentry into the same export and discards an instance after a trap.
+The [regression log](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/verify-0.14.txt), [Blood VM log](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/verify-blood-0.14.txt) and [Edge log](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/verify-0.14-browser.txt) cover this build. Differential checks of malformed kernel inputs found two cases in which multiple errors changed the first reported code. Both inputs remain invalid. The Wasm bridge rejects reentry into the same export and discards an instance after a trap.
 
 We reran four checks against CalculiX 2.24 on matching cantilever meshes. They do not establish accuracy for general parts or transient loads.
 

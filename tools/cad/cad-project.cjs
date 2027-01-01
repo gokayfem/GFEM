@@ -20,7 +20,7 @@ function convert(input,output,title,units){
  })
  model.notes=['STEP · '+meta.source+' · input '+units+' · Gmsh '+meta.gmsh+' · target '+meta.size+' mm',
   'Shared faces are bonded. Material properties are placeholders. Assign supports and loads.',
-  ...(meta.heal?['Healing tolerance '+meta.heal+' mm']:[]),...list].join('\n')
+  ...(meta.heal?['Healing tolerance '+meta.heal+' mm']:[]),...(model.notes?[model.notes]:[]),...list].join('\n')
  const p=P.empty(title)
  P.addModel(p,model)
  L.prepare(model)

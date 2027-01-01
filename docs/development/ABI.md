@@ -41,6 +41,14 @@ Use the prototypes in native/gfem.h. Register each native calling thread using b
 
 JavaScript exposes makeGFEM(bytes) via src/solver/bridge.js. Load bytes of native/gfem.wasm. The returned runtime.call(name,...args) accepts Float64Array and Uint32Array and scalar dt, writes back outputs and throws on failure. Keep arrays in WASM with runtime.alloc(typedArray). The returned handle supports read(), write(array) and dispose(). Pass the handle directly to call. Dispose handles after their final use. Discard a trapped runtime.
 
+## Build outputs and verification
+
+`sh native/build.sh` builds `native/libgfem.so` on Linux or `native/libgfem.dylib` on macOS, the `native/gfem` CLI, `native/gfem.h`, `native/gfem.wasm` and the web bundle. The CLI loads the library from its own directory. `sh native/build.sh --wasm-only` and `.\native\build.ps1 -WasmOnly` skip the native library, header and CLI.
+
+[native/wasm-manifest.json](../../native/wasm-manifest.json) records a SHA-256 digest of the `.blood` sources, taken in sorted path order with normalized line endings, and a digest of `gfem.wasm`. Both build scripts refresh it, so commit it together with the module. `npm run check` fails when either digest is stale. `node native/wasm-manifest.js --verify` runs the same check and `--write` records the current files.
+
+In CI the native job saves the committed module and header before rebuilding. [tests/native/test-wasm-parity.cjs](../../tests/native/test-wasm-parity.cjs) requires an identical regenerated header and export list, and compares reference outputs of both modules with a scaled tolerance of 1e-7. The module bytes may differ.
+
 ## Enhanced bricks
 
 `gfem_build_i` and `gfem_sample_i` use the same slice order as their standard counterparts. Use both for a Hex8I solve. The CLI selects them with the `GFEM1I` and `GFEM2I` headers. The first `200*ne` entries of `g` hold ordinary shape gradients and quadrature volumes. The remaining block has 225 entries per cell. Each cell stores nine scaled Jacobian cofactors followed by a row-major 9 × 24 mode recovery matrix. Keep all of `g` for stress recovery. Rebuild it after changing material or geometry.
@@ -51,7 +59,7 @@ Factorization of the internal block can return −4. This implementation targets
 
 ## Local continuum kernel
 
-`gfem_iso` uses five f64 slices to build or sample one isotropic cell. The caller provides the shape functions and integration rule for that type. See [the element library](../physics/ELEMENTS.md) for supported models and [the Windows adapter](NATIVE-ELEMENTS.md) for a Node.js DLL interface.
+`gfem_iso` uses five f64 slices to build or sample one isotropic cell. The caller provides the shape functions and integration rule for that type. See [the element library](../physics/ELEMENTS.md) for supported models and [the native adapter](NATIVE-ELEMENTS.md) for a Node.js interface to the shared library.
 
 - `x` contains XYZ triples for 3–27 local nodes. Two-dimensional cells lie in a constant-Z plane. In axisymmetry X is radius and Y is axial position.
 - `p=[mode,E,nu,eigenstrain,thickness]`. Modes 0, 1, 2 and 3 select 3D, plane stress, plane strain and axisymmetry without twist. Supply a positive thickness even when it does not affect volume. Axisymmetric weights include the full circumference.
@@ -78,6 +86,8 @@ The adapter signatures are `uuuudD`, `uuDD` and `uudD`, respectively. Here `u` i
 2. Scatter one or more batches before factoring. The increasing `offsets` array partitions `ids` into nonempty element lists from zero through `ids.length`. Each ID is a permuted free index or n for a prescribed component. Pack each symmetric element matrix into `lower` by row, including the diagonal, with d(d+1)/2 entries for d local components. Entries touching prescribed components are skipped. If two local indices map to one free ID, their off-diagonal contribution enters that diagonal twice. The caller handles prescribed offsets in the right-hand side. General affine constraints use a separate transformed assembly in JavaScript.
 3. Factor the assembled symmetric positive definite matrix in place. `diag` is scratch space. The result represents A = LLᵀ. A nonfinite, nonpositive or very small pivot relative to the original diagonal can return −4. Invalid storage or missing fill returns 0. Discard partially updated values on failure.
 4. Supply a finite right-hand side in the same permuted order. Forward and backward substitution overwrite it with the solution. Reuse the unchanged factor for subsequent vectors. Undo permutation and expand constraints in the caller.
+
+Factors from `build` in [src/solver/system.js](../../src/solver/system.js) upload their band or sparse data to Wasm on the second solve and reuse it afterwards. Each runtime keeps at most four factors and 128 MiB, and evicts the least recently used. An evicted factor uploads again on its next solve. `dispose()` frees the Wasm copy immediately and is safe to repeat. Later solves start over from the JavaScript copy. Results match the copying path, which runtimes without `alloc` still use.
 
 Mixed-model stepped and transient integration is orchestrated in JavaScript. The separate `gfem_dynamic` kernel above uses banded matrices and its own initial and boundary conditions.
 

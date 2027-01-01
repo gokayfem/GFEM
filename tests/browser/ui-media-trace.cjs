@@ -40,11 +40,10 @@ async function run(){
  page.on('dialog',async d=>{errors.push(d.message());await d.dismiss()})
  const ms=k=>page.locator('#ms'+k)
  const tab=k=>page.click('#mediaStudio [data-tab='+k+']')
- const film=()=>page.evaluate(async()=>{
-  await new Promise(requestAnimationFrame)
-  await new Promise(requestAnimationFrame)
-  return readFilm()
- })
+ const film=async()=>{
+  await require('./settle-preview.cjs')(page)
+  return page.evaluate(()=>readFilm())
+ }
  const rotor=()=>page.evaluate(()=>{
   const src=GFEMSources.project(),a=src.get(src.frame).triangles
   let hash=0
@@ -74,6 +73,17 @@ async function run(){
   await tab('Photo')
   await ms('Samples').selectOption('8')
 
+  // Hold the first sample so that a fast GPU cannot finish before Stop.
+  await page.evaluate(()=>{
+   const trace=window.gfemTraceFrame
+   window.gfemTraceFrame=args=>{
+    window.gfemTraceFrame=trace
+    return trace({...args,progress:async(i,n)=>{
+     args.progress(i,n)
+     await new Promise(r=>args.signal.addEventListener('abort',r,{once:true}))
+    }})
+   }
+  })
   await ms('TraceExport').click()
   await ms('Status').filter({hasText:'Path tracing'}).waitFor()
   await ms('Stop').click()
@@ -83,7 +93,6 @@ async function run(){
 
   await page.evaluate(()=>{traceHashes.clear()})
   await ms('TraceRender').click()
-  await ms('Stop').waitFor()
   const status=await finished()
   const traced=await film()
   const progressive=await page.evaluate(()=>traceHashes.size)
@@ -102,7 +111,6 @@ async function run(){
    page.waitForEvent('download',{timeout:180000}),
    (async()=>{
     await ms('TraceExport').click()
-    await ms('Stop').waitFor()
     await finished()
    })()
   ])

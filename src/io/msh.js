@@ -81,7 +81,7 @@ function tokens(section,body){
 
 function readInputs(text,generic=false){
  const parts=sections(text)
- const physical=new Map(),entities=new Map(),labels=new Map()
+ const physical=new Map(),entities=new Map(),labels=new Map(),lower=[]
  if(parts.has('$PhysicalNames')){
   const lines=parts.get('$PhysicalNames').trim().split(/\r?\n/,10002)
   check(/^\d+$/.test(lines[0].trim())&&+lines[0]===lines.length-1&&lines.length<=10001,'invalid physical name count')
@@ -104,7 +104,10 @@ function readInputs(text,generic=false){
    const n=int(0,10000)
    check(d<(generic?1:2)||n<=1,'overlapping physical groups on entity '+id)
    let group
-   for(let j=0;j<n;j++)group=int(1)
+   for(let j=0;j<n;j++){
+    group=int(1)
+    if(generic&&d<2)lower.push([d,group])
+   }
    entities.set(id,group)
    if(d)for(let j=int(0,100000);j>0;j--){
     const ref=Math.abs(int(-Number.MAX_SAFE_INTEGER))
@@ -152,7 +155,7 @@ function readInputs(text,generic=false){
    for(let k=0;k<param*d;k++)real()
   }
  })
- return {X,nodes,label,blocks,entities}
+ return {X,nodes,label,blocks,entities,physical,lower}
 }
 
 function connectivity(int,nodes,id,count){
@@ -251,7 +254,9 @@ function checkJacobians(X,conn,locations,dim,id){
 // using the parent element. Material properties are editable placeholders.
 function readElements(text){
  const Shapes=typeof module!=='undefined'?require('../mesh/shapes'):globalThis.Shapes
- const {X,nodes,blocks,entities,label}=readInputs(text,true)
+ const {X,nodes,blocks,entities,label,physical,lower}=readInputs(text,true)
+ // Same limits as the Elements solver.
+ check(X.length<=12000,'mesh has '+X.length+' nodes, limit is 12000. Use a coarser mesh.')
  const spec=new Map([[15,[0,1]],[1,[1,2]],[8,[1,3]]])
  for(const [name,S] of Object.entries(Shapes))spec.set(S.gmsh,[S.dim,S.nodes.length,name])
  const cells=[[],[],[],[]]
@@ -266,7 +271,7 @@ function readElements(text){
   }
  })
  const dim=cells[3].length?3:2
- check(cells[dim].length&&cells[dim].length<=20000,'expected 1 to 20000 solid or plane elements')
+ check(cells[dim].length&&cells[dim].length<=10000,'expected 1 to 10000 solid or plane elements')
  if(dim===2)check(X.every(v=>Math.abs(v[2])<1e-10),'plane mesh must lie in the XY plane')
  const materials=Object.create(null),groups=Object.create(null),elements=[]
  const owners=new Map(),edgeNodes=new Map(),used=new Set(),samples=new Map()
@@ -275,7 +280,7 @@ function readElements(text){
   if(!samples.has(type))samples.set(type,[...S.nodes,...S.quad].map(x=>S.eval(...x)))
   checkJacobians(X,conn,samples.get(type),dim,id)
   elements.push({type,nodes:conn,material})
-  materials[material]??={E:70000,nu:.3,thickness:1}
+  materials[material]??=dim===2?{E:70000,nu:.3,thickness:1}:{E:70000,nu:.3}
   for(const i of conn)used.add(i)
   for(const [a,b,m] of S.edges){
    const k=edgeKey(conn[a],conn[b]),mid=conn[m]
@@ -309,7 +314,16 @@ function readElements(text){
   const name=label(dim-1,e,dim)
   ;(groups[name]??=[]).push(q)
  }
- return {nodes:X,elements,materials,groups,supports:[],loads:[]}
+ const model={nodes:X,elements,materials,groups,supports:[],loads:[]}
+ // Elements has no node sets, so name the lower-dimensional groups left out.
+ const dropped=[...new Set(lower.filter(([d])=>d<dim-1).map(([d,g])=>d+':'+g))].map(id=>{
+  const [d,g]=id.split(':')
+  return physical.get(id)??['Point ','Curve '][d]+g
+ })
+ if(dropped.length)model.notes='Skipped '+(dim===3?'point and edge':'point')+' groups ('+dropped.length+'): '+
+  dropped.slice(0,8).join(', ')+(dropped.length>8?' and '+(dropped.length-8)+' more':'')+
+  '. Only '+(dim===3?'surface':'edge')+' groups are imported.'
+ return model
 }
 
 // Two-region discrete arch. Sparse node tags and reversed boundary winding

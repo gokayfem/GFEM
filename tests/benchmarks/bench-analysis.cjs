@@ -69,6 +69,6 @@ const report={
  verification:'Full project outputs deep-strict-equal for every pair within each backend',
  wasm:benchmark('wasm')
 }
-if(process.platform==='win32'&&process.arch==='x64'&&process.env.KOFFI_MODULE)report.dll=benchmark('dll')
-else report.dll={skipped:'Requires Windows x64 and KOFFI_MODULE'}
+if((process.platform==='win32'?process.arch==='x64':['linux','darwin'].includes(process.platform))&&process.env.KOFFI_MODULE)report.dll=benchmark('dll')
+else report.dll={skipped:'Requires a supported platform and KOFFI_MODULE'}
 console.log(JSON.stringify(report,null,2))

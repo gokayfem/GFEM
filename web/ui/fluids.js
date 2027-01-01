@@ -252,7 +252,7 @@ catalogTargets.fluids={
  apply(c){
   el('Rho').value=+(c.props.rho*1e12).toPrecision(15)
   el('Nu').value=c.props.visc
-  configure(null,{name:c.name,origin:c.origin,source:c.source,note:c.note||''})
+  configure(null,{name:c.name,origin:c.origin,source:c.source,note:c.note||'',...Cards.credits(c)})
  }
 }
 function configure(event,card){

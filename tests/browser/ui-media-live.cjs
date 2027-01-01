@@ -48,7 +48,7 @@ async function run(){
  page.on('dialog',async d=>{errors.push(d.message());await d.dismiss()})
  const ms=k=>page.locator('#ms'+k)
  const tab=k=>page.click('#mediaStudio [data-tab='+k+']')
- const settle=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))))
+ const settle=()=>require('./settle-preview.cjs')(page)
  async function open(){
   await page.click('#mediaOpen')
   await page.waitForSelector('#mediaStudio[open]')

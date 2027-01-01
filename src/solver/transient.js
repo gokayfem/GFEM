@@ -41,7 +41,11 @@ function initialize(ctx){
  check(count*index.length<=200000&&count*cells.reduce((s,c)=>s+c.local.k.length,0)<=1e8,'history too large. Reduce frame count or mesh size.')
  const {supportFactors:s=Array(count).fill(1)}=p
  // Use the first three samples to initialize smooth prescribed motion.
- const curvature=count>2?s[2]-2*s[1]+s[0]:0
+ // A hold over the first interval starts from rest, so that a later
+ // change cannot extrapolate to motion in the opposite direction.
+ // An explicit initial rate fixes the acceleration over that interval.
+ const given='supportRate' in p
+ const curvature=given?2*(s[1]-s[0]-p.supportRate*dt):count>2&&s[1]!==s[0]?s[2]-2*s[1]+s[0]:0
  function initial(key,scale){
   const vec=T?T.offset.map(x=>scale*x):d.map((x,i)=>fixed[i]?scale*x:0)
   if(!(key in p))return vec
@@ -65,7 +69,7 @@ function initialize(ctx){
   })
   return vec
  }
- const speed=(s[1]-s[0]-.5*curvature)/dt,accel=curvature/(dt*dt)
+ const speed=given?p.supportRate:(s[1]-s[0]-.5*curvature)/dt,accel=curvature/(dt*dt)
  check(Number.isFinite(speed)&&Number.isFinite(accel),'non-finite initial support rate or acceleration.')
  const u=initial('displacement',s[0]),v=initial('velocity',speed)
  verify(u,s[0],'initial displacement')
@@ -156,6 +160,57 @@ function solveTransient(ctx){
  const frames=[],zero=new Float64Array(n)
  const up=new Float64Array(n),vp=new Float64Array(n),prescribed=new Float64Array(n)
  const extraInternal=new Float64Array(n),prevLoad=new Float64Array(n),balance=new Float64Array(n)
+ // Element size for the absolute roundoff of solid constitutive laws.
+ const reach=cells.map(({ns,local})=>{
+  if(!nonlinear||!local.response||!local.volume||!ns||!ctx.X)return 0
+  const o=ctx.X[ns[0]]
+  let size=0
+  for(const i of ns)size=Math.max(size,Math.hypot(...ctx.X[i].map((x,j)=>x-o[j])))
+  return size
+ })
+ // Worst ratio of residual to local allowance on soft equations. Each
+ // element lends its largest force to all of its equations.
+ function imbalance({x,y,acc,q,r,ma,cv,norm,tolerance}){
+  if(!norm)return 0
+  const own=new Float64Array(n),near=new Float64Array(n),noise=new Float64Array(n)
+  for(let i=0;i<n;i++)near[i]=own[i]=Math.abs(lastF[i])+Math.abs(b[i])+Math.abs(ma[i])+Math.abs(cv[i])
+  cells.forEach(({h:ids,local},c)=>{
+   const k=q.tangent[c],state=q.states[c],M=mass[c],D=C[c],size=ids.length,row=new Float64Array(size)
+   let top=0,stiff=0
+   for(let i=0;i<size;i++){
+    let f=state?state.force[i]+(local.b?.[i]??0):0,sum=0
+    for(let j=0;j<size;j++){
+     const e=i*size+j,g=ids[j],term=k[e]*x[g]
+     sum+=Math.abs(term)+Math.abs((M?.[e]??0)*acc[g])+Math.abs(D[e]*y[g])
+     if(!state)f+=term
+    }
+    row[i]=Math.abs(f)
+    top=Math.max(top,row[i],sum)
+    stiff=Math.max(stiff,Math.abs(k[i*size+i]))
+   }
+   const floor=256*Number.EPSILON*(top+stiff*reach[c]+(local.gapScale??0))
+   for(let i=0;i<size;i++){
+    own[ids[i]]+=row[i]
+    near[ids[i]]=Math.max(near[ids[i]],top)
+    noise[ids[i]]+=floor
+   }
+  })
+  const reduced=T?restrict(r):r,limit=new Float64Array(reduced.length),level=new Float64Array(reduced.length)
+  for(let i=0;i<n;i++){
+   const a=1e-10*own[i]+noise[i]
+   if(T)for(const [j,w] of T.rows[i]){
+    limit[j]+=Math.abs(w)*a
+    level[j]=Math.max(level[j],Math.abs(w)*near[i])
+   }else if(!fixed[i]){limit[i]=a;level[i]=near[i]}
+  }
+  let worst=0
+  for(let j=0;j<reduced.length;j++){
+   // Above this level the global test already resolves the equation to 1e-7.
+   if(1e-7*level[j]>=tolerance||!reduced[j])continue
+   worst=Math.max(worst,Math.abs(reduced[j])/Math.max(limit[j],Number.MIN_VALUE))
+  }
+  return worst
+ }
  let prevDamping,initialEnergy
  let work=0,dampingLoss=0,maxEnergyResidual=0,maxRelativeEnergyResidual=0
  for(let j=0;j<count;j++){
@@ -205,7 +260,7 @@ function solveTransient(ctx){
      }
      const norm=normFree(r)
      check(Number.isFinite(norm),'invalid residual at frame '+j)
-     return {x,y,acc,q,r,norm,ok:norm<=1e-10*scale+1e-13}
+     return {x,y,acc,q,r,ma,cv,norm,tolerance:1e-10*scale+1e-13,ok:norm<=1e-10*scale+1e-13}
     }
     let t=trial(prescribed)
     while(!t.ok){
@@ -221,6 +276,27 @@ function solveTransient(ctx){
       }
       if(step<=2**-16)throw error||Error('Transient: Newton line search failed at frame '+j+'. Reduce dt.')
      }
+    }
+    // Refine equations far softer than the global scale. A stalled
+    // refinement keeps the best state that met the global test.
+    let worst=imbalance(t)
+    for(let k=0;worst>1&&k<30;k++){
+     let next
+     try{
+      const corrector=build(effective(t.q.tangent)),da=corrector.solve(t.r,zero,0)
+      for(let step=1;step>=1/64;step*=.5){
+       let c
+       try{c=trial(t.acc.map((z,i)=>z+step*da[i]))}catch{continue}
+       if(!c.ok)continue
+       const ratio=imbalance(c)
+       if(ratio<=1||ratio<.9*worst){next=c;worst=ratio;break}
+      }
+      if(next)solver=corrector
+     }catch{next=null}
+     // Trials share force buffers. Restore the retained state.
+     if(!next){t=trial(t.acc);break}
+     t=next
+     iterations++
     }
     u=t.x;v=t.y;a=t.acc===prescribed?prescribed.slice():t.acc;response=t.q
    }
@@ -267,6 +343,7 @@ function solveTransient(ctx){
    ...(nonlinear?{iterations,materialLoss,dampingLoss}:{})})
   prevDamping=cv
  }
+ solver.dispose?.()
  return {u,lastF,extraInternal,info:solver.info,...(nonlinear?{cellStates}:{}),transient:{dt,alpha,beta,frames,maxEnergyResidual,maxRelativeEnergyResidual}}
 }
 solveTransient.initialize=initialize

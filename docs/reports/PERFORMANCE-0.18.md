@@ -1,6 +1,6 @@
 # GFEM Mechanical 0.18
 
-[Open GFEM](../../dist/GFEM.html) · [Adaptive cantilever](../../dist/GFEM.html#adaptive) · [Live rotor](../../dist/GFEM.html#media)
+[Open GFEM](https://gokayfem.github.io/GFEM/) · [Adaptive cantilever](https://gokayfem.github.io/GFEM/#adaptive) · [Live rotor](https://gokayfem.github.io/GFEM/#media)
 
 ## Mechanics
 
@@ -10,7 +10,7 @@ Select **Project → Setup → Part solver** on a supported structural part. **A
 - **Schwarz** decomposes the system into overlapping blocks. A coarse problem transfers information between blocks. It runs in one process. Distributed-memory and multi-node solves remain open work.
 - **Adaptive refinement** splits selected edges across every incident tetrahedron. In Results, choose a ranking and marked fraction, then **Preview → Apply to copy → Run study**. Large previews use a cancellable worker. The original study remains available for comparison. Save the project to keep demo edits.
 
-Blood runs assembly kernels, the iterative search, the preconditioner application and the true residual check. JavaScript constructs the hierarchy or subdomains and transfers the packed data once per solve. JavaScript also manages refinement, the interface and workers. The Windows DLL and WebAssembly builds are included.
+Blood runs assembly kernels, the iterative search, the preconditioner application and the true residual check. JavaScript constructs the hierarchy or subdomains and transfers the packed data once per solve. JavaScript also manages refinement, the interface and workers. The WebAssembly build is included. The Windows DLL must be [built locally](../GUIDE.md#verify-and-rebuild).
 
 Iterative solvers require supported linear Tet4 or fully integrated Hex8 solids. Refinement is narrower. Start with a conforming isotropic Tet4 mesh, Cartesian face-group restraints and supported uniform loads. The jump in element von Mises stress ranks faces. It cannot detect every change in the stress tensor or certify convergence. Compare displacements, energy and reactions over successive meshes, particularly near singularities. [Solver details](../physics/PCG.md) · [Refinement restrictions](../physics/CONVERGENCE.md)
 
@@ -76,8 +76,8 @@ node tests/browser/ui-temporal.cjs
 node tests/browser/ui-edge-quality.cjs
 node tests/browser/ui-visibility.cjs
 node tests/browser/ui-bvh-memory.cjs
-node tests/browser/ui-solve-throughput.cjs dist/GFEM.html
-node tests/browser/ui-solve-throughput.cjs dist/GFEM.html --hd
+node tests/benchmarks/ui-solve-throughput.cjs dist/GFEM.html
+node tests/benchmarks/ui-solve-throughput.cjs dist/GFEM.html --hd
 ```
 
 [Browser checks](logs/verify-0.18-browser.txt) · [Performance logs](logs/bench-0.18.txt) · [Solver checks](logs/verify-0.18.txt) · [Blood tests](logs/verify-blood-0.18.txt) · [Prior trial and reference repositories](PERFORMANCE-TRIAL.md)

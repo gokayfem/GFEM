@@ -1,13 +1,13 @@
 /* Use the Project palette while retaining each study's existing layout. */
 #lab,#elements,section.spatial,section.secondary{
  --accent:var(--focus);--hover:var(--sel);--chosen:var(--sel);
- --edge:#bcc8d2;--hair:var(--line);--strip:var(--wash);
- --border:#bcc8d2;--bar:var(--wash);--metal:#e5ecf2;
+ --edge:var(--c-border);--hair:var(--line);--strip:var(--wash);
+ --border:var(--c-border);--bar:var(--wash);--metal:#e5ecf2;
  color:var(--ui)
 }
-section.secondary{--ink:var(--ui);--rule:var(--line);background:#dfe8ef}
+section.secondary{--ink:var(--ui);--rule:var(--line);background:var(--c-split)}
 #ribbon,#elbar,.spatial .sp-bar,.secondary .sTools{
- background:#f7f9fb;border-bottom-color:var(--edge)
+ background:var(--c-surface);border-bottom-color:var(--edge)
 }
 #elbar,.spatial .sp-bar,.secondary .sTools{gap:6px;padding:6px 10px}
 #elbar strong,.sp-bar strong,.secondary .sTools h1{
@@ -55,7 +55,7 @@ section.secondary{--ink:var(--ui);--rule:var(--line);background:#dfe8ef}
  background:white;color:#104976;box-shadow:inset 0 -2px var(--focus)
 }
 #workspace .split,#elgrip,.sDivider{
- background:#dfe8ef;border-color:#b7cad9;place-items:center
+ background:var(--c-split);border-color:var(--c-split-edge);place-items:center
 }
 #workspace .split::after,#elgrip::after,.sDivider::after{
  content:"";display:block;height:32px;width:2px;border:0;background:#7893a9;border-radius:2px

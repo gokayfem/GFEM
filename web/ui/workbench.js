@@ -36,13 +36,14 @@ project.addEventListener('click',e=>{
  if(expanded()&&e.target.closest('#pjRender,#pjPeel,#pjCommands'))expand(false)
 },true)
 document.addEventListener('keydown',e=>{
- if(!main.getClientRects().length||e.defaultPrevented||el('pjdialog')||e.altKey||e.metaKey)return
- if(e.key==='Escape'&&expanded()){expand(false);return}
+ if(!main.getClientRects().length||e.defaultPrevented||el('pjdialog')||e.altKey)return
+ const mod=e.ctrlKey||e.metaKey
+ if(e.key==='Escape'&&expanded()&&!e.metaKey){expand(false);return}
  if(e.target.matches('input,textarea,select')||e.target.isContentEditable)return
- if(!e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='f'){e.preventDefault();expand(!expanded());return}
+ if(!mod&&e.shiftKey&&e.key.toLowerCase()==='f'){e.preventDefault();expand(!expanded());return}
  if(!project.getClientRects().length)return
  const key=e.key.toLowerCase()
- const id=e.ctrlKey?({s:'save',z:'undo',enter:'run'})[key]:e.shiftKey?null:({f:'fit',i:'reset',m:'wire'})[key]
+ const id=mod?({s:'save',z:'undo',enter:'run'})[key]:e.shiftKey?null:({f:'fit',i:'reset',m:'wire'})[key]
  if(id){e.preventDefault();el('pj'+id).click()}
  else if(key==='escape'&&document.querySelector('#pjpanel #pjedit')&&!el('pjdetails').disabled)el('pjdetails').click()
 })

@@ -5,7 +5,7 @@ section.secondary {
  --ink:#20364a;
  --caption:#4c6172;
  --accent:#1964a5;
- --metal:#e6edf4;
+ --metal:var(--c-tint);
  display:flex;
  flex-direction:column;
  height:calc(100dvh - 64px);

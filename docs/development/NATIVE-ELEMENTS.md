@@ -1,10 +1,10 @@
-# Run mixed-element cases with the Windows DLL
+# Run mixed-element cases with the native library
 
-This optional command reads the element library's static, stepped, transient and modal JSON models and writes JSON results. The same JavaScript model code runs in the browser and Node. With this adapter, the Blood DLL runs continuum and constitutive kernels, Bushing2 stiffness, the modal eigensolver, sparse scatter, sparse Cholesky, band solves and the hard-contact and friction iterations. JavaScript handles model setup, symbolic ordering, constraint elimination, member and shell formulations, Newton and Newmark integration, and output. The browser and the separate `native/gfem.exe` solver need no Koffi installation.
+This optional command reads the element library's static, stepped, transient and modal JSON models and writes JSON results. The same JavaScript model code runs in the browser and Node. With this adapter, the Blood shared library runs continuum and constitutive kernels, Bushing2 stiffness, the modal eigensolver, sparse scatter, sparse Cholesky, band solves and the hard-contact and friction iterations. JavaScript handles model setup, symbolic ordering, constraint elimination, member and shell formulations, Newton and Newmark integration, and output. The browser and the separate `native/gfem` solver need no Koffi installation.
 
 ## Setup
 
-Use x64 Node.js on Windows x64. This path was tested with Node 24.15.0 and [Koffi](https://koffi.dev/) 3.6.0. Build the matching DLL at `native/gfem.dll` using the [build instructions](../GUIDE.md#verify-and-rebuild). Both the DLL and the npm package execute native code. Use trusted builds.
+Use x64 Node.js on Windows x64, or 64-bit Node.js on Linux or macOS. This path was tested with Node 24.15.0 on Windows and [Koffi](https://koffi.dev/) 3.6.0. Build the matching library using the [build instructions](../GUIDE.md#verify-and-rebuild): `native/gfem.dll` on Windows, `native/libgfem.so` on Linux or `native/libgfem.dylib` on macOS. Both the library and the npm package execute native code. Use trusted builds.
 
 From the GFEM source directory, the following PowerShell commands install Koffi in a separate directory and select it for the current shell. The adapter also supports a regular local installation found by `require("koffi")`.
 
@@ -13,6 +13,18 @@ npm --prefix ..\ffi-tool install --registry=https://registry.npmjs.org --ignore-
 $env:KOFFI_MODULE = (Resolve-Path ..\ffi-tool\node_modules\koffi).Path
 node tests/native/test-native-elements.cjs
 ```
+
+On Linux and macOS:
+
+```sh
+sh native/build.sh
+mkdir -p ../ffi-tool
+npm --prefix ../ffi-tool install --registry=https://registry.npmjs.org --ignore-scripts --save-exact koffi@3.6.0
+export KOFFI_MODULE="$(cd ../ffi-tool/node_modules/koffi && pwd)"
+node tests/native/test-native-elements.cjs
+```
+
+CI runs this test and `tests/native/test-project-native.cjs` on Linux.
 
 The parity test requires `native/gfem.wasm`. It compares the returned numbers for every element example, all supported plane models, a braced frame and additional thermal cases. It also runs a separate CLI process and checks that existing results are preserved. Agreement measures consistency between two builds of shared code. It does not establish the accuracy of an element formulation.
 
@@ -64,4 +76,4 @@ try {
 }
 ```
 
-`makeNative(libpath)` accepts an explicit DLL path. Keep one runtime active at a time and use it synchronously on the calling thread. The adapter registers that thread with Blood and unregisters it on close. Windows keeps the DLL mapped until process exit so thread cleanup cannot reference unloaded code. Exit Node before replacing the DLL.
+`makeNative(libpath)` accepts an explicit library path. `makeNative.library` is the default file name for the current platform. Keep one runtime active at a time and use it synchronously on the calling thread. The adapter registers that thread with Blood and unregisters it on close. The adapter keeps the library mapped until process exit so thread cleanup cannot reference unloaded code. Exit Node before replacing the library.

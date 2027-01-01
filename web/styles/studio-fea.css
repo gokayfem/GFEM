@@ -1,4 +1,4 @@
-dialog.gs-fea{width:min(94vw,560px);padding:18px;border:1px solid #afc1d1;border-radius:6px;color:#243749;background:white;font:14px/1.45 var(--font-ui);overflow-wrap:anywhere}
+dialog.gs-fea{width:min(94vw,560px);padding:18px;border:1px solid #afc1d1;border-radius:6px;color:var(--ui);background:white;font:14px/1.45 var(--font-ui);overflow-wrap:anywhere}
 .gs-fea::backdrop{background:#10243470}
 .gs-fea h3{margin:0;font-size:18px}
 .gs-fea p{margin:9px 0}

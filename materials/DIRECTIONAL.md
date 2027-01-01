@@ -31,7 +31,9 @@ An Elements case uses `props.orthotropic` with the nine constants followed by ni
 - Dinulică et al. (2021), [Correlation between Anatomical Grading and Acoustic–Elastic Properties of Resonant Spruce Wood Used for Musical Instruments](https://www.mdpi.com/1999-4907/12/8/1122), Table 5. The four spruce grades use the published direct moduli and density. The reported radial–tangential Poisson ratios are negative. Some specific moduli differ from ratios calculated from the published means. Verify the original measurements before design use.
 - Dinulica et al. (2023), [Physical and Acoustical Properties of Wavy Grain Sycamore Maple (Acer pseudoplatanus L.) Used for Musical Instruments](https://www.mdpi.com/1999-4907/14/2/197), Table 3. The maple table lists identical shear moduli across grades A–D. Some density-normalized values disagree with the corresponding direct values. The index preserves the direct MPa rows for reproducibility. Treat these entries as provisional.
 
-These articles are credited to their authors under the [Creative Commons Attribution license](https://creativecommons.org/licenses/by/4.0/). This selection reorders constants, converts densities and adds descriptions. Ultrasound gives dynamic stiffness estimates. Static design requires independent checks of moisture, grading, load duration and strength.
+The spruce, maple and AlOmari et al. records are marked provisional.
+
+The MDPI articles and, according to its publisher's landing page, Gornet et al. are credited to their authors under the [Creative Commons Attribution license](https://creativecommons.org/licenses/by/4.0/). No Creative Commons license is recorded for Leckey et al. or for Mat Norman and Mahmud. See [article attributions](ATTRIBUTIONS.md). This selection reorders constants, converts densities and adds descriptions. Ultrasound gives dynamic stiffness estimates. Static design requires independent checks of moisture, grading, load duration and strength.
 
 ## Numerical checks
 

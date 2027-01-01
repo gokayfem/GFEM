@@ -29,7 +29,7 @@ main{max-width:none;margin:0;padding:0;height:calc(100vh - 64px);height:calc(100
 }
 #help:hover{background:#326690}
 #pages{
-  padding:0 8px;background:#f7f9fb;border-bottom:1px solid var(--rule);
+  padding:0 8px;background:var(--c-surface);border-bottom:1px solid var(--rule);
   scrollbar-width:none;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;
   overscroll-behavior-x:contain
 }
@@ -37,9 +37,9 @@ main{max-width:none;margin:0;padding:0;height:calc(100vh - 64px);height:calc(100
   flex:none;align-self:stretch;border:0;border-radius:0;background:transparent;
   padding:0 clamp(7px,calc(5vw - 50px),12px);color:#354e64;font:560 14px/1.2 var(--font-ui)
 }
-#pages button:hover{background:#e6edf4;color:#143f64}
+#pages button:hover{background:var(--c-tint);color:#143f64}
 #pages button.on{
-  color:#094e84;background:#e4f1fc;box-shadow:inset 0 -3px var(--focus)
+  color:var(--c-active-ink);background:var(--c-active);box-shadow:inset 0 -3px var(--focus)
 }
 @media(forced-colors:active){#pages button.on{text-decoration:underline}}
 svg.ico{display:block;flex:none}
@@ -52,7 +52,7 @@ svg.ico{display:block;flex:none}
 #lab button{background:white;padding:3px 8px;user-select:none}
 #lab select,#lab input[type=number],#lab input[data-kind]{height:25px;padding:1px 5px;min-width:0}
 #lab input[data-kind]{width:100%;border:1px solid var(--edge);background:white}
-#lab input[data-kind][aria-invalid=true]{border-color:#983422;background:#fff4f1}
+#lab input[data-kind][aria-invalid=true]{border-color:var(--c-error);background:#fff4f1}
 #lab select{padding-right:1px}
 #lab button:not(:disabled):hover,#lab button.active{
   background:var(--hover);color:#094c80;border-color:#93b7d5
@@ -65,28 +65,24 @@ svg.ico{display:block;flex:none}
 #lab label{font:inherit;letter-spacing:normal;text-transform:none}
 #lab small{font-size:12px;color:#486076}
 #lab :disabled{opacity:.48}
-#ribbon,#viewTools,#docks{
-  flex:none;display:flex;align-items:center;overflow-x:auto;white-space:nowrap;
-  scrollbar-width:thin;scrollbar-color:#afc2d4 transparent;user-select:none
-}
-#ribbon{
-  padding:4px 4px 3px;background:linear-gradient(#fff 60%,#f7f9fc);
-  border-bottom:1px solid var(--edge)
+/* Size, spacing and surfaces of #ribbon and #viewTools come from layout.css. */
+#ribbon,#viewTools,#docks{display:flex;user-select:none}
+#docks{
+  flex:none;align-items:center;white-space:nowrap;
+  scrollbar-width:thin;scrollbar-color:#afc2d4 transparent
 }
 #ribbon .group{
   flex:none;display:flex;flex-direction:column;align-items:stretch;
-  height:73px;padding:0 5px;border-right:1px solid var(--hair)
+  padding:0 5px;border-right:1px solid var(--hair)
 }
 #ribbon .group>div{display:flex}
 #ribbon button{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:2px;min-width:clamp(41px,4.1vw,60px);height:55px;padding:2px 5px;
-  border:1px solid transparent;background:transparent;font-size:12px
+  min-width:clamp(41px,4.1vw,60px);padding:2px 5px;
+  border:1px solid transparent;background:transparent
 }
-#ribbon .group>span{text-align:center;color:#536a7e;font-size:11px;line-height:18px}
-#ribbon .cases{padding:0 9px 7px 6px;justify-content:center;gap:5px}
-#example{width:148px;max-width:none}
-#ribbon .cases label{font-size:12px;color:#496073}
+#ribbon .group>span{text-align:center;font-size:11px}
+#example{max-width:none}
 #workspace{flex:1;display:flex;min-height:0}
 #outline{
   flex:none;width:var(--sidebar);
@@ -95,8 +91,8 @@ svg.ico{display:block;flex:none}
   background:white;min-height:0
 }
 #outline .bar{
-  padding:0 10px;line-height:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  font-weight:600;color:#254869;background:#e6edf5;border-bottom:1px solid var(--edge);user-select:none
+  padding-inline:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  color:#254869;background:#e6edf5;border-bottom:1px solid var(--edge);user-select:none
 }
 #lab #expandTree{float:right;height:22px;line-height:14px;margin-top:2px;background:none;border-color:transparent}
 #filter{display:flex;align-items:center;border-bottom:1px solid var(--hair);padding:2px 8px;gap:5px}
@@ -148,11 +144,11 @@ svg.ico{display:block;flex:none}
 #editor small,#editor .note{display:block;font-size:12px;line-height:1.45}
 #editor .note{margin:2px 0 0;background:var(--strip);color:#344e65;padding:7px;border-left:2px solid #6e9ac2;border-radius:0}
 #graphics{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
-#viewTools{gap:6px;padding:3px 6px;background:var(--strip);border-bottom:1px solid var(--edge)}
+#viewTools{gap:6px}
 #tools{display:flex;align-items:center;gap:1px}
 #tools i{height:19px;width:1px;background:var(--edge);margin:0 4px}
 #tools button{padding:3px 4px;background:transparent;border:1px solid transparent}
-#viewTools select{width:auto;flex:none;font-size:12px}
+#viewTools select{width:auto;flex:none}
 #field{margin-left:auto;min-width:140px}
 #view{flex:1;min-height:0;height:auto;background:linear-gradient(#cedff2,#fafcff);overflow:hidden}
 #sceneCaption{position:absolute;pointer-events:none;background:#fffbe6;color:#2b303a;border:1px solid #918967;box-shadow:1px 2px 6px #243a4922;padding:4px 7px;z-index:1;white-space:nowrap}
@@ -180,10 +176,7 @@ svg.ico{display:block;flex:none}
 }
 #docks button.active{background:white;box-shadow:inset 0 -2px var(--accent)}
 #hint{margin:0 8px 0 auto;font-size:12px;color:#536779;overflow:hidden;text-overflow:ellipsis;padding-left:8px}
-#foot{
-  display:flex;align-items:center;flex:none;min-height:25px;
-  background:#165c91;color:white;font-size:12px;white-space:nowrap
-}
+#foot{color:white;white-space:nowrap}
 #foot>span{padding:0 12px;border-left:1px solid #ffffff45}
 #summaryLine{margin-right:auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
 #foot #progress{border:0;flex:none;color:white;background:none;align-self:stretch;border-radius:0}
@@ -196,10 +189,8 @@ svg.ico{display:block;flex:none}
 @media(max-width:1230px){
   #ribbon .group{padding-inline:3px}
   #ribbon button{padding-inline:3px;min-width:clamp(38px,3.8vw,48px)}
-  #example{width:132px}
 }
 @media(max-width:930px){
-  #viewTools{flex-wrap:wrap}
   #field{margin-left:0}
   #pages{padding-inline:4px}
   #summaryLine,#hint{display:none}
@@ -213,10 +204,8 @@ svg.ico{display:block;flex:none}
   #titlebar .version{display:none}
   #workspace{display:flex;flex-direction:column-reverse}
   #hsplit{display:none}
-  #graphics{flex:none;height:max(390px,55dvh)}
   #tools button{padding:3px}
   #docks button{padding:7px}
-  #viewTools{padding:4px}
   #ledger,#refinement{min-width:710px}
   #deck :is(h3,small){position:sticky;left:10px;width:calc(100vw - 20px)}
   #outline{width:100%;height:max(560px,74dvh);border-top:1px solid var(--edge)}

@@ -22,11 +22,13 @@ function kind(c){
 }
 function check(c){
  if(!c||typeof c!=='object')throw Error('Expected material record.')
- for(const key of ['name','source','group','origin','note','author','license','phase']){
+ for(const key of ['name','source','group','origin','note','author','license','phase','status','caution']){
   const s=c[key]
   if(s===undefined&&!['name','source','group','origin'].includes(key))continue
   if(typeof s!=='string'||!s.trim()||s.length>4000)throw Error('Invalid '+key+' in material record.')
  }
+ if(c.status!==undefined&&c.status!=='provisional')throw Error('Invalid status in material record.')
+ if((c.status===undefined)!==(c.caution===undefined))throw Error('A provisional material record needs both status and caution.')
  const p=c.props
  if(!p||Array.isArray(p)||typeof p!=='object')throw Error('Invalid properties.')
  for(const [key,v] of Object.entries(p)){
@@ -44,14 +46,23 @@ function check(c){
  return c
 }
 function load(read){
- return Object.entries(sources).flatMap(([id,origin])=>JSON.parse(read('materials/'+id+'.json')).map(c=>check({props:{},...c,origin})))
+ return Object.entries(sources).flatMap(([id,origin])=>JSON.parse(read('materials/'+id+'.json')).map(c=>{
+  if(!c?.author||!c.license)throw Error('Missing author or license in '+id+': '+c?.name)
+  return check({props:{},...c,origin})
+ }))
+}
+// Optional attribution and review fields kept with an applied material.
+function credits(c){
+ const out={}
+ for(const key of ['author','license','status','caution'])if(c[key])out[key]=c[key]
+ return out
 }
 function compact(s){return s.normalize('NFKD').toLowerCase().replace(/aluminium/g,'aluminum').replace(/[^a-z0-9]/g,'')}
 function searchable(c){
- const tags=[c.name,c.group,c.origin,...(c.note||'').split(/\s+/)]
+ const tags=[c.name,c.group,c.origin,...(c.note||'').split(/\s+/),...(c.status?[c.status]:[])]
  return tags.map(compact).join(' ')
 }
-const api={load,kind,check,fields,axes,sources,compact,searchable}
+const api={load,kind,check,credits,fields,axes,sources,compact,searchable}
 if(typeof module!=='undefined')module.exports=api
 else globalThis.Cards=api
 })()

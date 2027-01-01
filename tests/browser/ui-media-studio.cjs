@@ -43,7 +43,7 @@ async function run(){
  const tab=k=>page.locator('#mediaStudio [data-tab='+k+']').click()
  const select=(k,v)=>el(k).selectOption(String(v))
  const set=(k,v)=>el(k).fill(String(v))
- const settle=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))))
+ const settle=()=>require('./settle-preview.cjs')(page)
  const preview=async()=>{await settle();return page.evaluate(pixels)}
  async function download(k){
   const [file]=await Promise.all([page.waitForEvent('download'),el(k).click()])

@@ -19,7 +19,7 @@ Physical and display rates are separate. The FPS readout measures preview update
 
 ## Reproducible checks
 
-The [browser log](../reports/logs/verify-0.17-browser.txt) records the Windows Edge runs. Figures below describe specific test inputs.
+The [browser log](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/verify-0.17-browser.txt) records the Windows Edge runs. Figures below describe specific test inputs.
 
 | Test | Observation |
 |---|---|

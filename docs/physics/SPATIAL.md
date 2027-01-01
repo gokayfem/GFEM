@@ -1,10 +1,10 @@
-# Spatial tools in GFEM 0.8
+# Spatial tools in GFEM
 
-Open **dist/GFEM.html** for both tools. Fluids use SI units. Surface coordinates and Elements use millimetres. The tools run separately. A remeshed surface cannot serve as a fluid boundary.
+Open [GFEM](https://gokayfem.github.io/GFEM/) for both tools. Fluids use SI units. Surface coordinates and Elements use millimetres. The tools run separately. A remeshed surface cannot serve as a fluid boundary.
 
 ## Run from the package directory
 
-Use Node.js 20+ with the bundled WebAssembly module. Choose unused output names. Each command writes one file.
+Use Node.js 22+ with the bundled WebAssembly module. Choose unused output names. Each command writes one file.
 
 ```text
 node tools/cli/spatial-cli.cjs fluid dam 0.002 restart.json
@@ -14,7 +14,7 @@ node tools/cli/spatial-cli.cjs surface saddle 7 mixed sheet.obj
 node tools/cli/spatial-cli.cjs surface sheet.obj 7 tri shell.json
 ```
 
-The CSV represents 0.003 s. The VTU samples the original restart at 0.002 s. The last command remeshes the OBJ again to create an Elements shell case. For Windows x64 DLL execution, follow [the Koffi setup](../development/NATIVE-ELEMENTS.md) and insert `--native` immediately after `tools/cli/spatial-cli.cjs`. Input files are limited to 32 MiB on the command line and 16 MiB in the browser.
+The CSV represents 0.003 s. The VTU samples the original restart at 0.002 s. The last command remeshes the OBJ again to create an Elements shell case. For native execution, follow [the Koffi setup](../development/NATIVE-ELEMENTS.md) and insert `--native` immediately after `tools/cli/spatial-cli.cjs`. Input files are limited to 32 MiB on the command line and 16 MiB in the browser.
 
 ## Particle Fluids
 
@@ -39,7 +39,7 @@ CSV and VTU contain moving particles only. Only WCSPH reports pressure in Pa. Pr
 
 ## Surface Meshing
 
-Choose `torus`, `saddle` or `flange`, **Open OBJ**, or use **Elements → Surface** to copy exterior geometry. The CLI also accepts JSON with `vertices` as XYZ triples and `faces` as zero-based index arrays. OBJ uses one-based or relative indices. Export preserves geometry only. Convert coordinates to mm before import.
+Choose `torus`, `saddle` or `flange`, **Open OBJ**, or use **Elements → Surface** to copy exterior geometry. The CLI also accepts JSON with `vertices` as XYZ triples and `faces` as zero-based index arrays. OBJ uses one-based or relative indices. Skipped geometry records, such as lines and points, are reported. Export preserves geometry only. Convert coordinates to mm before import.
 
 Use consistently wound manifold triangles and convex quads. Open boundaries are allowed. Remove unused vertices and duplicate faces. Input limits are 30,000 vertices and 60,000 faces. Refinement must also fit 30,000 vertices. Increase the target edge length if refinement exceeds that budget.
 
@@ -57,7 +57,7 @@ With **Preserve shape** off, set **Deviation limit (mm)** to retry with the edge
 
 Inspect **Direction field** and **Face quality**. A score of 1 represents an ideal equilateral triangle or square. Compare area in mm² and sampled deviation in mm. Deviation samples vertices, edge midpoints and centroids on up to 8,192 triangles in each direction. It can miss larger errors. GFEM rejects changes in component count or Euler characteristic. Those checks can miss self-intersections and local feature loss.
 
-**Send to Elements** opens a fresh shell model. Save existing work first. Warped quads can become triangles even after all-quad remeshing. Verify normals and replace placeholder properties (E = 210,000 MPa, ν = 0.3, thickness = 1 mm). Add loads and supports. The transfer discards analysis data and does not regenerate a solid volume. CLI shell JSON uses the Elements schema. Use OBJ to remesh the output again.
+**Send to Elements** opens a fresh shell model of up to 12,000 nodes and 10,000 elements. Save existing work first. Warped quads can become triangles even after all-quad remeshing. Verify normals and replace placeholder properties (E = 210,000 MPa, ν = 0.3, thickness = 1 mm). Add loads and supports. The transfer discards analysis data and does not regenerate a solid volume. CLI shell JSON uses the Elements schema. Use OBJ to remesh the output again.
 
 To try a loaded shell, open the [saddle case](../../examples/saddle-loaded.json) under **Elements → Open mesh / case**. It uses a 2 mm sheet, a clamped left edge and a total 10 N downward load distributed on the right edge. Run `node tests/unit/test-surface-shell.js` to remesh from scratch and verify energy and force and moment balance. This example is independent of your edits.
 
@@ -68,8 +68,8 @@ To try a loaded shell, open the [saddle case](../../examples/saddle-loaded.json)
 
 ## Reproduce the checks
 
-Run `node tests/unit/test-spatial-cli.js` for file and restart checks. With Playwright and Edge installed, run `node tests/browser/ui-fluids.cjs` and `node tests/browser/ui-remesh.cjs`. See the [test log](../reports/logs/verify-0.8.txt).
+Run `node tests/unit/test-spatial-cli.js` for file and restart checks. With Playwright and Edge installed, run `node tests/browser/ui-fluids.cjs` and `node tests/browser/ui-remesh.cjs`. See the [test log](https://github.com/gokayfem/GFEM/blob/4debdb12788688c992ffd7ab445b0151f4a07505/docs/reports/logs/verify-0.8.txt).
 
 For a direct numerical comparison, run `node tools/validation/compare-cubic.cjs PATH_TO_SPLISHSPLASH PATH_TO_CLANG++` with the trusted pinned checkout. This builds and runs the original CubicKernel class in isolation with double precision and a one-axis vector adapter. Across 4,012 distances and radii, the maximum absolute differences for W times h³ and W′ times h⁴ were below 2.4 × 10⁻¹⁵. The comparison covers the kernel and its radial derivative only. Neither full upstream application was run.
 
-In a copy of the package, run `node tools/validation/spatial-check.cjs` to replace [spatial measurements](../reports/spatial-results.json) with ten surface cases and nine fluid snapshots at 0.35 s. Add `--native` to compare DLL and WebAssembly results. Peak compression in this file is the spatial maximum at the final time. These fixtures establish neither upstream equivalence nor physical accuracy.
+In a copy of the package, run `node tools/validation/spatial-check.cjs` to replace [spatial measurements](../reports/spatial-results.json) with ten surface cases and nine fluid snapshots at 0.35 s. Add `--native` to compare native and WebAssembly results. Peak compression in this file is the spatial maximum at the final time. These fixtures establish neither upstream equivalence nor physical accuracy.

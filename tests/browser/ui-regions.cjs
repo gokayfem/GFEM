@@ -121,6 +121,8 @@ async function run(){
   const [chooser]=await Promise.all([page.waitForEvent('filechooser'),el('open').click()])
   await chooser.setFiles({name:'top.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(saved))})
   await page.waitForFunction(()=>document.querySelector('#eltype').value==='user')
+  // The type was already 'user', so wait for the reopened model to solve.
+  await page.waitForSelector('#elresults:enabled')
   await state(true)
   const reopened=await download('results')
   assert.deepEqual(reopened.model,saved)
@@ -151,7 +153,7 @@ async function run(){
   assert.match(await notice(),/^32 facets/)
   await rg('Name').fill('Pin bore')
   await state(true)
-  await page.screenshot({path:join(process.env.GFEM_PREVIEW_DIR||join(__dirname,'../../dist'),'gfem-regions.png')})
+  if(process.env.GFEM_PREVIEW_DIR)await page.screenshot({path:join(process.env.GFEM_PREVIEW_DIR,'gfem-regions.png')})
   console.log('Regions passed viewport toggling, grow, planes, draft checks, undo, force, pressure, restraint and case round trip.')
  }finally{await browser.close()}
 }

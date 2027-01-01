@@ -1,4 +1,4 @@
-# Static mechanics in GFEM Mechanical 0.3
+# Static mechanics in GFEM
 
 The default Static Structural case is **Link · driven pin**. It prescribes travel and computes the force. Choose **Link · bearing force** when the applied force is known. Both examples fix the large bore. **Link · bushing** replaces that restraint with an elastic mount. The **Bore map** shows pin or bearing pressure, which measures normal loading on the bore. The **Stress** plot shows equivalent stress inside the solid. These two quantities can peak at different locations.
 

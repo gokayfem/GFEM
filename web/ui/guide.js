@@ -4,7 +4,7 @@ const dialog=document.createElement('dialog')
 dialog.id='studyGuide'
 dialog.setAttribute('aria-labelledby','guideTitle')
 dialog.innerHTML=`<div class="gdHeading"><strong id="guideTitle">Study guide</strong>
- <span>GFEM Mechanical 0.18</span><button aria-label="Close study guide">✕</button></div>
+ <span>GFEM Mechanical 0.19</span><button aria-label="Close study guide">✕</button></div>
 <div class="gdFilters">
  <label>Task or capability<input type="search" autofocus placeholder="e.g. gravity, STEP, fatigue"></label>
  <label>Discipline<select id="gdSection"><option value="">All disciplines</option></select></label>

@@ -1,7 +1,9 @@
 // Local tools-only MCP bridge. stdout is exclusively newline-framed JSON-RPC.
+import {readFileSync} from 'node:fs'
 import {createInterface} from 'node:readline'
 import {tools} from './tools.mjs'
-const serverInfo={name:'gfem',version:'0.1.0'}
+const {version:release}=JSON.parse(readFileSync(new URL('../../package.json',import.meta.url),'utf8'))
+const serverInfo={name:'gfem',version:release}
 const capabilities={tools:{listChanged:false}}
 const current='2026-07-28',previous=['2025-11-25','2025-06-18','2025-03-26','2024-11-05']
 const supportedVersions=[current,...previous]
@@ -9,7 +11,7 @@ const cache={ttlMs:0,cacheScope:'private'}
 const output=msg=>process.stdout.write(JSON.stringify(msg)+'\n')
 const calls=new Map()
 const catalog=tools.filter(t=>t.name!=='stage_geometry').map(t=>({...t,annotations:{
- readOnlyHint:!['propose','stage_geometry','focus','locate'].includes(t.name),destructiveHint:false,
+ readOnlyHint:!['propose','focus','locate'].includes(t.name),destructiveHint:false,
  openWorldHint:false,idempotentHint:true
 }}))
 const toolError=(code,message)=>({ok:false,code,message})
@@ -47,7 +49,7 @@ async function handle(line){
  if(method==='tools/list')return ok({tools:catalog,...(modern?cache:{})})
  if(method!=='tools/call')return error(-32601,'Unknown method')
  const name=params?.name,args=params?.arguments??{}
- if(!tools.some(t=>t.name===name)||typeof args!=='object'||Array.isArray(args)||calls.has(id))
+ if(!catalog.some(t=>t.name===name)||typeof args!=='object'||Array.isArray(args)||calls.has(id))
   return error(-32602,'Unknown tool, malformed arguments or duplicate request ID.')
  if(line.length>49152||calls.size>=8)return error(-32602,'Request exceeds local limits.')
  const controller=new AbortController()

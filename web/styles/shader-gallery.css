@@ -7,7 +7,7 @@
 }
 @media (max-width:415px){#titlebar b{display:none}}
 #gfemSubpages #shaderGallery[open]{
- --line:#bfccd7;--blue:#1763a3;--soft:#edf3f8;--ink:#20374b;
+ --line:#bfccd7;--blue:var(--focus);--soft:#edf3f8;--ink:#20374b;
  display:grid;grid-template-columns:clamp(272px,24vw,346px) minmax(0,1fr);
  grid-template-rows:auto minmax(0,1fr) auto;
  grid-template-areas:"list viewport" "details viewport" "actions viewport";
@@ -53,8 +53,8 @@
 #sgName{font-size:14px;font-weight:600}
 #shaderGallery .sgToolbar span{margin-left:auto;color:#435a6d;font-size:12px}
 #shaderGallery #sgPlay{display:flex;align-items:center;justify-content:center;gap:7px;min-width:96px;padding:4px 7px}
-#sgPlay::before{content:"";border:5px solid transparent;border-right:0;border-left:8px solid #1763a3}
-#sgPlay.playing::before{border:4px solid #1763a3}
+#sgPlay::before{content:"";border:5px solid transparent;border-right:0;border-left:8px solid var(--focus)}
+#sgPlay.playing::before{border:4px solid var(--focus)}
 #shaderGallery .sgImage{flex:auto;position:relative;background:#edf1f5;min-height:0}
 #sgPreview{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:center / contain no-repeat}
 #sgError:not(:empty){position:absolute;inset:auto 0 0;padding:7px 12px;color:white;background:#24384b}

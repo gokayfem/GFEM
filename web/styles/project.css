@@ -38,7 +38,7 @@
 :is(#project,#pjdialog) .pjrow select{padding-right:2px}
 .pjbuttons{display:flex;flex-wrap:wrap;gap:5px;padding:8px 10px}
 .pjinfo{font-size:12px;padding:9px 12px;color:#435d75;line-height:1.55;overflow-wrap:anywhere}
-#pjfoot{display:flex;justify-content:space-between;gap:10px;background:#165c91;color:white;padding:6px 11px;font:12px var(--font-ui);overflow-wrap:anywhere}
+#pjfoot{display:flex;justify-content:space-between;gap:10px;background:var(--c-blue);color:white;padding:6px 11px;font:12px var(--font-ui);overflow-wrap:anywhere}
 #pjfoot.error{background:#8c3425}
 #pjstorage{white-space:nowrap}
 #pjhistory:not([hidden]){height:31%;min-height:155px;display:flex;flex-direction:column;border-top:1px solid #c0cfdf}

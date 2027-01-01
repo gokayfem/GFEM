@@ -37,7 +37,7 @@ for(const [name,S] of Object.entries(Shapes)){
  const X=nodes.map(([r,s,t])=>[r+.02*r*s,s+.03*r*r,t+.02*r*t])
  const a=readElements(msh(X,cells))
  assert.deepEqual(a.elements,[{type:name,nodes:ids(nodes.length),material:'Part'}])
- assert.deepEqual(a.materials.Part,{E:70000,nu:.3,thickness:1})
+ assert.deepEqual(a.materials.Part,dim===2?{E:70000,nu:.3,thickness:1}:{E:70000,nu:.3})
  assert.deepEqual(a.groups.Surface,boundary)
  assert.throws(()=>readElements(msh(X,[...cells,cells[1]])),/duplicate boundary/)
  assert.throws(()=>readElements(msh(X.map(([x,y,z])=>[-x,y,z]),cells)),/mapping/)

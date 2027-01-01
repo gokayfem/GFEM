@@ -1,4 +1,4 @@
-# Working with a custom mesh in GFEM 0.10
+# Working with a custom mesh in GFEM
 
 ## Make a region
 
@@ -13,6 +13,10 @@ Area uses the same quadrature rule as surface loading. A planar boundary uses it
 
 **Example.** On the lifting lug add **Upper bore** and **Lower bore** through **Add from region**. The combined draft has 32 facets, 80 nodes and about 1,357 mm². Create a group called *Pin bore*. This does not remove the original pressure or create a pin constraint. To replace a load, edit or remove that load in **Conditions**.
 
+## Drafts and replaced models
+
+Elements autosaves edited and imported models, including unapplied JSON edits, in browser storage (IndexedDB). After a reload the default model opens and **Restore draft** below the viewport brings the draft back. Replacing an edited model with an example or another file offers **Restore previous model** in the same place. One earlier model is kept. Sending the model **To Project** clears its draft. Use **Save case** for a permanent copy.
+
 ## Check before solving
 
 Open **Check model**. A background worker prepares the case independently. Close the dialog to stop the check. An unsaved JSON edit can be checked without replacing the active case. **Export JSON** saves the full report. The minimum-quality jump uses one-based element numbering in the current mesh.
@@ -23,6 +27,8 @@ Open **Check model**. A background worker prepares the case independently. Close
 | Free rigid motions | Rigid-body rank deficit for eligible planar or spatial continuum components with global supports. Uses a dimensionless threshold of 10⁻¹⁰ in a normalized frame. An unchecked value covers mixed kinematics, axisymmetry, equations, local supports or obstacles. A zero count cannot rule out mechanisms. |
 | Applied loads | Input-amplitude force and moment about the global origin, including gravity and nodal couples. Radial contributions in axisymmetry cancel around the axis, so only axial force is shown. Expand **Individual loads** to review each source. Linear spatial weights may have no reported unweighted area. |
 | Constraint intersections | Overlapping distributed loads add. A load on a directly prescribed coordinate can contribute to the reaction. A warning is a prompt to review intent. |
+| Ignored inputs | Warns about inherited section or connector defaults that no element uses, `axisym` mode without planar elements, and repeated node IDs in one explicit load list. Repeated nodes receive the load once. |
+| Contact direction | Warns when an obstacle normal points out of its selected faces or runs along them. A valid normal points into the part. |
 | Sampled quality | Minimum determinant divided by the product of Jacobian column lengths, and the largest ratio between column lengths. Values below 0.1 or ratios above 50 trigger heuristic warnings. Sampling uses continuum integration points. It cannot prove validity between samples. |
 | Linear factorization | Tries the case's stiffness factorization. This can cost about as much as a static solve. No displacement or stress solution is produced. |
 | Time histories and modes | Validates required histories, transient initial conditions and selected modal prerequisites. No time advance, eigenproblem or contact iterations occur. Solve can uncover additional failures. |

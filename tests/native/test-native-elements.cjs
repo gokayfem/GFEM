@@ -79,7 +79,7 @@ try {
 rt.close()
 assert.throws(() => rt.call("gfem_prepare"), /closed/)
 
-// Check CSV-independent JSON I/O and shutdown of a separate Windows process.
+// Check CSV-independent JSON I/O and shutdown of a separate process.
 const root = fs.mkdtempSync(path.join(os.tmpdir(),"gfem-mixed-"))
 const input = path.join(root,"case.json"), output = path.join(root,"result.json")
 const run = () => spawnSync(process.execPath,

@@ -43,7 +43,8 @@ function staticNumber(el){
 }
 function box(name,id,v){return '<label>'+name+'<input id="'+id+'" '+staticInput(id)+' value="'+(Number.isFinite(v)?v:'')+'"></label>'}
 const row=(...items)=>'<div class=inline>'+items.join('')+'</div>'
-function panel(){
+function panel(){GFEMFocus.keep($('editor'),buildPanel)}
+function buildPanel(){
  all('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))
  let s='',l=p.loads[sel]
  if(tab==='mat'){
@@ -81,7 +82,7 @@ function panel(){
   if(p.bc==='custom')for(let end of [0,1]){
    s+='<strong>'+label[end]+' · mm</strong>'+row(...A(3,k=>{
     let i=3*end+k,val=p.custom[i]
-    return '<div style="flex:1;min-width:0"><label><input type=checkbox id="hold'+i+'" '+(val===null?'':'checked')+'>'+'XYZ'[k]+'</label><input aria-label="'+label[end]+' '+'XYZ'[k]+' mm" '+staticInput('move'+i)+' id="move'+i+'" '+(val===null?'disabled placeholder="Free"':'value="'+val+'"')+'></div>'
+    return '<div style="flex:1;min-width:0"><label><input type=checkbox id="hold'+i+'" '+(val===null?'':'checked')+'>'+'XYZ'[k]+'</label><input aria-label="'+label[end]+' '+'XYZ'[k]+' mm" '+staticInput('move'+i)+' id="move'+i+'" '+(val===null?'disabled placeholder="Free"':'')+'></div>'
    }))
   }
   s+='<div class=note>'+hints[p.bc]+'</div>'
@@ -98,6 +99,7 @@ function panel(){
   s+='<hr>'+row(box('Uniform ΔT · K','temp',p.temp),'<label style="padding-bottom:14px"><input type=checkbox id=weight '+(p.weight?'checked':'')+'>Gravity · −Z</label>')
  }
  $('editor').innerHTML=s
+ if(tab==='bc'&&p.bc==='custom')p.custom.forEach((val,i)=>{if(val!==null)$('move'+i).value=val})
  for(const [id,data] of [['mainCard',p],['tipCard',p.tip]]){
   if($(id)&&typeof data?.catalog?.name==='string')$(id).textContent=data.catalog.name+' · '+data.catalog.origin+(data.catalog.missingExpansion?' · Expansion unspecified':'')
  }
@@ -187,7 +189,7 @@ function refresh(render=true){
   msg.className='err';msg.textContent=(invalid?.validationMessage||e.message)+' Correct the input or choose Undo.'
   state=null;$('stats').textContent='Invalid input';$('ledger').innerHTML='';$('save').disabled=true
  }
- $('refinement').textContent=''
+ stopRefinement();$('refinement').textContent=''
  $('refine').disabled=$('native').disabled=$('vtk').disabled=!state||!!state.blocked
  resetProbe();syncShell();paint()
 }
@@ -223,15 +225,51 @@ function downloadText(filename,str){
 }
 $('native').onclick=()=>downloadText('model.gfem',toNative(p,state))
 $('vtk').onclick=()=>downloadText('results.vtu',toVTU(state))
+// Runs in the engine worker, or on the page when workers are unavailable.
+function refinementRow(r,c){
+ return [r.m.H.length,1e3*Math.max(...r.U.map(norm)),Math.max(...r.vm),r.energy/1000,r.res.toExponential(2),...(c.bc==='pin'?[Math.max(...r.pressure),r.penetration*1e3,norm(sum(r.ends[1-c.base].map(i=>r.R[i])))]:[])]
+}
+let refinementJob=null
+function stopRefinement(){
+ refinementJob?.worker?.terminate();refinementJob=null
+ $('refinement').removeAttribute('aria-busy')
+}
 $('refine').onclick=()=>{
  const el=$('refinement')
  showDock('refinement')
+ if(refinementJob)return
+ const job=refinementJob={worker:null},c=clone(p),base=state,steps=levels(),rows=[]
+ const head='<table><thead><tr><th>Cells</th><th>Max nodal motion · µm</th><th>Peak sampled von Mises · MPa</th><th>Elastic energy · J</th><th>Free residual · N</th>'+(c.bc==='pin'?'<th>Pin peak · MPa</th><th>Penetration · µm</th><th>Pin force · N</th>':'')+'</tr></thead><tbody>'
+ const fail=message=>{if(job!==refinementJob)return;stopRefinement();el.textContent=message}
+ const show=()=>{
+  const done=rows.length===steps.length
+  if(done)stopRefinement()
+  el.innerHTML=head+rows.map(r=>'<tr>'+r.map((v,i)=>'<td>'+(i&&i!==4?fmt(v):v)+'</td>').join('')+'</tr>').join('')+'</tbody></table><small>'+(done?'Curved boundaries are resampled. Bar refinement is axial only. This comparison does not certify convergence.':'Comparing mesh resolutions · '+rows.length+' of '+steps.length+' solved…')+'</small>'
+ }
+ let known
+ try{known=refinementRow(base,c)}catch(e){return fail(e.message)}
+ const add=row=>{if(job!==refinementJob)return;rows.push(row);show()}
+ async function local(){
+  job.worker?.terminate();job.worker=null
+  try{
+   while(job===refinementJob){
+    await new Promise(r=>setTimeout(r,30))
+    if(job!==refinementJob)return
+    const n=steps[rows.length]
+    add(n===c.n?known:refinementRow(solve({...c,n}),c))
+   }
+  }catch(e){fail(e.message)}
+ }
+ el.setAttribute('aria-busy','true')
+ show()
  try{
-  let rows=levels().map(n=>{
-   const r=n===p.n?state:solve({...p,n})
-   return '<tr>'+[r.m.H.length,fmt(1e3*Math.max(...r.U.map(norm))),fmt(Math.max(...r.vm)),fmt(r.energy/1000),r.res.toExponential(2),...(p.bc==='pin'?[fmt(Math.max(...r.pressure)),fmt(r.penetration*1e3),fmt(norm(sum(r.ends[1-p.base].map(i=>r.R[i]))))]:[])].map(v=>'<td>'+v+'</td>').join('')+'</tr>'
-  })
-  el.innerHTML='<table><thead><tr><th>Cells</th><th>Max nodal motion · µm</th><th>Peak sampled von Mises · MPa</th><th>Elastic energy · J</th><th>Free residual · N</th>'+(p.bc==='pin'?'<th>Pin peak · MPa</th><th>Penetration · µm</th><th>Pin force · N</th>':'')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table><small>Curved boundaries are resampled. Bar refinement is axial only. This comparison does not certify convergence.</small>'
- }catch(e){el.textContent=e.message}
+  const source='\n;const refinementRow='+refinementRow+';self.onmessage=({data:{c,steps,known}})=>{try{for(const n of steps)postMessage({row:n===c.n?known:refinementRow(solve({...c,n}),c)})}catch(e){postMessage({error:String(e?.message??e)})}}'
+  const url=URL.createObjectURL(new Blob([$('elengine').textContent,source],{type:'application/javascript'}))
+  try{job.worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
+  // Retry on the page so a genuine solver error is reported as before.
+  job.worker.onmessage=({data})=>data.error===undefined?add(data.row):job===refinementJob&&local()
+  job.worker.onmessageerror=job.worker.onerror=e=>{e.preventDefault?.();if(job===refinementJob&&job.worker)local()}
+  job.worker.postMessage({c,steps,known})
+ }catch(e){local()}
 }
 

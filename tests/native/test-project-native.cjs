@@ -31,5 +31,5 @@ try{
  same(P.execute(p,id),P.execute(p,id,rt),'softening')
  const bracket=P.empty(),k=require('../../src/studies/bracket-study')(bracket)
  same(P.execute(bracket,k),P.execute(bracket,k,rt),'bracket')
- console.log(jobs.length+2,'project examples matched using Windows and Wasm kernels. Max scaled difference',worst)
+ console.log(jobs.length+2,'project examples matched using native and Wasm kernels. Max scaled difference',worst)
 }finally{rt.close()}

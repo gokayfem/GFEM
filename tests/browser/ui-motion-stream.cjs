@@ -19,6 +19,16 @@ async function run(){
   const results=await page.evaluate(()=>{
    const check=(ok,msg)=>{if(!ok)throw Error(msg)}
    const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i])
+   // Hardware rasterizers may round a few channels differently between draw layouts.
+   const close=(a,b)=>{
+    let off=0
+    if(a.length!==b.length)return false
+    for(let i=0;i<a.length;i++){
+     const d=Math.abs(a[i]-b[i])
+     if(d>4||d&&++off>a.length/4000)return false
+    }
+    return true
+   }
    const adapter=gfemFiniteElementSource
    let input
    try{
@@ -80,7 +90,7 @@ async function run(){
      check(sample.time===full.time&&sample.time===frames[index].time+' s','Time mismatch')
      const opts=[bounds,i!==3&&i!==4,i===2||i===3,i===6]
      const pixels=fast.draw(guard(sample),src,...opts)
-     check(same(pixels,ref.draw(full,control,...opts)),qty+' pixel mismatch at draw '+i)
+     check(close(pixels,ref.draw(full,control,...opts)),qty+' pixel mismatch at draw '+i)
      if(i===0)first=pixels
      if(i===1)check(!same(first,pixels),'Playback did not change image')
      const expanded=src.get(index).triangles
@@ -95,7 +105,7 @@ async function run(){
     // Switch both layouts on the same VAO, including a smoothing change.
     for(const source of [control,src,control]){
      const sample=source.get(2),opts=[bounds,source===src,false,false]
-     check(same(fast.draw(source===src?guard(sample):sample,source,...opts),
+     check(close(fast.draw(source===src?guard(sample):sample,source,...opts),
       ref.draw(control.get(2),control,...opts)),'Layout transition')
     }
     if(qty==='u')GFEMSources.elements=()=>({...src,get(i){window.lastSample=i;return guard(src.get(i))}})

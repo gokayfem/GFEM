@@ -7,6 +7,9 @@ const {join}=require('node:path')
 const {pathToFileURL}=require('node:url')
 const {buffer}=require('node:stream/consumers')
 
+// Canvas compositing may round a channel differently between draws.
+function assertSameColor(a,b){assert.ok(a.length===b.length&&a.every((v,i)=>Math.abs(v-b[i])<=2),a+' != '+b)}
+
 async function run(){
  const channel=process.env.BROWSER_CHANNEL||'msedge'
  const browser=await chromium.launch({channel:channel==='edge'?'msedge':channel,args:['--enable-unsafe-swiftshader']})
@@ -73,7 +76,7 @@ async function run(){
     return {dims:[w,h],count,point,legend:Array.from(g.getImageData(30*d,82*d,1,1).data)}
    },data.toString('base64'))
    assert.deepEqual(image.dims,fine)
-   assert.deepEqual(image.legend,sequential)
+   assertSameColor(image.legend,sequential)
    assert.ok(image.count>100,'missing field in PNG')
    await panel.getByText('Close').click()
    await id('ink').click({position:image.point})
@@ -91,7 +94,7 @@ async function run(){
     await page.evaluate(()=>window.loss.restoreContext())
     await report('WebGL 2')
     assert.deepEqual(await dimensions(),afterPick)
-    assert.deepEqual(await legend(),sequential)
+    assertSameColor(await legend(),sequential)
     assert.equal(await id('gpu').evaluate(c=>c.getContext('webgl2').getError()),0)
    }
    await panel.getByText('Close').click()

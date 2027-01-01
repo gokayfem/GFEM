@@ -18,7 +18,7 @@
     return ''
    },
    apply(c){
-    const catalog={name:c.name,origin:c.origin,source:c.source,note:c.note||'',missingExpansion:c.props.alpha===undefined}
+    const catalog={name:c.name,origin:c.origin,source:c.source,note:c.note||'',...Cards.credits(c),missingExpansion:c.props.alpha===undefined}
     update(()=>{Object.assign(second?p.tip:p,values(c),{catalog});tab='mat'})
    }
   }

@@ -104,6 +104,6 @@ function test(rt,backend){
 }
 test(require('../../src/solver/bridge')(require('node:fs').readFileSync(join(base,'gfem.wasm'))),'Wasm')
 if(process.env.KOFFI_MODULE||args.includes('--native')){
- const native=require('../../src/solver/native-elements').makeNative(join(base,'gfem.dll'))
+ const native=require('../../src/solver/native-elements').makeNative(join(base,require('../../src/solver/native-elements').library))
  try{test(native,'Windows DLL')}finally{native.close()}
 }

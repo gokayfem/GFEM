@@ -8,7 +8,9 @@
       "nu": 0.291,
       "rho": 7.82e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 100. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 100. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Steel 4340 · HV 315",
@@ -19,7 +21,9 @@
       "nu": 0.295,
       "rho": 7.84e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 315. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 315. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Steel 4142 · HV 321",
@@ -30,7 +34,9 @@
       "nu": 0.288,
       "rho": 7.84e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 321. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 321. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Steel 1060 · HV 198",
@@ -41,7 +47,9 @@
       "nu": 0.287,
       "rho": 7.82e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 198. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 198. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Steel HSLA-SM50 · HV 132",
@@ -52,7 +60,9 @@
       "nu": 0.28,
       "rho": 7.82e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 132. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 132. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Steel A533B · HV 189",
@@ -63,7 +73,9 @@
       "nu": 0.287,
       "rho": 7.82e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 189. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 189. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Steel 1Cr-1Mo-V · HV 240",
@@ -74,7 +86,9 @@
       "nu": 0.284,
       "rho": 7.82e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 240. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 240. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Stainless steel 301 · HV 214",
@@ -85,7 +99,9 @@
       "nu": 0.284,
       "rho": 7.83e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 214. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 214. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Stainless steel 302 · HV 267",
@@ -96,7 +112,9 @@
       "nu": 0.31,
       "rho": 7.92e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 267. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 267. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Stainless steel 302 · HV 228",
@@ -107,7 +125,9 @@
       "nu": 0.282,
       "rho": 7.92e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 228. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 228. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Stainless steel 304 · HV 321",
@@ -118,7 +138,9 @@
       "nu": 0.284,
       "rho": 8e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 321. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 321. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Stainless steel 304 · HV 193",
@@ -129,7 +151,9 @@
       "nu": 0.288,
       "rho": 8e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 193. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 193. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Stainless steel 316 · HV 368",
@@ -140,7 +164,9 @@
       "nu": 0.281,
       "rho": 8e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 368. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 368. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Stainless steel 321 · HV 196",
@@ -151,7 +177,9 @@
       "nu": 0.285,
       "rho": 7.92e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 196. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 196. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Stainless steel 17-4PH · HV 360",
@@ -162,7 +190,9 @@
       "nu": 0.315,
       "rho": 7.81e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 360. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 360. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Stainless steel 17-4PH · HV 412",
@@ -173,7 +203,9 @@
       "nu": 0.291,
       "rho": 7.65e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 412. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 412. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Cast iron Gray class 20 · HV 145",
@@ -184,7 +216,9 @@
       "nu": 0.28,
       "rho": 6.98e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 145. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 145. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Cast iron Gray class 60 · HV 242",
@@ -195,7 +229,9 @@
       "nu": 0.274,
       "rho": 7.22e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 242. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 242. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Cast iron Ductile 80-55-06 · HV 282",
@@ -206,7 +242,9 @@
       "nu": 0.28,
       "rho": 7.15e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 282. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A1. Ultrasonic isotropic estimate, Vickers 282. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Al 2011 · HV 103",
@@ -217,7 +255,9 @@
       "nu": 0.34,
       "rho": 2.83e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 103. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 103. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Al 2011 · HV 155",
@@ -228,7 +268,9 @@
       "nu": 0.33,
       "rho": 2.83e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 155. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 155. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Al 2014 · HV 145",
@@ -239,7 +281,9 @@
       "nu": 0.34,
       "rho": 2.8e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 145. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 145. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Al 2024 · HV 170",
@@ -250,7 +294,9 @@
       "nu": 0.34,
       "rho": 2.77e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 170. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 170. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Al 6061 · HV 109",
@@ -261,7 +307,9 @@
       "nu": 0.33,
       "rho": 2.7e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 109. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 109. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Al 6061 · HV 78.0",
@@ -272,7 +320,9 @@
       "nu": 0.33,
       "rho": 2.7e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 78.0. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 78.0. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Al 7049 · HV 128",
@@ -283,7 +333,9 @@
       "nu": 0.34,
       "rho": 2.84e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 128. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 128. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Al 7075 · HV 180",
@@ -294,7 +346,9 @@
       "nu": 0.34,
       "rho": 2.8e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 180. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 180. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Cu 110 · HV 100",
@@ -305,7 +359,9 @@
       "nu": 0.32,
       "rho": 8.94e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 100. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 100. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Cu 110 · HV 86.1",
@@ -316,7 +372,9 @@
       "nu": 0.35,
       "rho": 8.94e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 86.1. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 86.1. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Cu 110 · HV 54.1",
@@ -327,7 +385,9 @@
       "nu": 0.3,
       "rho": 8.94e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 54.1. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 54.1. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Brass 260 · HV 91.0",
@@ -338,7 +398,9 @@
       "nu": 0.35,
       "rho": 8.5e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 91.0. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 91.0. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Brass 260 · HV 122",
@@ -349,7 +411,9 @@
       "nu": 0.34,
       "rho": 8.5e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 122. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 122. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Brass 280 · HV 177",
@@ -360,7 +424,9 @@
       "nu": 0.29,
       "rho": 8.39e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 177. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 177. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Brass 360 · HV 109",
@@ -371,7 +437,9 @@
       "nu": 0.33,
       "rho": 8.53e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 109. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 109. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Brass 360 annealed · HV 97.5",
@@ -382,7 +450,9 @@
       "nu": 0.34,
       "rho": 8.53e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 97.5. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 97.5. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Cu-Zr · HV 88.9",
@@ -393,7 +463,9 @@
       "nu": 0.32,
       "rho": 8.89e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 88.9. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 88.9. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Mg AZ61 · HV 91.4",
@@ -404,7 +476,9 @@
       "nu": 0.32,
       "rho": 1.8e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 91.4. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 91.4. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Ni 200 · HV 115",
@@ -415,7 +489,9 @@
       "nu": 0.32,
       "rho": 8.91e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 115. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 115. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Ni 200 cw · HV 234",
@@ -426,7 +502,9 @@
       "nu": 0.3,
       "rho": 8.91e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 234. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 234. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Monel 400 · HV 275",
@@ -437,7 +515,9 @@
       "nu": 0.33,
       "rho": 8.8e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 275. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 275. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Inconel 625 · HV 317",
@@ -448,7 +528,9 @@
       "nu": 0.31,
       "rho": 8.44e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 317. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 317. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Inconel 718 · HV 152",
@@ -459,7 +541,9 @@
       "nu": 0.3,
       "rho": 8.19e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 152. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 152. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Inconel 738 · HV 319",
@@ -470,7 +554,9 @@
       "nu": 0.3,
       "rho": 8.11e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 319. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 319. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Ti-6-4 · HV 330",
@@ -481,7 +567,9 @@
       "nu": 0.33,
       "rho": 4.5e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 330. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 330. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Ti-6-6-2 · HV 359",
@@ -492,7 +580,9 @@
       "nu": 0.33,
       "rho": 4.54e-09
     },
-    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 359. Temperature unspecified in the table. Dynamic modulus may differ from static values."
+    "note": "Ono (2020), Dynamic Viscosity and Transverse Ultrasonic Attenuation of Engineering Materials, Table A2. Ultrasonic isotropic estimate, Vickers 359. Temperature unspecified in the table. Dynamic modulus may differ from static values.",
+    "author": "Ono (2020)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Ti-6Al-4V · LPBF model, 20 °C",
@@ -506,7 +596,9 @@
       "k": 7,
       "cp": 546
     },
-    "note": "Lu et al. (2021), Warpage Analysis and Control of Thin-Walled Structures Manufactured by Laser Powder Bed Fusion, Table 4. Laser powder bed fusion model, 20 °C row only."
+    "note": "Lu et al. (2021), Warpage Analysis and Control of Thin-Walled Structures Manufactured by Laser Powder Bed Fusion, Table 4. Laser powder bed fusion model, 20 °C row only.",
+    "author": "Lu et al. (2021)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "Inconel 718 · TPMS base metal model",
@@ -520,7 +612,9 @@
       "k": 11.9,
       "cp": 421
     },
-    "note": "Ahmed et al. (2022), Numerical Investigation on the Effect of Residual Stresses on the Effective Mechanical Properties of 3D-Printed TPMS Lattices, Table 1. Room-temperature solid material inputs before lattice homogenization."
+    "note": "Ahmed et al. (2022), Numerical Investigation on the Effect of Residual Stresses on the Effective Mechanical Properties of 3D-Printed TPMS Lattices, Table 1. Room-temperature solid material inputs before lattice homogenization.",
+    "author": "Ahmed, Barsoum and Abu Al-Rub (2022)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "316L stainless steel · SLM model",
@@ -533,7 +627,9 @@
       "k": 14,
       "cp": 460
     },
-    "note": "Teimouri (2023), Multiscale Modeling of a Chain Comprising Selective Laser Melting and Post-Machining toward Nanoscale Surface Finish, Table 1. Selective laser melting and post-machining model. Table does not specify temperature."
+    "note": "Teimouri (2023), Multiscale Modeling of a Chain Comprising Selective Laser Melting and Post-Machining toward Nanoscale Surface Finish, Table 1. Selective laser melting and post-machining model. Table does not specify temperature.",
+    "author": "Teimouri (2023)",
+    "license": "CC BY 4.0"
   },
   {
     "name": "AISI 1045 steel · cutting model",
@@ -546,6 +642,8 @@
       "k": 47,
       "cp": 433
     },
-    "note": "Ben Said and Wali (2022), Accuracy of Variational Formulation to Model the Thermomechanical Problem and to Predict Failure in Metallic Materials, Table 8. Plane-strain cutting model with initial workpiece temperature 20 °C. Table gives constant inputs."
+    "note": "Ben Said and Wali (2022), Accuracy of Variational Formulation to Model the Thermomechanical Problem and to Predict Failure in Metallic Materials, Table 8. Plane-strain cutting model with initial workpiece temperature 20 °C. Table gives constant inputs.",
+    "author": "Ben Said and Wali (2022)",
+    "license": "CC BY 4.0"
   }
 ]

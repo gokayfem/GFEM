@@ -9,7 +9,9 @@
       "nu": 0.2,
       "rho": 2.5e-9,
       "alpha": 10
-    }
+    },
+    "author": "Eurocode Applied (EN 1992-1-1:2004)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "C16/20 · Concrete",
@@ -21,7 +23,9 @@
       "nu": 0.2,
       "rho": 2.5e-9,
       "alpha": 10
-    }
+    },
+    "author": "Eurocode Applied (EN 1992-1-1:2004)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "C20/25 · Concrete",
@@ -33,7 +37,9 @@
       "nu": 0.2,
       "rho": 2.5e-9,
       "alpha": 10
-    }
+    },
+    "author": "Eurocode Applied (EN 1992-1-1:2004)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "C25/30 · Concrete",
@@ -45,7 +51,9 @@
       "nu": 0.2,
       "rho": 2.5e-9,
       "alpha": 10
-    }
+    },
+    "author": "Eurocode Applied (EN 1992-1-1:2004)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "C30/37 · Concrete",
@@ -57,7 +65,9 @@
       "nu": 0.2,
       "rho": 2.5e-9,
       "alpha": 10
-    }
+    },
+    "author": "Eurocode Applied (EN 1992-1-1:2004)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "C35/45 · Concrete",
@@ -69,7 +79,9 @@
       "nu": 0.2,
       "rho": 2.5e-9,
       "alpha": 10
-    }
+    },
+    "author": "Eurocode Applied (EN 1992-1-1:2004)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "C40/50 · Concrete",
@@ -81,7 +93,9 @@
       "nu": 0.2,
       "rho": 2.5e-9,
       "alpha": 10
-    }
+    },
+    "author": "Eurocode Applied (EN 1992-1-1:2004)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "C45/55 · Concrete",
@@ -93,7 +107,9 @@
       "nu": 0.2,
       "rho": 2.5e-9,
       "alpha": 10
-    }
+    },
+    "author": "Eurocode Applied (EN 1992-1-1:2004)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "C50/60 · Concrete",
@@ -105,7 +121,9 @@
       "nu": 0.2,
       "rho": 2.5e-9,
       "alpha": 10
-    }
+    },
+    "author": "Eurocode Applied (EN 1992-1-1:2004)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "C55/67 · Concrete",
@@ -117,7 +135,9 @@
       "nu": 0.2,
       "rho": 2.5e-9,
       "alpha": 10
-    }
+    },
+    "author": "Eurocode Applied (EN 1992-1-1:2004)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "C60/75 · Concrete",
@@ -129,7 +149,9 @@
       "nu": 0.2,
       "rho": 2.5e-9,
       "alpha": 10
-    }
+    },
+    "author": "Eurocode Applied (EN 1992-1-1:2004)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "C70/85 · Concrete",
@@ -141,7 +163,9 @@
       "nu": 0.2,
       "rho": 2.5e-9,
       "alpha": 10
-    }
+    },
+    "author": "Eurocode Applied (EN 1992-1-1:2004)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "C80/95 · Concrete",
@@ -153,7 +177,9 @@
       "nu": 0.2,
       "rho": 2.5e-9,
       "alpha": 10
-    }
+    },
+    "author": "Eurocode Applied (EN 1992-1-1:2004)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "C90/105 · Concrete",
@@ -165,7 +191,9 @@
       "nu": 0.2,
       "rho": 2.5e-9,
       "alpha": 10
-    }
+    },
+    "author": "Eurocode Applied (EN 1992-1-1:2004)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "S235 · Structural steel",
@@ -177,7 +205,9 @@
       "rho": 7.85e-9,
       "alpha": 12
     },
-    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form."
+    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form.",
+    "author": "Eurocode Applied (EN 1993-1-1:2005)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "S275 · Structural steel",
@@ -189,7 +219,9 @@
       "rho": 7.85e-9,
       "alpha": 12
     },
-    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form."
+    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form.",
+    "author": "Eurocode Applied (EN 1993-1-1:2005)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "S355 · Structural steel",
@@ -201,7 +233,9 @@
       "rho": 7.85e-9,
       "alpha": 12
     },
-    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form."
+    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form.",
+    "author": "Eurocode Applied (EN 1993-1-1:2005)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "S420 · Structural steel",
@@ -213,7 +247,9 @@
       "rho": 7.85e-9,
       "alpha": 12
     },
-    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form."
+    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form.",
+    "author": "Eurocode Applied (EN 1993-1-1:2005)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "S450 · Structural steel",
@@ -225,7 +261,9 @@
       "rho": 7.85e-9,
       "alpha": 12
     },
-    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form."
+    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form.",
+    "author": "Eurocode Applied (EN 1993-1-1:2005)",
+    "license": "No license recorded; cited numerical facts"
   },
   {
     "name": "S460 · Structural steel",
@@ -237,6 +275,8 @@
       "rho": 7.85e-9,
       "alpha": 12
     },
-    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form."
+    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form.",
+    "author": "Eurocode Applied (EN 1993-1-1:2005)",
+    "license": "No license recorded; cited numerical facts"
   }
 ]

@@ -194,6 +194,7 @@ async function run(){
   await openCase(json,'2')
   await click('refine')
   assert(await loc('refinement').isVisible())
+  await page.locator('#refinement:not([aria-busy]) tbody tr').first().waitFor({timeout:30000})
   const sizes=await page.locator('#refinement tbody tr td:first-child').allTextContents()
   assert.deepEqual(sizes.map(Number),[320,768,1344])
   console.log('Static cases, load edit, undo, repair, JSON round trip and refinement passed')

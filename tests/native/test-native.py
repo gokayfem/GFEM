@@ -1,10 +1,11 @@
-"""Run with 64-bit Python after building native/gfem.dll. No third-party dependencies."""
+"""Run with 64-bit Python after building the native library. No third-party dependencies."""
 import ctypes as c
 import math
 from pathlib import Path
+import sys
 import unittest
 
-dll = c.CDLL(str(Path(__file__).resolve().parents[2] / "native/gfem.dll"))
+dll = c.CDLL(str(Path(__file__).resolve().parents[2] / "native" / {"win32": "gfem.dll", "darwin": "libgfem.dylib"}.get(sys.platform, "libgfem.so")))
 
 
 def setUpModule():

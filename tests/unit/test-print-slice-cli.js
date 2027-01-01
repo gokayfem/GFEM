@@ -25,13 +25,15 @@ try {
     [model, '--slicer', 'slicer', '--profile', profile]
   ]) assert.throws(() => slice(args, never), e => e.code !== 'ERR_ASSERTION')
   const three = path.join(dir, 'mesh.3mf')
-  fs.writeFileSync(three, 'mock 3mf')
+  fs.writeFileSync(three, require('../../src/print/three-mf').write({
+    vertices: [[0, 0, 0], [1, 0, 0], [0, 1, 0]], faces: [[0, 1, 2]]
+  }))
   const mock = (exe, args, options) => {
     assert.equal(options.shell, false)
     assert.equal(exe, process.execPath)
     assert.equal(args.at(-1), three)
     assert.equal(args[4], path.join(options.cwd, 'part.gcode'))
-    fs.writeFileSync(args[4], 'mock output', { flag: 'wx' })
+    fs.writeFileSync(args[4], 'G1 X1 E1\n', { flag: 'wx' })
     return { status: 0 }
   }
   const first = slice([three, ...opts], mock)

@@ -11,7 +11,8 @@ windows, with a clear patch of wall behind the model.
 The [official file manifest](https://api.polyhaven.com/files/empty_workshop)
 lists the [1K HDR file](https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/empty_workshop_1k.hdr)
 under `hdri["1k"].hdr`. The downloaded bytes are stored unchanged in
-`web/assets/hall.hdr` and embedded in the offline bundle. The browser makes no requests
+`web/assets/hall.hdr` and embedded in the offline bundle. The hosted site
+downloads its own copy the first time a view uses it. The browser makes no requests
 to Poly Haven when rendering.
 
 | Property | Value |
@@ -24,7 +25,8 @@ to Poly Haven when rendering.
 
 ## Sampling
 
-`uploadGFEMEnv(gl)` takes the base64 string `gfemEnvBytes` from the bundle,
+`uploadGFEMEnv(gl)` takes the base64 string `gfemEnvBytes` from the bundle
+(or the bytes fetched by `loadGFEMEnv()` on the hosted site),
 decodes RGBE into linear scene radiance and uploads all mip levels to one WebGL2
 RGBA16F texture on the active unit. The caller owns this texture and binds it
 to the unit assigned to the shader's `hall` sampler. The bottom of the panorama

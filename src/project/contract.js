@@ -5,7 +5,7 @@ const fields={
  model:['name','notes','type','mode','solver','contact','obstacles','equations','steps','transient','modal','gravity','inertia','nodes','elements','groups','materials','props','supports','loads'],
  element:['type','nodes','props','material','mode'],
  props:['E','nu','eigen','bbar','thickness','area','width','height','ref','shear','drill','k','kt','kr','dir','rho','plastic','orthotropic','hyperelastic','viscosity','interface','section','layers','mixed','catalog'],
- catalog:['name','origin','source','values','note'],
+ catalog:['name','origin','source','values','note','author','license','status','caution'],
  support:['nodes','group','values','basis'],
  load:['nodes','group','kind','vector','value','linear','moment','point']
 }
@@ -28,7 +28,7 @@ function properties(p,path){
   if(key==='catalog'){
    object(v,at,'catalog')
    for(const s of ['name','origin','source'])check(typeof v[s]==='string'&&v[s].length<=4096,at+'.'+s,'must be text up to 4096 characters.')
-   if('note' in v)check(typeof v.note==='string'&&v.note.length<=4096,at+'.note','must be text up to 4096 characters.')
+   for(const s of ['note','author','license','status','caution'])if(s in v)check(typeof v[s]==='string'&&v[s].length<=4096,at+'.'+s,'must be text up to 4096 characters.')
    check(v.name.trim(),at+'.name','must identify the material.')
    const n=p.orthotropic?19:3
    array(v.values,at+'.values',n,n,Number.isFinite)
@@ -60,18 +60,56 @@ function properties(p,path){
 // Defaults may span several families in a mixed mesh. A local override
 // targets just one cell, so reject properties its kernel would ignore.
 function localProperties(e,t,mode,path){
+ const name=e.type,active=activeProperties(e,t,mode)
+ for(const key of Object.keys(e.props))
+  check(active[key]!==false,path+'.'+key,'is inactive for '+name+(t.dim===2?' in '+mode+' mode':'')+'.')
+}
+function activeProperties(e,t,mode){
  const name=e.type,spring=name==='Ground1'||name==='Spring2'
  const shell=name==='Shell3'||name==='Shell4',beam=name==='Beam2'||name==='BeamT2'
  const truss=name==='Truss2'||name==='Truss3'
  const bushing=name==='Bushing2',material=!spring&&!bushing
- const active={
+ return {
   area:truss,width:beam||name==='Frame2',height:beam||name==='Frame2',ref:beam||bushing,
   thickness:shell||name.startsWith('Mem')||t.dim===2&&mode!=='axisym',
   shear:name==='BeamT2'||name==='Shell4',drill:shell,k:spring,dir:spring||bushing,
   kt:bushing,kr:bushing,E:material,nu:material&&!truss&&name!=='Frame2',eigen:material,rho:material
  }
- for(const key of Object.keys(e.props))
-  check(active[key]!==false,path+'.'+key,'is inactive for '+name+(t.dim===2?' in '+mode+' mode':'')+'.')
+}
+// Inherited section and connector defaults that no inheriting element uses.
+// Shared material constants stay exempt, as does thickness on continuum
+// cells, which the Gmsh reader and planar mode switches leave behind.
+// Values equal to the kernel default express no different intent.
+function unusedDefaults(m,cells){
+ const exempt=new Set(['E','nu','rho'])
+ const neutral={eigen:0,thickness:1,area:100,width:10,height:10,shear:5/6,drill:1e-3,k:1000,
+  kt:[1000,1000,1000],kr:[100000,100000,100000],dir:[1,0,0]}
+ const sources=new Map(),tables=new Map()
+ function source(p,path){
+  if(!sources.has(p))sources.set(p,{path,p,used:new Set(),types:new Set()})
+  return sources.get(p)
+ }
+ for(const {e,t,mode} of cells){
+  const material=e.material===undefined?undefined:m.materials?.[e.material]
+  const id=e.type+'/'+mode
+  if(!tables.has(id))tables.set(id,activeProperties(e,t,mode===3?'axisym':'stress'))
+  const active=tables.get(id)
+  const visit=(p,path)=>{
+   if(!p)return
+   const s=source(p,path)
+   s.types.add(e.type)
+   for(const key in p)if(active[key]||key==='thickness'&&t.dim)s.used.add(key)
+  }
+  visit(m.props,'model.props')
+  visit(material,'model.materials.'+e.material)
+ }
+ const unused=[]
+ for(const {path,p,used,types} of sources.values())for(const [key,v] of Object.entries(p)){
+  if(exempt.has(key)||used.has(key)||!Object.hasOwn(neutral,key)&&key!=='ref')continue
+  if(JSON.stringify(v)===JSON.stringify(neutral[key]))continue
+  unused.push({path:path+'.'+key,key,types:[...types]})
+ }
+ return unused
 }
 function validateElementModel(m,types){
  object(m,'model','model')
@@ -216,6 +254,7 @@ function matchesCatalog(p){
  return actual.length===v.length&&actual.every((x,i)=>x===v[i])
 }
 validateElementModel.matchesCatalog=matchesCatalog
+validateElementModel.unusedDefaults=unusedDefaults
 // Shared by inspection and the time/step solvers. Keep this out of topology:
 // an editor draft can temporarily have mismatched load and support histories.
 validateElementModel.history=function(m){
@@ -223,12 +262,13 @@ validateElementModel.history=function(m){
  if('transient' in m){
   const p=m.transient
   check(p&&typeof p==='object'&&!Array.isArray(p),'Transient:','expected a settings object.')
-  for(const key of Object.keys(p))check(['dt','factors','loadFactors','supportFactors','alpha','beta','velocity','displacement'].includes(key),'Transient:','unsupported field '+key)
+  for(const key of Object.keys(p))check(['dt','factors','loadFactors','supportFactors','supportRate','alpha','beta','velocity','displacement'].includes(key),'Transient:','unsupported field '+key)
   const {dt,factors,alpha=0,beta=0,supportFactors:s}=p
   check(Number.isFinite(dt)&&dt>0&&(dt/2)**2>0&&Number.isFinite((dt/2)**2),'Transient:','dt must be positive and finite.')
   check([alpha,beta].every(x=>Number.isFinite(x)&&x>=0),'Transient:','damping coefficients must be finite and nonnegative.')
   check(Array.isArray(factors)&&factors.length>=2&&factors.length<=limit,'Transient:','expected 2 to '+limit+' load factors.')
   check(s===undefined||Array.isArray(s)&&s.length===factors.length,'Transient:','supportFactors must match factors in length.')
+  if('supportRate' in p)check(s!==undefined&&Number.isFinite(p.supportRate),'Transient:','supportRate must be a finite rate per second and requires supportFactors.')
   for(let j=0;j<factors.length;j++)
    check(Number.isFinite(factors[j])&&(s===undefined||Number.isFinite(s[j]))&&Number.isFinite(dt*j),'Transient:','non-finite history at frame '+j)
  }else if('steps' in m){

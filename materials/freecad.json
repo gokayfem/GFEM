@@ -195,7 +195,7 @@
   "name": "Copper-102",
   "group": "Copper",
   "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-102.FCMat",
-  "note": "Copper-102 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "note": "Copper-102 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Source card credit: Values for 295°K imported from 'cda144-8-mechanical-low-temperature.pdf' with permission and credit to the 'Copper Development Association' (CDA). Reference: 144-8-mechanical.pdf https://copper.org/publications/pub_list/pdf/144-8-mechanical.pdf",
   "author": "Joe Da Silva",
   "license": "LGPL-2.0-or-later",
   "props": {
@@ -213,7 +213,7 @@
   "name": "Copper-122a",
   "group": "Copper",
   "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-122a.FCMat",
-  "note": "Copper-122 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Poisson ratio derived from E and G assuming isotropy.",
+  "note": "Copper-122 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Poisson ratio 0.169 derived from E and G withheld because it lies outside the plausible 0.25–0.40 range for metals. Source card credit: Values for 295°K imported from 'cda144-8-mechanical-low-temperature.pdf' with permission and credit to the 'Copper Development Association' (CDA). Reference: 144-8-mechanical.pdf https://copper.org/publications/pub_list/pdf/144-8-mechanical.pdf",
   "author": "Joe Da Silva",
   "license": "LGPL-2.0-or-later",
   "props": {
@@ -223,15 +223,14 @@
    "cp": 385.0,
    "k": 339.0,
    "yield": 46.2,
-   "uts": 216.0,
-   "nu": 0.1685393258
+   "uts": 216.0
   }
  },
  {
   "name": "Copper-122b",
   "group": "Copper",
   "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-122b.FCMat",
-  "note": "Copper-122 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "note": "Copper-122 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Source card credit: Values for 295°K imported from 'cda144-8-mechanical-low-temperature.pdf' with permission and credit to the 'Copper Development Association' (CDA). Reference: 144-8-mechanical.pdf https://copper.org/publications/pub_list/pdf/144-8-mechanical.pdf",
   "author": "Joe Da Silva",
   "license": "LGPL-2.0-or-later",
   "props": {
@@ -248,7 +247,7 @@
   "name": "Copper-150",
   "group": "Copper",
   "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-150.FCMat",
-  "note": "Copper-150 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "note": "Copper-150 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Source card credit: Values for 295°K imported from 'cda144-8-mechanical-low-temperature.pdf' with permission and credit to the 'Copper Development Association' (CDA). Reference: 144-8-mechanical.pdf https://copper.org/publications/pub_list/pdf/144-8-mechanical.pdf",
   "author": "Joe Da Silva",
   "license": "LGPL-2.0-or-later",
   "props": {
@@ -265,7 +264,7 @@
   "name": "Copper-220",
   "group": "Copper",
   "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-220.FCMat",
-  "note": "Copper-220 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Poisson ratio derived from E and G assuming isotropy.",
+  "note": "Copper-220 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Poisson ratio 0.145 derived from E and G withheld because it lies outside the plausible 0.25–0.40 range for metals. Source card credit: Values for 295°K imported from 'cda144-8-mechanical-low-temperature.pdf' with permission and credit to the 'Copper Development Association' (CDA). Reference: 144-8-mechanical.pdf https://copper.org/publications/pub_list/pdf/144-8-mechanical.pdf",
   "author": "Joe Da Silva",
   "license": "LGPL-2.0-or-later",
   "props": {
@@ -275,15 +274,14 @@
    "cp": 377.0,
    "k": 189.0,
    "yield": 66.2,
-   "uts": 265.0,
-   "nu": 0.1453744493
+   "uts": 265.0
   }
  },
  {
   "name": "Copper-230",
   "group": "Copper",
   "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-230.FCMat",
-  "note": "Copper-230 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Poisson ratio derived from E and G assuming isotropy.",
+  "note": "Copper-230 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Poisson ratio 0.139 derived from E and G withheld because it lies outside the plausible 0.25–0.40 range for metals. Source card credit: Values for 295°K imported from 'cda144-8-mechanical-low-temperature.pdf' with permission and credit to the 'Copper Development Association' (CDA). Reference: 144-8-mechanical.pdf https://copper.org/publications/pub_list/pdf/144-8-mechanical.pdf",
   "author": "Joe Da Silva",
   "license": "LGPL-2.0-or-later",
   "props": {
@@ -293,15 +291,14 @@
    "cp": 377.0,
    "k": 159.0,
    "yield": 89.6,
-   "uts": 279.0,
-   "nu": 0.139380531
+   "uts": 279.0
   }
  },
  {
   "name": "Copper-443",
   "group": "Copper",
   "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-443.FCMat",
-  "note": "Copper-443 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Poisson ratio derived from E and G assuming isotropy.",
+  "note": "Copper-443 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Poisson ratio 0.232 derived from E and G withheld because it lies outside the plausible 0.25–0.40 range for metals. Source card credit: Values for 295°K imported from 'cda144-8-mechanical-low-temperature.pdf' with permission and credit to the 'Copper Development Association' (CDA). Reference: 144-8-mechanical.pdf https://copper.org/publications/pub_list/pdf/144-8-mechanical.pdf",
   "author": "Joe Da Silva",
   "license": "LGPL-2.0-or-later",
   "props": {
@@ -311,15 +308,14 @@
    "cp": 377.0,
    "k": 111.0,
    "yield": 73.1,
-   "uts": 309.0,
-   "nu": 0.2317073171
+   "uts": 309.0
   }
  },
  {
   "name": "Copper-464",
   "group": "Copper",
   "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-464.FCMat",
-  "note": "Copper-464 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Poisson ratio derived from E and G assuming isotropy.",
+  "note": "Copper-464 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Poisson ratio 0.215 derived from E and G withheld because it lies outside the plausible 0.25–0.40 range for metals. Source card credit: Values for 295°K imported from 'cda144-8-mechanical-low-temperature.pdf' with permission and credit to the 'Copper Development Association' (CDA). Reference: 144-8-mechanical.pdf https://copper.org/publications/pub_list/pdf/144-8-mechanical.pdf",
   "author": "Joe Da Silva",
   "license": "LGPL-2.0-or-later",
   "props": {
@@ -329,15 +325,14 @@
    "cp": 377.0,
    "k": 116.0,
    "yield": 214.0,
-   "uts": 436.0,
-   "nu": 0.2153652393
+   "uts": 436.0
   }
  },
  {
   "name": "Copper-510",
   "group": "Copper",
   "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-510.FCMat",
-  "note": "Copper-510 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "note": "Copper-510 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Source card credit: Values for 295°K imported from 'cda144-8-mechanical-low-temperature.pdf' with permission and credit to the 'Copper Development Association' (CDA). Reference: 144-8-mechanical.pdf https://copper.org/publications/pub_list/pdf/144-8-mechanical.pdf",
   "author": "Joe Da Silva",
   "license": "LGPL-2.0-or-later",
   "props": {
@@ -354,7 +349,7 @@
   "name": "Copper-614",
   "group": "Copper",
   "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-614.FCMat",
-  "note": "Copper-614 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "note": "Copper-614 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Source card credit: Values for 295°K imported from 'cda144-8-mechanical-low-temperature.pdf' with permission and credit to the 'Copper Development Association' (CDA). Reference: 144-8-mechanical.pdf https://copper.org/publications/pub_list/pdf/144-8-mechanical.pdf",
   "author": "Joe Da Silva",
   "license": "LGPL-2.0-or-later",
   "props": {
@@ -371,7 +366,7 @@
   "name": "Copper-647",
   "group": "Copper",
   "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-647.FCMat",
-  "note": "Copper-647 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "note": "Copper-647 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Source card credit: Values for 295°K imported from 'cda144-8-mechanical-low-temperature.pdf' with permission and credit to the 'Copper Development Association' (CDA). Reference: 144-8-mechanical.pdf https://copper.org/publications/pub_list/pdf/144-8-mechanical.pdf",
   "author": "Joe Da Silva",
   "license": "LGPL-2.0-or-later",
   "props": {
@@ -385,7 +380,7 @@
   "name": "Copper-655",
   "group": "Copper",
   "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-655.FCMat",
-  "note": "Copper-655 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "note": "Copper-655 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Source card credit: Values for 295°K imported from 'cda144-8-mechanical-low-temperature.pdf' with permission and credit to the 'Copper Development Association' (CDA). Reference: 144-8-mechanical.pdf https://copper.org/publications/pub_list/pdf/144-8-mechanical.pdf",
   "author": "Joe Da Silva",
   "license": "LGPL-2.0-or-later",
   "props": {
@@ -402,7 +397,7 @@
   "name": "Copper-706",
   "group": "Copper",
   "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-706.FCMat",
-  "note": "Copper-706 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "note": "Copper-706 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Source card credit: Values for 295°K imported from 'cda144-8-mechanical-low-temperature.pdf' with permission and credit to the 'Copper Development Association' (CDA). Reference: 144-8-mechanical.pdf https://copper.org/publications/pub_list/pdf/144-8-mechanical.pdf",
   "author": "Joe Da Silva",
   "license": "LGPL-2.0-or-later",
   "props": {
@@ -419,7 +414,7 @@
   "name": "Copper-715",
   "group": "Copper",
   "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-715.FCMat",
-  "note": "Copper-715 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "note": "Copper-715 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Source card credit: Values for 295°K imported from 'cda144-8-mechanical-low-temperature.pdf' with permission and credit to the 'Copper Development Association' (CDA). Reference: 144-8-mechanical.pdf https://copper.org/publications/pub_list/pdf/144-8-mechanical.pdf",
   "author": "Joe Da Silva",
   "license": "LGPL-2.0-or-later",
   "props": {
@@ -436,7 +431,7 @@
   "name": "Copper-955",
   "group": "Copper",
   "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-955.FCMat",
-  "note": "Copper-955 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "note": "Copper-955 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Source card credit: Values for 295°K imported from 'cda144-8-mechanical-low-temperature.pdf' with permission and credit to the 'Copper Development Association' (CDA). Reference: 144-8-mechanical.pdf https://copper.org/publications/pub_list/pdf/144-8-mechanical.pdf",
   "author": "Joe Da Silva",
   "license": "LGPL-2.0-or-later",
   "props": {
@@ -448,7 +443,9 @@
    "k": 41.9,
    "yield": 303.0,
    "uts": 697.7
-  }
+  },
+  "status": "provisional",
+  "caution": "The source card says this alloy is not named in its reference and the designation is only the closest match."
  },
  {
   "name": "Copper Generic",
@@ -1456,7 +1453,9 @@
    "nu": 0.3,
    "rho": 7.8e-09,
    "alpha": 11.0
-  }
+  },
+  "status": "provisional",
+  "caution": "The source designation conflicts with the material number. Only common elastic constants remain."
  },
  {
   "name": "S235JR",
@@ -1518,7 +1517,9 @@
    "nu": 0.3,
    "rho": 7.8e-09,
    "alpha": 11.0
-  }
+  },
+  "status": "provisional",
+  "caution": "The source designation conflicts with the material number. Only common elastic constants remain."
  },
  {
   "name": "S275JR",
@@ -1564,7 +1565,9 @@
    "nu": 0.3,
    "rho": 7.8e-09,
    "alpha": 11.0
-  }
+  },
+  "status": "provisional",
+  "caution": "The source designation conflicts with the material number. Only common elastic constants remain."
  },
  {
   "name": "S335JR",
@@ -1578,7 +1581,9 @@
    "nu": 0.3,
    "rho": 7.8e-09,
    "alpha": 11.0
-  }
+  },
+  "status": "provisional",
+  "caution": "The source designation conflicts with the material number. Only common elastic constants remain."
  },
  {
   "name": "S335N",
@@ -1592,7 +1597,9 @@
    "nu": 0.3,
    "rho": 7.8e-09,
    "alpha": 11.0
-  }
+  },
+  "status": "provisional",
+  "caution": "The source designation conflicts with the material number. Only common elastic constants remain."
  },
  {
   "name": "S340MC",
