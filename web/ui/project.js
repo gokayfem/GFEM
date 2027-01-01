@@ -893,6 +893,11 @@ $('file').onchange=async e=>{
  }catch(err){status('Open failed. '+err.message,true)}
  e.target.value=''
 }
+globalThis.GFEMPrintSources.project=()=>{
+ if(!p||!id)throw Error('Open a study in Project first.')
+ const ctx=P.resolve(p,id)
+ return {...elementSkin(ctx.model),name:ctx.part.name||ctx.model.name||'Project part'}
+}
 globalThis.toProject=(m,token)=>{
  const jump=()=>document.querySelector('[data-page=project]').click()
  if(!p)jump()

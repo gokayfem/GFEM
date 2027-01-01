@@ -58,6 +58,9 @@ jobs:
       - run: node tests/browser/ui-navigation.cjs
         env:
           GFEM_PREVIEW_DIR: ${{ runner.temp }}/gallery
+      - run: node tests/browser/ui-print.cjs
+        env:
+          GFEM_PREVIEW_DIR: ${{ runner.temp }}/gallery
       - run: npm run test:browser
         env:
           BROWSER_CHANNEL: chrome

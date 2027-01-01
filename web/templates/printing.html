@@ -1,0 +1,83 @@
+<section id="printing" class="spatial" hidden>
+ <div class="sp-bar">
+  <div class="casePicker"><strong>Print preparation</strong>
+   <select id="prSource" aria-label="Source geometry">
+    <option value="lab">Static Structural</option>
+    <option value="project">Project · active part</option>
+    <option value="elements">Elements · current mesh</option>
+    <option value="remesh">Surface Meshing</option>
+    <option value="import">Imported Mesh</option>
+    <option value="rotor">Example · six-spoke rotor</option>
+    <option value="block">Example · test block</option>
+   </select>
+  </div>
+  <button id="prUse">Load part</button>
+  <button id="prOpen">Open file</button><input type="file" id="prFile" accept=".stl,.3mf,.obj,.gcode,.gco" hidden>
+  <button id="prRepair" disabled>Repair</button><button id="prUndo" disabled>Undo repair</button>
+  <button id="prAuto" disabled>Find orientation</button>
+  <button id="prStop" hidden>Cancel</button>
+  <button id="prSTL" disabled>Export STL</button>
+  <button id="pr3MF" class="primary" disabled>Export 3MF</button>
+ </div>
+ <div class="sp-main">
+  <aside>
+   <h3 id="prName">Print setup</h3>
+   <div class="prTabs" aria-label="Print controls">
+    <button data-pr="Setup" aria-pressed="true">Setup</button>
+    <button data-pr="Check" aria-pressed="false">Checks</button>
+    <button data-pr="Study" aria-pressed="false">Analysis</button>
+    <button data-pr="Design" aria-pressed="false">Design</button>
+   </div>
+   <div id="prSetup">
+    <h3>Build volume</h3>
+    <label><span>Printer</span><select id="prProfile"></select></label>
+    <label><span>Width · mm</span><input id="prX" type="number" min="1" max="5000" value="220" step="any" required></label>
+    <label><span>Depth · mm</span><input id="prY" type="number" min="1" max="5000" value="220" step="any" required></label>
+    <label><span>Height · mm</span><input id="prZ" type="number" min="1" max="5000" value="250" step="any" required></label>
+    <label><span>Build direction</span><select id="prUp"><option>+Z</option><option>-Z</option><option>+X</option><option>-X</option><option>+Y</option><option>-Y</option></select></label>
+    <h3>Filament and layers</h3>
+    <label><span>Material</span><select id="prMaterial"></select></label>
+    <label><span>Nozzle · mm</span><input id="prNozzle" type="number" min=".1" max="5" step="any" value=".4" required></label>
+    <label><span>Layer · mm</span><input id="prLayer" type="number" min=".02" max="4" step="any" value=".2" required></label>
+    <label><span>Perimeters</span><input id="prWalls" type="number" min="1" max="50" value="3" required></label>
+    <label><span>Infill · %</span><input id="prFill" type="number" min="0" max="100" step="1" value="20" required></label>
+    <label title="Minimum angle measured up from the horizontal plane"><span>Overhang limit · °</span><input id="prAngle" type="number" min="0" max="90" step="any" value="45" required></label>
+    <label><span>Min. wall · mm</span><input id="prWall" type="number" min=".01" max="100" step="any" value=".8" required></label>
+    <small>Use your slicer’s line width and overhang settings. Geometry exports use millimetres and the selected build direction.</small>
+    <div id="prEstimate"></div>
+   </div>
+   <div id="prCheck" hidden>
+    <h3>Geometry and build fit</h3>
+    <div id="prStats"></div>
+    <div id="prIssues"></div>
+    <h3>Build direction comparison</h3>
+    <div id="prRank"></div>
+    <small>Projected support volume can double-count overlapping surfaces. Wall thickness is sampled. Confirm toolpaths and supports in a slicer.</small>
+   </div>
+   <div id="prStudy" hidden></div><div id="prDesign" hidden></div>
+  </aside>
+  <article>
+   <div class="sp-tools">
+    <button id="prFit">Fit</button><button id="prReset">Reset</button>
+    <label><input id="prWire" type="checkbox">Mesh</label>
+    <label><input id="prBed" type="checkbox" checked>Bed</label>
+    <select id="prView" aria-label="Print display">
+     <option value="overhang">Overhangs</option><option value="wall">Thin walls</option>
+     <option value="defects">Mesh defects</option><option value="solid">Solid</option>
+     <option value="stress">Stress · MPa</option><option value="layers">Layer section</option><option value="paths" disabled>G-code</option>
+    </select>
+    <span id="prSize"></span>
+   </div>
+   <div class="sp-view">
+    <canvas id="prGPU"></canvas><canvas id="prOverlay" aria-label="Build orientation and printability"></canvas>
+    <canvas id="prSection" hidden aria-label="Horizontal slice and illustrative infill"></canvas>
+    <div id="prLegend"></div>
+   </div>
+   <div id="prRail">
+    <span id="prBrief"></span>
+    <div id="prCursor" hidden><button id="prPlay">Play</button><input type="range" id="prIndex" aria-label="Layer number" min="1" value="1" max="1"><output id="prDepth"></output></div>
+   </div>
+  </article>
+ </div>
+ <footer><span id="prStatus" role="status"></span><span>FFF · mm</span></footer>
+</section>

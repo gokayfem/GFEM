@@ -18,7 +18,7 @@ const media = name => read('web/media/media-' + name + '.js')
 const example = name => json('examples/' + name + '.json')
 const scripts = parts => parts.join('\n;\n')
 const safe = value => JSON.stringify(value).replace(/</g, '\\u003c')
-const tabs = ['project', 'elements', 'fluids', 'remesh', 'motion', 'coupon', 'heat', 'import', 'points']
+const tabs = ['project', 'elements', 'fluids', 'remesh', 'motion', 'coupon', 'heat', 'import', 'points', 'printing']
 
 // This function is embedded in the document. Defer parsing large fixtures until
 // first use and keep them out of the engine script copied to each worker.
@@ -112,7 +112,7 @@ function renderer(directory) {
     read('src/studies/bracket-study.js'),
     ...['project-chart', 'project-data', 'project-contact', 'project-actuator',
         'project-pressure', 'project-transform', 'case-combination', 'project-geometry',
-        'project-loads', 'project-log', 'project-support', 'outline', ...tabs].map(ui),
+        'project-loads', 'project-log', 'project-support', 'outline', ...tabs.filter(name=>name!=='printing')].map(ui),
     'const fieldShaders=' + safe([shader('field.vert'), shader('field.frag')]),
     ...['field-options', 'field-renderer', 'orientation', 'extrema', 'scope',
         'element-view', 'secondary', 'convert'].map(ui),
@@ -120,6 +120,7 @@ function renderer(directory) {
     ...['shot', 'effects', 'env', 'bvh', 'trace', 'visibility', 'temporal',
         'render', 'bake', 'topology', 'glb', 'export'].map(media),
     read('web/media/media.js'), ui('commands'), ui('workbench'), ui('split'), ui('workspace'),
+    ...['print-preview', 'print-section', 'print-study', 'print-design', 'printing'].map(ui),
     'const gfemGalleryAssets=' + safe(galleryAssets(directory)), ui('shader-gallery')
   ])
 }
@@ -135,8 +136,9 @@ function build(directory) {
       (_, file) => 'data:font/woff2;base64,' + base64('web/assets/fonts/' + file)) + style('base').replace(/svg/g, 'svg:not(.ico)'),
     SHELL: ['shell', 'secondary', 'bore', 'elements', 'spatial', 'catalog', 'check-ui',
             'guide', 'project', 'legacy-desktop', 'workbench', 'project-log', 'commands',
-            'split', 'subpages', 'material-units', 'measure', 'convert', 'media', 'shader-gallery', 'layout', 'workspace', 'inspector'].map(style).join('\n'),
+            'split', 'subpages', 'material-units', 'measure', 'convert', 'media', 'shader-gallery', 'layout', 'workspace', 'inspector', 'printing'].map(style).join('\n'),
     CAMERA: shader('camera').split('/// Focal')[0],
+    PRINTCORE: scripts(require('./print-order.json').map(read)),
     CATALOG: template('catalog'),
     CONTENT: tabs.map(template).join('\n'),
     DEMODATA: modelData(),
@@ -145,7 +147,7 @@ function build(directory) {
       ...engineOrder.map(read)
     ]),
     CONTROLLER: scripts([
-      'globalThis.GFEMSources={}', media('sources'), media('fe'), media('bars'),
+      'globalThis.GFEMSources={};globalThis.GFEMPrintSources={}', media('sources'), media('fe'), media('bars'),
       read('src/materials/quantities.js'), ui('measure'), ui('subpages'), ui('icons'),
       ui('ribbon'), ui('controller')
     ]),

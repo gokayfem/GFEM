@@ -154,6 +154,13 @@ function surfaceField(m,facets,field,smooth,component,showExtents=true){
 function surfaceMagnification(field,scale){
  return !field?0:scale==='auto'?state.dmax>1e-12?Math.min(500,6/state.dmax):1:+scale
 }
+globalThis.GFEMPrintSources.lab=()=>{
+ if(!state)throw Error('Choose a valid case in Static Structural first.')
+ const {m}=state
+ const stress=!state.vm||state.blocked?null:m.Q.map(q=>Math.max(...state.vm.slice(q.elem*8,q.elem*8+8)))
+ return {name:part(),vertices:m.X,faces:m.Q.map(q=>q.nodes),stress,
+  tensors:stress&&state.samples?state.vm.map((_,i)=>Array.from(state.samples.slice(8*i,8*i+6))):null}
+}
 if(globalThis.GFEMSources)GFEMSources.lab=()=>{
  if(!state)return null
  const id=state.blocked?0:+$('field').value

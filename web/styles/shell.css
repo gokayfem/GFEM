@@ -35,7 +35,7 @@ main{max-width:none;margin:0;padding:0;height:calc(100vh - 64px);height:calc(100
 }
 #pages button{
   flex:none;align-self:stretch;border:0;border-radius:0;background:transparent;
-  padding:0 clamp(8px,calc(5vw - 46px),12px);color:#354e64;font:560 14px/1.2 var(--font-ui)
+  padding:0 clamp(7px,calc(5vw - 50px),12px);color:#354e64;font:560 14px/1.2 var(--font-ui)
 }
 #pages button:hover{background:#e6edf4;color:#143f64}
 #pages button.on{

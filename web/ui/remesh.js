@@ -21,6 +21,11 @@
   scene.mesh(mesh,opts)
  }
 
+ globalThis.GFEMPrintSources.remesh=()=>{
+  const mesh=view.value==='input'?input:result
+  if(!mesh)throw Error('Choose a surface in Surface Meshing first.')
+  return mesh
+ }
  if(globalThis.GFEMSources)GFEMSources.remesh=()=>{
   const mesh=view.value==='input'?input:result
   if(!mesh)return null

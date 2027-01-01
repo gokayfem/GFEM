@@ -167,6 +167,10 @@ function solveMesh(){
   display()
  }catch(e){changed();message(e.message,true)}
 }
+globalThis.GFEMPrintSources.import=()=>{
+ if(!mesh)throw Error('Open a mesh in Imported Mesh first.')
+ return {name:el('Name').textContent,vertices:mesh.X,faces:faces.map(f=>f.q)}
+}
 if(globalThis.GFEMSources)GFEMSources.import=()=>{
  if(!mesh)return null
  const stress=el('Display').value==='vm',peak=cellPeaks?.reduce((a,b)=>Math.max(a,b),0)??0

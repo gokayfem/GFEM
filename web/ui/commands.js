@@ -12,7 +12,7 @@
  <div class="fcFooter"><span role="status"></span><span>↑ ↓ Navigate &nbsp; Enter Select</span></div>`
  document.body.append(dialog)
  const input=dialog.querySelector('input'),list=get('fcList'),status=dialog.querySelector('[role=status]')
- const modules={lab:'study',project:'project',elements:'mesh',fluids:'pressure',remesh:'edges',import:'open',motion:'rotate',heat:'temp',coupon:'def',points:'mat',cycle:'reactions'}
+ const modules={lab:'study',project:'project',elements:'mesh',fluids:'pressure',remesh:'edges',printing:'mesh',import:'open',motion:'rotate',heat:'temp',coupon:'def',points:'mat',cycle:'reactions'}
  // Only expose explicitly selected controls. Never mirror general edit, reset or delete buttons.
  const actions={
   lab:'#ribbon [data-tab],#solve,#refine,#probe,#reactions,#save,#vtk,#native,#image,#tools button',
@@ -20,6 +20,7 @@
   elements:'[data-model],#elsave,#elresults,#elmeshOut,#elcheck,#elsolve,#elfit,#elreset',
   fluids:'#flSave,#flCSV,#flVTU,#flStep,#flRun,#flPause,#flFit,#flViewReset',
   remesh:'#rmsave,#rmfit,#rmreset,#rmexample',
+  printing:'#prOpen,#prUse,#prAuto,#prFit,#prReset,#prSTL,#pr3MF,#prRepair',
   import:'#miDownload,#miReset,#miSimple,#miAdvanced,#miSolve,#miVTU,#miNative',
   motion:'#motReset,#motPlay,#motSolve',heat:'#htPlay,#htTime,#htHot',coupon:'#cpSolve',
   points:'#ptModel,#ptCursor',cycle:'#cyE,#cyY,#cyH,#cyA'

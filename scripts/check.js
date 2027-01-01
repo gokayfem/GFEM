@@ -6,7 +6,7 @@ const { createRequire } = require('node:module')
 const { Script } = require('node:vm')
 const root = path.join(__dirname, '..')
 const fail = message => { throw Error(message) }
-const list = require('./engine-order.json')
+const list = [...require('./engine-order.json'), ...require('./print-order.json')]
 if (new Set(list).size !== list.length) fail('Duplicate engine module')
 for (const file of list) {
   if (!file.startsWith('src/') || !fs.existsSync(path.join(root, file))) fail('Missing engine file ' + file)

@@ -89,7 +89,7 @@
  gl.enableVertexAttribArray(0)
  const buffers=[gl.createBuffer(),gl.createBuffer(),gl.createBuffer()]
  const frame=orthoFit()
- let batches=[],center,extent,legend,yaw=.52,pitch=.49,zoom=1,pan=[0,0]
+ let batches=[],center,extent,depthSpan,legend,yaw=.52,pitch=.49,zoom=1,pan=[0,0]
  const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
  const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x]
  let tank,particles=new Float32Array(0),values=new Float64Array(0)
@@ -98,9 +98,11 @@
   batches=[]
   center=lo.map((v,k)=>(v+hi[k])/2)
   extent=hi.map((v,k)=>v-lo[k])
+  depthSpan=Math.hypot(...extent)||1
  }
  function batch(data,mode,bias=0,radius=0){
   if(!data.length)return
+  if(batches.length===buffers.length)buffers.push(gl.createBuffer())
   const buffer=buffers[batches.length]
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer)
   gl.bufferData(gl.ARRAY_BUFFER,data instanceof Float32Array?data:new Float32Array(data),gl.DYNAMIC_DRAW)
@@ -112,6 +114,10 @@
  function grid(scene){
   const [lo,hi]=scene.box
   begin(lo,hi)
+  batch(boxLines(lo,hi,extent),gl.LINES)
+  tank=scene.box
+ }
+ function boxLines(lo,hi,size){
   const lines=[]
   for(let k=0;k<3;k++){
    for(let j=0;j<4;j++){
@@ -122,15 +128,14 @@
    }
   }
   for(let k=0;k<2;k++){
-   const divisions=Math.max(2,Math.round(12*extent[k]/Math.max(...extent)))
+   const divisions=Math.max(2,Math.round(12*size[k]/Math.max(...size)))
    for(let i=1;i<divisions;i++){
     const p=lo.slice()
-    p[k]+=extent[k]*i/divisions
+    p[k]+=size[k]*i/divisions
     put(lines,p,10);p[1-k]=hi[1-k];put(lines,p,10)
    }
   }
-  batch(lines,gl.LINES)
-  tank=scene.box
+  return lines
  }
  function fluid({x,v,rho,pressure,fluid:n},scene,quantity='speed'){
   // Cases are immutable during a run. Keep the grid in the first batch.
@@ -156,7 +161,7 @@
   legend=[{speed:'Speed (m/s)',pressure:'Pressure (Pa)',density:'Density (kg/m³)'}[quantity],min,max]
   draw()
  }
- function mesh({vertices,faces},{wire=true,field,normals,symmetry=4,length,quality}={}){
+ function mesh({vertices,faces},{wire=true,field,normals,symmetry=4,length,quality,bed,faceValues}={}){
   if(values.length)values=new Float64Array(0)
   const lo=vertices[0].slice(),hi=lo.slice()
   for(const p of vertices)for(let k=0;k<3;k++){
@@ -167,7 +172,7 @@
   const deriveNormals=field&&!normals
   if(deriveNormals)normals=new Float64Array(3*vertices.length)
   faces.forEach((f,i)=>{
-   const value=quality?6*Math.max(0,Math.min(1,quality[i])):7
+   const value=faceValues?faceValues[i]:quality?6*Math.max(0,Math.min(1,quality[i])):7
    if(deriveNormals){
     const edge=id=>vertices[id].map((x,k)=>x-vertices[f[0]][k])
     const normal=cross(edge(f[1]),edge(f[f.length-1]))
@@ -180,6 +185,13 @@
   })
   batch(triangles,gl.TRIANGLES)
   batch(edges,gl.LINES,.0001)
+  if(bed){
+   // Fit and orbit the part even when the printer is much larger.
+   const base=[center[0]-bed[0]/2,center[1]-bed[1]/2,lo[2]]
+   const top=base.map((v,k)=>v+bed[k])
+   depthSpan=Math.max(depthSpan,Math.hypot(...bed))
+   batch(boxLines(base,top,bed),gl.LINES,-.0001)
+  }
   if(field){
    const size=.36*(length||Math.max(...extent)/Math.sqrt(vertices.length))
    vertices.forEach((p,i)=>{
@@ -206,13 +218,12 @@
   }
   const ca=Math.cos(yaw),sa=Math.sin(yaw),ce=Math.cos(pitch),se=Math.sin(pitch)
   const right=[ca,sa,0],eye=[sa*ce,-ca*ce,se],up=cross(eye,right)
-  const span=Math.hypot(...extent)||1
   const bounds=frame.box(extent,right,up)
   const scale=zoom*Math.min(.89*w/bounds.width,.8*h/bounds.height)
   gl.viewport(0,0,canvas.width,canvas.height)
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
   gl.uniform3fv(loc('right'),right);gl.uniform3fv(loc('eye'),eye);gl.uniform3fv(loc('up'),up)
-  gl.uniform3f(loc('scale'),2*scale/w,2*scale/h,-1/span)
+  gl.uniform3f(loc('scale'),2*scale/w,2*scale/h,-1/depthSpan)
   gl.uniform2f(loc('pan'),2*pan[0]/w,-2*pan[1]/h)
   for(const {buffer,count,mode,bias,radius} of batches){
    gl.bindBuffer(gl.ARRAY_BUFFER,buffer)

@@ -1,5 +1,13 @@
 [
  [
+  "Manufacturing",
+  "3D print preparation",
+  "printing",
+  "Check and export",
+  "Inspect the undeformed part in millimetres. Check geometry, set the build direction, inspect layers and export a 3MF or STL for slicing.",
+  "Verify the slice in your printer software. Estimates depend on the process and do not certify part strength."
+ ],
+ [
   "Geometry",
   "Parametric parts",
   "lab",

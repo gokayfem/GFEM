@@ -91,6 +91,9 @@
    case 'elements':
     detail(get('elprobe'),get('elcontactmap'),get('elhistory'),get('elmodebar'))
     break
+   case 'printing':
+    take(get('prRail'))
+    break
    case 'fluids':
     take(get('flTime'))
     break
