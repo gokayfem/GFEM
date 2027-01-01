@@ -121,7 +121,10 @@ function renderer(directory) {
         'render', 'bake', 'topology', 'glb', 'export'].map(media),
     read('web/media/media.js'), ui('commands'), ui('workbench'), ui('split'), ui('workspace'),
     ...['print-preview', 'print-section', 'print-study', 'print-material', 'print-design', 'printing'].map(ui),
-    'const gfemGalleryAssets=' + safe(galleryAssets(directory)), ui('shader-gallery')
+    'const gfemGalleryAssets=' + safe(galleryAssets(directory)), ui('shader-gallery'),
+    ...['agent-read','agent-plan','agent-results'].map(name=>read('src/project/'+name+'.js')),
+    ...['assistant-workspaces','assistant-review','assistant-actions','assistant-connection',
+        'assistant-local','assistant-dock','assistant'].map(ui)
   ])
 }
 
@@ -136,7 +139,7 @@ function build(directory) {
       (_, file) => 'data:font/woff2;base64,' + base64('web/assets/fonts/' + file)) + style('base').replace(/svg/g, 'svg:not(.ico)'),
     SHELL: ['shell', 'secondary', 'bore', 'elements', 'spatial', 'catalog', 'check-ui',
             'guide', 'project', 'legacy-desktop', 'workbench', 'project-log', 'commands',
-            'split', 'subpages', 'material-units', 'measure', 'convert', 'media', 'shader-gallery', 'layout', 'workspace', 'inspector', 'printing'].map(style).join('\n'),
+            'split', 'subpages', 'material-units', 'measure', 'convert', 'media', 'shader-gallery', 'layout', 'workspace', 'inspector', 'printing','assistant'].map(style).join('\n'),
     CAMERA: shader('camera').split('/// Focal')[0],
     PRINTCORE: scripts(require('./print-order.json').map(read)),
     CATALOG: template('catalog'),

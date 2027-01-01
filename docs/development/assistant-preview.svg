@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1344" height="780" viewBox="0 0 1344 780" role="img" aria-labelledby="title desc">
+<title id="title">GFEM Assistant · Project review mockup</title>
+<desc id="desc">An illustrative plate with a selected bore in the Project workspace. The persistent chat on the right proposes changing the total force from 1000 to 1250 N. The operator can apply or discard the proposal. This is a diagram, with no computed results.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d1e0f0"/><stop offset="1" stop-color="#fbfdff"/></linearGradient>
+ <linearGradient id="plate" x2=".75" y2="1"><stop stop-color="#98c7e8"/><stop offset="1" stop-color="#5f9ccb"/></linearGradient>
+ <pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M0 25V0H25" stroke="#264e70" stroke-width="1.1" fill="none"/></pattern>
+ <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="#16866c" stroke-width="2"/></pattern>
+ <clipPath id="hole"><circle r="50"/></clipPath>
+ <style>
+ text{font-family:'Segoe UI',Arial,sans-serif;font-size:14px;fill:#213a51}
+ .white{fill:#fff}.bold{font-weight:600}.lg{font-size:16px;font-weight:650}.small{font-size:13px}.hint{fill:#506b82;font-size:13px}.blue{fill:#115f9e}.rule{stroke:#ccdae6;fill:none}.btn{stroke:#b9cada;fill:white}.mono{font-family:Consolas,monospace;font-size:13px}
+ </style>
+</defs>
+<path fill="white" d="M0 0H1344V780H0Z"/>
+<!-- Workbench chrome -->
+<path fill="#173856" d="M0 0H1344V36H0Z"/>
+<g transform="translate(12 6)"><path fill="#fff" d="M11 0 21 6 17 8.4 11 4.8 5 8.4 5 15.6 11 19.2 11 24 1 18 1 6Z"/><path fill="#65c8ff" d="M11 12 21 9 21 18 11 24 11 19.2 17 15.6 17 14.4 11 16.2Z"/></g>
+<text class="white lg" x="43" y="24">GFEM Mechanical</text><text class="white" x="215" y="23">Plate study</text>
+<rect x="398" y="5" width="200" height="26" rx="4" fill="#345572"/><text x="412" y="23" class="white small">Find command</text><text x="547" y="23" class="white small">Ctrl K</text>
+<text class="white small" x="744" y="23">Material library</text><text class="white small" x="865" y="23">Examples</text><text class="white small" x="956" y="23">Media</text><text class="white small" x="1021" y="23">Units</text><text class="white small" x="1080" y="23">Study guide</text>
+<path d="M1186 0H1303V36H1186Z" fill="#375773"/><path d="M1186 35H1303" stroke="#79caff" stroke-width="2"/>
+<path d="M1201 11h15v11h-9l-4 3v-3h-2zM1205 15h7m-7 3h4" fill="none" stroke="white" stroke-width="1.5"/>
+<text class="white bold" x="1224" y="23">Assistant</text><text class="white bold" x="1320" y="23">?</text>
+<path d="M0 36H1344V68H0Z" fill="#f1f5f9"/><path d="M140 36H230V68H140Z" fill="#dcecfb"/><path d="M140 67H230" stroke="#1674b4" stroke-width="3"/>
+<g class="bold" text-anchor="middle"><text x="71" y="57">Static Structural</text><text x="185" y="57" class="blue">Project</text><text x="285" y="57">Elements</text><text x="398" y="57">Particle Fluids</text><text x="536" y="57">Surface Meshing</text><text x="640" y="57">Print</text><text x="740" y="57">Imported Mesh</text><text x="860" y="57">Dynamics</text><text x="958" y="57">Thermal</text><text x="1054" y="57">Plasticity</text><text x="1152" y="57">Materials</text><text x="1272" y="57">Cyclic Loading</text></g>
+<!-- Project and outline -->
+<path d="M0 68H1344M0 113H1344" class="rule"/>
+<text class="bold" x="16" y="96">New</text><text x="70" y="96">Open</text><text x="128" y="96">Save project</text><text x="237" y="96">Undo</text><path d="M295 78V103M551 78V103" class="rule"/>
+<text x="316" y="96" class="bold">Build mesh</text><text x="426" y="96">From Elements</text><text x="572" y="96">Example library  ▾</text><text x="726" y="96">+ Study</text>
+<rect x="827" y="76" width="102" height="29" rx="4" fill="#115f9e"/><text x="844" y="96" class="white bold">Run study</text>
+<path d="M0 114H233V151H0ZM0 405H233V442H0Z" fill="#f2f6fa"/>
+<path d="M233 114V744M0 151H948M0 405H233M0 442H233" class="rule"/>
+<text x="14" y="138" class="bold">Model outline</text><text x="14" y="180" class="lg">Plate study</text>
+<path d="M22 208V335M22 233H36M22 262H36M22 293H36M22 323H36M22 335V354H36" fill="none" stroke="#b4c9da"/>
+<text x="14" y="209" class="bold">⌄  Plate with bore</text>
+<text x="41" y="238">Mesh</text><text x="41" y="267">Material</text><text x="41" y="297">Xmin  ·  Fixed</text>
+<rect x="32" y="308" width="192" height="28" rx="3" fill="#dcedff"/><text x="41" y="327" class="blue bold">Bore  ·  Force</text>
+<text x="41" y="359">Static structural</text>
+<text x="32" y="429" class="bold blue">Setup</text><text x="142" y="429">Results</text><path d="M0 441H111" stroke="#1674b4" stroke-width="3"/>
+<text x="14" y="473" class="lg">Total force</text><text x="14" y="501" class="hint">Region</text><text x="123" y="501">Bore</text>
+<text x="14" y="535" class="hint">X  (N)</text><text x="14" y="576" class="hint">Y  (N)</text><text x="14" y="617" class="hint">Z  (N)</text>
+<g class="btn"><rect x="96" y="515" width="120" height="29" rx="4"/><rect x="96" y="556" width="120" height="29" rx="4"/><rect x="96" y="597" width="120" height="29" rx="4"/></g>
+<text x="108" y="535" class="mono">1000</text><text x="108" y="576" class="mono">0</text><text x="108" y="617" class="mono">0</text>
+<!-- Simplified drawing of the current model. No analysis or contour field. -->
+<text x="253" y="138">Fit</text><text x="296" y="138">Reset</text><rect x="365" y="126" width="13" height="13" rx="2" fill="#115f9e"/><path d="M368 132l3 3 5-6" fill="none" stroke="white" stroke-width="2"/>
+<text x="386" y="138">Mesh</text><rect x="454" y="126" width="13" height="13" rx="2" class="btn"/><text x="475" y="138">Nodes</text><text x="712" y="138">Boundary conditions  ▾</text>
+<rect x="234" y="152" width="714" height="551" fill="url(#sky)"/>
+<g transform="matrix(1 -.31 .56 .70 573 416)">
+ <path d="M-200 125H200L184 159H-216Z" fill="#437ba6" stroke="#254a6e" stroke-width="2"/>
+ <path d="M-200 -125V125L-216 159V-91Z" fill="#256953" stroke="#174c46" stroke-width="2"/>
+ <path d="M-200-125H200V125H-200Z M-50 0a50 50 0 1 0 100 0a50 50 0 1 0-100 0" fill-rule="evenodd" fill="url(#plate)" stroke="#234c70" stroke-width="2"/>
+ <path d="M-200-125H200V125H-200Z M-50 0a50 50 0 1 0 100 0a50 50 0 1 0-100 0" fill-rule="evenodd" fill="url(#grid)"/>
+ <g clip-path="url(#hole)"><circle r="50" fill="#a6551f"/><circle cx="-16" cy="34" r="50" fill="#e9f2fb" stroke="#dc762a" stroke-width="3"/></g>
+ <circle r="50" stroke="#ff9b32" fill="none" stroke-width="6"/>
+ <path d="M-200-125V125" stroke="#169778" stroke-width="7"/>
+</g>
+<path d="M614 403l174-54" stroke="#b64430" stroke-width="4"/><path d="M798 346l-20-2 6 17Z" fill="#b64430"/>
+<rect x="736" y="300" width="122" height="32" rx="5" fill="#fff"/><text x="749" y="321" class="bold" style="fill:#a53c24">1000 N   +X</text>
+<path d="M363 482H314V537" stroke="#177b60" stroke-width="1.5" fill="none"/><text x="263" y="558" class="bold" style="fill:#11644f">Xmin fixed</text>
+<path d="M601 450 653 535H717" stroke="#9d500b" stroke-width="1.5" fill="none"/><text x="728" y="540" class="bold" style="fill:#955019">Bore   Ø20 mm</text>
+<g transform="translate(286 650)" stroke-width="2.4"><path d="M0 0V-36" stroke="#2065bb"/><path d="M0 0 36-11" stroke="#b64430"/><path d="M0 0 18 21" stroke="#139275"/><text x="41" y="-8" class="small">X</text><text x="18" y="34" class="small">Y</text><text x="-5" y="-42" class="small">Z</text></g>
+<path d="M234 703H948V744H234Z" fill="#f2f6fa"/><text x="252" y="728" class="bold">Results</text><text x="340" y="728" class="hint">No current result</text>
+<!-- Document-level assistant dock -->
+<rect x="948" y="69" width="396" height="43" fill="#f2f6fa"/><path d="M948 68V744" stroke="#a8bbc9" stroke-width="2"/>
+<text class="lg" x="963" y="96">Assistant</text><text x="1055" y="96" class="hint">OMP connected</text>
+<rect x="1206" y="77" width="96" height="27" rx="5" class="btn"/><text x="1219" y="95" class="small bold">Disconnect</text><text x="1317" y="97" style="font-size:24px">›</text>
+<text x="965" y="135" class="small">Viewing Project</text><text x="965" y="155" class="small">Target  Plate study · #2 · r7</text>
+<rect x="965" y="166" width="90" height="26" rx="5" fill="#e8f4ff" stroke="#bad7ee"/><text x="976" y="184" class="blue bold small">#2 Bore  ×</text>
+<path d="M948 203H1344M948 577H1344" class="rule"/>
+<rect x="1019" y="219" width="308" height="64" rx="10" fill="#e6f2fd"/>
+<text x="1033" y="244">Change the total force on Bore to</text><text x="1033" y="265">1250 N along +X. Keep Xmin fixed.</text>
+<text x="967" y="307" class="hint">OMP · inspect</text>
+<rect x="965" y="323" width="362" height="200" rx="5" fill="#fbfdff" stroke="#bfcedb"/>
+<path d="M966 326V520" stroke="#1674b4" stroke-width="3"/>
+<text x="980" y="348" class="blue bold">OMP · Review changes</text><text x="980" y="370" class="small">Project r7 · Study #2</text>
+<text x="980" y="396" class="small">•  Part defaults · Bore · Total force [1250, 0, 0] N</text><text x="994" y="415" class="small">(was [1000,0,0])</text>
+<text x="980" y="441" class="small">•  New or changed study inputs · #2.</text><text x="994" y="460" class="small">No study will run.</text>
+<rect x="980" y="477" width="68" height="30" rx="5" fill="#115f9e"/><text x="996" y="497" class="white bold">Apply</text>
+<rect x="1056" y="477" width="79" height="30" rx="5" class="btn"/><text x="1070" y="497" class="bold">Discard</text>
+<text x="968" y="550">Only the force changes. Xmin stays fixed.</text>
+<g class="btn"><rect x="962" y="591" width="71" height="27" rx="13"/><rect x="1039" y="591" width="86" height="27" rx="13"/><rect x="1131" y="591" width="102" height="27" rx="13"/><rect x="1239" y="591" width="56" height="27" rx="13"/></g>
+<text x="976" y="609" class="small bold">Inspect</text><text x="1052" y="609" class="small bold">New plate</text><text x="1143" y="609" class="small bold">New bracket</text><text x="1253" y="609" class="small bold">Help</text>
+<rect x="962" y="629" width="368" height="103" rx="8" fill="white" stroke="#8ea8bb"/><text x="976" y="655" class="hint">Ask about this model…</text>
+<rect x="974" y="689" width="88" height="31" rx="5" class="btn"/><text x="986" y="709" class="small bold">Review   ▾</text>
+<rect x="1076" y="697" width="14" height="14" rx="2" class="btn"/><text x="1097" y="709" class="small">Allow MCP</text>
+<rect x="1243" y="689" width="75" height="31" rx="5" fill="#115f9e"/><text x="1256" y="709" class="white bold">Send ↵</text>
+<path d="M0 744H1344V780H0Z" fill="#173856"/>
+<text x="16" y="767" class="white small bold">UI MOCKUP</text><text x="118" y="767" class="white small">The same chat stays open across tabs. The current load remains 1000 N until you choose Apply.</text>
+<text x="1325" y="767" text-anchor="end" class="white small">Illustration only · No simulation data</text>
+</svg>

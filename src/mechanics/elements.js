@@ -289,8 +289,8 @@ function plan(m,ledger,previous){
  const expand=v=>index.map(row=>row.map(i=>i===-1?0:v[i]))
  return {m,cells,X,index,n,w,targets,b,d,f,fixed,expand,patches,bounds,patterns,independent}
 }
-function preview(m){
- const {f,patches,expand,n,w}=plan(m)
+function preview(m,ledger){
+ const {f,patches,expand,n,w}=plan(m,ledger)
  return {f:expand(f),patches,n,w}
 }
 function prepare(m,rt,ledger){

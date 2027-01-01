@@ -20,12 +20,16 @@ function inspect(file) {
     try { resolver.resolve(dep) } catch { fail(file + ' cannot resolve ' + dep) }
   }
 }
-for (const dir of ['src', 'tools', 'tests', 'scripts', 'web']) {
-  const base = path.join(root, dir)
-  for (const n of fs.readdirSync(base, { recursive: true })) {
-    if (/\.c?js$/.test(n)) inspect(path.join(base, n))
+function checkSources(base) {
+  for (const entry of fs.readdirSync(base, { withFileTypes: true })) {
+    if (entry.name === 'node_modules') continue
+    const file = path.join(base, entry.name)
+    if (entry.isDirectory()) checkSources(file)
+    else if (/\.c?js$/.test(entry.name)) inspect(file)
+    else if (/\.mjs$/.test(entry.name)) require('node:child_process').execFileSync(process.execPath, ['--check', file])
   }
 }
+for (const dir of ['src', 'tools', 'tests', 'scripts', 'web']) checkSources(path.join(root, dir))
 // A file move must not strand the offline guides or their examples.
 const guides = ['README.md']
 for (const dir of ['docs', 'materials']) {

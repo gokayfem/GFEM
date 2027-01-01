@@ -31,6 +31,8 @@ For offline use, download [GFEM.html](https://raw.githubusercontent.com/gokayfem
 
 ## What you can study
 
+Open **Assistant** for a persistent conversation across workspaces. Local commands stage Project changes for review. Optional oh-my-pi chat shares prompts and requested model summaries with the configured provider. See the [panel preview](docs/development/assistant-preview.svg) and [Assistant setup](docs/development/ASSISTANT.md) for external MCP access and privacy details.
+
 | Task | Guide |
 | --- | --- |
 | Build solid, shell and member models | [Elements](docs/physics/ELEMENTS.md) and [mesh tools](docs/workbench/MESH-TOOLS.md) |

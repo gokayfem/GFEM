@@ -1,0 +1,9 @@
+{
+  "name": "gfem-workbench-agent",
+  "private": true,
+  "type": "module",
+  "engines": { "bun": ">=1.4.4" },
+  "dependencies": {
+    "@oh-my-pi/pi-coding-agent": "19.9.1"
+  }
+}

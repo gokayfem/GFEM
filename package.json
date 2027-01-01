@@ -10,6 +10,8 @@
     "node": ">=20"
   },
   "scripts": {
+    "assistant": "bun tools/agent/server.mjs",
+    "assistant:mcp": "node tools/agent/mcp.mjs",
     "build": "node scripts/build-web.js",
     "build:site": "node scripts/build-web.js --site",
     "check": "node scripts/check.js && node tests/unit/test-legacy-import.js",

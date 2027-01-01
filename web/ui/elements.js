@@ -685,6 +685,7 @@ globalThis.openShellModel=m=>{
  message('New surface model. Confirm shell thickness and material, then assign restraints and loads.')
 }
 globalThis.projectEditor={
+ hasPendingLink(project){return linked?.key===project&&(jsonDirty||draft.pending())},
  take(){
   if(draft.pending()||jsonDirty)throw Error('Commit the pending Elements draft first.')
   if(!model)throw Error('Open Elements and select a mesh first.')

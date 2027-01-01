@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="530" viewBox="0 0 1200 530" role="img" aria-labelledby="title desc">
+<title id="title">One GFEM conversation across Project, Materials and Thermal</title>
+<desc id="desc">Three illustrative moments in the same assistant panel show a pinned region on a bracket, an explanation of the applied X force, then a change awaiting review. All three retain project revision 7 and study 2.</desc>
+<defs>
+<style>
+text{font-family:'Segoe UI',Arial,sans-serif;fill:#213a51;font-size:15px}
+.large{font-size:22px;font-weight:650}.blue{fill:#115f9e;font-weight:600}.tiny{fill:#4a657b;font-size:13px}.head{font-size:16px;font-weight:650}.cap{font-size:12px;letter-spacing:1.8px;font-weight:600;fill:#48708d}
+</style>
+<g id="panel">
+ <rect width="368" height="383" rx="8" fill="white" stroke="#bdcddd"/>
+ <path d="M1 8Q1 1 8 1H360Q367 1 367 8V42H1Z" fill="#f2f6fa"/>
+ <path d="M1 42H367M1 134H367" stroke="#d9e2ea"/>
+ <text x="15" y="27" class="head">Assistant</text><text x="115" y="27" class="tiny">OMP connected</text>
+ <rect x="236" y="8" width="95" height="26" fill="white" stroke="#c0ceda" rx="4"/><text x="251" y="26" class="tiny">Disconnect</text><text x="345" y="28" class="head">›</text>
+ <text x="16" y="85" class="tiny">Target  Bracket · #2 · r7</text>
+ <rect x="15" y="95" width="152" height="28" rx="5" fill="#e8f4ff" stroke="#bad7ee"/>
+ <text x="24" y="114" class="blue" style="font-size:14px">#2 Wall_Xmax  ×</text>
+</g>
+<g id="question"><rect x="67" y="148" width="285" height="54" rx="9" fill="#e6f2fd"/>
+ <text x="79" y="170">Why is the X force 114 N when</text><text x="79" y="190">the end load is 150 N?</text></g>
+</defs>
+<path fill="#eff4f9" d="M0 0H1200V530H0Z"/>
+<text class="cap" x="24" y="30">01   /   PROJECT</text><text class="cap" x="416" y="30">02   /   MATERIALS</text><text class="cap" x="808" y="30">03   /   THERMAL</text>
+<text class="large" x="24" y="61">Pin the loaded wall</text><text class="large" x="416" y="61">Follow the same study</text><text class="large" x="808" y="61">Review a pressure edit</text>
+<g transform="translate(24 80)">
+ <use href="#panel"/>
+ <text x="16" y="65" class="tiny">Viewing Project</text>
+ <text x="16" y="165">Select a region in Project to attach it here,</text><text x="16" y="186">or start with a plate or bracket. You review</text><text x="16" y="207">every model change.</text>
+ <path d="M0 228H368" stroke="#d9e2ea"/>
+ <text x="16" y="252" class="tiny">Inspect　　 New plate　　 New bracket　　 Help</text>
+ <rect x="12" y="265" width="344" height="106" rx="8" fill="white" stroke="#1b71b5" stroke-width="1.5"/>
+ <text x="24" y="289">Why is the X force 114 N when the</text><text x="24" y="310">end load is 150 N?</text><path d="M150 295V314" stroke="#1b71b5"/>
+ <rect x="22" y="329" width="84" height="30" rx="5" fill="white" stroke="#c0ceda"/>
+ <text x="35" y="349" class="tiny">Review  ▾</text><rect x="120" y="337" width="13" height="13" fill="white" stroke="#95acc1"/><text x="140" y="349" class="tiny">Allow MCP</text>
+ <rect x="270" y="329" width="74" height="30" rx="5" fill="#115f9e"/><text x="283" y="349" style="fill:white">Send ↵</text>
+</g>
+<g transform="translate(416 80)">
+ <use href="#panel"/><text x="16" y="65" class="tiny">Viewing Materials</text>
+ <use href="#question"/>
+ <text x="16" y="227" class="tiny">OMP · inspect</text>
+ <text x="16" y="257">The pressure acts in −X on Wall_Xmax.</text>
+ <text x="16" y="282">0.04 MPa × 900 mm² gives 36 N.</text>
+ <text x="16" y="312" class="blue">150 N − 36 N = 114 N along +X</text>
+ <text x="16" y="342">This is the applied force. A reaction</text>
+ <text x="16" y="363">would need a solved study.</text>
+</g>
+<g transform="translate(808 80)">
+ <use href="#panel"/><text x="16" y="65" class="tiny">Viewing Thermal</text>
+ <rect x="53" y="148" width="299" height="54" rx="9" fill="#e6f2fd"/>
+ <text x="65" y="170">Double that pressure in a new case.</text><text x="65" y="190">Keep the end force.</text>
+ <rect x="15" y="216" width="337" height="152" fill="#fbfdff" stroke="#bfcedb" rx="5"/>
+ <path d="M16 218V366" stroke="#1674b4" stroke-width="3"/>
+ <text x="29" y="240" class="blue">OMP · Review changes</text>
+ <text x="29" y="261" class="tiny">Project r7 · Study #2</text>
+ <text x="29" y="285" class="tiny">•  Select snapshot #6 Trial for study #2.</text>
+ <text x="29" y="305" class="tiny">•  Case #6 · Wall_Xmax · Pressure 0.08 MPa</text>
+ <text x="42" y="322" class="tiny">(was 0.04)</text>
+ <rect x="29" y="333" width="68" height="27" rx="4" fill="#115f9e"/><text x="44" y="352" style="fill:white;font-size:14px">Apply</text>
+ <rect x="105" y="333" width="78" height="27" rx="4" fill="white" stroke="#c0ceda"/><text x="120" y="352" style="font-size:14px">Discard</text>
+</g>
+<path d="M24 485H1176" stroke="#c4d5e3"/>
+<text x="24" y="510" class="tiny">The workspace changes. The conversation, pinned surface and Project target stay in place until the project changes.</text>
+<text x="1176" y="510" text-anchor="end" class="tiny">Illustrative excerpts · No solver output</text>
+</svg>

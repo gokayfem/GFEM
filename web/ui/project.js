@@ -16,6 +16,9 @@ let idle,retire,visibleNodes
 function release(){clearTimeout(retire);idle?.terminate();idle=null}
 window.addEventListener('pagehide',release)
 let p,id,view,tab='details',worker,owner,loadedKey='',storeOK=true,visiblePart
+// The project file's seq allocates IDs. It does not change on every edit.
+let docKey,revision=0
+const notifyAssistant=()=>queueMicrotask(()=>window.dispatchEvent(new Event('gfem:project')))
 const extras={
  adaptive:['structural','Adaptive refinement · Tet4 cantilever'],
  rotor:['structural','Six-spoke rotor · drive load'],
@@ -137,19 +140,21 @@ function pick(n){
  stop();id=n
  render();status('Structural units · mm, N, s, tonne, MPa. Heat data use the units in Setup.')
 }
-function set(next,sid,save=true){
+function set(next,sid,save=true,newDocument=false){
  P.snapshot(next)
  const serialized=json(next)
  if(new Blob([serialized]).size>32*1024*1024)throw Error('Project exceeds the 32 MiB file limit. Split it into smaller projects before adding more data.')
  stop()
  if(save&&p){
-  history.push([p,id])
+  history.push([p,id,docKey])
   if(history.length>10)history.shift()
  }
  for(const k of cache.keys()){
   if(!next.studies.some(s=>s.id===k)||!P.sameInputs(p,next,k))cache.delete(k)
  }
  p=next
+ if(newDocument)docKey=undefined
+ ++revision
  if(!p.studies.length)release()
  tab='details';pick(sid??p.studies[0]?.id)
  store(serialized)
@@ -604,6 +609,7 @@ function pause(){
  $('play').textContent='Play'
 }
 function render(){
+ notifyAssistant()
  cancelPreview?.()
  if(tab==='results')inspection=null
  pause()
@@ -876,8 +882,8 @@ $('add').onclick=safe(()=>edit(d=>{
  if(k==='structural'&&s.kind==='calibration')linked.material=s.id
  return idx
 }))
-$('undo').onclick=safe(()=>{const [old,k]=history.pop();set(old,k,false);status('Restored previous inputs.')})
-$('new').onclick=()=>set(P.empty(),null)
+$('undo').onclick=safe(()=>{const [old,k,previous]=history.pop();set(old,k,false,previous!==docKey);status('Restored previous inputs.')})
+$('new').onclick=()=>set(P.empty(),null,true,true)
 $('build').onclick=safe(()=>geometry.build())
 $('take').onclick=safe(()=>{const m=projectEditor.take();edit(d=>P.addModel(d,m))})
 $('save').onclick=()=>downloadText('gfem-project.json',json(p))
@@ -889,10 +895,41 @@ $('file').onchange=async e=>{
   if(f.size>32*1024*1024)throw Error('Maximum file size is 32 MiB.')
   const input=P.parse(await f.text())
   if(p!==original)throw Error('Project changed. Open the file again.')
-  set(input)
+  set(input,undefined,true,true)
  }catch(err){status('Open failed. '+err.message,true)}
  e.target.value=''
 }
+function readForAssistant(){
+ if(!p||!view)return null
+ docKey??=crypto.randomUUID()
+ const selection=inspection&&inspection.key!=='pick'?{
+  key:inspection.key,label:inspection.label,
+  group:inspection.value?.group??(inspection.key.startsWith('region:')?inspection.key.slice(7):undefined)
+ }:null
+ return {document:docKey,revision,project:p,studyId:id??null,selection,busy:!!(worker||cancelPreview),
+  dirty:!!$('dialog')||$('name').value!==p.name||!!globalThis.projectEditor?.hasPendingLink?.(p)}
+}
+globalThis.GFEMAgentProject=Object.freeze({
+ read:readForAssistant,
+ result(studyId){return cache.get(studyId)?.result??null},
+ commit(documentId,baseRevision,candidate,target){
+  const source=readForAssistant()
+  if(!source||source.document!==documentId||revision!==baseRevision)throw Error('Project changed. Review a fresh proposal.')
+  if(source.dirty||source.busy)throw Error('Finish the active edit or study before applying changes.')
+  if(target!=null)P.resolve(candidate,target)
+  set(candidate,target)
+  status(storeOK?'Applied reviewed inputs. Use Undo to restore them.':'Applied in memory. Save Project to keep your changes.')
+ },
+ focus(studyId,group){
+  const source=readForAssistant()
+  if(!source||source.dirty||source.busy||id!==studyId||!$('work').getClientRects().length)
+   throw Error('Show the requested study in Project and finish any active edit first.')
+  const {model}=P.resolve(p,id)
+  if(typeof group!=='string'||!Object.hasOwn(model.groups??{},group))throw Error('Unknown region.')
+  inspection={key:'region:'+group,label:group,scope:outline.assignmentScope(model,{group})}
+  tab='details';render()
+ }
+})
 globalThis.GFEMPrintSources.project=()=>{
  if(!p||!id)throw Error('Open a study in Project first.')
  const ctx=P.resolve(p,id)

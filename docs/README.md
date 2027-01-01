@@ -42,6 +42,7 @@ Use [Media](media/MEDIA.md) for load playback, the topology optimization example
 
 ## Automate and verify
 
+- Use the [persistent Assistant, optional OMP companion and local MCP tools](development/ASSISTANT.md).
 - Run [batches](development/BATCH.md), [stream field samples](development/STREAM.md) or export a [time series](development/SERIES.md).
 - Build the [Windows native adapter](development/NATIVE-ELEMENTS.md) or inspect the [Blood kernel interface](development/ABI.md).
 - Review the [0.18 measurements](reports/PERFORMANCE-0.18.md), [CalculiX comparisons](reports/DYNAMIC-CHECK.md), [load checks](audit/LOADS.md) and [physics limitations](audit/PHYSICS.md).

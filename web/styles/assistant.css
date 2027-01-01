@@ -1,0 +1,54 @@
+#titlebar #gfemAssistant[aria-expanded=true]{background:#375773;box-shadow:inset 0 -2px #79caff}
+#gfemChat{
+ position:fixed;z-index:65;inset:64px 0 0 auto;width:var(--agent-width,380px);max-width:100vw;
+ display:flex;flex-direction:column;min-height:0;isolation:isolate;
+ color:#213a51;background:#fff;border-left:1px solid #a8bbc9;
+ font:14px/1.45 var(--font-ui);letter-spacing:normal;text-align:left;
+}
+#gfemChat [hidden],#gfemChat[hidden]{display:none!important}
+#gfemChat :is(button,select,textarea){color:inherit;background:white;border:1px solid #c0ceda;
+ font:600 13px/1.35 var(--font-ui);width:auto;padding:5px 9px;border-radius:5px;min-width:0}
+#gfemChat button:not(:disabled):hover{background:#edf6ff;border-color:#699ec6}
+#gfemChat .primary{background:#115f9e;color:white;border-color:#115f9e}
+#gfemChat button.primary:not(:disabled):hover{background:#0b4777}
+#gfemChat :focus-visible{outline:2px solid #267fbd;outline-offset:1px}
+#gfemChat .agent-heading{display:flex;align-items:center;gap:7px;min-height:44px;padding:5px 10px;border-bottom:1px solid var(--rule);background:#f2f6fa}
+#gfemChat .agent-heading strong{font-size:15px}
+#gfemChat [data-ref=status]{flex:1;font-size:12px;color:#436279;line-height:1.15}
+#gfemChat .agent-heading button{font-size:12px;padding:4px 6px}
+#gfemChat .agent-hide{border:none;background:transparent;font-size:24px!important;line-height:1}
+#gfemChat .agent-scope{border-bottom:1px solid #d9e2ea;padding:9px 14px;color:#405975;background:#fbfcfe;max-height:24%;overflow:auto}
+#gfemChat [data-ref=context]{white-space:pre-line;overflow-wrap:anywhere;font-size:13px}
+#gfemChat :is([data-ref=pins],[data-ref=suggestions],.agent-actions){display:flex;flex-wrap:wrap;gap:5px}
+#gfemChat [data-ref=pins]:not(:empty){margin-top:6px}
+#gfemChat [data-ref=pins] button{color:#11558b;background:#e8f4ff;border-color:#bad7ee;overflow-wrap:anywhere}
+#gfemChat [data-ref=log]{min-height:48px;flex:1;overflow:auto;overscroll-behavior:contain;padding:16px 14px;scrollbar-width:thin}
+#gfemChat [data-ref=log]>div{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px}
+#gfemChat .agent-user{background:#e6f2fd;border-radius:10px 10px 2px 10px;margin-left:auto!important;max-width:88%;width:fit-content;padding:9px 12px}
+#gfemChat .agent-note{font-size:12.5px;line-height:1.4;color:#506b82}
+#gfemChat .agent-answer{padding:0 3px}
+#gfemChat .agent-card{border:1px solid #bfcedb;border-left:3px solid #1674b4;background:#fbfdff;border-radius:5px;padding:12px;font-size:13px;box-shadow:0 2px 6px #1239590a}
+#gfemChat .agent-card strong{display:block;color:#10558e;font-size:14px;margin-bottom:2px}
+#gfemChat .agent-card ul{padding-left:18px;margin:10px 0}
+#gfemChat .agent-card li+li{margin-top:5px}
+#gfemChat .agent-footer{padding:9px 12px 12px;background:white;border-top:1px solid var(--line);max-height:48%;overflow:auto}
+#gfemChat [data-ref=suggestions]{margin-bottom:9px}
+#gfemChat [data-ref=suggestions] button{font-size:12.5px;border-radius:12px;padding:3px 8px}
+#gfemChat .agent-box{border:1px solid #8ea8bb;border-radius:8px;padding:9px;background:white}
+#gfemChat .agent-box:focus-within{border-color:#1b71b5;box-shadow:0 0 0 2px #dceffe}
+#gfemChat textarea{display:block;width:100%;resize:vertical;min-height:44px;max-height:20vh;font-size:14px;font-weight:400;padding:0 2px;border:none;outline:none}
+#gfemChat .agent-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+#gfemChat .agent-controls label{display:flex;align-items:center;gap:3px;margin-right:auto;font-size:12px;letter-spacing:normal;color:#39546c}
+#gfemChat .agent-controls input{margin:0}
+#gfemChat .agent-grip{position:absolute;top:0;bottom:0;left:-4px;width:7px;cursor:col-resize;touch-action:none}
+#gfemChat .agent-grip:is(:hover,:focus-visible){background:#82b7dd}
+@media(min-width:1100px){
+ body.withAgent :is(main,#gfemSubpages){width:calc(100% - var(--agent-width));margin-left:0;margin-right:auto}
+}
+@media(max-width:1099px){
+ #gfemChat{box-shadow:-6px 0 20px #0d2d4626}
+ #gfemChat .agent-grip{display:none}
+}
+@media(max-width:910px){#titlebar #gfemAssistant span{display:none}}
+@media(max-width:540px){#gfemChat{width:100vw}#titlebar #gfemAssistant{padding:2px!important}}
+.gfem-located{outline:3px solid #d88013!important;outline-offset:2px}

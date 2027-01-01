@@ -1702,6 +1702,61 @@ main .propertySheet small:empty{display:none}
 #printing .inspector #prDesign input[type=checkbox]{width:16px;height:16px;margin:0 10px;justify-self:start}
 #printing .prEmpty canvas{visibility:hidden}
 
+#titlebar #gfemAssistant[aria-expanded=true]{background:#375773;box-shadow:inset 0 -2px #79caff}
+#gfemChat{
+ position:fixed;z-index:65;inset:64px 0 0 auto;width:var(--agent-width,380px);max-width:100vw;
+ display:flex;flex-direction:column;min-height:0;isolation:isolate;
+ color:#213a51;background:#fff;border-left:1px solid #a8bbc9;
+ font:14px/1.45 var(--font-ui);letter-spacing:normal;text-align:left;
+}
+#gfemChat [hidden],#gfemChat[hidden]{display:none!important}
+#gfemChat :is(button,select,textarea){color:inherit;background:white;border:1px solid #c0ceda;
+ font:600 13px/1.35 var(--font-ui);width:auto;padding:5px 9px;border-radius:5px;min-width:0}
+#gfemChat button:not(:disabled):hover{background:#edf6ff;border-color:#699ec6}
+#gfemChat .primary{background:#115f9e;color:white;border-color:#115f9e}
+#gfemChat button.primary:not(:disabled):hover{background:#0b4777}
+#gfemChat :focus-visible{outline:2px solid #267fbd;outline-offset:1px}
+#gfemChat .agent-heading{display:flex;align-items:center;gap:7px;min-height:44px;padding:5px 10px;border-bottom:1px solid var(--rule);background:#f2f6fa}
+#gfemChat .agent-heading strong{font-size:15px}
+#gfemChat [data-ref=status]{flex:1;font-size:12px;color:#436279;line-height:1.15}
+#gfemChat .agent-heading button{font-size:12px;padding:4px 6px}
+#gfemChat .agent-hide{border:none;background:transparent;font-size:24px!important;line-height:1}
+#gfemChat .agent-scope{border-bottom:1px solid #d9e2ea;padding:9px 14px;color:#405975;background:#fbfcfe;max-height:24%;overflow:auto}
+#gfemChat [data-ref=context]{white-space:pre-line;overflow-wrap:anywhere;font-size:13px}
+#gfemChat :is([data-ref=pins],[data-ref=suggestions],.agent-actions){display:flex;flex-wrap:wrap;gap:5px}
+#gfemChat [data-ref=pins]:not(:empty){margin-top:6px}
+#gfemChat [data-ref=pins] button{color:#11558b;background:#e8f4ff;border-color:#bad7ee;overflow-wrap:anywhere}
+#gfemChat [data-ref=log]{min-height:48px;flex:1;overflow:auto;overscroll-behavior:contain;padding:16px 14px;scrollbar-width:thin}
+#gfemChat [data-ref=log]>div{white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 14px}
+#gfemChat .agent-user{background:#e6f2fd;border-radius:10px 10px 2px 10px;margin-left:auto!important;max-width:88%;width:fit-content;padding:9px 12px}
+#gfemChat .agent-note{font-size:12.5px;line-height:1.4;color:#506b82}
+#gfemChat .agent-answer{padding:0 3px}
+#gfemChat .agent-card{border:1px solid #bfcedb;border-left:3px solid #1674b4;background:#fbfdff;border-radius:5px;padding:12px;font-size:13px;box-shadow:0 2px 6px #1239590a}
+#gfemChat .agent-card strong{display:block;color:#10558e;font-size:14px;margin-bottom:2px}
+#gfemChat .agent-card ul{padding-left:18px;margin:10px 0}
+#gfemChat .agent-card li+li{margin-top:5px}
+#gfemChat .agent-footer{padding:9px 12px 12px;background:white;border-top:1px solid var(--line);max-height:48%;overflow:auto}
+#gfemChat [data-ref=suggestions]{margin-bottom:9px}
+#gfemChat [data-ref=suggestions] button{font-size:12.5px;border-radius:12px;padding:3px 8px}
+#gfemChat .agent-box{border:1px solid #8ea8bb;border-radius:8px;padding:9px;background:white}
+#gfemChat .agent-box:focus-within{border-color:#1b71b5;box-shadow:0 0 0 2px #dceffe}
+#gfemChat textarea{display:block;width:100%;resize:vertical;min-height:44px;max-height:20vh;font-size:14px;font-weight:400;padding:0 2px;border:none;outline:none}
+#gfemChat .agent-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+#gfemChat .agent-controls label{display:flex;align-items:center;gap:3px;margin-right:auto;font-size:12px;letter-spacing:normal;color:#39546c}
+#gfemChat .agent-controls input{margin:0}
+#gfemChat .agent-grip{position:absolute;top:0;bottom:0;left:-4px;width:7px;cursor:col-resize;touch-action:none}
+#gfemChat .agent-grip:is(:hover,:focus-visible){background:#82b7dd}
+@media(min-width:1100px){
+ body.withAgent :is(main,#gfemSubpages){width:calc(100% - var(--agent-width));margin-left:0;margin-right:auto}
+}
+@media(max-width:1099px){
+ #gfemChat{box-shadow:-6px 0 20px #0d2d4626}
+ #gfemChat .agent-grip{display:none}
+}
+@media(max-width:910px){#titlebar #gfemAssistant span{display:none}}
+@media(max-width:540px){#gfemChat{width:100vw}#titlebar #gfemAssistant{padding:2px!important}}
+.gfem-located{outline:3px solid #d88013!important;outline-offset:2px}
+
 </style>
 <div id=titlebar><svg class=ico width=22 height=24 viewBox="0 0 22 24" aria-hidden="true"><path fill="#fff" d="M11 0 21 6 17 8.4 11 4.8 5 8.4 5 15.6 11 19.2 11 24 1 18 1 6Z"/><path fill="#65c8ff" d="M11 12 21 9 21 18 11 24 11 19.2 17 15.6 17 14.4 11 16.2Z"/></svg>
 <b>GFEM Mechanical</b><span id=titleContext></span><button id="gfemFind" title="Find commands, modules and examples (Ctrl+K)">Find command <kbd>Ctrl K</kbd></button><span class=version>Blood Engine &ensp; / &ensp; 0.18</span><button data-catalog="active">Material library</button><button id=examplesOpen aria-label="Examples" title="Explore shader examples"><svg class=ico width=15 height=15 aria-hidden=true viewBox="0 0 16 16"><path fill="currentColor" d="M1 1h6v6H1zm8 0h6v6H9zM1 9h6v6H1zm8 0h6v6H9z"/></svg><span>Examples</span></button><button id=mediaOpen title="Render and animate simulation data">Media</button><button id=unitConvert title="Convert engineering units">Units</button><button id=studyHelp title="Available workflows and missing capabilities">Study guide</button><button id=help title="Controls, solver limits and licenses">?</button></div>
@@ -7867,8 +7922,8 @@ function plan(m,ledger,previous){
  const expand=v=>index.map(row=>row.map(i=>i===-1?0:v[i]))
  return {m,cells,X,index,n,w,targets,b,d,f,fixed,expand,patches,bounds,patterns,independent}
 }
-function preview(m){
- const {f,patches,expand,n,w}=plan(m)
+function preview(m,ledger){
+ const {f,patches,expand,n,w}=plan(m,ledger)
  return {f:expand(f),patches,n,w}
 }
 function prepare(m,rt,ledger){
@@ -15471,7 +15526,7 @@ globalThis.GFEMMeasure={base,unit,convert,set,dimension,title,group,read,format}
  document.addEventListener('click',e=>{
   if(!stack.length)return
   const button=e.target.closest('#pages button,#titlebar button')
-  if(!button)return
+  if(!button||button.id==='gfemAssistant')return
   while(stack.length)close(current().view)
   button.focus({preventScroll:true})
  },true)
@@ -22983,6 +23038,9 @@ let idle,retire,visibleNodes
 function release(){clearTimeout(retire);idle?.terminate();idle=null}
 window.addEventListener('pagehide',release)
 let p,id,view,tab='details',worker,owner,loadedKey='',storeOK=true,visiblePart
+// The project file's seq allocates IDs. It does not change on every edit.
+let docKey,revision=0
+const notifyAssistant=()=>queueMicrotask(()=>window.dispatchEvent(new Event('gfem:project')))
 const extras={
  adaptive:['structural','Adaptive refinement · Tet4 cantilever'],
  rotor:['structural','Six-spoke rotor · drive load'],
@@ -23104,19 +23162,21 @@ function pick(n){
  stop();id=n
  render();status('Structural units · mm, N, s, tonne, MPa. Heat data use the units in Setup.')
 }
-function set(next,sid,save=true){
+function set(next,sid,save=true,newDocument=false){
  P.snapshot(next)
  const serialized=json(next)
  if(new Blob([serialized]).size>32*1024*1024)throw Error('Project exceeds the 32 MiB file limit. Split it into smaller projects before adding more data.')
  stop()
  if(save&&p){
-  history.push([p,id])
+  history.push([p,id,docKey])
   if(history.length>10)history.shift()
  }
  for(const k of cache.keys()){
   if(!next.studies.some(s=>s.id===k)||!P.sameInputs(p,next,k))cache.delete(k)
  }
  p=next
+ if(newDocument)docKey=undefined
+ ++revision
  if(!p.studies.length)release()
  tab='details';pick(sid??p.studies[0]?.id)
  store(serialized)
@@ -23571,6 +23631,7 @@ function pause(){
  $('play').textContent='Play'
 }
 function render(){
+ notifyAssistant()
  cancelPreview?.()
  if(tab==='results')inspection=null
  pause()
@@ -23843,8 +23904,8 @@ $('add').onclick=safe(()=>edit(d=>{
  if(k==='structural'&&s.kind==='calibration')linked.material=s.id
  return idx
 }))
-$('undo').onclick=safe(()=>{const [old,k]=history.pop();set(old,k,false);status('Restored previous inputs.')})
-$('new').onclick=()=>set(P.empty(),null)
+$('undo').onclick=safe(()=>{const [old,k,previous]=history.pop();set(old,k,false,previous!==docKey);status('Restored previous inputs.')})
+$('new').onclick=()=>set(P.empty(),null,true,true)
 $('build').onclick=safe(()=>geometry.build())
 $('take').onclick=safe(()=>{const m=projectEditor.take();edit(d=>P.addModel(d,m))})
 $('save').onclick=()=>downloadText('gfem-project.json',json(p))
@@ -23856,10 +23917,41 @@ $('file').onchange=async e=>{
   if(f.size>32*1024*1024)throw Error('Maximum file size is 32 MiB.')
   const input=P.parse(await f.text())
   if(p!==original)throw Error('Project changed. Open the file again.')
-  set(input)
+  set(input,undefined,true,true)
  }catch(err){status('Open failed. '+err.message,true)}
  e.target.value=''
 }
+function readForAssistant(){
+ if(!p||!view)return null
+ docKey??=crypto.randomUUID()
+ const selection=inspection&&inspection.key!=='pick'?{
+  key:inspection.key,label:inspection.label,
+  group:inspection.value?.group??(inspection.key.startsWith('region:')?inspection.key.slice(7):undefined)
+ }:null
+ return {document:docKey,revision,project:p,studyId:id??null,selection,busy:!!(worker||cancelPreview),
+  dirty:!!$('dialog')||$('name').value!==p.name||!!globalThis.projectEditor?.hasPendingLink?.(p)}
+}
+globalThis.GFEMAgentProject=Object.freeze({
+ read:readForAssistant,
+ result(studyId){return cache.get(studyId)?.result??null},
+ commit(documentId,baseRevision,candidate,target){
+  const source=readForAssistant()
+  if(!source||source.document!==documentId||revision!==baseRevision)throw Error('Project changed. Review a fresh proposal.')
+  if(source.dirty||source.busy)throw Error('Finish the active edit or study before applying changes.')
+  if(target!=null)P.resolve(candidate,target)
+  set(candidate,target)
+  status(storeOK?'Applied reviewed inputs. Use Undo to restore them.':'Applied in memory. Save Project to keep your changes.')
+ },
+ focus(studyId,group){
+  const source=readForAssistant()
+  if(!source||source.dirty||source.busy||id!==studyId||!$('work').getClientRects().length)
+   throw Error('Show the requested study in Project and finish any active edit first.')
+  const {model}=P.resolve(p,id)
+  if(typeof group!=='string'||!Object.hasOwn(model.groups??{},group))throw Error('Unknown region.')
+  inspection={key:'region:'+group,label:group,scope:outline.assignmentScope(model,{group})}
+  tab='details';render()
+ }
+})
 globalThis.GFEMPrintSources.project=()=>{
  if(!p||!id)throw Error('Open a study in Project first.')
  const ctx=P.resolve(p,id)
@@ -24586,6 +24678,7 @@ globalThis.openShellModel=m=>{
  message('New surface model. Confirm shell thickness and material, then assign restraints and loads.')
 }
 globalThis.projectEditor={
+ hasPendingLink(project){return linked?.key===project&&(jsonDirty||draft.pending())},
  take(){
   if(draft.pending()||jsonDirty)throw Error('Commit the pending Elements draft first.')
   if(!model)throw Error('Open Elements and select a mesh first.')
@@ -31895,6 +31988,896 @@ function firstVisit(){
 window.addEventListener('hashchange',route)
 if(location.hash)route()
 else if(firstVisit())trigger.click()
+})()
+
+;
+// Read only the effective study, with bounded lists and no matrix factorization.
+;(()=>{
+'use strict'
+const node=typeof module!=='undefined'
+const P=node?require('./project'):globalThis.GFEMProject
+const L=node?require('../mechanics/elements'):globalThis.ElementLibrary
+const F=node?require('../mesh/facet-selection'):globalThis.FacetSelection
+function region(p,id,group){
+ const {model,part}=P.resolve(p,id)
+ if(typeof group!=='string'||!Object.hasOwn(model.groups??{},group))throw Error('Unknown named region. Inspect the available groups first.')
+ const rows=model.groups[group]
+ const top=L.topology(model)
+ const {facets,area,nodes}=F.measure(top,rows.map(F.key))
+ if(!facets.length)throw Error('The region has no exterior facets.')
+ const min=[Infinity,Infinity,Infinity],max=min.map(x=>-x)
+ for(const face of facets)for(const i of face)model.nodes[i].forEach((x,k)=>{
+  min[k]=Math.min(min[k],x);max[k]=Math.max(max[k],x)
+ })
+ const result={partId:part.id,group,facets:facets.length,nodes,boundsMm:{min,max}}
+ if(model.elements.every(e=>L.types[e.type]?.dim===3))result.areaMm2=area
+ return result
+}
+function expected(m,study,cursor,size){
+ if(study.kind!=='structural'||study.temperature!=null||study.material!=null||study.options.pressureMaps||
+    m.gravity||m.steps||m.transient||m.modal||m.contact||m.obstacles||m.equations?.length||
+    m.elements.some(e=>L.types[e.type]?.dim!==3))return null
+ const origin=study.options.origin??[0,0,0]
+ if(!Array.isArray(origin)||origin.length!==3||!origin.every(Number.isFinite))return null
+ const forceN=[0,0,0],momentNmm=[0,0,0]
+ // Use native load assembly for signs, areas and distributions. Return one page.
+ let index=-1
+ const contributors=[]
+ const {f}=L.preview(m,(kind,group,areaMm2)=>{
+  ++index
+  if(index<cursor||index>=cursor+size)return
+  const vector=[0,0,0]
+  contributors.push({index,kind,group,areaMm2,forceN:vector})
+  return (_point,d,value)=>{if(d<3)vector[d]+=value}
+ })
+ f.forEach((v,i)=>{
+  for(let d=0;d<3;d++){
+   const j=(d+1)%3,k=(d+2)%3
+   forceN[d]+=v[d]
+   momentNmm[d]+=(m.nodes[i][j]-origin[j])*v[k]-(m.nodes[i][k]-origin[k])*v[j]+(v[d+3]??0)
+  }
+ })
+ if(![...forceN,...momentNmm,...contributors.flatMap(c=>c.forceN)].every(Number.isFinite))return null
+ return {forceN,momentNmm,originMm:origin,contributors,scope:'All input loads. Contributors follow the current page. No solved reactions.'}
+}
+function inspect(p,id,cursor=0){
+ if(!Number.isSafeInteger(cursor)||cursor<0)throw Error('Use a nonnegative integer cursor.')
+ const size=12
+ let more=false
+ const page=(xs,fn)=>{if(xs.length>cursor+size)more=true;return xs.slice(cursor,cursor+size).map((x,i)=>fn(x,cursor+i))}
+ const summary={name:p.name,units:p.units,studies:page(p.studies,s=>({id:s.id,name:s.name,part:s.part,kind:s.kind,loadcase:s.loadcase}))}
+ if(id==null)return summary
+ const {part,study,model:m}=P.resolve(p,id)
+ const condition=(q,index)=>({index,group:q.group,nodeCount:q.nodes?.length,kind:q.kind,
+  vector:q.vector,value:q.value,values:q.values,basis:q.basis,point:q.point,moment:q.moment,linear:q.linear})
+ const materials=Object.entries(m.materials??{})
+ if(m.props)materials.unshift(['defaults',m.props])
+ const data={...summary,study:{id,name:study.name,kind:study.kind,loadcase:study.loadcase,temperature:study.temperature,material:study.material},
+  part:{id:part.id,name:part.name,nodes:m.nodes.length,elements:m.elements.length},
+  geometry:part.geometry&&JSON.stringify(part.geometry).length<=3000?part.geometry:undefined,
+  groups:page(Object.keys(m.groups||{}),name=>name),
+  materials:page(materials,([key,v])=>({key,E:v.E,nu:v.nu,rho:v.rho,card:v.catalog?.name})),
+  activeCase:study.loadcase==null?'Part defaults':P.lookup(p.cases,study.loadcase).name,
+  cases:page(p.cases.filter(c=>c.part===part.id),c=>({id:c.id,name:c.name,loads:c.loads.length,supports:c.supports.length})),
+  loads:page(m.loads,condition),supports:page(m.supports,condition),gravity:m.gravity,
+  loadUnits:'force N total, nodal N per node, pressure / traction MPa, moment N·mm',
+  mappedPressure:!!study.options.pressureMaps,nextCursor:more?cursor+size:null}
+ try{data.applied=expected(m,study,cursor,size)}catch(e){data.previewIssue=e.message}
+ return data
+}
+const api={inspect,region}
+if(node)module.exports=api
+else globalThis.GFEMAgentRead=api
+})()
+
+;
+// Plan an all-or-nothing edit on an independent document. Never run a study.
+;(()=>{
+'use strict'
+const get=(path,name)=>typeof module!=='undefined'?require(path):globalThis[name]
+const P=get('./project','GFEMProject'),F=get('../mesh/mesh-tools','GFEMMeshTools')
+const C=get('./case-combination','GFEMCombination'),R=get('./project-remesh','GFEMRemesh')
+const L=get('../mechanics/elements','ElementLibrary')
+const fields={
+ 'part.create':['geometry'],'example.add':['example'],
+ 'geometry.edit':['radius','innerRadius','outerRadius','axial','radial','hoop','copy'],
+ 'material.set':['material','E','nu','rho'],'support.add':['group','values'],
+ 'support.set':['index','values'],'force.add':['group','vector'],'pressure.add':['group','value'],
+ 'traction.add':['group','vector'],'load.set':['index','vector','value'],
+ 'case.capture':['name'],'study.duplicate':['name'],'case.combine':['name','terms']
+}
+function check(ok,msg){if(!ok)throw Error(msg)}
+function plan(original,studyId,operations){
+ check(Array.isArray(operations)&&operations.length>0&&operations.length<=16,'Use one to sixteen operations.')
+ let project=structuredClone(original)
+ const changes=[],created=new Set()
+ for(const q of structuredClone(operations)){
+  check(q&&typeof q.op==='string'&&Object.hasOwn(fields,q.op),'Unsupported operation.')
+  const op=q.op
+  check(Object.keys(q).every(k=>k==='op'||fields[op].includes(k)),'Unexpected field in '+op)
+  if(op==='example.add'||op==='part.create'){
+   check(created.size<3,'Create at most three parts per review.')
+   if(op==='part.create'){
+    const g=q.geometry
+    check(g&&typeof g==='object'&&!Array.isArray(g),'Expected a mesh recipe.')
+    const m=F.create(g)
+    studyId=P.addModel(project,m,'structural',{},g)
+    changes.push('Recipe in mm · '+JSON.stringify(g),'Confirm placeholder materials before analysis.')
+   }else if(q.example==='bracket'){
+    studyId=get('../studies/bracket-study','bracketProject')(project)
+    changes.push('Bonded bracket · Base_Zmin fixed, +150 N on Wall_Zmax, 0.04 MPa on Wall_Xmax.')
+   }else{
+    check(q.example==='bore','Choose bore or bracket.')
+    const {model,geometry}=F.loadedBore()
+    studyId=P.addModel(project,model,'structural',{},geometry)
+    changes.push('80 × 50 × 6 mm plate · Ø20 mm bore · Xmin fixed · +1000 N X on Bore. E 70000 MPa, ν 0.3.')
+   }
+   created.add(studyId)
+   const {part,model}=P.resolve(project,studyId)
+   changes.push('New part '+part.name+' · study #'+studyId+' · '+model.elements.length+' elements.')
+   continue
+  }
+  check(studyId!=null,'Create a part or select a study first.')
+  const ctx=P.resolve(project,studyId),{part,model:m,study}=ctx
+  check(study.kind==='structural'&&!study.options.pressureMaps&&!C.reason(ctx),
+   'Edit an unlinked linear static study without mapped pressure or contact.')
+  if(op==='geometry.edit'){
+   const {op:_,copy=false,...patch}=q
+   check(typeof copy==='boolean'&&Object.values(patch).length&&Object.values(patch).every(Number.isFinite),'Give dimensions in mm or division counts.')
+   if(copy){
+    check(!part.bodyOf,'A subdivided material assignment cannot be copied for a geometry edit.')
+    studyId=P.addModel(project,m,'structural',structuredClone(study.options),structuredClone(part.geometry))
+    const next=P.resolve(project,studyId)
+    next.part.name=part.name.slice(0,200)+' · variant'
+    changes.push('New independent variant #'+studyId+' with the active loads and restraints. Original retained.')
+   }
+   const edit=R.planGeometryEdit(project,studyId,{...part.geometry,...patch})
+   project=edit.project
+   changes.push(...edit.report)
+   continue
+  }
+  if(op==='material.set'){
+   const k=q.material
+   check(typeof k==='string'&&Object.hasOwn(m.materials||{},k),'Choose an existing material key.')
+   check(Number.isFinite(q.E)&&q.E>0&&Number.isFinite(q.nu)&&q.nu>-1&&q.nu<.5,'Use E > 0 MPa and −1 < ν < 0.5.')
+   const mat=m.materials[k]
+   check(Object.keys(mat).every(key=>['E','nu','rho','alpha','catalog'].includes(key)),'Use a simple isotropic elastic material.')
+   if(q.rho!==undefined){
+    check(Number.isFinite(q.rho)&&q.rho>0,'Density must be positive in tonne/mm³.')
+    mat.rho=q.rho
+   }
+   changes.push(part.name+' / '+k+' · E '+mat.E+' → '+q.E+' MPa, ν '+mat.nu+' → '+q.nu+
+    (q.rho!==undefined?', density '+q.rho+' tonne/mm³':'')+'. Custom values replace catalog attribution.')
+   mat.E=q.E;mat.nu=q.nu;delete mat.catalog
+   continue
+  }
+  if(['study.duplicate','case.capture','case.combine'].includes(op)){
+   check(typeof q.name==='string'&&q.name.trim()&&q.name.length<=100,'Name the study or case.')
+   if(op==='study.duplicate'){
+    studyId=P.addStudy(project,part.id,study.kind,q.name,structuredClone(study.options))
+    P.lookup(project.studies,studyId).loadcase=study.loadcase
+    changes.push('Duplicate as study #'+studyId+' '+q.name+' on the same part. Inputs are shared until a case is captured.')
+   }else{
+    const n=op==='case.combine'?C.add(project,studyId,q.name,q.terms):P.capture(project,studyId,q.name)
+    changes.push('Select snapshot #'+n+' '+P.lookup(project.cases,n).name+' for study #'+studyId+'.')
+   }
+   continue
+  }
+  const support=op.startsWith('support.'),edit=op.endsWith('.set')
+  const list=support?m.supports:m.loads
+  if(edit)check(Number.isSafeInteger(q.index)&&q.index>=0&&q.index<list.length,'Unknown zero-based assignment index.')
+  const old=edit?list[q.index]:null,group=edit?old.group:q.group
+  check(typeof group==='string'&&Object.hasOwn(m.groups||{},group)&&m.groups[group].length,'Select a named group of exterior faces.')
+  check(!old?.basis&&!old?.linear,'Edit local or spatially varying assignments in the native editor.')
+  const next=old?{...old}:{group}
+  const triple=(v,pred)=>Array.isArray(v)&&v.length===3&&v.every(pred)
+  let label
+  if(support){
+   check(triple(q.values,x=>x===null||Number.isFinite(x))&&q.values.some(Number.isFinite)&&(!old||old.values.length<=3),'Use three translations in mm with null for free components.')
+   next.values=q.values
+   label='XYZ restraint '+q.values.map(x=>x===null?'free':x+' mm').join(' / ')
+  }else{
+   next.kind=old?.kind??op.split('.')[0]
+   if(next.kind==='pressure'){
+    check(Number.isFinite(q.value)&&q.vector===undefined,'Give a pressure in MPa.')
+    next.value=q.value;label='Pressure '+q.value+' MPa'
+   }else{
+    check(['force','traction'].includes(next.kind)&&triple(q.vector,Number.isFinite)&&q.value===undefined,'Use an XYZ force or traction vector.')
+    next.vector=q.vector
+    label=(next.kind==='force'?'Total force ':'Traction ')+'['+q.vector.join(', ')+'] '+(next.kind==='force'?'N':'MPa')
+   }
+  }
+  if(edit)list[q.index]=next
+  else list.push(next)
+  changes.push((study.loadcase==null?'Part defaults':'Case #'+study.loadcase)+' · '+group+' · '+label+
+   (old?' (was '+JSON.stringify(old.values??old.vector??old.value)+')':''))
+ }
+ P.validate(project)
+ const affected=[]
+ for(const s of project.studies){
+  if(original.studies.some(t=>t.id===s.id)&&P.sameInputs(original,project,s.id))continue
+  affected.push('#'+s.id)
+  if(s.kind==='structural'&&!s.options.pressureMaps&&!C.reason(P.resolve(project,s.id)))
+   L.preview(P.resolve(project,s.id).model)
+ }
+ if(affected.length)changes.push('New or changed study inputs · '+affected.join(', ')+'. No study will run.')
+ check(JSON.stringify(project).length<=32*1024*1024,'Project exceeds the file limit.')
+ return {project,studyId,changes}
+}
+const api={plan}
+if(typeof module!=='undefined')module.exports=api
+else globalThis.GFEMAgentPlan=api
+})()
+
+;
+// Describe cached evidence only. Numerical differences are descriptive, never certification.
+;(()=>{
+'use strict'
+function query(result){
+ if(!result?.summary)throw Error('No compatible current result.')
+ const {summary,balance,warning,reason}=result
+ const review=!!(summary.paused||summary.converged===false||warning||summary['Boundary envelope excursion · K']>1e-8)
+ const values=Object.fromEntries(Object.entries(summary).filter(([,x])=>
+  Number.isFinite(x)||typeof x==='boolean'||typeof x==='string'&&x.length<=240).slice(0,60))
+ const out={summary:values,review,warning,reason,scope:'Cached study output. Check assumptions and mesh convergence.'}
+ if(balance)out.balance={...balance,units:'XYZ forces N followed by XYZ moments N·mm, origin mm'}
+ let peak
+ result.results?.forEach?.((cell,i)=>{
+  if(Number.isFinite(cell.peak)&&(!peak||cell.peak>peak.value))peak={element:i+1,value:cell.peak}
+ })
+ if(peak)out.peakSample={...peak,scope:'Element peak, one-based element number. Check field definition.'}
+ return out
+}
+function compare(a,b){
+ const first=query(a),second=query(b)
+ const deltas={}
+ for(const [k,x] of Object.entries(first.summary)){
+  const y=second.summary[k]
+  if(Number.isFinite(x)&&Number.isFinite(y)&&Number.isFinite(y-x))deltas[k]=y-x
+ }
+ return {first,second,secondMinusFirst:deltas,
+  scope:'Matching numeric labels only. Verify geometry, location, cases, units, settings and sampling before interpreting differences.'}
+}
+const api={query,compare}
+if(typeof module!=='undefined')module.exports=api
+else globalThis.GFEMAgentResults=api
+})()
+
+;
+// These reads use existing controls only. Initializing a module can itself run a study.
+;(()=>{
+'use strict'
+const byId=id=>document.getElementById(id)
+const pages=new Map([...document.querySelectorAll('#pages [data-page]')].map(b=>[b.dataset.page,b.textContent.trim()]))
+const opened=new Set([document.querySelector('#pages .on').dataset.page])
+byId('pages').addEventListener('click',e=>{
+ const page=e.target.closest('[data-page]')?.dataset.page
+ if(pages.has(page))opened.add(page)
+})
+const fields={
+ lab:'arch enhanced n field stressOutput counts',project:'pjfield pjUnits pjmeshStats',
+ elements:'eltype elmode elquantity elwire eldots elmag',
+ fluids:'flPreset flScheme flRes flDt flIterations flRho flNu flField flCount flTime',
+ remesh:'rmexample rmmode rmlength rmcrease rmnodes rmtris rmquads rmarea rmcomponents',
+ printing:'prSource prProfile prUp prMaterial prNozzle prLayer prWalls prFill prSize',
+ import:'miCounts miDisplay miE miNu miSupport miMode miFx miFy miFz',
+ motion:'motField motTime motForce motTorque motE motMode motScale',
+ heat:'htTemp htClock htMethod htK htCp htRho htE htNu htLength htForce htStress',
+ coupon:'cpPhase cpStrain cpStress cpForce cpE cpNu cpY cpH cpPeak',
+ points:'ptModel ptCursor ptX ptY ptValue',cycle:'cyE cyY cyH cyA'
+}
+function current(){
+ const workspace=document.querySelector('#pages .on').dataset.page
+ const subpage=byId('gfemSubpages').hidden?null:document.querySelector('#gfemSubpages .subTrail span')?.textContent.split('  /  ').slice(1).join(' / ')
+ return {workspace,label:pages.get(workspace),subpage}
+}
+function describe(){
+ return [...pages].map(([workspace,label])=>({workspace,label,opened:opened.has(workspace),edits:workspace==='project'}))
+}
+function inspect(workspace){
+ if(!pages.has(workspace))throw Error('Unknown workspace. Use describe to see the available IDs.')
+ const out={workspace,label:pages.get(workspace),opened:opened.has(workspace),controls:[]}
+ if(!out.opened)return out
+ for(const id of fields[workspace].split(' ')){
+  const el=byId(id)
+  if(!el||!byId(workspace).contains(el)||el.closest('[hidden]')&&el.closest('[hidden]')!==byId(workspace))continue
+  let value
+  if(el.tagName==='SELECT')value=el.selectedOptions[0]?.textContent
+  else if(el.type==='checkbox')value=el.checked
+  else if(el.type==='number'||el.type==='range')value=Number.isFinite(el.valueAsNumber)?el.valueAsNumber:null
+  else if(!el.children.length&&!el.matches('textarea,input'))value=el.textContent
+  else continue
+  const label=el.getAttribute('aria-label')||el.title||el.closest('label')?.firstChild?.nodeValue?.trim()||id
+  out.controls.push({id,label:label.slice(0,90),value:typeof value==='string'?value.trim().slice(0,120):value})
+ }
+ out.scope='Current display and settings only. May include unsolved edits or values from an earlier run.'
+ return out
+}
+let marked
+function locate(workspace,control){
+ const here=current()
+ if(here.workspace!==workspace||here.subpage)throw Error('Open the requested workspace before locating this control.')
+ if(!inspect(workspace).controls.some(item=>item.id===control))throw Error('Use a control ID from inspect.')
+ const el=byId(control)
+ if(!el.getClientRects().length)throw Error('That control is hidden. Open its inspector first.')
+ marked?.classList.remove('gfem-located')
+ marked=el;el.classList.add('gfem-located')
+ el.scrollIntoView({block:'nearest',inline:'nearest'})
+ setTimeout(()=>el.classList.remove('gfem-located'),5000)
+}
+globalThis.GFEMAgentWorkspaces={current,describe,inspect,locate}
+})()
+
+;
+;(()=>{
+'use strict'
+const planner=typeof module!=='undefined'?require('../../src/project/agent-plan'):globalThis.GFEMAgentPlan
+const reject=(code,message)=>{throw Object.assign(Error(message),{code})}
+function create({read,commit,onReview,onChange}){
+ const records=new Map(),requests=new Map()
+ const receipt=row=>({proposalId:row.id,status:row.state,source:row.source,baseRevision:row.revision,studyId:row.studyId})
+ function close(row,state){
+  row.state=state;row.candidate=null
+  const r=receipt(row)
+  onChange(r)
+  return r
+ }
+ function requirePending(id){
+  const row=records.get(id)
+  if(!row||row.state!=='pending')reject('EXPIRED','This proposal is no longer pending.')
+  if(Date.now()>=row.expiry){close(row,'expired');reject('EXPIRED','The proposal expired. Review a new one.')}
+  return row
+ }
+ function stage(args,source){
+  const {document,baseRevision,studyId,requestId,operations}=args
+  if(typeof requestId!=='string'||!requestId.trim()||requestId.length>96)reject('INVALID_INPUT','Supply a unique requestId.')
+  const key=JSON.stringify([source,document,requestId])
+  const signature=JSON.stringify([baseRevision,studyId,operations])
+  if(signature.length>32000)reject('LIMIT','Smaller changes are required.')
+  if(requests.has(key)){
+   const old=records.get(requests.get(key))
+   if(old.signature!==signature)reject('ID_CONFLICT','This request ID is already in use.')
+   return status(old.id,source)
+  }
+  const s=read()
+  if(!s||document!==s.document||baseRevision!==s.revision)reject('STALE_TARGET','Project inputs changed.')
+  if(s.dirty||s.busy)reject('DIRTY_EDITOR','Finish the active edit or study first.')
+  if(s.studyId!==studyId)reject('STALE_TARGET','Select the target study in Project before staging edits.')
+  let count=0
+  for(const item of records.values()){
+   if(item.state==='pending'&&(item.revision!==s.revision||item.expiry<=Date.now()))close(item,'expired')
+   if(item.state==='pending')count++
+  }
+  if(count>=3)reject('LIMIT','Review or discard an outstanding change first.')
+  if(records.size>=256)reject('LIMIT','Reopen this project to begin a new review session.')
+  const candidate=planner.plan(s.project,studyId,operations)
+  const id=crypto.randomUUID()
+  const row={id,document,revision:baseRevision,studyId,signature,candidate,source,state:'pending',expiry:Date.now()+10*60*1000}
+  records.set(id,row);requests.set(key,id)
+  const summary={...receipt(row),document,changes:candidate.changes}
+  onReview(summary)
+  return summary
+ }
+ function status(id,source){
+  const row=records.get(id)
+  if(!row||row.source!==source)reject('UNKNOWN_PROPOSAL','Unknown proposal.')
+  if(row.state==='pending'&&(row.expiry<=Date.now()||read()?.revision!==row.revision))return close(row,'expired')
+  return receipt(row)
+ }
+ function apply(id){
+  const row=requirePending(id),s=read()
+  if(!s||s.document!==row.document||s.revision!==row.revision||s.studyId!==row.studyId){
+   close(row,'expired')
+   reject('STALE_TARGET','The study or inputs changed. Review a fresh proposal.')
+  }
+  if(s.dirty||s.busy)reject('DIRTY_EDITOR','Finish the current edit or study first.')
+  commit(row.document,row.revision,row.candidate.project,row.candidate.studyId)
+  const result=close(row,'applied')
+  for(const other of records.values())if(other.state==='pending')close(other,'superseded')
+  return result
+ }
+ function discard(id){return close(requirePending(id),'discarded')}
+ function reset(){
+  for(const row of records.values())if(row.state==='pending')close(row,'expired')
+  records.clear();requests.clear()
+ }
+ return {stage,status,apply,discard,reset}
+}
+const api={create}
+if(typeof module!=='undefined')module.exports=api
+else globalThis.GFEMAgentReview=api
+})()
+
+;
+// Route typed requests. Only the dock's local review buttons get commit access.
+;(()=>{
+'use strict'
+const error=(code,message)=>({ok:false,code,message})
+function create(reviews){
+ const owner=globalThis.GFEMAgentProject
+ function context(){
+  const current=GFEMAgentWorkspaces.current(), s=owner.read()
+  return {...current,project:s?{document:s.document,revision:s.revision,studyId:s.studyId,
+   name:s.project.name,selection:s.selection,busy:s.busy,dirty:s.dirty}:null}
+ }
+ function call(name,args={},who={}){
+  try{
+   const s=owner.read(),target=who.context?.project
+   if(!args||typeof args!=='object'||Array.isArray(args))return error('INVALID_INPUT','Expected a named argument object.')
+   if(who.source==='omp'&&target?.document!==s?.document)
+    return error('STALE_TARGET','The Project was opened or replaced. Start another turn.')
+   if(name==='describe')return {ok:true,apiVersion:1,workspaces:GFEMAgentWorkspaces.describe(),
+    projectOpen:!!s,compute:false,proposals:who.mode==='review',units:'Project uses mm, N, MPa, tonne, s. Other workspaces can differ.'}
+   if(name==='find_material'){
+    const query=typeof args.query==='string'&&Cards.compact(args.query.slice(0,100))
+    if(!query||query.length<2)return error('INVALID_INPUT','Enter a material name or grade.')
+    const cards=[]
+    for(const c of materialRecords){
+     if(!Cards.compact(c.name).includes(query))continue
+     const {E,nu,rho}=c.props
+     cards.push({name:c.name,origin:c.origin,E,nu,rho,source:c.source})
+     if(cards.length===8)break
+    }
+    return {ok:true,cards,units:{E:'MPa',rho:'tonne/mm³'},scope:'Built-in cards. Confirm the exact source and suitability before assigning.'}
+   }
+   if(name==='request_compute')return error('COMPUTE_DISABLED','The assistant cannot start computations. It can read existing results.')
+   if(name==='review_status')return {ok:true,...reviews.status(args.proposalId,who.source)}
+   if(name==='inspect'&&args.workspace&&args.workspace!=='project')
+    return {ok:true,view:GFEMAgentWorkspaces.inspect(args.workspace)}
+   if(name==='locate'){
+    if(who.mode!=='review')return error('READ_ONLY','Switch to Review to highlight controls.')
+    GFEMAgentWorkspaces.locate(args.workspace,args.control)
+    return {ok:true,control:args.control}
+   }
+   if(!s)return error('NO_PROJECT','Open Project manually to inspect or edit it. Other workspaces can be inspected by name.')
+   const {project:p,document,revision}=s
+   const studyId=args.studyId??target?.studyId??s.studyId
+   if(studyId!=null&&!p.studies.some(st=>st.id===studyId))return error('STALE_TARGET','No such study in this project.')
+   const ref={document,revision,studyId}
+   if(name==='inspect')return {ok:true,...ref,busy:s.busy,dirty:s.dirty,
+    selection:s.studyId===studyId?s.selection:null,model:GFEMAgentRead.inspect(p,studyId,args.cursor??0)}
+   if(name==='resolve_region')return {ok:true,...ref,region:GFEMAgentRead.region(p,studyId,args.group)}
+   if(name==='query_result'||name==='compare_results'){
+    const a=owner.result(studyId)
+    if(!a)return error('NO_RESULT','No current result for that study. The assistant cannot run a solve.')
+    if(name==='query_result')return {ok:true,...ref,result:GFEMAgentResults.query(a)}
+    const b=owner.result(args.otherStudyId)
+    if(!b)return error('NO_RESULT','Both studies need current results.')
+    const x=GFEMProject.resolve(p,studyId),y=GFEMProject.resolve(p,args.otherStudyId)
+    if(x.study.kind!==y.study.kind)return error('INCOMPATIBLE','Choose two studies of the same kind.')
+    return {ok:true,...ref,otherStudyId:args.otherStudyId,comparison:GFEMAgentResults.compare(a,b)}
+   }
+   if(name!=='propose'&&name!=='focus')return error('UNKNOWN_TOOL','Unknown GFEM tool.')
+   if(who.mode!=='review')return error('READ_ONLY','Switch to Review before asking for changes.')
+   if(target&&target.revision!==revision)return error('STALE_TARGET','Project inputs changed during this turn. Ask again.')
+   if(name==='focus'){
+    if(who.source==='mcp'&&(args.document!==document||args.baseRevision!==revision))
+     return error('STALE_TARGET','Inspect Project first and supply document and baseRevision.')
+    owner.focus(studyId,args.group)
+    return {ok:true,...ref,group:args.group}
+   }
+   if(args.document!==document||args.baseRevision!==revision)
+    return error('STALE_TARGET','Inspect the current Project document and revision before proposing.')
+   if(who.source==='omp'&&studyId!==target?.studyId)
+    return error('STALE_TARGET','Select the intended study in Project before proposing edits.')
+   return {ok:true,...reviews.stage({...args,studyId},who.source)}
+  }catch(e){return error(typeof e.code==='string'?e.code:'INVALID_INPUT',String(e.message||e).slice(0,700))}
+ }
+ return {context,call}
+}
+globalThis.GFEMAgentActions={create}
+})()
+
+;
+;(()=>{
+'use strict'
+function create({onState,onEvent,onCall}){
+ const match=location.protocol==='http:'&&location.hostname==='127.0.0.1'&&/^#assistant=([a-f0-9]{64})$/.exec(location.hash)
+ const key=match?.[1]
+ if(key)window.history.replaceState(null,'',location.pathname+location.search)
+ let socket=null,ready=false,external=false
+ function write(msg){
+  if(!ready||socket?.readyState!==WebSocket.OPEN)throw Error('Connect the local companion first.')
+  socket.send(JSON.stringify(msg))
+ }
+ function disconnect(){
+  const ws=socket
+  socket=null;ready=external=false
+  ws?.close()
+  onState('disconnected')
+ }
+ function connect(){
+  if(!key||socket)return
+  const ws=socket=new WebSocket('ws://'+location.host+'/agent/ws',key)
+  onState('connecting')
+  ws.onclose=()=>{
+   if(socket!==ws)return
+   socket=null;ready=external=false
+   onState('disconnected','Connection closed. Use the companion’s current private link in one window.')
+  }
+  ws.onmessage=async({data})=>{
+   if(socket!==ws)return
+   let msg
+   try{msg=JSON.parse(data)}catch{ws.close();return}
+   if(!msg)return
+   if(msg.type==='ready'){
+    ready=true;onState('connected');onEvent(msg)
+   }else if(ready&&msg.type==='call'){
+    const {id,name,args,source,turnId}=msg
+    let result
+    if(!(source==='omp'||source==='mcp'&&external))
+     result={ok:false,code:'ACCESS_DENIED',message:'Access disabled.'}
+    else try{
+     result=await onCall(name,args,{source,turnId})
+     if(JSON.stringify(result).length>48000)result={ok:false,code:'LIMIT',message:'Narrow the query to a specific item.'}
+    }catch{result={ok:false,code:'REQUEST_FAILED',message:'GFEM could not complete the request.'}}
+    if(socket===ws&&ws.readyState===WebSocket.OPEN)write({type:'reply',id,result})
+   }else if(ready&&['delta','done','error'].includes(msg.type))onEvent(msg)
+  }
+ }
+ return {available:!!key,connect,disconnect,
+  prompt({turnId,text,context}){write({type:'prompt',turnId,text,context})},
+  abort(){if(ready)write({type:'abort'})},
+  allowExternal(enabled){external=enabled===true;write({type:'external',enabled:external})}
+ }
+}
+globalThis.GFEMAgentConnection={create}
+})()
+
+;
+// Deterministic shortcuts remain useful without a provider or a local companion.
+;(()=>{
+'use strict'
+function run(text,context,call){
+ const [cmd,...parts]=text.trim().split(/\s+/),p=context.project
+ function ask(name,args={}){
+  const r=call(name,args)
+  if(!r.ok)throw Error(r.message)
+  return r
+ }
+ function stage(op){
+  if(!p)throw Error('Open Project first, then select a study or create a part.')
+  ask('propose',{document:p.document,baseRevision:p.revision,studyId:p.studyId,
+   requestId:crypto.randomUUID(),operations:[op]})
+ }
+ function numbers(n){
+  const items=parts.slice(-n).map(Number)
+  if(parts.length<=n||!items.every(Number.isFinite))throw Error('Use /help to check the required numbers and units.')
+  return items
+ }
+ const group=parts[0]
+ switch(cmd.toLowerCase()){
+  case '/help':return [
+   'Local commands · no provider needed',
+   '/inspect  Active Project inputs',
+   '/view  Current workspace settings',
+   '/bore or /bracket  Add an editable example',
+   '/region Bore  Measure a named face group',
+   '/show Bore  Locate a Project group',
+   '/fix Xmin  Clamp translations',
+   '/force Bore 1000 0 0  Add total XYZ force in N',
+   '/pressure Bore 0.2  Add pressure in MPa',
+   '/hole 24  Copy plate with new diameter in mm',
+   '/result  Read a current cached result',
+   'Use exact group names. Changes are staged for review.'
+  ].join('\n')
+  case '/view':{
+   if(context.workspace==='project')return run('/inspect',context,call)
+   const v=ask('inspect',{workspace:context.workspace}).view
+   return [v.label,...v.controls.map(t=>t.label+' · '+t.value),v.scope].join('\n')
+  }
+  case '/inspect':{
+   const {model:m,studyId}=ask('inspect')
+   if(!m.study)return m.name+' · empty project. Use /bore or /bracket to start.'
+   const lines=[m.name+' · #'+studyId+' '+m.study.name,
+    m.part.name+' · '+m.part.nodes+' nodes · '+m.part.elements+' elements',
+    'Case · '+(m.study.loadcase?'#'+m.study.loadcase+' ':'')+m.activeCase,'Regions · '+(m.groups.join(', ')||'none')]
+   for(const q of m.supports)lines.push((q.group||'Nodes')+' · restraint '+q.values.map(v=>v??'free').join(' / ')+(q.basis?' (local)':''))
+   for(const q of m.loads)lines.push((q.group||'Nodes')+' · '+q.kind+' '+(q.vector?.join(' / ')??q.value)+
+    (q.kind==='traction'||q.kind==='pressure'?' MPa':q.kind==='nodal'?' per node':' N'))
+   const fmt=v=>v.map(x=>+x.toPrecision(7)).join(' / ')
+   for(const q of m.applied?.contributors||[])lines.push(q.group+' · '+q.kind+
+    (q.areaMm2!=null?' over '+Number(q.areaMm2.toPrecision(7))+' mm²':'')+' → '+fmt(q.forceN)+' N')
+   if(m.applied)lines.push('Input force · '+fmt(m.applied.forceN)+' N',
+    'Input moment · '+fmt(m.applied.momentNmm)+' N·mm about ['+fmt(m.applied.originMm)+'] mm')
+   if(m.nextCursor)lines.push('First page shown. Inspect all assignments in Project.')
+   if(m.previewIssue)lines.push(m.previewIssue)
+   return lines.join('\n')
+  }
+  case '/result':return JSON.stringify(ask('query_result').result,null,2)
+  case '/region':{
+   const r=ask('resolve_region',{group:parts.join(' ')}).region
+   return r.group+' · '+r.facets+' facets · '+r.nodes+' nodes'+(r.areaMm2!=null?' · '+(+r.areaMm2.toPrecision(7))+' mm²':'')
+  }
+  case '/show':ask('focus',{group:parts.join(' ')});return 'Highlighted in Project.'
+  case '/bracket':case '/bore':
+   if(parts.length)throw Error('Examples take no arguments.')
+   return stage({op:'example.add',example:cmd.slice(1).toLowerCase()})
+  case '/force':return stage({op:'force.add',group:parts.slice(0,-3).join(' '),vector:numbers(3)})
+  case '/pressure':return stage({op:'pressure.add',group:parts.slice(0,-1).join(' '),value:numbers(1)[0]})
+  case '/fix':return stage({op:'support.add',group:parts.join(' '),values:[0,0,0]})
+  case '/hole':
+   if(parts.length!==1||!(Number(group)>0))throw Error('Enter a positive diameter in mm.')
+   return stage({op:'geometry.edit',radius:Number(group)/2,copy:true})
+  default:throw Error('Unknown local command. Type /help to list commands.')
+ }
+}
+globalThis.GFEMAgentLocal={run}
+})()
+
+;
+// A sibling of both main and the subpage stack. Never reparent the conversation.
+;(()=>{
+'use strict'
+globalThis.createGFEMDock=function(){
+ const bar=document.getElementById('titlebar')
+ const toggle=document.createElement('button')
+ toggle.id='gfemAssistant'
+ toggle.type='button'
+ toggle.setAttribute('aria-controls','gfemChat')
+ toggle.title='Toggle assistant'
+ toggle.innerHTML='<svg class="ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5h12v9H8l-4 2.5v-2.5H2zM5 6h6M5 8.5h3" stroke="currentColor" stroke-width="1.35" fill="none" stroke-linejoin="round"/></svg><span>Assistant</span>'
+ toggle.setAttribute('aria-label','Toggle Assistant')
+ bar.insertBefore(toggle,document.getElementById('help'))
+ const root=document.createElement('aside')
+ root.id='gfemChat'
+ root.setAttribute('aria-label','GFEM Assistant')
+ root.hidden=true
+ root.innerHTML=`
+  <div class="agent-grip" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Assistant width" title="Drag or use arrow keys to resize. Double-click to reset."></div>
+  <div class="agent-heading">
+   <strong>Assistant</strong><span data-ref="status" role="status"></span>
+   <button data-ref="connect" hidden>Connect OMP</button><button data-ref="disconnect" hidden>Disconnect</button>
+   <button class="agent-hide" aria-label="Collapse assistant" title="Collapse">›</button>
+  </div>
+  <div class="agent-scope"><div data-ref="context"></div><div data-ref="pins"></div></div>
+  <div data-ref="log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation" tabindex="0"></div>
+  <div class="agent-footer">
+   <div data-ref="suggestions"></div>
+   <div class="agent-box">
+    <textarea data-ref="composer" aria-label="Message the assistant" rows="3"></textarea>
+    <div class="agent-controls">
+     <select data-ref="mode" aria-label="Assistant permissions"><option value="ask">Ask</option><option value="review" selected>Review</option></select>
+     <label><input type="checkbox" data-ref="external" disabled> Allow MCP</label>
+     <button data-ref="stop" hidden>Stop</button><button data-ref="send" class="primary">Send ↵</button>
+    </div>
+   </div>
+  </div>`
+ document.body.append(root)
+ const ui={root,toggle,open}
+ for(const item of root.querySelectorAll('[data-ref]'))ui[item.dataset.ref]=item
+ const grip=root.querySelector('.agent-grip')
+ let width=380
+ try{width=Math.max(320,Math.min(640,Number(localStorage.getItem('gfem-chat-width'))||380))}catch{}
+ function resize(px){
+  const max=Math.max(320,Math.min(640,window.innerWidth-770))
+  width=Math.round(Math.max(320,Math.min(max,px)))
+  document.body.style.setProperty('--agent-width',width+'px')
+  grip.setAttribute('aria-valuemin','320');grip.setAttribute('aria-valuemax',max)
+  grip.setAttribute('aria-valuenow',width)
+ }
+ function save(){
+  try{localStorage.setItem('gfem-chat-width',String(width))}catch{}
+ }
+ function open(on=true){
+  if(root.hidden===!on)return
+  root.hidden=!on
+  document.body.classList.toggle('withAgent',on)
+  toggle.setAttribute('aria-expanded',String(on))
+  if(on)resize(width)
+  else if(root.contains(document.activeElement))toggle.focus()
+ }
+ toggle.setAttribute('aria-expanded','false')
+ toggle.onclick=()=>{open(root.hidden);if(!root.hidden)ui.composer.focus()}
+ root.querySelector('.agent-hide').onclick=()=>open(false)
+ root.addEventListener('keydown',e=>{
+  e.stopPropagation()
+  if(e.key==='Escape'&&!e.isComposing){e.preventDefault();open(false)}
+ })
+ grip.onpointerdown=e=>{
+  if(e.button!==0)return
+  grip.setPointerCapture(e.pointerId)
+  e.preventDefault()
+ }
+ grip.onpointermove=e=>{if(grip.hasPointerCapture(e.pointerId))resize(window.innerWidth-e.clientX)}
+ grip.onlostpointercapture=save
+ grip.ondblclick=()=>{resize(380);save()}
+ grip.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','Enter'].includes(e.key))return
+  e.preventDefault()
+  resize(e.key==='Enter'?380:width+(e.key==='ArrowLeft'?16:-16))
+  save()
+ }
+ window.addEventListener('resize',()=>{if(!root.hidden)resize(width)})
+ return ui
+}
+})()
+
+;
+// One dock for the whole workbench. No agent text is interpreted as markup.
+;(()=>{
+'use strict'
+const ui=createGFEMDock(),owner=GFEMAgentProject
+const cards=new Map()
+let turn=null, connection='disconnected', pins=[], lastDoc, lastRevision, mcpAvailable=false
+function make(parent,tag,text,cls){
+ const el=document.createElement(tag)
+ if(cls)el.className=cls
+ if(text!=null)el.textContent=text
+ parent.append(el)
+ return el
+}
+function button(parent,text,run,cls){
+ const b=make(parent,'button',text,cls)
+ b.type='button'
+ b.onclick=()=>{try{run()}catch(e){note(e.message)}}
+ return b
+}
+const bottom=()=>{ui.log.scrollTop=ui.log.scrollHeight}
+function line(text,cls){
+ const el=make(ui.log,'div',text,cls)
+ bottom()
+ return el
+}
+function note(text){return line(text,'agent-note')}
+function onChange(receipt){
+ const row=cards.get(receipt.proposalId)
+ if(!row)return
+ row.actions.replaceChildren()
+ row.heading.textContent=row.title+' · '+receipt.status
+ cards.delete(receipt.proposalId)
+}
+function onReview(review){
+ const {proposalId,changes,source,baseRevision,studyId}=review
+ const title=({mcp:'External MCP',omp:'OMP',local:'Local'})[source]||'Proposal'
+ const card=line('','agent-card')
+ const heading=make(card,'strong',title+' · Review changes')
+ make(card,'div','Project r'+baseRevision+(studyId?' · Study #'+studyId:''))
+ const list=make(card,'ul')
+ for(const change of changes)make(list,'li',change)
+ const controls=make(card,'div',null,'agent-actions')
+ cards.set(proposalId,{heading,actions:controls,title,source})
+ button(controls,'Apply',()=>{
+  if(ui.mode.value!=='review')throw Error('Switch to Review to apply changes.')
+  if(source==='mcp'&&!ui.external.checked)throw Error('MCP access has been revoked.')
+  reviews.apply(proposalId)
+  note('Applied to Project. Use Project → Undo to restore the prior inputs. Results may need updating.')
+ },'primary')
+ button(controls,'Discard',()=>reviews.discard(proposalId))
+ ui.open(true)
+ bottom()
+}
+const reviews=GFEMAgentReview.create({read:owner.read,commit:owner.commit,onReview,onChange})
+const actions=GFEMAgentActions.create(reviews)
+function resetReviews(source){
+ for(const [id,row] of cards){
+  if(source&&row.source!==source)continue
+  try{reviews.discard(id)}catch{onChange({proposalId:id,status:'expired'})}
+ }
+}
+function sync(){
+ const ctx=actions.context(),p=ctx.project
+ if(lastDoc&&lastDoc!==p?.document){
+  session.disconnect()
+  pins=[]
+  reviews.reset()
+  ui.log.replaceChildren()
+  ui.composer.value=''
+  note('Project replaced. Start a new conversation to use the new document.')
+ }
+ if(lastRevision!=null&&lastRevision!==p?.revision){
+  pins=[]
+  for(const [id,row] of cards)reviews.status(id,row.source)
+ }
+ lastDoc=p?.document
+ lastRevision=p?.revision
+ const target=p?p.name+(p.studyId?' · #'+p.studyId:' · empty')+' · r'+p.revision:'Open Project to edit a model'
+ ui.context.textContent='Viewing '+[ctx.label,ctx.subpage].filter(Boolean).join(' / ')+'\nTarget  '+target
+ ui.pins.replaceChildren()
+ if(p?.selection&&!pins.some(x=>x.key===p.selection.key&&x.studyId===p.studyId)&&pins.length<6)
+  button(ui.pins,'+ '+p.selection.label,()=>{pins.push({...p.selection,studyId:p.studyId});sync()})
+ for(const pin of pins)button(ui.pins,'#'+pin.studyId+' '+pin.label+' ×',()=>{pins=pins.filter(x=>x!==pin);sync()})
+}
+function controls(){
+ const live=connection==='connected'
+ ui.status.textContent=live?'OMP connected':connection==='connecting'?'Connecting…':'Local commands'
+ ui.connect.hidden=!session.available||connection!=='disconnected'
+ ui.disconnect.hidden=connection==='disconnected'
+ ui.external.disabled=!live||!mcpAvailable
+ ui.external.title=mcpAvailable?'Allow the paired MCP client to read this workbench and propose changes in Review mode.':'Start the companion with GFEM_MCP_TOKEN to use MCP.'
+ ui.send.disabled=!!turn
+ ui.stop.hidden=!turn
+ ui.composer.placeholder=live?'Ask about this model…':'Type /help for local commands'
+}
+function finish(message){
+ if(turn?.indicator)turn.indicator.remove()
+ turn=null
+ if(message)note(message)
+ controls()
+}
+function onState(state,message){
+ connection=state
+ if(state==='disconnected'){
+  ui.external.checked=false
+  resetReviews('mcp')
+  resetReviews('omp')
+  finish(message||'Disconnected. Local commands are available.')
+ }
+ controls()
+}
+function onEvent(event){
+ if(event.type==='ready'){mcpAvailable=!!event.mcpAvailable;controls();return}
+ if(!turn||turn.id!==event.turnId)return
+ if(event.type==='delta'){
+  if(!turn.answer){turn.indicator.remove();turn.answer=line('','agent-answer')}
+  const follow=ui.log.scrollHeight-ui.log.scrollTop-ui.log.clientHeight<72
+  turn.answer.append(document.createTextNode(event.text))
+  if(follow)bottom()
+ }else if(event.type==='done')finish()
+ else if(event.type==='error')finish(event.text||'OMP could not complete the request.')
+}
+function onCall(name,args,{source,turnId}){
+ const remote=source==='mcp'
+ if(connection!=='connected'||(remote?!ui.external.checked:source!=='omp'||!turn||turnId!==turn.id))
+  return {ok:false,code:'ACCESS_DENIED',message:'This request is no longer active.'}
+ const mode=ui.mode.value==='ask'||(!remote&&turn.context.mode==='ask')?'ask':'review'
+ const result=actions.call(name,args,{source,mode,context:remote?null:turn.context})
+ if(name!=='propose'||!result.ok)note((remote?'MCP':'OMP')+' · '+name+(result.ok?'':' · '+result.message))
+ return result
+}
+const session=GFEMAgentConnection.create({onState,onEvent,onCall})
+function send(){
+ const text=ui.composer.value.trim()
+ if(turn||!text)return
+ const context={...actions.context(),mode:ui.mode.value,pins:[...pins]}
+ if(!text.startsWith('/')&&connection!=='connected'){
+  note(session.available?'Connect OMP to send this question.':'Open the private link printed by npm run assistant for OMP chat. Type /help for local commands.')
+  return
+ }
+ ui.composer.value=''
+ line(text,'agent-user')
+ if(text.startsWith('/')){
+  try{
+   const message=GFEMAgentLocal.run(text,context,(name,args)=>actions.call(name,args,{source:'local',mode:context.mode,context}))
+   if(message)line(message,'agent-answer')
+  }catch(e){note(e.message)}
+  return
+ }
+ turn={id:crypto.randomUUID(),context,indicator:note('OMP is working…')}
+ controls()
+ try{session.prompt({turnId:turn.id,text,context})}catch(e){finish(e.message)}
+}
+ui.composer.maxLength=8000
+ui.composer.onkeydown=e=>{
+ if(e.isComposing)return
+ if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}
+}
+ui.connect.onclick=()=>{try{session.connect()}catch(e){note(e.message)}}
+ui.disconnect.onclick=()=>session.disconnect()
+ui.send.onclick=send
+ui.stop.onclick=()=>{session.abort();finish('Stopped the reply. Review any pending edits separately.')}
+ui.external.onchange=()=>{
+ session.allowExternal(ui.external.checked)
+ if(!ui.external.checked)resetReviews('mcp')
+ note(ui.external.checked?'MCP can now read this workbench. Edits still require local review.':'External MCP access off.')
+}
+ui.mode.onchange=()=>note(ui.mode.value==='ask'?'Ask mode · inspection only.':'Review mode · proposed edits require your approval.')
+for(const [title,command] of [['Inspect','/inspect'],['New plate','/bore'],['New bracket','/bracket'],['Help','/help']]){
+ button(ui.suggestions,title,()=>{
+  if(ui.composer.value.trim()||turn){note('Send or clear the current draft first.');return}
+  ui.composer.value=command;send()
+ })
+}
+window.addEventListener('gfem:project',sync)
+document.getElementById('pages').addEventListener('click',()=>queueMicrotask(sync))
+const subpages=document.getElementById('gfemSubpages')
+new MutationObserver(sync).observe(subpages.querySelector('.subTrail'),{childList:true,characterData:true,subtree:true})
+new MutationObserver(sync).observe(subpages,{attributes:true,attributeFilter:['hidden']})
+window.addEventListener('pagehide',()=>session.disconnect())
+sync();controls()
+line('Select a region in Project to attach it here, or start with a plate or bracket. You review every model change.','agent-answer')
+note(session.available?'Connect OMP to send prompts and requested model summaries to your configured provider.':'Local commands work offline. For OMP, open the private companion link. No computations start from chat.')
+if(session.available)ui.open(true)
 })()
 </script></html>
 

@@ -60,7 +60,7 @@
  document.addEventListener('click',e=>{
   if(!stack.length)return
   const button=e.target.closest('#pages button,#titlebar button')
-  if(!button)return
+  if(!button||button.id==='gfemAssistant')return
   while(stack.length)close(current().view)
   button.focus({preventScroll:true})
  },true)
