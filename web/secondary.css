@@ -1,0 +1,154 @@
+section.secondary {
+ --border:#bcc9d5;
+ --rule:#dce4ea;
+ --bar:#f4f7fa;
+ --ink:#20364a;
+ --caption:#4c6172;
+ --accent:#1964a5;
+ --metal:#e6edf4;
+ display:flex;
+ flex-direction:column;
+ height:calc(100dvh - 64px);
+ overflow:auto;
+ background:#d4dee7;
+ color:var(--ink);
+ font:13px/1.38 "Segoe UI", system-ui, sans-serif;
+ font-variant-numeric:tabular-nums;
+}
+.secondary [hidden], .secondary[hidden] {display:none!important}
+.secondary .sTools, .secondary .actions, .secondary .options, .secondary .subnav {
+ display:flex; align-items:center; gap:6px; flex-wrap:wrap;
+}
+.secondary .sTools {
+ padding:6px 14px; min-height:40px; background:var(--bar); border-bottom:1px solid var(--border);
+ flex:none;
+}
+.secondary h1 {margin:0; color:#143654; font:600 14px "Segoe UI",sans-serif; letter-spacing:0}
+.secondary .sMethod {padding-left:12px; margin-left:6px; border-left:1px solid var(--border); color:var(--caption)}
+.secondary .options {margin:0 0 0 auto}
+.secondary .layout {
+ display:grid; align-items:stretch; gap:0; margin:5px;
+ grid-template-columns:min(var(--pane,342px),50%) 6px minmax(0,1fr);
+ grid-template-rows:minmax(0,1fr);
+ flex:1; min-height:0;
+}
+.secondary .sSettings, .secondary .stage, .secondary .sMesh {
+ display:flex; flex-direction:column; min-height:0; min-width:0;
+ background:white; border:1px solid var(--border); border-radius:0; color:var(--ink);
+}
+.secondary .sHeading, .secondary .stage > .row:first-child {
+ background:var(--metal); padding:5px 12px; font-weight:600; min-height:33px;
+ display:flex; align-items:center; border-bottom:1px solid var(--border); flex:none;
+}
+.secondary .sDivider {
+ display:grid; place-items:center; cursor:col-resize; touch-action:none;
+}
+.secondary .sDivider::after {content:""; border-left:2px dotted #8497a7; height:34px}
+.secondary .sDivider:hover, .secondary .sDivider:focus-visible {background:#adceed}
+.secondary .panel {overflow:auto; border-radius:0; border:0; background:#fff; padding:12px; min-width:0}
+.secondary input, .secondary select, .secondary button, .secondary label,
+.secondary .kicker, .secondary textarea, .secondary .panel select {
+ font:inherit; letter-spacing:0; text-transform:none; color:inherit; margin:0;
+ accent-color:var(--accent);
+}
+.secondary input[type=number], .secondary select, .secondary textarea, .secondary button {
+ background:#fff; border:1px solid #aebfce; padding:3px 7px; min-height:26px; max-width:100%;
+ border-radius:2px;
+}
+.secondary input[type=number] {text-align:right}
+.secondary button {cursor:pointer; background:linear-gradient(#fff,#edf2f7); padding-inline:10px}
+.secondary :is(button,input,select,textarea,canvas,summary):focus-visible {outline:2px solid #1282d1; outline-offset:1px}
+.secondary button:not(:disabled):hover, .secondary button.active {background:#dfedfa; border-color:var(--accent)}
+.secondary button:disabled, .secondary input:disabled {color:#647789; cursor:default; opacity:0.72}
+.secondary :is(#cpSolve,#miSolve,#motSolve) {
+ background:var(--accent); color:#fff; border-color:#14558e;
+ font-weight:600; padding-inline:16px;
+}
+.secondary :is(#cpSolve,#miSolve,#motSolve):hover {background:#114c7d}
+.secondary :is(#cpSolve,#motSolve,#ptReset) {margin-top:9px}
+.secondary .row, .secondary .rbar {
+ display:flex; justify-content:space-between; align-items:center; gap:8px 12px;
+ font:inherit; flex-wrap:wrap; margin:0;
+}
+.secondary .stage {overflow:auto}
+.secondary .stage > .row, .secondary .rbar {padding:5px 12px; background:var(--bar); border-top:1px solid var(--rule); flex:none}
+.secondary .stage > .row:first-child {border-top:0}
+.secondary .stage .row label {display:flex; align-items:center; gap:5px}
+.secondary .row input[type=range] {width:auto; flex:1; min-width:70px; margin:0}
+.secondary .stage canvas {display:block; flex:1 1 0; min-height:210px; width:100%; height:0; background:white}
+.secondary :is(#miView,#motCanvas,#cpSolid) {background:linear-gradient(#dce7f0,#f9fbfd)}
+.secondary :is(#miView,#motCanvas) {cursor:grab; touch-action:none}
+.secondary .inline {display:block}
+.secondary .panel label {display:flex; align-items:center; justify-content:space-between; gap:5px; margin:3px 0}
+.secondary .panel label:has(input[type=number], select) {
+ margin:0; padding:3px 0; border-bottom:1px solid var(--rule);
+}
+.secondary .panel label input[type=number] {flex:none; width:43%; margin:0}
+.secondary .panel label select {flex:none; width:63%; margin:0}
+#cycle .panel input {margin:0}
+.secondary .panel label:has(input[type=checkbox]) {justify-content:start; margin:10px 0}
+.secondary .panel input[type=range] {width:100%; margin:2px 0 10px; display:block}
+.secondary output, .secondary .nums span {color:#145282; font-weight:600}
+.secondary .panel .row input[type=range] {width:auto; margin:0}
+.secondary .nums {display:block; padding:0; margin:9px 0; font:inherit}
+.secondary .nums > div, #htResults .nums, #miSummary > div {
+ display:flex; flex-wrap:wrap; align-items:baseline; gap:4px; padding:5px 6px; background:var(--bar);
+ justify-content:space-between; border-bottom:1px solid var(--rule); margin:0;
+}
+.secondary .nums label {margin:0; color:inherit}
+.secondary .nums span, #miSummary span:last-child {margin-left:auto}
+.secondary .stamp, .secondary .note {padding:8px; margin-top:10px; background:#edf4fa; font:inherit; color:#194d75}
+.secondary .warn {background:#fff4e4; color:#814811}
+.secondary .error, .secondary [role=alert]:not(:empty), #motFail:not(:empty) {background:#fff1ef; color:#92250f; padding:6px}
+.secondary .caption, .secondary small, .secondary summary, .secondary .panel p {
+ font-size:12px; line-height:1.5; color:var(--caption); margin:7px 0; overflow-wrap:anywhere;
+}
+.secondary .panel small {display:block}
+.secondary .stage small {margin:0; color:var(--caption)}
+.secondary .subnav .active {color:#194d75}
+.secondary summary {cursor:pointer; color:#185b95}
+.secondary .kicker {
+ background:var(--bar); border-block:1px solid var(--rule); margin:12px -12px 6px;
+ padding:4px 12px; font-weight:600;
+}
+.secondary hr {border:0; border-top:1px solid var(--rule); margin:10px 0}
+#import .sMesh {overflow:auto}
+#import .sSettings > .actions {background:var(--bar); margin:auto 0 0; padding:8px 10px; border-top:1px solid var(--rule); flex:none}
+#import .sSettings hr {display:none}
+#import .stage {flex:1; min-height:345px; border:0}
+#miDisplay {margin-left:auto; font-weight:400}
+#miDisplay:disabled {color:#516579; background:#f7f9fc}
+#miLegend .miScale {display:flex; gap:8px; align-items:center; flex:1 1 240px}
+#miRamp {flex:1; height:12px; display:flex}
+#miRamp span {flex:1}
+#miName {max-width:18ch; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+#miJson {width:100%; font:12px/1.4 Consolas,monospace; resize:vertical}
+#miStatus {margin:0; overflow-wrap:anywhere; border-top:1px solid var(--border)}
+#miSummary {padding:0; max-height:27%; flex:none}
+#miSummary > div {padding:3px 12px; background:white}
+#miSummary span:last-child {font-family:Consolas,monospace; white-space:pre-wrap}
+#htResults hr {display:none}
+#motion .stage label:has(#motWire) {margin-left:auto}
+#motion .panel label:has(#motMode) {display:block; margin:10px 0; border:0}
+#motion #motMode, #points #ptModel {width:100%; margin:4px 0}
+#motion svg {
+ width:calc(100% - 24px); margin:0 12px; height:98px; flex:none;
+ background:repeating-linear-gradient(#fff,#fff 23px,#dce4ea 24px);
+}
+#motion svg path {fill:none; stroke-width:2; vector-effect:non-scaling-stroke}
+#motRamp {height:10px; flex:1; background:linear-gradient(90deg,#192cc0,#076aff,#00bef5,#00dcca,#48d33f,#cde52c,#ffd52b,#ff7623,#dd251c)}
+#motScale {margin-left:auto}
+#cpSolid {flex:.7; min-height:115px}
+#cpRead {font-weight:600}
+#cycle .stage > .row, #cpRead + .row {justify-content:flex-start; gap:16px}
+#cycle .stage > .row span:first-child {color:#1265ad!important}
+#cycle .stage > .row span:last-child {color:#ca5117!important}
+@media(max-width:740px) {
+ .secondary .sMethod, .secondary .sDivider {display:none}
+ .secondary .layout {display:flex; flex-direction:column; flex:none; gap:6px}
+ .secondary .sSettings {max-height:42dvh}
+ .secondary .layout > .stage, .secondary .sMesh {height:max(65dvh,350px)}
+ :is(#motion,#coupon) .layout > .stage {height:max(70dvh,610px)}
+ .secondary .sTools {padding:6px 10px}
+ .secondary .options {margin:0}
+}

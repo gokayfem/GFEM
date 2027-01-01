@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "n": 8,
+  "arch": false,
+  "E": 70,
+  "nu": 0.3,
+  "rho": 2700,
+  "alpha": 23,
+  "temp": 0,
+  "weight": false,
+  "bc": "pin",
+  "base": 0,
+  "stroke": 0,
+  "loads": [],
+  "link": true,
+  "pin": {
+    "dx": 0.1,
+    "dy": 0,
+    "gap": 0.02,
+    "stiff": 50000
+  }
+}

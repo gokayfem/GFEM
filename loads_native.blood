@@ -1,0 +1,149 @@
+priv fn load_cross(a: [f64], b: [f64], d: u64) -> f64 {
+    let j = (d+1)%3
+    let k = (d+2)%3
+    a[j]*b[k] - a[k]*b[j]
+}
+
+// Q4 corners wind counterclockwise seen from outside. The oriented area
+// vector is affine in (u,v), so checking its projection at all corners
+// also rejects a fold between the Gauss points.
+priv fn load_quad(x: [f64], ids: [u32], p: [f64], mut out: [f64]) -> bool {
+    let index: [u64;4] = [0;4]
+    for i in 0..4 {
+        index[i] = 3*ids[i].to_u64()
+        if index[i] >= x.len() { return false }
+    }
+    let a: [f64;3] = [0.0;3]
+    let b: [f64;3] = [0.0;3]
+    let c: [f64;3] = [0.0;3]
+    for d in 0..3 {
+        a[d] = x[index[1]+d]-x[index[0]+d]
+        b[d] = x[index[3]+d]-x[index[0]+d]
+        c[d] = x[index[2]+d]-x[index[3]+d]-a[d]
+    }
+    let n0: [f64;3] = [0.0;3]
+    let nu: [f64;3] = [0.0;3]
+    let nv: [f64;3] = [0.0;3]
+    let margin: f64 = 0.0
+    let du: f64 = 0.0
+    let dv: f64 = 0.0
+    for d in 0..3 {
+        n0[d] = load_cross(a,b,d)
+        nu[d] = load_cross(a,c,d)
+        nv[d] = load_cross(c,b,d)
+        let mid = n0[d]+0.5*(nu[d]+nv[d])
+        margin += mid*n0[d]
+        du += mid*nu[d]
+        dv += mid*nv[d]
+    }
+    if du < 0.0 { margin += du }
+    if dv < 0.0 { margin += dv }
+    if !(margin > 0.0) { return false }
+    let gp: [f64;2] = [0.21132486540518713,0.7886751345948129]
+    for u in gp {
+        for v in gp {
+            let shape = [(1.0-u)*(1.0-v),u*(1.0-v),u*v,(1.0-u)*v]
+            let normal: [f64;3] = [0.0;3]
+            let norm2: f64 = 0.0
+            for d in 0..3 {
+                normal[d] = n0[d]+u*nu[d]+v*nv[d]
+                norm2 += normal[d]*normal[d]
+            }
+            let da = 0.25*std.f64.sqrt(norm2)
+            out[0] += da
+            for i in 0..4 {
+                let j = index[i]
+                let w = da*shape[i]
+                for d in 0..3 {
+                    out[1+d] += w*(x[j+d]-x[index[0]+d])
+                    if p[0] == 0.0 {
+                        out[4+j+d] -= 0.25*p[1]*shape[i]*normal[d]
+                    }
+                }
+                if p[0] != 0.0 { out[4+j] += w }
+            }
+            for d in 0..3 { out[1+d] += da*x[index[0]+d] }
+        }
+    }
+    true
+}
+
+// Weighted nodal inertia maps the rotational part of the distribution
+// to the requested moment about the patch centroid. Solve by Cholesky.
+priv fn load_spin(x: [f64], out: [f64], mut spin: [f64]) -> bool {
+    let m: [f64;9] = [0.0;9]
+    for i in 0..x.len()/3 {
+        let j = i*3
+        let w = out[4+j]/out[0]
+        if w == 0.0 { continue }
+        for d in 0..3 {
+            let r = x[j+d]-out[1+d]
+            for e in 0..3 {
+                if d != e {
+                    m[3*d+d] += w*(x[j+e]-out[1+e])*(x[j+e]-out[1+e])
+                    m[3*d+e] -= w*r*(x[j+e]-out[1+e])
+                }
+            }
+        }
+    }
+    let tol = (m[0]+m[4]+m[8])*1e-14
+    for i in 0..3 {
+        for j in 0..=i {
+            let s = m[3*i+j]
+            for k in 0..j { s -= m[3*i+k]*m[3*j+k] }
+            if i == j {
+                if !(s > tol) { return false }
+                m[3*i+i] = std.f64.sqrt(s)
+                spin[i] /= m[3*i+i]
+            } else {
+                m[3*i+j] = s/m[3*j+j]
+                spin[i] -= m[3*i+j]*spin[j]
+            }
+        }
+    }
+    for k in 0..3 {
+        let i = 2-k
+        for j in i+1..3 { spin[i] -= m[3*j+i]*spin[j] }
+        spin[i] /= m[3*i+i]
+    }
+    true
+}
+
+/// Parameters [mode, value.xyz, offset.xyz] in consistent units.
+/// Modes 0..4 are inward pressure (value.x), traction, force, remote
+/// force and pure moment. On success return 1 and [area, center.xyz, f...].
+@export("gfem_load")
+pub fn gfem_load(x: [f64], quads: [u32], params: [f64], mut result: [f64]) -> i32 {
+    if x.len()%3 != 0 || quads.len()%4 != 0 || quads.len() == 0 ||
+        params.len() != 7 || result.len() != 4+x.len() { return 0 }
+    for t in params { if !std.f64.is_finite(t) { return 0 } }
+    let mode = params[0]
+    if mode != 0.0 && mode != 1.0 && mode != 2.0 && mode != 3.0 && mode != 4.0 { return 0 }
+    for i in 0..result.len() { result[i] = 0.0 }
+    for q in 0..quads.len()/4 {
+        if !load_quad(x, quads[4*q..4*q+4], params, mut result) { return 0 }
+    }
+    let area = result[0]
+    if !(area > 0.0) { return 0 }
+    for d in 0..3 { result[1+d] /= area }
+    if mode != 0.0 {
+        let spin: [f64;3] = [0.0;3]
+        let force: [f64;3] = [0.0;3]
+        for d in 0..3 {
+            if mode == 4.0 { spin[d] = params[1+d] }
+            else { force[d] = params[1+d] }
+            if mode == 1.0 { force[d] *= area }
+            if mode == 3.0 { spin[d] = load_cross(params[4..7],params[1..4],d) }
+        }
+        if mode >= 3.0 && !load_spin(x,result,mut spin) { return 0 }
+        for i in 0..x.len()/3 {
+            let j = 3*i
+            let w = result[4+j]/area
+            if w == 0.0 { continue }
+            let r = [x[j]-result[1], x[j+1]-result[2], x[j+2]-result[3]]
+            for d in 0..3 { result[4+j+d] = w*(force[d]+load_cross(spin,r,d)) }
+        }
+    }
+    for t in result { if !std.f64.is_finite(t) { return 0 } }
+    1
+}

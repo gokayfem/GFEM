@@ -1,0 +1,48 @@
+namespace gfem
+
+/// Two six-DOF ports coupled at their midpoint. Rows of axes are the
+/// orthonormal local triad. Output is K (12x12), then B (6x12), row-major.
+/// B maps global displacements to relative local translations and rotations.
+@export("gfem_bushing")
+pub fn bushing(x:[f64],axes:[f64],stiffness:[f64],mut out:[f64])->i32 {
+    if x.len()!=6 || axes.len()!=9 || stiffness.len()!=6 || out.len()!=216 {return 0}
+    for v in x {if !std.f64.is_finite(v) {return 0}}
+    for v in axes {if !std.f64.is_finite(v) {return 0}}
+    for v in stiffness {if !std.f64.is_finite(v) || v<=0.0 {return 0}}
+    for i in 0..3 {
+        for j in 0..3 {
+            let dot:f64=0.0
+            for h in 0..3 {dot+=axes[3*i+h]*axes[3*j+h]}
+            let target:f64=if i==j {1.0} else {0.0}
+            if std.f64.abs(dot-target)>1.0e-9 {return 0}
+        }
+    }
+    for i in 0..216 {out[i]=0.0}
+    for i in 0..3 {
+        let r=144+12*i
+        for j in 0..3 {
+            let a=(j+1)%3
+            let b=(j+2)%3
+            let e=axes[3*i+j]
+            // Relative displacement at center is u2-u1 minus
+            // (theta1+theta2) cross (x2-x1)/2.
+            let arm=0.5*(axes[3*i+a]*(x[3+b]-x[b])-axes[3*i+b]*(x[3+a]-x[a]))
+            out[r+j]=-e
+            out[r+3+j]=arm
+            out[r+6+j]=e
+            out[r+9+j]=arm
+            out[r+39+j]=-e
+            out[r+45+j]=e
+        }
+    }
+    for i in 0..12 {
+        for j in 0..i+1 {
+            let v:f64=0.0
+            for h in 0..6 {v+=stiffness[h]*out[144+12*h+i]*out[144+12*h+j]}
+            if !std.f64.is_finite(v) {return 0}
+            out[12*i+j]=v
+            out[12*j+i]=v
+        }
+    }
+    return 1
+}

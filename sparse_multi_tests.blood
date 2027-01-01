@@ -1,0 +1,11 @@
+namespace gfem
+
+test "sparse block substitution matches two individual solves" {
+    let p:[u32;3]=[0,2,3]
+    let c:[u32;3]=[0,1,1]
+    let f:[f64;3]=[2.0,1.0,3.0]
+    let v:[f64;4]=[4.0,2.0,2.0,10.0]
+    assert sparse_multi(p,c,f,mut v)==1
+    assert v[0]==1.0 && v[1]==0.0 && v[2]==0.0 && v[3]==1.0
+    assert sparse_multi(p,c,f,mut v[0..3])==0
+}

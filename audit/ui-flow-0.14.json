@@ -1,0 +1,110 @@
+{
+  "channel": "msedge",
+  "version": "159.0.4402.78",
+  "viewport": {
+    "width": 1500,
+    "height": 1020
+  },
+  "pairs": 6,
+  "method": "Fresh contexts, alternating order. #rotor navigation and rerun click to Computed, Setup and Results clicks to synchronous layout. Excludes subsequent paint and GPU completion.",
+  "medianMs": {
+    "baseline": {
+      "first": 1520.3,
+      "rerun": 493.35,
+      "setup": 19.95,
+      "results": 16.05
+    },
+    "current": {
+      "first": 972.45,
+      "rerun": 39.2,
+      "setup": 2.3,
+      "results": 2.15
+    }
+  },
+  "samplesMs": [
+    {
+      "baseline": {
+        "first": 1965.800000000745,
+        "rerun": 498.7000000011176,
+        "setup": 20.5,
+        "results": 14.400000000372529
+      },
+      "current": {
+        "first": 990.0999999996275,
+        "rerun": 39.69999999925494,
+        "setup": 2.299999998882413,
+        "results": 2.400000000372529
+      }
+    },
+    {
+      "current": {
+        "first": 966.4000000003725,
+        "rerun": 38.70000000111759,
+        "setup": 3,
+        "results": 3
+      },
+      "baseline": {
+        "first": 1522.699999999255,
+        "rerun": 488,
+        "setup": 19.90000000037253,
+        "results": 16.199999999254942
+      }
+    },
+    {
+      "baseline": {
+        "first": 1511.2000000011176,
+        "rerun": 500,
+        "setup": 19.199999999254942,
+        "results": 10.900000000372529
+      },
+      "current": {
+        "first": 972.5999999996275,
+        "rerun": 39.19999999925494,
+        "setup": 2.199999999254942,
+        "results": 2.199999999254942
+      }
+    },
+    {
+      "current": {
+        "first": 963.7000000011176,
+        "rerun": 42,
+        "setup": 2.299999998882413,
+        "results": 2.099999999627471
+      },
+      "baseline": {
+        "first": 1512.0999999996275,
+        "rerun": 485,
+        "setup": 20,
+        "results": 16.59999999962747
+      }
+    },
+    {
+      "baseline": {
+        "first": 1517.9000000003725,
+        "rerun": 502.80000000074506,
+        "setup": 19.899999998509884,
+        "results": 15.900000000372529
+      },
+      "current": {
+        "first": 972.9000000003725,
+        "rerun": 39.19999999925494,
+        "setup": 2.300000000745058,
+        "results": 2.100000001490116
+      }
+    },
+    {
+      "current": {
+        "first": 972.2999999988824,
+        "rerun": 38.80000000074506,
+        "setup": 2.300000000745058,
+        "results": 2.099999999627471
+      },
+      "baseline": {
+        "first": 1532.5999999996275,
+        "rerun": 484.5,
+        "setup": 20.09999999962747,
+        "results": 16.59999999962747
+      }
+    }
+  ]
+}

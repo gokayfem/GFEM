@@ -1,0 +1,1217 @@
+[
+  {
+    "mesh": "lug",
+    "method": "penalty",
+    "bore": "interpolated",
+    "tolerance_mm": null,
+    "penalty_N_per_mm3": 10000,
+    "nodes": 625,
+    "cells": 289,
+    "bore_faces": 32,
+    "samples": 192,
+    "raw_radius_range_mm": [
+      11.992840939439198,
+      12.000463647557071
+    ],
+    "bore_radius_mm": null,
+    "pin_radius_mm": 11.9,
+    "pin_origin_mm": [
+      0,
+      0,
+      51
+    ],
+    "pin_axis": [
+      0,
+      1,
+      0
+    ],
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "base_z_mm": -0.12,
+    "contact_N": [
+      17.077176652587745,
+      0,
+      12217.742555707346
+    ],
+    "support_N": [
+      -17.07717665243645,
+      1.166540641861502e-9,
+      -12217.742555705558
+    ],
+    "imbalance_N": [
+      1.5129586472539813e-10,
+      1.166540641861502e-9,
+      1.788066583685577e-9
+    ],
+    "residual_N": 8.894858183339238e-10,
+    "min_gap_mm": -0.012990698583791961,
+    "max_penetration_mm": 0.012990698583791961,
+    "complementarity_error_mm": 0.012990698583791961,
+    "active_samples": 25,
+    "active_area_mm2": 214.53923758794684,
+    "peak_sample_MPa": 129.90698583791962,
+    "peak_von_mises_MPa": 83.72411208733521,
+    "strain_energy_Nmm": 73.76922006602413,
+    "penalty_energy_Nmm": 53.131651574405424,
+    "history": [
+      {
+        "factor": 0,
+        "iterations": 0,
+        "support_z_N": 0,
+        "residual_N": 0
+      },
+      {
+        "factor": 0.5,
+        "iterations": 1,
+        "support_z_N": 6.480057712643372e-9,
+        "residual_N": 1.1950760381296277e-9
+      },
+      {
+        "factor": 0.9,
+        "iterations": 3,
+        "support_z_N": -4799.736545901972,
+        "residual_N": 5.784386303275824e-10
+      },
+      {
+        "factor": 1,
+        "iterations": 3,
+        "support_z_N": -12217.742555705558,
+        "residual_N": 8.894858183339238e-10
+      }
+    ]
+  },
+  {
+    "mesh": "lug",
+    "method": "penalty",
+    "bore": "interpolated",
+    "tolerance_mm": null,
+    "penalty_N_per_mm3": 20000,
+    "nodes": 625,
+    "cells": 289,
+    "bore_faces": 32,
+    "samples": 192,
+    "raw_radius_range_mm": [
+      11.992840939439198,
+      12.000463647557071
+    ],
+    "bore_radius_mm": null,
+    "pin_radius_mm": 11.9,
+    "pin_origin_mm": [
+      0,
+      0,
+      51
+    ],
+    "pin_axis": [
+      0,
+      1,
+      0
+    ],
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "base_z_mm": -0.12,
+    "contact_N": [
+      16.427235159542093,
+      0,
+      14842.155107622093
+    ],
+    "support_N": [
+      -16.42723515877151,
+      1.4365468814503402e-9,
+      -14842.155107623392
+    ],
+    "imbalance_N": [
+      7.705835969318287e-10,
+      1.4365468814503402e-9,
+      -1.2987584341317415e-9
+    ],
+    "residual_N": 8.658389560878277e-10,
+    "min_gap_mm": -0.009985285744578687,
+    "max_penetration_mm": 0.009985285744578687,
+    "complementarity_error_mm": 0.009985285744578687,
+    "active_samples": 17,
+    "active_area_mm2": 149.44695455577056,
+    "peak_sample_MPa": 199.70571489157373,
+    "peak_von_mises_MPa": 107.49783075637949,
+    "strain_energy_Nmm": 112.35195806518414,
+    "penalty_energy_Nmm": 50.81532183996362,
+    "history": [
+      {
+        "factor": 0,
+        "iterations": 0,
+        "support_z_N": 0,
+        "residual_N": 0
+      },
+      {
+        "factor": 0.5,
+        "iterations": 1,
+        "support_z_N": 6.480057712643372e-9,
+        "residual_N": 1.1950760381296277e-9
+      },
+      {
+        "factor": 0.9,
+        "iterations": 4,
+        "support_z_N": -6352.828252204201,
+        "residual_N": 8.731149137020111e-10
+      },
+      {
+        "factor": 1,
+        "iterations": 3,
+        "support_z_N": -14842.155107623392,
+        "residual_N": 8.658389560878277e-10
+      }
+    ]
+  },
+  {
+    "mesh": "lug",
+    "method": "penalty",
+    "bore": "interpolated",
+    "tolerance_mm": null,
+    "penalty_N_per_mm3": 40000,
+    "nodes": 625,
+    "cells": 289,
+    "bore_faces": 32,
+    "samples": 192,
+    "raw_radius_range_mm": [
+      11.992840939439198,
+      12.000463647557071
+    ],
+    "bore_radius_mm": null,
+    "pin_radius_mm": 11.9,
+    "pin_origin_mm": [
+      0,
+      0,
+      51
+    ],
+    "pin_axis": [
+      0,
+      1,
+      0
+    ],
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "base_z_mm": -0.12,
+    "contact_N": [
+      11.553242318065571,
+      0,
+      16984.52592295322
+    ],
+    "support_N": [
+      -11.55324231910312,
+      3.842615114990622e-11,
+      -16984.525922954475
+    ],
+    "imbalance_N": [
+      -1.0375487136116135e-9,
+      3.842615114990622e-11,
+      -1.255102688446641e-9
+    ],
+    "residual_N": 5.238689482212067e-10,
+    "min_gap_mm": -0.007352400296595004,
+    "max_penetration_mm": 0.007352400296595004,
+    "complementarity_error_mm": 0.007352400296595004,
+    "active_samples": 16,
+    "active_area_mm2": 144.03169577571066,
+    "peak_sample_MPa": 294.0960118638002,
+    "peak_von_mises_MPa": 133.95199408034523,
+    "strain_energy_Nmm": 150.95017801736776,
+    "penalty_energy_Nmm": 45.33129839775172,
+    "history": [
+      {
+        "factor": 0,
+        "iterations": 0,
+        "support_z_N": 0,
+        "residual_N": 0
+      },
+      {
+        "factor": 0.5,
+        "iterations": 1,
+        "support_z_N": 6.480057712643372e-9,
+        "residual_N": 1.1950760381296277e-9
+      },
+      {
+        "factor": 0.9,
+        "iterations": 3,
+        "support_z_N": -7913.121334444629,
+        "residual_N": 7.8580342233181e-10
+      },
+      {
+        "factor": 1,
+        "iterations": 3,
+        "support_z_N": -16984.525922954475,
+        "residual_N": 5.238689482212067e-10
+      }
+    ]
+  },
+  {
+    "mesh": "lug",
+    "method": "hard",
+    "bore": "interpolated",
+    "tolerance_mm": 1e-8,
+    "penalty_N_per_mm3": null,
+    "nodes": 625,
+    "cells": 289,
+    "bore_faces": 32,
+    "samples": 192,
+    "raw_radius_range_mm": [
+      11.992840939439198,
+      12.000463647557071
+    ],
+    "bore_radius_mm": null,
+    "pin_radius_mm": 11.9,
+    "pin_origin_mm": [
+      0,
+      0,
+      51
+    ],
+    "pin_axis": [
+      0,
+      1,
+      0
+    ],
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "base_z_mm": -0.12,
+    "contact_N": [
+      -433.48568779430076,
+      0,
+      23270.19931927098
+    ],
+    "support_N": [
+      433.4856877950639,
+      2.9763214115519077e-10,
+      -23270.199319257787
+    ],
+    "imbalance_N": [
+      7.631228982063476e-10,
+      2.9763214115519077e-10,
+      1.3194949133321643e-8
+    ],
+    "residual_N": 2.3865140974521637e-9,
+    "min_gap_mm": -4.729192995545084e-9,
+    "max_penetration_mm": 4.729192995545084e-9,
+    "complementarity_error_mm": 4.729192995545084e-9,
+    "active_samples": 5,
+    "active_area_mm2": 34.81926271657718,
+    "peak_sample_MPa": 888.4480486116333,
+    "peak_von_mises_MPa": 181.13697380147164,
+    "strain_energy_Nmm": 287.0341919210087,
+    "penalty_energy_Nmm": 0,
+    "history": [
+      {
+        "factor": 0,
+        "iterations": 0,
+        "support_z_N": 0,
+        "residual_N": 0
+      },
+      {
+        "factor": 0.5,
+        "iterations": 0,
+        "support_z_N": 6.480057712643372e-9,
+        "residual_N": 1.1950760381296277e-9
+      },
+      {
+        "factor": 0.9,
+        "iterations": 55,
+        "support_z_N": -11842.940000726914,
+        "residual_N": 1.888111000880599e-9
+      },
+      {
+        "factor": 1,
+        "iterations": 53,
+        "support_z_N": -23270.199319257787,
+        "residual_N": 2.3865140974521637e-9
+      }
+    ]
+  },
+  {
+    "mesh": "lug",
+    "method": "hard",
+    "bore": "nominal",
+    "tolerance_mm": 0.000001,
+    "penalty_N_per_mm3": null,
+    "nodes": 625,
+    "cells": 289,
+    "bore_faces": 32,
+    "samples": 192,
+    "raw_radius_range_mm": [
+      11.992840939439198,
+      12.000463647557071
+    ],
+    "bore_radius_mm": 12,
+    "pin_radius_mm": 11.9,
+    "pin_origin_mm": [
+      0,
+      0,
+      51
+    ],
+    "pin_axis": [
+      0,
+      1,
+      0
+    ],
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "base_z_mm": -0.12,
+    "contact_N": [
+      17.476853820351607,
+      0,
+      18522.56586305138
+    ],
+    "support_N": [
+      -17.476853819520556,
+      -1.5916157281026244e-12,
+      -18522.565863038115
+    ],
+    "imbalance_N": [
+      8.310507837450132e-10,
+      -1.5916157281026244e-12,
+      1.3264070730656385e-8
+    ],
+    "residual_N": 2.2082531359046698e-9,
+    "min_gap_mm": -4.904320381887706e-7,
+    "max_penetration_mm": 4.904320381887706e-7,
+    "complementarity_error_mm": 4.904320381887706e-7,
+    "active_samples": 6,
+    "active_area_mm2": 52.180472299575165,
+    "peak_sample_MPa": 444.3812475675447,
+    "peak_von_mises_MPa": 159.0146103820081,
+    "strain_energy_Nmm": 182.58457954073708,
+    "penalty_energy_Nmm": 0,
+    "history": [
+      {
+        "factor": 0,
+        "iterations": 0,
+        "support_z_N": 0,
+        "residual_N": 0
+      },
+      {
+        "factor": 0.5,
+        "iterations": 0,
+        "support_z_N": 6.480057712643372e-9,
+        "residual_N": 1.1950760381296277e-9
+      },
+      {
+        "factor": 0.9,
+        "iterations": 170,
+        "support_z_N": -7238.994949477661,
+        "residual_N": 2.346496330574155e-9
+      },
+      {
+        "factor": 1,
+        "iterations": 260,
+        "support_z_N": -18522.565863038115,
+        "residual_N": 2.2082531359046698e-9
+      }
+    ]
+  },
+  {
+    "mesh": "lug",
+    "method": "hard",
+    "bore": "nominal",
+    "tolerance_mm": 1e-8,
+    "penalty_N_per_mm3": null,
+    "nodes": 625,
+    "cells": 289,
+    "bore_faces": 32,
+    "samples": 192,
+    "raw_radius_range_mm": [
+      11.992840939439198,
+      12.000463647557071
+    ],
+    "bore_radius_mm": 12,
+    "pin_radius_mm": 11.9,
+    "pin_origin_mm": [
+      0,
+      0,
+      51
+    ],
+    "pin_axis": [
+      0,
+      1,
+      0
+    ],
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "base_z_mm": -0.12,
+    "contact_N": [
+      18.010924604817433,
+      0,
+      18522.342358304166
+    ],
+    "support_N": [
+      -18.010924604096218,
+      4.777120921062306e-10,
+      -18522.342358291655
+    ],
+    "imbalance_N": [
+      7.212150876512169e-10,
+      4.777120921062306e-10,
+      1.2511009117588401e-8
+    ],
+    "residual_N": 2.699380274862051e-9,
+    "min_gap_mm": -4.997400326889334e-9,
+    "max_penetration_mm": 4.997400326889334e-9,
+    "complementarity_error_mm": 4.997400326889334e-9,
+    "active_samples": 6,
+    "active_area_mm2": 52.180472299575165,
+    "peak_sample_MPa": 445.7134474101739,
+    "peak_von_mises_MPa": 159.02973092437722,
+    "strain_energy_Nmm": 182.58597985817474,
+    "penalty_energy_Nmm": 0,
+    "history": [
+      {
+        "factor": 0,
+        "iterations": 0,
+        "support_z_N": 0,
+        "residual_N": 0
+      },
+      {
+        "factor": 0.5,
+        "iterations": 0,
+        "support_z_N": 6.480057712643372e-9,
+        "residual_N": 1.1950760381296277e-9
+      },
+      {
+        "factor": 0.9,
+        "iterations": 255,
+        "support_z_N": -7239.06442925424,
+        "residual_N": 2.306478563696146e-9
+      },
+      {
+        "factor": 1,
+        "iterations": 425,
+        "support_z_N": -18522.342358291655,
+        "residual_N": 2.699380274862051e-9
+      }
+    ]
+  },
+  {
+    "mesh": "lug",
+    "method": "hard",
+    "bore": "nominal",
+    "tolerance_mm": 1e-9,
+    "penalty_N_per_mm3": null,
+    "nodes": 625,
+    "cells": 289,
+    "bore_faces": 32,
+    "samples": 192,
+    "raw_radius_range_mm": [
+      11.992840939439198,
+      12.000463647557071
+    ],
+    "bore_radius_mm": 12,
+    "pin_radius_mm": 11.9,
+    "pin_origin_mm": [
+      0,
+      0,
+      51
+    ],
+    "pin_axis": [
+      0,
+      1,
+      0
+    ],
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "base_z_mm": -0.12,
+    "contact_N": [
+      18.015875297745964,
+      0,
+      18522.340286475213
+    ],
+    "support_N": [
+      -18.015875296869808,
+      3.70391717297025e-10,
+      -18522.34028646241
+    ],
+    "imbalance_N": [
+      8.761560366110643e-10,
+      3.70391717297025e-10,
+      1.2802047422155738e-8
+    ],
+    "residual_N": 2.1209416445344687e-9,
+    "min_gap_mm": -4.975513889782235e-10,
+    "max_penetration_mm": 4.975513889782235e-10,
+    "complementarity_error_mm": 4.975513889782235e-10,
+    "active_samples": 6,
+    "active_area_mm2": 52.180472299575165,
+    "peak_sample_MPa": 445.72579654519404,
+    "peak_von_mises_MPa": 159.02987109504932,
+    "strain_energy_Nmm": 182.58599289311545,
+    "penalty_energy_Nmm": 0,
+    "history": [
+      {
+        "factor": 0,
+        "iterations": 0,
+        "support_z_N": 0,
+        "residual_N": 0
+      },
+      {
+        "factor": 0.5,
+        "iterations": 0,
+        "support_z_N": 6.480057712643372e-9,
+        "residual_N": 1.1950760381296277e-9
+      },
+      {
+        "factor": 0.9,
+        "iterations": 309,
+        "support_z_N": -7239.064474745306,
+        "residual_N": 2.0336301531642675e-9
+      },
+      {
+        "factor": 1,
+        "iterations": 508,
+        "support_z_N": -18522.34028646241,
+        "residual_N": 2.1209416445344687e-9
+      }
+    ]
+  },
+  {
+    "mesh": "lug-fine",
+    "method": "hard",
+    "bore": "interpolated",
+    "tolerance_mm": 1e-8,
+    "penalty_N_per_mm3": null,
+    "nodes": 1058,
+    "cells": 496,
+    "bore_faces": 32,
+    "samples": 192,
+    "raw_radius_range_mm": [
+      11.99284093946152,
+      11.999953894749089
+    ],
+    "bore_radius_mm": null,
+    "pin_radius_mm": 11.9,
+    "pin_origin_mm": [
+      0,
+      0,
+      51
+    ],
+    "pin_axis": [
+      0,
+      1,
+      0
+    ],
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "base_z_mm": -0.12,
+    "contact_N": [
+      174.38341323643556,
+      0,
+      21271.956624393304
+    ],
+    "support_N": [
+      -174.3834132403198,
+      9.09267328097485e-10,
+      -21271.956624411872
+    ],
+    "imbalance_N": [
+      -3.884252919306164e-9,
+      9.09267328097485e-10,
+      -1.8568243831396103e-8
+    ],
+    "residual_N": 2.1973391994833946e-9,
+    "min_gap_mm": -4.04847386170637e-9,
+    "max_penetration_mm": 4.04847386170637e-9,
+    "complementarity_error_mm": 4.04847386170637e-9,
+    "active_samples": 5,
+    "active_area_mm2": 31.50110427889907,
+    "peak_sample_MPa": 1125.1565594979645,
+    "peak_von_mises_MPa": 214.3002868688473,
+    "strain_energy_Nmm": 259.4674818989745,
+    "penalty_energy_Nmm": 0,
+    "history": [
+      {
+        "factor": 0,
+        "iterations": 0,
+        "support_z_N": 0,
+        "residual_N": 0
+      },
+      {
+        "factor": 0.5,
+        "iterations": 0,
+        "support_z_N": -8.985324484456214e-9,
+        "residual_N": 1.0913936421275139e-9
+      },
+      {
+        "factor": 0.9,
+        "iterations": 47,
+        "support_z_N": -10560.476329233155,
+        "residual_N": 1.6393641999457031e-9
+      },
+      {
+        "factor": 1,
+        "iterations": 54,
+        "support_z_N": -21271.956624411872,
+        "residual_N": 2.1973391994833946e-9
+      }
+    ]
+  },
+  {
+    "mesh": "lug-fine",
+    "method": "hard",
+    "bore": "nominal",
+    "tolerance_mm": 0.000001,
+    "penalty_N_per_mm3": null,
+    "nodes": 1058,
+    "cells": 496,
+    "bore_faces": 32,
+    "samples": 192,
+    "raw_radius_range_mm": [
+      11.99284093946152,
+      11.999953894749089
+    ],
+    "bore_radius_mm": 12,
+    "pin_radius_mm": 11.9,
+    "pin_origin_mm": [
+      0,
+      0,
+      51
+    ],
+    "pin_axis": [
+      0,
+      1,
+      0
+    ],
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "base_z_mm": -0.12,
+    "contact_N": [
+      80.66668666118616,
+      0,
+      17970.74315948295
+    ],
+    "support_N": [
+      -80.66668666522564,
+      4.714593160315417e-10,
+      -17970.743159501144
+    ],
+    "imbalance_N": [
+      -4.039478085360315e-9,
+      4.714593160315417e-10,
+      -1.8193532014265656e-8
+    ],
+    "residual_N": 2.2773747332394123e-9,
+    "min_gap_mm": -4.946648642367713e-7,
+    "max_penetration_mm": 4.946648642367713e-7,
+    "complementarity_error_mm": 4.946648642367713e-7,
+    "active_samples": 8,
+    "active_area_mm2": 54.210619884446025,
+    "peak_sample_MPa": 436.3992498584008,
+    "peak_von_mises_MPa": 163.80774246796295,
+    "strain_energy_Nmm": 176.73975811103517,
+    "penalty_energy_Nmm": 0,
+    "history": [
+      {
+        "factor": 0,
+        "iterations": 0,
+        "support_z_N": 0,
+        "residual_N": 0
+      },
+      {
+        "factor": 0.5,
+        "iterations": 0,
+        "support_z_N": -8.985324484456214e-9,
+        "residual_N": 1.0913936421275139e-9
+      },
+      {
+        "factor": 0.9,
+        "iterations": 925,
+        "support_z_N": -7010.460969444106,
+        "residual_N": 1.775333657860756e-9
+      },
+      {
+        "factor": 1,
+        "iterations": 169,
+        "support_z_N": -17970.743159501144,
+        "residual_N": 2.2773747332394123e-9
+      }
+    ]
+  },
+  {
+    "mesh": "lug-fine",
+    "method": "hard",
+    "bore": "nominal",
+    "tolerance_mm": 1e-8,
+    "penalty_N_per_mm3": null,
+    "nodes": 1058,
+    "cells": 496,
+    "bore_faces": 32,
+    "samples": 192,
+    "raw_radius_range_mm": [
+      11.99284093946152,
+      11.999953894749089
+    ],
+    "bore_radius_mm": 12,
+    "pin_radius_mm": 11.9,
+    "pin_origin_mm": [
+      0,
+      0,
+      51
+    ],
+    "pin_axis": [
+      0,
+      1,
+      0
+    ],
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "base_z_mm": -0.12,
+    "contact_N": [
+      81.08899411704829,
+      0,
+      17970.883004096715
+    ],
+    "support_N": [
+      -81.08899412096203,
+      7.356533160418621e-10,
+      -17970.88300411483
+    ],
+    "imbalance_N": [
+      -3.913740442840208e-9,
+      7.356533160418621e-10,
+      -1.811349648050964e-8
+    ],
+    "residual_N": 2.2773747332394123e-9,
+    "min_gap_mm": -4.989902241403499e-9,
+    "max_penetration_mm": 4.989902241403499e-9,
+    "complementarity_error_mm": 4.989902241403499e-9,
+    "active_samples": 8,
+    "active_area_mm2": 54.210619884446025,
+    "peak_sample_MPa": 435.0150788576433,
+    "peak_von_mises_MPa": 163.8150542296951,
+    "strain_energy_Nmm": 176.74120682614975,
+    "penalty_energy_Nmm": 0,
+    "history": [
+      {
+        "factor": 0,
+        "iterations": 0,
+        "support_z_N": 0,
+        "residual_N": 0
+      },
+      {
+        "factor": 0.5,
+        "iterations": 0,
+        "support_z_N": -8.985324484456214e-9,
+        "residual_N": 1.0913936421275139e-9
+      },
+      {
+        "factor": 0.9,
+        "iterations": 1036,
+        "support_z_N": -7010.625243223747,
+        "residual_N": 1.7025740817189217e-9
+      },
+      {
+        "factor": 1,
+        "iterations": 344,
+        "support_z_N": -17970.88300411483,
+        "residual_N": 2.2773747332394123e-9
+      }
+    ]
+  },
+  {
+    "mesh": "lug-fine",
+    "method": "hard",
+    "bore": "nominal",
+    "tolerance_mm": 1e-9,
+    "penalty_N_per_mm3": null,
+    "nodes": 1058,
+    "cells": 496,
+    "bore_faces": 32,
+    "samples": 192,
+    "raw_radius_range_mm": [
+      11.99284093946152,
+      11.999953894749089
+    ],
+    "bore_radius_mm": 12,
+    "pin_radius_mm": 11.9,
+    "pin_origin_mm": [
+      0,
+      0,
+      51
+    ],
+    "pin_axis": [
+      0,
+      1,
+      0
+    ],
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "base_z_mm": -0.12,
+    "contact_N": [
+      81.0926516986157,
+      0,
+      17970.88473711253
+    ],
+    "support_N": [
+      -81.09265170246918,
+      3.3925573461601743e-10,
+      -17970.88473713143
+    ],
+    "imbalance_N": [
+      -3.853486418847751e-9,
+      3.3925573461601743e-10,
+      -1.889929990284145e-8
+    ],
+    "residual_N": 2.3501343093812466e-9,
+    "min_gap_mm": -4.818537374662313e-10,
+    "max_penetration_mm": 4.818537374662313e-10,
+    "complementarity_error_mm": 4.818537374662313e-10,
+    "active_samples": 8,
+    "active_area_mm2": 54.210619884446025,
+    "peak_sample_MPa": 435.00758122897383,
+    "peak_von_mises_MPa": 163.8150526714312,
+    "strain_energy_Nmm": 176.74123112781268,
+    "penalty_energy_Nmm": 0,
+    "history": [
+      {
+        "factor": 0,
+        "iterations": 0,
+        "support_z_N": 0,
+        "residual_N": 0
+      },
+      {
+        "factor": 0.5,
+        "iterations": 0,
+        "support_z_N": -8.985324484456214e-9,
+        "residual_N": 1.0913936421275139e-9
+      },
+      {
+        "factor": 0.9,
+        "iterations": 1100,
+        "support_z_N": -7010.625577410627,
+        "residual_N": 1.82626536116004e-9
+      },
+      {
+        "factor": 1,
+        "iterations": 410,
+        "support_z_N": -17970.88473713143,
+        "residual_N": 2.3501343093812466e-9
+      }
+    ]
+  },
+  {
+    "mesh": "lug-dense",
+    "method": "hard",
+    "bore": "interpolated",
+    "tolerance_mm": 1e-8,
+    "penalty_N_per_mm3": null,
+    "nodes": 3078,
+    "cells": 1543,
+    "bore_faces": 80,
+    "samples": 480,
+    "raw_radius_range_mm": [
+      11.998325802551761,
+      11.999994928048627
+    ],
+    "bore_radius_mm": null,
+    "pin_radius_mm": 11.9,
+    "pin_origin_mm": [
+      0,
+      0,
+      51
+    ],
+    "pin_axis": [
+      0,
+      1,
+      0
+    ],
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "base_z_mm": -0.12,
+    "contact_N": [
+      -106.17826799863987,
+      0,
+      17080.198011981593
+    ],
+    "support_N": [
+      106.17826799731068,
+      3.3678944078019413e-9,
+      -17080.19801196876
+    ],
+    "imbalance_N": [
+      -1.329183874076989e-9,
+      3.3678944078019413e-9,
+      1.2831151252612472e-8
+    ],
+    "residual_N": 2.726665115915239e-9,
+    "min_gap_mm": -4.987422030922062e-9,
+    "max_penetration_mm": 4.987422030922062e-9,
+    "complementarity_error_mm": 4.987422030922062e-9,
+    "active_samples": 11,
+    "active_area_mm2": 32.2517086610107,
+    "peak_sample_MPa": 1710.2533347970889,
+    "peak_von_mises_MPa": 286.1053773583589,
+    "strain_energy_Nmm": 171.39447219007675,
+    "penalty_energy_Nmm": 0,
+    "history": [
+      {
+        "factor": 0,
+        "iterations": 0,
+        "support_z_N": 0,
+        "residual_N": 0
+      },
+      {
+        "factor": 0.5,
+        "iterations": 0,
+        "support_z_N": 6.686235195421526e-9,
+        "residual_N": 1.4006218407303095e-9
+      },
+      {
+        "factor": 0.9,
+        "iterations": 293,
+        "support_z_N": -6860.022363403298,
+        "residual_N": 2.735760062932968e-9
+      },
+      {
+        "factor": 1,
+        "iterations": 187,
+        "support_z_N": -17080.19801196876,
+        "residual_N": 2.726665115915239e-9
+      }
+    ]
+  },
+  {
+    "mesh": "lug-dense",
+    "method": "hard",
+    "bore": "nominal",
+    "tolerance_mm": 0.000001,
+    "penalty_N_per_mm3": null,
+    "nodes": 3078,
+    "cells": 1543,
+    "bore_faces": 80,
+    "samples": 480,
+    "raw_radius_range_mm": [
+      11.998325802551761,
+      11.999994928048627
+    ],
+    "bore_radius_mm": 12,
+    "pin_radius_mm": 11.9,
+    "pin_origin_mm": [
+      0,
+      0,
+      51
+    ],
+    "pin_axis": [
+      0,
+      1,
+      0
+    ],
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "base_z_mm": -0.12,
+    "contact_N": [
+      -8.423895392523711,
+      0,
+      16764.966938177233
+    ],
+    "support_N": [
+      8.423895391056476,
+      3.4029739026664174e-9,
+      -16764.966938164445
+    ],
+    "imbalance_N": [
+      -1.4672352222078189e-9,
+      3.4029739026664174e-9,
+      1.2787495506927371e-8
+    ],
+    "residual_N": 2.8303475119173527e-9,
+    "min_gap_mm": -4.6763622479906175e-7,
+    "max_penetration_mm": 4.6763622479906175e-7,
+    "complementarity_error_mm": 4.6763622479906175e-7,
+    "active_samples": 15,
+    "active_area_mm2": 45.0152402280418,
+    "peak_sample_MPa": 1154.1508419494025,
+    "peak_von_mises_MPa": 191.67073329888737,
+    "strain_energy_Nmm": 164.23108979601776,
+    "penalty_energy_Nmm": 0,
+    "history": [
+      {
+        "factor": 0,
+        "iterations": 0,
+        "support_z_N": 0,
+        "residual_N": 0
+      },
+      {
+        "factor": 0.5,
+        "iterations": 0,
+        "support_z_N": 6.686235195421526e-9,
+        "residual_N": 1.4006218407303095e-9
+      },
+      {
+        "factor": 0.9,
+        "iterations": 368,
+        "support_z_N": -6474.041216729363,
+        "residual_N": 2.763044903986156e-9
+      },
+      {
+        "factor": 1,
+        "iterations": 121,
+        "support_z_N": -16764.966938164445,
+        "residual_N": 2.8303475119173527e-9
+      }
+    ]
+  },
+  {
+    "mesh": "lug-dense",
+    "method": "hard",
+    "bore": "nominal",
+    "tolerance_mm": 1e-8,
+    "penalty_N_per_mm3": null,
+    "nodes": 3078,
+    "cells": 1543,
+    "bore_faces": 80,
+    "samples": 480,
+    "raw_radius_range_mm": [
+      11.998325802551761,
+      11.999994928048627
+    ],
+    "bore_radius_mm": 12,
+    "pin_radius_mm": 11.9,
+    "pin_origin_mm": [
+      0,
+      0,
+      51
+    ],
+    "pin_axis": [
+      0,
+      1,
+      0
+    ],
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "base_z_mm": -0.12,
+    "contact_N": [
+      -8.328639297874766,
+      0,
+      16765.061135637927
+    ],
+    "support_N": [
+      8.328639296333648,
+      3.1258622357199783e-9,
+      -16765.061135625412
+    ],
+    "imbalance_N": [
+      -1.541117455872154e-9,
+      3.1258622357199783e-9,
+      1.2514647096395493e-8
+    ],
+    "residual_N": 2.7575879357755184e-9,
+    "min_gap_mm": -4.57069430914725e-9,
+    "max_penetration_mm": 4.57069430914725e-9,
+    "complementarity_error_mm": 4.57069430914725e-9,
+    "active_samples": 15,
+    "active_area_mm2": 45.0152402280418,
+    "peak_sample_MPa": 1153.26354383265,
+    "peak_von_mises_MPa": 191.67491124472951,
+    "strain_energy_Nmm": 164.23073783228187,
+    "penalty_energy_Nmm": 0,
+    "history": [
+      {
+        "factor": 0,
+        "iterations": 0,
+        "support_z_N": 0,
+        "residual_N": 0
+      },
+      {
+        "factor": 0.5,
+        "iterations": 0,
+        "support_z_N": 6.686235195421526e-9,
+        "residual_N": 1.4006218407303095e-9
+      },
+      {
+        "factor": 0.9,
+        "iterations": 5709,
+        "support_z_N": -6474.430875505435,
+        "residual_N": 2.777596819214523e-9
+      },
+      {
+        "factor": 1,
+        "iterations": 174,
+        "support_z_N": -16765.061135625412,
+        "residual_N": 2.7575879357755184e-9
+      }
+    ]
+  },
+  {
+    "mesh": "lug-dense",
+    "method": "hard",
+    "bore": "nominal",
+    "tolerance_mm": 1e-9,
+    "penalty_N_per_mm3": null,
+    "nodes": 3078,
+    "cells": 1543,
+    "bore_faces": 80,
+    "samples": 480,
+    "raw_radius_range_mm": [
+      11.998325802551761,
+      11.999994928048627
+    ],
+    "bore_radius_mm": 12,
+    "pin_radius_mm": 11.9,
+    "pin_origin_mm": [
+      0,
+      0,
+      51
+    ],
+    "pin_axis": [
+      0,
+      1,
+      0
+    ],
+    "E_MPa": 210000,
+    "nu": 0.3,
+    "base_z_mm": -0.12,
+    "contact_N": [
+      -8.327905616527325,
+      0,
+      16765.062243523305
+    ],
+    "support_N": [
+      8.327905615186083,
+      3.2052156484496663e-9,
+      -16765.0622435095
+    ],
+    "imbalance_N": [
+      -1.341241784302838e-9,
+      3.2052156484496663e-9,
+      1.380612957291305e-8
+    ],
+    "residual_N": 2.750311978161335e-9,
+    "min_gap_mm": -4.696921324098824e-10,
+    "max_penetration_mm": 4.696921324098824e-10,
+    "complementarity_error_mm": 4.696921324098824e-10,
+    "active_samples": 15,
+    "active_area_mm2": 45.0152402280418,
+    "peak_sample_MPa": 1153.2528690068561,
+    "peak_von_mises_MPa": 191.6751733672211,
+    "strain_energy_Nmm": 164.2307474882599,
+    "penalty_energy_Nmm": 0,
+    "history": [
+      {
+        "factor": 0,
+        "iterations": 0,
+        "support_z_N": 0,
+        "residual_N": 0
+      },
+      {
+        "factor": 0.5,
+        "iterations": 0,
+        "support_z_N": 6.686235195421526e-9,
+        "residual_N": 1.4006218407303095e-9
+      },
+      {
+        "factor": 0.9,
+        "iterations": 8831,
+        "support_z_N": -6474.430195491094,
+        "residual_N": 2.6684574550017715e-9
+      },
+      {
+        "factor": 1,
+        "iterations": 198,
+        "support_z_N": -16765.0622435095,
+        "residual_N": 2.750311978161335e-9
+      }
+    ]
+  }
+]

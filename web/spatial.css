@@ -1,0 +1,26 @@
+.spatial{height:calc(100dvh - 64px);min-height:410px;display:flex;flex-direction:column;color:#182f47;background:white;font:13px/1.4 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#pages{overflow:auto;flex-wrap:nowrap}#pages button{flex-shrink:0}
+.spatial :is(button,input,select){font:inherit;color:inherit;border:1px solid #b7c6d6;border-radius:2px;max-width:100%;min-width:0;padding:5px 9px;background:white}
+.spatial input:disabled,.spatial select:disabled{background:#f2f5f8;color:#718193}
+.spatial button:disabled{opacity:.55;cursor:default}
+.spatial button:not(:disabled):hover{background:#deecfa;color:#144d81}
+.spatial button.primary{margin-left:auto;background:#145a92;color:white;padding-inline:21px}
+.spatial button.primary:hover:not(:disabled){background:#084678;color:white}
+.spatial label,.spatial small,.spatial h3{font:inherit;letter-spacing:0;text-transform:none;color:inherit;margin:0}
+.spatial small{font-size:12px;color:#435c75;display:block;padding:8px 12px}
+.sp-bar,.sp-tools,.spatial footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;background:#eff3f8;border-bottom:1px solid #bac6d2}
+.sp-bar>strong{font-size:15px;margin-right:6px}
+.sp-bar select{min-width:194px}.spatial select{width:auto}
+.sp-tools label{display:flex;align-items:center;gap:5px}.sp-tools input{margin:0}.sp-tools small{padding:0}
+.sp-main{display:flex;flex:1;min-height:0}.sp-main aside{width:324px;overflow:auto;scrollbar-width:thin;border-right:4px solid #d2dee9;background:white;padding:0}
+.sp-main aside h3{font-weight:600;padding:6px 10px;background:#e4ecf5;border-block:1px solid #c8d5e2}
+.sp-main aside label{display:grid;grid-template-columns:52% 48%;align-items:center;border-bottom:1px solid #dce4ed}
+.sp-main aside span{padding:5px 10px;overflow-wrap:anywhere}
+.sp-main aside label>*+*{width:100%;border:0;border-radius:0;border-left:1px solid #ccd7e3}
+.sp-main article{margin:0;padding:0;display:flex;min-width:0;flex:1;flex-direction:column}
+.sp-view{position:relative;flex:1;background:linear-gradient(#cedff2,#fafcff)}
+.sp-view canvas{position:absolute;width:100%;height:100%;cursor:grab}
+.spatial footer{justify-content:space-between;background:#165c91;color:white;font:12px "Segoe UI";padding:6px 12px}
+.spatial footer.error{background:#943c24}
+#flTime,#rmview{margin-left:auto}
+@media(max-width:740px){.spatial{height:auto}.sp-main{flex-direction:column-reverse}.sp-main aside{width:100%}.sp-view{min-height:max(50dvh,310px)}.spatial footer{position:sticky;bottom:0}}

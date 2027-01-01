@@ -1,0 +1,68 @@
+namespace gfem
+
+/// Small-strain orthotropy. Q is row-major with material axes in columns.
+/// props = E1 E2 E3 nu12 nu23 nu13 G12 G23 G13 Q[9].
+/// Engineering strains xx yy zz xy yz xz. Returns stress then row-major tangent.
+@export("gfem_ortho")
+pub fn ortho(props: [f64], strain: [f64], mut out: [f64]) -> i32 {
+    if props.len() != 18 || strain.len() != 6 || out.len() != 42 { return 0 }
+    for x in props { if !std.f64.is_finite(x) { return 0 } }
+    for x in strain { if !std.f64.is_finite(x) { return 0 } }
+    let q = props[9..18]
+    for i in 0..3 {
+        if props[i] <= 0.0 || props[6+i] <= 0.0 { return 0 }
+        for j in 0..3 {
+            let d = q[i]*q[j] + q[3+i]*q[3+j] + q[6+i]*q[6+j]
+            let target = if i == j { 1.0 } else { 0.0 }
+            if !std.f64.is_finite(d) || std.f64.abs(d-target) > 1.0e-10 { return 0 }
+        }
+    }
+    let det = q[0]*(q[4]*q[8]-q[5]*q[7]) + q[1]*(q[5]*q[6]-q[3]*q[8]) + q[2]*(q[3]*q[7]-q[4]*q[6])
+    if det <= 0.0 { return 0 }
+
+    // Cholesky factor L of D S D for compliance S, D = diag(sqrt(E),sqrt(G)).
+    // Positive pivots enforce stability, including reciprocal Poisson coupling.
+    let e1 = std.f64.sqrt(props[0])
+    let e2 = std.f64.sqrt(props[1])
+    let e3 = std.f64.sqrt(props[2])
+    let l21 = -props[3]*(e2/e1)
+    let l31 = -props[5]*(e3/e1)
+    let p2 = 1.0-l21*l21
+    if p2 <= 1.0e-14 { return 0 }
+    let l22 = std.f64.sqrt(p2)
+    let l32 = (-props[4]*(e3/e2)-l31*l21)/l22
+    let p3 = 1.0-l31*l31-l32*l32
+    if p3 <= 1.0e-14 { return 0 }
+    let l33 = std.f64.sqrt(p3)
+
+    // Build B = L^-1 D T by columns. T maps global engineering strain
+    // to the material frame via Q^T epsilon Q. Work conjugacy gives C = B^T B.
+    let first: [u64; 6] = [0,1,2,0,1,0]
+    let second: [u64; 6] = [0,1,2,1,2,2]
+    let b: [f64; 36] = [0.0; 36]
+    for c in 0..6 {
+        let r = 3*first[c]
+        let s = 3*second[c]
+        let k = 6*c
+        b[k] = e1*q[r]*q[s]
+        b[k+1] = (e2*q[r+1]*q[s+1]-l21*b[k])/l22
+        b[k+2] = (e3*q[r+2]*q[s+2]-l31*b[k]-l32*b[k+1])/l33
+        for a in 3..6 {
+            let i = first[a]
+            let j = second[a]
+            b[k+a] = std.f64.sqrt(props[3+a])*(q[r+i]*q[s+j]+q[s+i]*q[r+j])
+        }
+    }
+    for i in 0..6 {
+        let stress = 0.0
+        for j in 0..6 {
+            let value = 0.0
+            for a in 0..6 { value += b[6*i+a]*b[6*j+a] }
+            out[6+6*i+j] = value
+            stress += value*strain[j]
+        }
+        out[i] = stress
+    }
+    for x in out { if !std.f64.is_finite(x) { return 0 } }
+    1
+}

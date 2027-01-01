@@ -1,0 +1,37 @@
+.boreMap{
+ color:#253f58;
+ font:12px/16px "Segoe UI",system-ui,sans-serif;
+ font-variant-numeric:tabular-nums
+}
+.boreMap .bmLine{
+ display:flex;align-items:center;flex-wrap:wrap;
+ justify-content:space-between;column-gap:12px
+}
+.boreMap .bmName,.boreMap .bmRead{font-weight:600}
+.boreMap .bmRead{min-width:min(245px,100%)}
+.boreMap .bmKey{display:flex;align-items:center;gap:6px}
+.boreMap .bmZero,.boreMap .bmRamp{
+ border:1px solid #96a8bb;width:11px;height:10px
+}
+.boreMap .bmRamp{width:76px}
+.boreMap .bmGrid{
+ display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;
+ column-gap:8px;margin:3px 1px 5px 0;cursor:crosshair;user-select:none
+}
+.boreMap .bmGrid:focus-visible{outline:2px solid #1686ce;outline-offset:1px}
+.boreMap .bmAxis,.boreMap .bmAngles{color:#526478;font-size:11px}
+.boreMap .bmAxis{text-align:right}
+.boreMap .bmAngles{height:20px;position:relative}
+.boreMap .bmAngles div{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.boreMap .bmAngles div:first-child{transform:none}
+.boreMap .bmAngles div:last-child{transform:translateX(-100%)}
+.boreMap .bmAngles div::after{
+ content:'';display:block;background:#718296;height:4px;width:1px;margin:auto
+}
+.boreMap .bmAngles div:first-child::after{margin-left:0}
+.boreMap .bmAngles div:last-child::after{margin-right:0}
+.boreMap .bmStrip{display:flex;outline:1px solid #9baabc}
+.boreMap .bmTile,.boreMap .bmZero{background-color:#e9edf2}
+.boreMap .bmTile{flex:1 1 0;box-shadow:inset -1px 0 rgba(23,47,72,.16)}
+.boreMap .bmSelected{z-index:1;outline:1px solid #071420;box-shadow:inset 0 0 0 1px white}
+.boreMap .bmFoot{white-space:pre-wrap}

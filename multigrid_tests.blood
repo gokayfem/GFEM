@@ -1,0 +1,49 @@
+namespace gfem
+
+test "multigrid restricts, solves, prolongates and checks packed offsets" {
+    // Unit diagonal, symmetric -0.5 coupling in the first two rows,
+    // one aggregate. The scalar Galerkin coefficient is 145 - 1.
+    let h:[u32;305]=[0;305]
+    h[0]=1
+    h[1]=2
+    h[2]=145
+    h[3]=2
+    h[4]=12
+    h[7]=1
+    h[9]=305
+    h[10]=147
+    h[11]=290
+    h[13]=1
+    for i in 14..158 { h[i]=2 }
+    h[158]=1
+    let d:[f64;148]=[1.0;148]
+    d[145]=-0.5
+    d[146]=-0.5
+    d[147]=12.0
+    assert ml_mg_valid(145,h,d,292)
+    let r:[f64;145]=[0.0;145]
+    let z:[f64;145]=[0.0;145]
+    let work:[f64;292]=[3.0;292]
+    r[1]=1.0
+    ml_mg(145,h,d,r,mut z,mut work)
+    assert std.f64.abs(z[0]-0.5*(1.0+1.0/576.0))<1.0e-14
+    assert std.f64.abs(z[1]-1.0-1.0/576.0)<1.0e-14 && z[144]==0.0
+    assert !ml_mg_valid(145,h,d,291)
+    assert !ml_mg_valid(145,h[0..304],d,292)
+    assert !ml_mg_valid(145,h,d[0..147],292)
+    h[304]=1
+    assert !ml_mg_valid(145,h,d,292)
+    h[304]=0
+    h[158]=145
+    assert !ml_mg_valid(145,h,d,292)
+    h[158]=1
+    h[13]=3
+    assert !ml_mg_valid(145,h,d,292)
+    h[13]=1
+    h[11]=289
+    assert !ml_mg_valid(145,h,d,292)
+    h[11]=290
+    d[147]=0.0
+    assert !ml_mg_valid(145,h,d,292)
+}
+

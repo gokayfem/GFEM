@@ -1,0 +1,148 @@
+namespace gfem
+
+priv fn friction_norm(x:f64,y:f64) -> f64 {
+    let a=std.f64.abs(x)
+    let b=std.f64.abs(y)
+    let s=if a>b { a } else { b }
+    if s==0.0 { return 0.0 }
+    let u=x/s
+    let v=y/s
+    s*std.f64.sqrt(u*u+v*v)
+}
+
+// Project in the tangent plane only. Scaling both the trial force and
+// radius by trace(Wtt) avoids division for prescribed sliding.
+priv fn friction_disk(x:f64,y:f64,u:f64,v:f64,d:f64,r:f64,mut out:[f64]) -> bool {
+    if !std.f64.is_finite(r) || !std.f64.is_finite(d) { return false }
+    if r==0.0 {
+        out[0]=0.0
+        out[1]=0.0
+        return true
+    }
+    let scale=if d==0.0 && u==0.0 && v==0.0 { 1.0 } else { d }
+    let a=scale*x-u
+    let b=scale*y-v
+    let length=friction_norm(a,b)
+    if !std.f64.is_finite(length) || !std.f64.is_finite(scale*r) { return false }
+    if length>scale*r {
+        out[0]=(a/length)*r
+        out[1]=(b/length)*r
+    } else {
+        if scale==0.0 { return false }
+        out[0]=a/scale
+        out[1]=b/scale
+    }
+    std.f64.is_finite(out[0]) && std.f64.is_finite(out[1])
+}
+
+/// Small sliding Coulomb contact. Symmetric PSD compliance supplied by
+/// caller. Triplets are normal, tangent 1, tangent 2. g+W*force contains
+/// normal clearance and incremental slip in mm. Forces are in N.
+/// settings = [mm tolerance, sweep cap, mu], stats = [sweeps, mm defect].
+@export("gfem_friction")
+pub fn friction(w:[f64],g:[f64],settings:[f64],mut force:[f64],mut stats:[f64]) -> i32 {
+    let n=g.len()
+    if n==0 || n>2046 || n%3!=0 || w.len()!=n*n || force.len()!=n || settings.len()!=3 || stats.len()!=2 { return 0 }
+    let tol=settings[0]
+    let limit=settings[1]
+    let mu=settings[2]
+    for v in settings { if !std.f64.is_finite(v) { return 0 } }
+    if tol<=0.0 || limit<1.0 || limit>1000000.0 || std.f64.floor(limit)!=limit || mu<0.0 { return 0 }
+    for i in 0..n {
+        if !std.f64.is_finite(g[i]) || !std.f64.is_finite(force[i]) || (i%3==0 && force[i]<0.0) { return 0 }
+        let diag=w[i*n+i]
+        if !std.f64.is_finite(diag) || diag<0.0 { return 0 }
+        for j in 0..i {
+            let v=w[i*n+j]
+            if !std.f64.is_finite(v) || v!=w[j*n+i] { return 0 }
+            if v!=0.0 && (diag==0.0 || w[j*n+j]==0.0) { return 0 }
+        }
+        if i%3==0 && diag==0.0 {
+            if g[i]< -tol { return -4 }
+            force[i]=0.0
+        }
+    }
+    let gap:[f64;2046]=[0.0;2046]
+    let target:[f64;2]=[0.0;2]
+    let work:u64=0
+    for step in 0..1000001 {
+        // Rebuild before each acceptance check; never use the local
+        // residual immediately after a point update to certify convergence.
+        for j in 0..n { gap[j]=g[j] }
+        for i in 0..n {
+            if force[i]==0.0 { continue }
+            for j in 0..n { gap[j]+=w[i*n+j]*force[i] }
+            work+=n
+        }
+        for j in 0..n { if !std.f64.is_finite(gap[j]) { return -4 } }
+        let worst=0.0
+        let feasible=true
+        for p in 0..(n/3) {
+            let i=3*p
+            let a=i+1
+            let b=i+2
+            let normal=if force[i]>0.0 { std.f64.abs(gap[i]) } else { -gap[i] }
+            if normal>worst { worst=normal }
+            let d=w[a*n+a]+w[b*n+b]
+            let r=mu*force[i]
+            let x=force[a]
+            let y=force[b]
+            let u=gap[a]
+            let v=gap[b]
+            let mag=friction_norm(x,y)
+            let slip=friction_norm(u,v)
+            if !std.f64.is_finite(mag) || !std.f64.is_finite(slip) { return -4 }
+            if !friction_disk(x,y,u,v,d,r,mut target) { return -4 }
+            if mag>r && mag-r>1.0e-14*r { feasible=false }
+            let residual=d*friction_norm(x-target[0],y-target[1])
+            if !std.f64.is_finite(residual) { return -4 }
+            if residual>worst { worst=residual }
+            // The projected residual alone degenerates for prescribed
+            // slip. Also check sliding direction and saturation directly.
+            if slip>tol && r>0.0 {
+                if r-mag>1.0e-14*r { feasible=false }
+                let err=friction_norm(x+(u/slip)*r,y+(v/slip)*r)
+                if !std.f64.is_finite(err) { return -4 }
+                if err>1.0e-14*r {
+                    let mismatch=(err/r)*slip
+                    if !std.f64.is_finite(mismatch) { return -4 }
+                    if mismatch>worst { worst=mismatch }
+                }
+            }
+        }
+        stats[0]=step.to_f64()
+        stats[1]=worst
+        if work>2000000000 { return -5 }
+        if feasible && worst<=tol { return 1 }
+        if step.to_f64()==limit { return -5 }
+        work+=n
+        for p in 0..(n/3) {
+            let i=3*p
+            let a=i+1
+            let b=i+2
+            let diag=w[i*n+i]
+            if diag>0.0 {
+                let trial=force[i]-gap[i]/diag
+                if !std.f64.is_finite(trial) { return -4 }
+                let next=if trial>0.0 { trial } else { 0.0 }
+                let delta=next-force[i]
+                if delta!=0.0 {
+                    force[i]=next
+                    for j in 0..n { gap[j]+=w[i*n+j]*delta }
+                    work+=n
+                }
+            }
+            let d=w[a*n+a]+w[b*n+b]
+            if !friction_disk(force[a],force[b],gap[a],gap[b],d,mu*force[i],mut target) { return -4 }
+            for k in 0..2 {
+                let delta=target[k]-force[a+k]
+                if !std.f64.is_finite(delta) { return -4 }
+                if delta==0.0 { continue }
+                force[a+k]=target[k]
+                for j in 0..n { gap[j]+=w[(a+k)*n+j]*delta }
+                work+=n
+            }
+        }
+    }
+    -5
+}

@@ -1,0 +1,90 @@
+priv fn hex_sign(i: u64) -> f64 { if i % 2 == 0 { -1.0 } else { 1.0 } }
+
+// Node bits 0,1,2 select x,y,z. Gauss points vary fastest along z.
+// Store physical shape gradients followed by the integration weight.
+priv fn hex_point(x: [f64], q: u64, mut g: [f64]) -> bool {
+    let h: f64 = 0.28867513459481287
+    let r = h * hex_sign(q / 4)
+    let s = h * hex_sign(q / 2)
+    let t = h * hex_sign(q)
+    let j: [f64; 9] = [0.0; 9]
+    for i in 0..8 {
+        let a = hex_sign(i)
+        let b = hex_sign(i / 2)
+        let c = hex_sign(i / 4)
+        let u = 0.5 + a * r
+        let v = 0.5 + b * s
+        let w = 0.5 + c * t
+        let p = i * 3
+        g[p] = a * v * w
+        g[p+1] = b * u * w
+        g[p+2] = c * u * v
+        for d in 0..3 {
+            let dx = x[p+d] - x[d]
+            j[d] += dx * g[p]
+            j[3+d] += dx * g[p+1]
+            j[6+d] += dx * g[p+2]
+        }
+    }
+    // Rows are tangents of the map from the unit cube.
+    let co: [f64; 9] = [0.0; 9]
+    for i in 0..3 {
+        let a = 3 * ((i+1) % 3)
+        let b = 3 * ((i+2) % 3)
+        co[3*i] = j[a+1]*j[b+2] - j[a+2]*j[b+1]
+        co[3*i+1] = j[a+2]*j[b] - j[a]*j[b+2]
+        co[3*i+2] = j[a]*j[b+1] - j[a+1]*j[b]
+    }
+    let det = j[0]*co[0] + j[1]*co[1] + j[2]*co[2]
+    if !(det > 0.0) { return false }
+    g[24] = det * 0.125
+    let inv = 1.0 / det
+    for i in 0..8 {
+        let p = 3*i
+        let a = g[p]
+        let b = g[p+1]
+        let c = g[p+2]
+        for d in 0..3 {
+            g[p+d] = (a*co[d] + b*co[3+d] + c*co[6+d]) * inv
+        }
+    }
+    true
+}
+
+fn hex(x: [f64], e: f64, nu: f64, eigen: f64, mut k: [f64], mut b: [f64], mut gradients: [f64]) -> bool {
+    if x.len() != 24 || k.len() != 576 || b.len() != 24 || gradients.len() != 200 { return false }
+    if !(e > 0.0 && nu > -1.0 && nu < 0.5) { return false }
+    let mu = e / (2.0 * (1.0 + nu))
+    let la = 2.0 * mu * nu / (1.0 - 2.0 * nu)
+    let thermal = (2.0 * mu + 3.0 * la) * eigen
+    for i in 0..576 { k[i] = 0.0 }
+    for i in 0..24 { b[i] = 0.0 }
+    for q in 0..8 {
+        let offset = 25*q
+        if !hex_point(x, q, mut gradients[offset..offset+25]) { return false }
+        let g = gradients[offset..offset+25]
+        let dv = g[24]
+        // Assemble lower 3x3 blocks. Mirror once after integration.
+        for i in 0..8 {
+            let p = 3*i
+            for d in 0..3 { b[p+d] += thermal * g[p+d] * dv }
+            for j in 0..=i {
+                let t = 3*j
+                let dot = g[p]*g[t] + g[p+1]*g[t+1] + g[p+2]*g[t+2]
+                for a in 0..3 {
+                    let row = 24*(p+a) + t
+                    let l = la * g[p+a]
+                    let m = mu * g[t+a]
+                    for d in 0..3 {
+                        k[row+d] += dv * (l*g[t+d] + m*g[p+d])
+                    }
+                    k[row+a] += dv * mu * dot
+                }
+            }
+        }
+    }
+    for i in 0..24 {
+        for j in 0..i { k[24*j+i] = k[24*i+j] }
+    }
+    true
+}

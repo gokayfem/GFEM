@@ -1,0 +1,74 @@
+namespace gfem
+
+// One compression-only Jacobi iteration. The caller applies dx and updates
+// neighbors and density before the next iteration. Wall samples follow fluids.
+@export("gfem_sph_project")
+pub fn sph_project(x:[f64], csr:[u32], ids:[u32], params:[f64], rho:[f64], mut lambda:[f64], mut dx:[f64]) -> i32 {
+    let n=rho.len()
+    if params.len()!=5 || lambda.len()!=n || dx.len()!=x.len() { return 0 }
+    if !sph_valid_core(x,csr,ids,params[0..4],n) { return 0 }
+    sph_project_rows(x,csr,ids,params,rho,mut lambda,mut dx)
+}
+fn sph_project_rows(x:[f64], csr:[u32], ids:[u32], params:[f64], rho:[f64], mut lambda:[f64], mut dx:[f64]) -> i32 {
+    let n=rho.len()
+    let count=params[4]
+    if !std.f64.is_finite(count) || count<1.0 || count>n.to_f64() { return 0 }
+    let nf=count.to_u64()
+    if nf.to_f64()!=count { return 0 }
+    let h=params[0]
+    let rest=params[2]
+    let volume=params[1]/rest
+    if !std.f64.is_finite(volume) { return 0 }
+    for i in 0..n {
+        if !std.f64.is_finite(rho[i]) || rho[i]<=0.0 { return 0 }
+        lambda[i]=0.0
+        if i<nf && rho[i]>rest {
+            let gx=0.0
+            let gy=0.0
+            let gz=0.0
+            let denom=0.0
+            for k in csr[i].to_u64()..csr[i+1].to_u64() {
+                let j=ids[k].to_u64()
+                let a=x[3*i]-x[3*j]
+                let b=x[3*i+1]-x[3*j+1]
+                let c=x[3*i+2]-x[3*j+2]
+                let g=volume*sph_grad(std.f64.sqrt(a*a+b*b+c*c),h)
+                let u=g*a
+                let v=g*b
+                let w=g*c
+                gx+=u
+                gy+=v
+                gz+=w
+                // Fixed neighbors affect the center gradient only.
+                if j<nf { denom+=u*u+v*v+w*w }
+            }
+            denom+=gx*gx+gy*gy+gz*gz
+            if !std.f64.is_finite(denom) { return 0 }
+            lambda[i]=-(rho[i]/rest-1.0)/(denom+1.0e-6)
+            if !std.f64.is_finite(lambda[i]) { return 0 }
+        }
+    }
+    for i in 0..n {
+        let sx=0.0
+        let sy=0.0
+        let sz=0.0
+        if i<nf {
+            for k in csr[i].to_u64()..csr[i+1].to_u64() {
+                let j=ids[k].to_u64()
+                let a=x[3*i]-x[3*j]
+                let b=x[3*i+1]-x[3*j+1]
+                let c=x[3*i+2]-x[3*j+2]
+                let g=volume*sph_grad(std.f64.sqrt(a*a+b*b+c*c),h)
+                let scale=(lambda[i]+lambda[j])*g
+                sx+=scale*a
+                sy+=scale*b
+                sz+=scale*c
+            }
+        }
+        if !std.f64.is_finite(sx) || !std.f64.is_finite(sy) || !std.f64.is_finite(sz) { return 0 }
+        dx[3*i]=sx
+        dx[3*i+1]=sy
+        dx[3*i+2]=sz
+    }
+    1
+}

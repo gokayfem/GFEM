@@ -1,0 +1,68 @@
+namespace gfem
+
+test "contact detects lagged penetration and converges with coupled contacts" {
+    let w:[f64;4]=[2.0,-1.0,-1.0,2.0]
+    let g:[f64;2]=[-1.0,-1.0]
+    let cfg:[f64;2]=[1.0e-12,1.0]
+    let f:[f64;2]=[0.0;2]
+    let stats:[f64;2]=[0.0;2]
+    assert contact_qp(w,g,cfg,mut f,mut stats)== -5
+    assert stats[0]==1.0 && stats[1]==0.75
+    cfg[1]=100.0
+    assert contact_qp(w,g,cfg,mut f,mut stats)==1
+    assert stats[0]>1.0 && stats[1]<=cfg[0]
+    for v in f { assert std.f64.abs(v-1.0)<1.0e-12 }
+    assert contact_qp(w,g,cfg,mut f,mut stats)==1
+    assert stats[0]==0.0
+}
+
+test "contact preserves redundant equilibria and unloads open constraints" {
+    let w:[f64;4]=[0.5,0.5,0.5,0.5]
+    let g:[f64;2]=[-2.0,-2.0]
+    let cfg:[f64;2]=[1.0e-10,20.0]
+    let f:[f64;2]=[1.0,3.0]
+    let stats:[f64;2]=[0.0;2]
+    assert contact_qp(w,g,cfg,mut f,mut stats)==1
+    assert f[0]==1.0 && f[1]==3.0 && stats[0]==0.0
+    g[0]= -1.5
+    assert contact_qp(w,g,cfg,mut f,mut stats)==1
+    assert f[0]==0.0 && f[1]==4.0
+    g[1]=1.0
+    assert contact_qp(w,g,cfg,mut f,mut stats)==1
+    assert f[0]==3.0 && f[1]==0.0
+}
+
+test "contact handles immobile constraints and rejects invalid compliance" {
+    let w:[f64;4]=[0.0,0.0,0.0,1.0]
+    let g:[f64;2]=[-1.0e-12,-2.0]
+    let cfg:[f64;2]=[1.0e-10,10.0]
+    let f:[f64;2]=[1.0,0.0]
+    let stats:[f64;2]=[0.0;2]
+    assert contact_qp(w,g,cfg,mut f,mut stats)==1
+    assert f[0]==0.0 && f[1]==2.0 && stats[1]==1.0e-12
+    g[0]= -1.0
+    assert contact_qp(w,g,cfg,mut f,mut stats)== -4
+    w[1]=1.0
+    w[2]=1.0
+    assert contact_qp(w,g,cfg,mut f,mut stats)==0
+    w[0]=1.0
+    w[2]=0.0
+    assert contact_qp(w,g,cfg,mut f,mut stats)==0
+    w[1]=0.0
+    cfg[1]=2.5
+    assert contact_qp(w,g,cfg,mut f,mut stats)==0
+    cfg[1]=3.0
+    w[0]=1.0e-100
+    g[0]= -1.0e308
+    assert contact_qp(w,g,cfg,mut f,mut stats)== -4
+}
+
+test "contact refuses convergence for incompatible opposing stops" {
+    let w:[f64;4]=[1.0,-1.0,-1.0,1.0]
+    let g:[f64;2]=[-1.0,-1.0]
+    let cfg:[f64;2]=[1.0e-10,40.0]
+    let f:[f64;2]=[0.0;2]
+    let stats:[f64;2]=[0.0;2]
+    assert contact_qp(w,g,cfg,mut f,mut stats)== -5
+    assert stats[0]==40.0 && stats[1]==2.0
+}

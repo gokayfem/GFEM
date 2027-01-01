@@ -1,0 +1,44 @@
+<section id=coupon hidden>
+<div class=kicker>J2 plasticity &nbsp; / &nbsp; Small strain &nbsp; / &nbsp; Blood WebAssembly</div>
+<h1>J2 tensile coupon</h1>
+<p>Pull a 40 mm bar to a target strain, then unload it to zero stress. The intercept of the unloading line gives the permanent strain.</p>
+<div class=layout>
+<div class=stage>
+<div class=row><span>4 Hex8 cells · 10 × 10 mm section</span><span id=cpMag></span></div>
+<canvas id=cpSolid role=img aria-label="Oblique view of the four deformed elements. Dashed outline shows the initial bar."></canvas>
+<div class=row><small>Dashed outline · initial shape</small><span id=cpPhase></span></div>
+<div class=row id=cpRead><span id=cpStrain></span><span id=cpStress></span><span id=cpForce></span></div>
+<div class=row><span style="color:#1265ad">━ Loading</span><span style="color:#ca5117">━ Unloading</span><span>○ 1D theory</span></div>
+<canvas id=cpChart role=img aria-label="Axial stress versus total strain from the end reaction and uniaxial theory"></canvas>
+<div class=row><button id=cpPlay disabled>Play</button><input type=range id=cpTime min=0 max=60 value=40 aria-label="Load step"><span id=cpStep></span></div>
+</div>
+<div class="panel edit">
+<form id=cpForm>
+<strong>Material and loading</strong>
+<div class=inline>
+<label>Young’s E · GPa<input id=cpE type=number required min=1 max=500 step=any value=200></label>
+<label>Poisson’s ν<input id=cpNu type=number required min=0 max=0.49 step=any value=0.3></label>
+</div>
+<div class=inline>
+<label>Initial yield · MPa<input id=cpY type=number required min=10 max=4000 step=any value=250></label>
+<label>Hardening H · MPa<input id=cpH type=number required min=0 max=50000 step=any value=2000></label>
+</div>
+<label>Peak strain · %<input id=cpPeak type=number required min=0.01 max=2 step=any value=0.5></label>
+<button id=cpSolve>Run cycle</button>
+<small role=status id=cpStatus></small>
+</form>
+<div class=nums>
+<div><label>Peak stress</label><span id=cpMax>—</span></div>
+<div><label>Permanent strain</label><span id=cpSet>—</span></div>
+</div>
+<div class=stamp id=cpCheck>Waiting for a solution</div>
+<p id=cpYield></p>
+<small id=cpNewton></small>
+<hr>
+<small>Symmetry on the three coordinate planes allows lateral contraction. Both outer lateral faces are traction free. The driven end moves uniformly. Its total axial reaction divided by 100 mm² gives the plotted stress.</small>
+<details><summary>How the check works</summary>
+<p>With linear isotropic hardening, the expected permanent strain is max(0, E ε<sub>max</sub> − σ<sub>y</sub>) / (E + H). We prescribe this strain at the last step and check that the end reaction vanishes. The reported permanent strain is the mean axial plastic strain across all 32 integration points.</p>
+<p>The reference curve follows the lower of E ε and σ<sub>y</sub> + H (E ε − σ<sub>y</sub>) / (E + H) on loading, then returns with slope E. The check compares all stress samples within 0.00001 MPa and permanent strain within 10⁻⁹.</p>
+</details>
+</div></div>
+</section>

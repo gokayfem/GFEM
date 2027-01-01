@@ -1,0 +1,218 @@
+[
+  {
+    "nx": 4,
+    "type": "Hex8",
+    "mode": 1,
+    "gfemHz": 1465.4447600186145,
+    "ccxHz": 1465.445,
+    "relativeDifference": 1.6376007661023095e-7,
+    "mac": 0.999999999999978
+  },
+  {
+    "nx": 4,
+    "type": "Hex8",
+    "mode": 2,
+    "gfemHz": 1796.495115291439,
+    "ccxHz": 1796.495,
+    "relativeDifference": 6.417576403627834e-8,
+    "mac": 0.9999999999999559
+  },
+  {
+    "nx": 4,
+    "type": "Hex8",
+    "mode": 3,
+    "gfemHz": 6308.450458702604,
+    "ccxHz": 6308.45,
+    "relativeDifference": 7.27124103150345e-8,
+    "mac": 0.9999999999999364
+  },
+  {
+    "nx": 4,
+    "type": "Hex8",
+    "mode": 4,
+    "gfemHz": 9035.719927971057,
+    "ccxHz": 9035.72,
+    "relativeDifference": 7.971577509202632e-9,
+    "mac": 0.9999999999999672
+  },
+  {
+    "nx": 4,
+    "type": "Hex8",
+    "mode": 5,
+    "gfemHz": 10272.402739969544,
+    "ccxHz": 10272.4,
+    "relativeDifference": 2.667311966852992e-7,
+    "mac": 0.999999999999998
+  },
+  {
+    "nx": 4,
+    "type": "Hex8",
+    "mode": 6,
+    "gfemHz": 11113.986200632771,
+    "ccxHz": 11113.99,
+    "relativeDifference": 3.418544760602771e-7,
+    "mac": 0.9999999999999988
+  },
+  {
+    "nx": 4,
+    "type": "Hex8I",
+    "mode": 1,
+    "gfemHz": 939.1626585998471,
+    "ccxHz": 943.2288,
+    "relativeDifference": 0.004310874943760146,
+    "mac": 0.9999969415441122
+  },
+  {
+    "nx": 4,
+    "type": "Hex8I",
+    "mode": 2,
+    "gfemHz": 1384.0037566933945,
+    "ccxHz": 1391.205,
+    "relativeDifference": 0.005176263244169976,
+    "mac": 0.9999944685506731
+  },
+  {
+    "nx": 4,
+    "type": "Hex8I",
+    "mode": 3,
+    "gfemHz": 6255.788807184722,
+    "ccxHz": 5897.133,
+    "relativeDifference": 0.060818673613893814,
+    "mac": 0.997882631996017
+  },
+  {
+    "nx": 4,
+    "type": "Hex8I",
+    "mode": 4,
+    "gfemHz": 6308.450458702601,
+    "ccxHz": 6308.45,
+    "relativeDifference": 7.27124098709453e-8,
+    "mac": 0.9999999999999372
+  },
+  {
+    "nx": 4,
+    "type": "Hex8I",
+    "mode": 5,
+    "gfemHz": 8471.962868708084,
+    "ccxHz": 7954.78,
+    "relativeDifference": 0.0650153578990349,
+    "mac": 0.9976588269603149
+  },
+  {
+    "nx": 4,
+    "type": "Hex8I",
+    "mode": 6,
+    "gfemHz": 11064.506084085418,
+    "ccxHz": 10770.02,
+    "relativeDifference": 0.027343132518362845,
+    "mac": 0.9998573724980729
+  },
+  {
+    "nx": 8,
+    "type": "Hex8",
+    "mode": 1,
+    "gfemHz": 1141.0272435387872,
+    "ccxHz": 1141.027,
+    "relativeDifference": 2.134382333096596e-7,
+    "mac": 0.999999999999997
+  },
+  {
+    "nx": 8,
+    "type": "Hex8",
+    "mode": 2,
+    "gfemHz": 1544.5223608766278,
+    "ccxHz": 1544.522,
+    "relativeDifference": 2.336493929444572e-7,
+    "mac": 0.9999999999999515
+  },
+  {
+    "nx": 8,
+    "type": "Hex8",
+    "mode": 3,
+    "gfemHz": 6248.645911951078,
+    "ccxHz": 6248.646,
+    "relativeDifference": 1.4090880129380423e-8,
+    "mac": 0.9999999999999909
+  },
+  {
+    "nx": 8,
+    "type": "Hex8",
+    "mode": 4,
+    "gfemHz": 6736.622516669883,
+    "ccxHz": 6736.623,
+    "relativeDifference": 7.174664762299443e-8,
+    "mac": 0.9999999999999682
+  },
+  {
+    "nx": 8,
+    "type": "Hex8",
+    "mode": 5,
+    "gfemHz": 8476.462098486105,
+    "ccxHz": 8476.462,
+    "relativeDifference": 1.161877505317932e-8,
+    "mac": 0.9999999999999961
+  },
+  {
+    "nx": 8,
+    "type": "Hex8",
+    "mode": 6,
+    "gfemHz": 10932.309456265348,
+    "ccxHz": 10932.31,
+    "relativeDifference": 4.973648315420576e-8,
+    "mac": 0.9999999999999978
+  },
+  {
+    "nx": 8,
+    "type": "Hex8I",
+    "mode": 1,
+    "gfemHz": 928.3605628935306,
+    "ccxHz": 928.7561,
+    "relativeDifference": 0.00042587834036222905,
+    "mac": 0.9999998580781497
+  },
+  {
+    "nx": 8,
+    "type": "Hex8I",
+    "mode": 2,
+    "gfemHz": 1369.069474494977,
+    "ccxHz": 1370.957,
+    "relativeDifference": 0.0013767940971329828,
+    "mac": 0.9999994645721866
+  },
+  {
+    "nx": 8,
+    "type": "Hex8I",
+    "mode": 3,
+    "gfemHz": 5615.711922107679,
+    "ccxHz": 5525.021,
+    "relativeDifference": 0.016414584145052036,
+    "mac": 0.9998798635755324
+  },
+  {
+    "nx": 8,
+    "type": "Hex8I",
+    "mode": 4,
+    "gfemHz": 6248.6459119504825,
+    "ccxHz": 6248.646,
+    "relativeDifference": 1.4090975386515936e-8,
+    "mac": 0.9999999999999906
+  },
+  {
+    "nx": 8,
+    "type": "Hex8I",
+    "mode": 5,
+    "gfemHz": 7699.246142453234,
+    "ccxHz": 7509.628,
+    "relativeDifference": 0.025250004721037334,
+    "mac": 0.9997712497659792
+  },
+  {
+    "nx": 8,
+    "type": "Hex8I",
+    "mode": 6,
+    "gfemHz": 10892.833945738486,
+    "ccxHz": 10660.76,
+    "relativeDifference": 0.02176898698952856,
+    "mac": 0.9998611166243666
+  }
+]

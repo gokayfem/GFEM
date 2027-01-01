@@ -1,0 +1,100 @@
+namespace gfem
+
+// d contains row-packed lower Cholesky factors, one per block plus coarse.
+fn dd_factor_valid(d:[f64], start:u64, m:u64) -> bool {
+    if start+m*(m+1)/2>d.len() { return false }
+    for i in 0..m {
+        let a=start+i*(i+1)/2
+        for j in 0..(i+1) {
+            if !std.f64.is_finite(d[a+j]) { return false }
+        }
+        if d[a+i]<=0.0 { return false }
+    }
+    true
+}
+
+// See schwarz.js pack(). The inverse permutation certifies that the cores
+// cover every DOF once without allocating n marks in the native preflight.
+fn ml_dd_valid(n:u64,h:[u32],d:[f64],size:u64) -> bool {
+    if n>300000 || h.len()<3+n || h[0]!=2 || d.len()>16777216 { return false }
+    let blocks=h[1].to_u64()
+    let c=h[2].to_u64()
+    if blocks>n || c>384 || c>n { return false }
+    if (blocks>1 && c==0) || (blocks<=1 && c!=0) { return false }
+    let end=h.len()
+    if c>0 { end-=n }
+    let p=3+n
+    let q=0u64
+    let rank=0u64
+    let groups=0u64
+    let required=c
+    for b in 0..blocks {
+        if p+2>end { return false }
+        let core=h[p].to_u64()
+        let m=h[p+1].to_u64()
+        p+=2
+        if core==0 || core>96 || core>m || m>core+48 || p+m>end { return false }
+        if m>required { required=m }
+        for i in 0..m {
+            let v=h[p+i].to_u64()
+            if v>=n { return false }
+            if i<core {
+                if h[3+v].to_u64()!=rank { return false }
+                rank+=1
+                if c>0 {
+                    let g=h[end+v].to_u64()
+                    if g>groups || g>=c { return false }
+                    if g==groups { groups+=1 }
+                }
+            } else {
+                for j in 0..i { if h[p+j]==h[p+i] { return false } }
+            }
+        }
+        if !dd_factor_valid(d,q,m) { return false }
+        p+=m
+        q+=m*(m+1)/2
+    }
+    if rank!=n || groups!=c || p!=end || required!=size { return false }
+    q+c*(c+1)/2==d.len() && dd_factor_valid(d,q,c)
+}
+
+fn dd_solve(d:[f64], start:u64, m:u64, mut x:[f64]) {
+    for i in 0..m {
+        let a=start+i*(i+1)/2
+        let s=x[i]
+        for j in 0..i { s-=d[a+j]*x[j] }
+        x[i]=s/d[a+i]
+    }
+    let i=m
+    while i>0 {
+        i-=1
+        let a=start+i*(i+1)/2
+        let s=x[i]/d[a+i]
+        x[i]=s
+        for j in 0..i { x[j]-=d[a+j]*s }
+    }
+}
+
+// Sum symmetric overlapping solves and the Galerkin coarse correction.
+// Caller validates once before PCG and supplies disjoint r, z and work.
+fn ml_dd(n:u64,h:[u32],d:[f64],r:[f64],mut z:[f64],mut work:[f64]) {
+    for i in 0..n { z[i]=0.0 }
+    let p=3+n
+    let q=0u64
+    for b in 0..h[1].to_u64() {
+        let m=h[p+1].to_u64()
+        p+=2
+        for i in 0..m { work[i]=r[h[p+i].to_u64()] }
+        dd_solve(d,q,m,mut work)
+        for i in 0..m { z[h[p+i].to_u64()]+=work[i] }
+        p+=m
+        q+=m*(m+1)/2
+    }
+    let c=h[2].to_u64()
+    if c>0 {
+        for i in 0..c { work[i]=0.0 }
+        for i in 0..n { work[h[p+i].to_u64()]+=r[i] }
+        dd_solve(d,q,c,mut work)
+        for i in 0..n { z[i]+=work[h[p+i].to_u64()] }
+    }
+}

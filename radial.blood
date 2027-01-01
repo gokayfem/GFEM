@@ -1,0 +1,51 @@
+namespace gfem
+
+/// Plane strain annulus, radii 1 and 2, E = 1, inner pressure = 1.
+/// params = [Poisson ratio, degree]. Uniform nodes include P2 midpoints.
+@export("gfem_radial")
+pub fn radial(params: [f64], mut nodes: [f64]) -> i32 {
+    if params.len() != 2 || nodes.len() < 2 { return 0 }
+    let nu = params[0]
+    if !std.f64.is_finite(nu) || nu <= -1.0 || nu >= 0.5 { return 0 }
+    if params[1] != 1.0 && params[1] != 2.0 { return 0 }
+    let degree: u64 = if params[1] == 1.0 { 1 } else { 2 }
+    if (nodes.len() - 1) % degree != 0 { return 0 }
+    let n = (nodes.len() - 1) / degree
+    let width = degree + 1
+    let k = Vec.filled<f64>(nodes.len() * width, 0.0)
+    let lambda = nu / ((1.0 + nu) * (1.0 - 2.0 * nu))
+    let diagonal = lambda + 1.0 / (1.0 + nu)
+    let inv_h = n.to_f64()
+    // Four-point Gauss-Legendre quadrature mapped to [0, 1].
+    let points: [f64; 4] = [0.06943184420297371, 0.33000947820757187, 0.6699905217924281, 0.9305681557970262]
+    let weights: [f64; 4] = [0.17392742256872692, 0.32607257743127305, 0.32607257743127305, 0.17392742256872692]
+    for e in 0..n {
+        for g in 0..4 {
+            let q = points[g]
+            let r = 1.0 + (e.to_f64() + q) / inv_h
+            let scale = weights[g] * r / inv_h
+            let hoop: [f64; 3] = [1.0-q, q, 0.0]
+            let dr: [f64; 3] = [-1.0, 1.0, 0.0]
+            if degree == 2 {
+                hoop = [1.0-3.0*q+2.0*q*q, 4.0*q*(1.0-q), 2.0*q*q-q]
+                dr = [4.0*q-3.0, 4.0-8.0*q, 4.0*q-1.0]
+            }
+            for i in 0..width {
+                dr[i] *= inv_h
+                hoop[i] /= r
+                let sr = diagonal * dr[i] + lambda * hoop[i]
+                let st = lambda * dr[i] + diagonal * hoop[i]
+                let row = (e * degree + i) * width
+                for j in 0..=i {
+                    k[row + i - j] += scale * (sr * dr[j] + st * hoop[j])
+                }
+            }
+        }
+    }
+    if !factor(mut k, width) { return -4 }
+    nodes[0] = 1.0
+    for i in 1..nodes.len() { nodes[i] = 0.0 }
+    backsolve(k, width, mut nodes)
+    for value in nodes { if !std.f64.is_finite(value) { return 0 } }
+    1
+}

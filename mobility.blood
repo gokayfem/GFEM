@@ -1,0 +1,110 @@
+namespace gfem
+
+priv fn mobility_root(mut parent: [u32], start: u64) -> u64 {
+    loop (i: u64 = start) {
+        let p = parent[i].to_u64()
+        if p == i { break i }
+        parent[i] = parent[p]
+        continue(parent[i].to_u64())
+    }
+}
+
+// Twice-modified Gram-Schmidt on the rows of the constrained rigid basis.
+// Translation has unit scale and rotational entries have magnitude <= 1.
+priv fn mobility_add(mut basis: [f64], rank: u64, mut row: [f64]) -> bool {
+    for pass in 0..2 {
+        for k in 0..rank {
+            let dot: f64 = 0.0
+            for j in 0..6 { dot += row[j]*basis[6*k+j] }
+            for j in 0..6 { row[j] -= dot*basis[6*k+j] }
+        }
+    }
+    let sq: f64 = 0.0
+    for a in row { sq += a*a }
+    if sq <= 1e-24 { return false }
+    let norm = std.f64.sqrt(sq)
+    for j in 0..6 { basis[6*rank+j] = row[j]/norm }
+    true
+}
+
+priv fn mobility_component(x: [f64], fix: [u32], links: [u32], root: u64) -> i32 {
+    let scale: f64 = 0.0
+    loop (node: u64 = root) {
+        for d in 0..3 {
+            let a = std.f64.abs(x[3*node+d]-x[3*root+d])
+            if a > scale { scale = a }
+        }
+        let next = links[node].to_u64()
+        if next == root { break }
+        continue(next)
+    }
+    if scale == 0.0 || !std.f64.is_finite(scale) { return 0 }
+    let basis: [f64; 36] = [0.0; 36]
+    let rank: u64 = 0
+    loop (node: u64 = root) {
+        for d in 0..3 {
+            if fix[3*node+d] == 0 { continue }
+            // Component d of translation + omega cross normalized position.
+            let a = (d+1)%3
+            let b = (d+2)%3
+            let row: [f64; 6] = [0.0; 6]
+            row[d] = 1.0
+            row[3+a] = (x[3*node+b]-x[3*root+b])/scale
+            row[3+b] = (x[3*root+a]-x[3*node+a])/scale
+            if mobility_add(mut basis, rank, mut row) { rank += 1 }
+            if rank == 6 { return 1 }
+        }
+        let next = links[node].to_u64()
+        if next == root { break }
+        continue(next)
+    }
+    -1
+}
+
+/// Static support audit per node-connected component. Returns 0 for invalid
+/// inputs (including unused nodes), -1 for residual rigid motion, 1 otherwise.
+/// Point and edge hinges still require the stiffness factorization check.
+@export("gfem_mobility")
+pub fn mobility(x: [f64], h: [u32], fix: [u32]) -> i32 {
+    let n = x.len()/3
+    if n < 8 || n > 4294967296 || n > h.len() || x.len()%3 != 0 || h.len()%8 != 0 || fix.len() != x.len() { return 0 }
+    for i in 0..x.len() {
+        if !std.f64.is_finite(x[i]) || fix[i] > 1 { return 0 }
+    }
+    // One circular list per disjoint set. A union splices two rings in O(1).
+    // Only two u32 arrays are needed across the full mesh.
+    let parent = fix[0..n].to_vec()
+    let links = fix[0..n].to_vec()
+    for i in 0..n {
+        parent[i] = i.to_u32()
+        links[i] = parent[i]
+    }
+    for e in 0..(h.len()/8) {
+        let first = h[8*e].to_u64()
+        if first >= n { return 0 }
+        let root = mobility_root(mut parent, first)
+        for j in 1..8 {
+            let id = h[8*e+j]
+            if id.to_u64() >= n { return 0 }
+            for k in 0..j { if h[8*e+k] == id { return 0 } }
+            let other = mobility_root(mut parent, id.to_u64())
+            if root != other {
+                parent[other] = parent[root]
+                let tmp = links[root]
+                links[root] = links[other]
+                links[other] = tmp
+            }
+        }
+    }
+    let status: i32 = 1
+    for i in 0..n {
+        if links[i].to_u64() == i { return 0 }
+        if parent[i].to_u64() == i {
+            let s = mobility_component(x, fix, links, i)
+            if s == 0 { return 0 }
+            if s < 0 { status = -1 }
+        }
+    }
+    status
+}
+

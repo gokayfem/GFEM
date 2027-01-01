@@ -1,0 +1,47 @@
+<section hidden id=remesh class=spatial>
+ <div class=sp-bar>
+  <strong>Surface Meshing</strong>
+  <select id=rmexample aria-label="Source surface"></select>
+  <button id=rmopen>Open OBJ</button><input hidden id=rmfile type=file accept=".obj">
+  <button id=rmsave disabled>Export OBJ</button>
+  <button id=rmshell disabled>Send to Elements</button>
+  <button hidden id=rmcancel>Cancel</button><button id=rmrun class=primary>Remesh</button>
+ </div>
+ <div class=sp-main>
+  <aside>
+   <h3>Input surface</h3>
+   <label><span>Vertices</span><span id=rmvertices></span></label>
+   <label><span>Faces</span><span id=rmfaces></span></label>
+   <small>OBJ coordinates are in mm. Use triangles or quads with up to 30,000 vertices.</small>
+   <h3>Meshing controls</h3>
+   <label><span>Face type</span><select id=rmmode><option value=tri>Triangles</option><option selected value=mixed>Quad dominant</option><option value=quad>All quads</option></select></label>
+   <label><span>Target edge (mm)</span><input id=rmlength type=number required min=0 step=any></label>
+   <label title="Retries up to five progressively finer meshes. This limit applies to sampled distances only."><span>Deviation limit (mm)</span><input id=rmlimit type=number min=0 step=any placeholder="Off"></label>
+   <label><span>Crease angle (°)</span><input id=rmcrease type=number required min=1 max=180 step=any value=45></label>
+   <label><span>Iterations</span><input id=rmiterations type=number required min=1 max=80 value=16></label>
+   <h3>Remeshed surface</h3>
+   <label><span>Vertices</span><span id=rmnodes></span></label>
+   <label><span>Triangles</span><span id=rmtris></span></label>
+   <label><span>Quads</span><span id=rmquads></span></label>
+   <label><span>Mean edge (mm)</span><span id=rmmean></span></label>
+   <label><span>Area (mm²)</span><span id=rmarea></span></label>
+   <label><span>Area change</span><span id=rmdelta></span></label>
+   <label title="Maximum distance over sampled sites, in both directions. This is not an error bound."><span>Sampled deviation (mm)</span><span id=rmdeviation></span></label>
+   <label><span>Worst face quality</span><span id=rmworst></span></label>
+   <label><span>Components</span><span id=rmcomponents></span></label>
+   <label><span>Euler characteristic</span><span id=rmeuler></span></label>
+   <small>Elements creates a fresh shell model and splits warped quads. Set properties, supports and loads before solving.</small>
+  </aside>
+  <article>
+   <div class=sp-tools>
+    <button id=rmfit>Fit</button><button id=rmreset>Reset</button>
+    <label><input id=rmwire type=checkbox checked> Mesh</label>
+    <select id=rmview aria-label="Surface view"><option value=input>Input</option><option value=result>Remeshed</option><option value=field>Direction field</option><option value=quality>Face quality</option></select>
+    <small id=rmlegend></small>
+   </div>
+   <div class=sp-view><canvas id=rmgpu></canvas><canvas id=rmoverlay aria-label="Interactive surface mesh"></canvas></div>
+  </article>
+ </div>
+ <footer><span role=status id=rmstatus></span><span>Drag to orbit · Shift-drag to pan · Scroll to zoom</span></footer>
+</section>
+

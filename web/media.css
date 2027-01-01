@@ -1,0 +1,99 @@
+#titlebar button#mediaOpen:not(#help){font-weight:600;color:#e7f5ff;background:#36516b;border:1px solid #5e7c94;line-height:16px}
+@media(max-width:940px){
+ body #titlebar{gap:5px;padding-inline:7px}
+ #titlebar #gfemFind{min-width:148px}
+}
+@media(max-width:480px){
+ body #titlebar{gap:3px;padding-inline:4px}
+ #titlebar button[data-catalog]:not(#help){font-size:0;gap:0}
+ #titlebar button[data-catalog]::after{content:"Library";font-size:11px}
+}
+@media(max-width:380px){
+ #titlebar b{display:none}
+ #titlebar button:not(#help){padding-inline:3px}
+}
+
+#gfemSubpages #mediaStudio[open]{
+ --line:#bfccd7;--blue:#1763a3;--soft:#edf3f8;--ink:#20374b;
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
+ padding:0;overflow:hidden;color:var(--ink)
+}
+#mediaStudio [hidden]{display:none!important}
+#mediaStudio :is(label,input,select,button,output){font:inherit;text-transform:none;letter-spacing:normal;min-width:0}
+#mediaStudio :is(button,input,select){accent-color:var(--blue);margin:0}
+#mediaStudio :is(button,select,input[type=text],input[type=number]){
+ height:29px;color:var(--ink);border:1px solid #aabccc;background:white;border-radius:3px;padding:3px 7px
+}
+#mediaStudio button{font-weight:600;white-space:nowrap}
+#mediaStudio :is(button,select,input[type=range],input[type=checkbox]):enabled{cursor:pointer}
+#mediaStudio :is(button,select):enabled:hover{background:#e5f2fd;border-color:#528ab6}
+#mediaStudio button[aria-pressed=true]{background:#dcedfb;border-color:#6098c5;color:#114e82}
+#mediaStudio button.msPrimary{background:var(--blue);border-color:#11538b;color:white;padding-inline:16px}
+#mediaStudio button.msPrimary:enabled:hover{background:#124d80}
+#mediaStudio :is(button,input,select):disabled{opacity:.52;cursor:default}
+#mediaStudio input[type=range]{width:100%;height:24px;padding:0}
+#mediaStudio :is(output,footer){font-variant-numeric:tabular-nums}
+#mediaStudio .mediaTools,#mediaStudio footer,#mediaStudio .msPlayerBar{display:flex;align-items:center;gap:10px;padding:8px 12px}
+#mediaStudio .mediaTools{background:var(--soft);border-bottom:1px solid var(--line)}
+#mediaStudio .mediaTools>div{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+#mediaStudio .mediaTools strong{font-size:16px}
+#msExpression{box-sizing:border-box;width:calc(100% - 24px);margin:7px 12px;resize:vertical;font:13px/1.3 Consolas,monospace;color:#dceefa;background:#182e42;padding:6px}
+#msCompiler,#msMaps{overflow-wrap:anywhere}
+#msRate{font-size:12px;color:#34536b;white-space:nowrap}
+#mediaStudio select#msDetail{width:auto;padding-inline:4px}
+@media(max-width:440px){#msRate{display:none}}
+#msRate:empty{display:none}
+#msSubject{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#42617b}
+#mediaStudio .mediaTools label{display:flex;align-items:center;gap:6px}
+#mediaStudio .mediaTools select{width:auto}
+#mediaStudio .mediaTools>select{min-width:138px}
+#mediaStudio .mediaDesk{display:grid;grid-template-columns:304px minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0}
+#mediaStudio .mediaEdit{overflow:auto;scrollbar-width:thin;scrollbar-gutter:stable;border-right:1px solid var(--line);padding-bottom:12px}
+#mediaStudio .msTabs{display:flex;position:sticky;z-index:1;top:0;background:white;border-bottom:1px solid var(--line)}
+#mediaStudio .msTabs button{font-size:12px;padding-inline:4px;flex:1;height:38px;border:0;border-radius:0}
+#mediaStudio .msTabs button[aria-pressed=true]{box-shadow:inset 0 -3px var(--blue);background:#eef6ff}
+#mediaStudio h3{font:600 13px/1.4 "Segoe UI",sans-serif;letter-spacing:normal;background:var(--soft);padding:6px 12px;margin:12px 0 8px;border-block:1px solid #dce4ec}
+#mediaStudio .mediaEdit>.msTabs~div>:first-child h3:first-child,#mediaStudio .mediaEdit>.msTabs~div>h3:first-child{margin-top:0;border-top:0}
+#mediaStudio .mediaEdit label{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:6px;margin:5px 12px;min-height:26px}
+#mediaStudio .mediaEdit label:has(output){grid-template-columns:90px minmax(0,1fr) 44px}
+#mediaStudio .mediaEdit output{text-align:right;color:#165887;font-weight:600}
+#mediaStudio .msChecks{display:flex;flex-wrap:wrap;gap:2px 14px;margin:6px 12px}
+#mediaStudio .msChecks label{display:flex;gap:6px;margin:0;cursor:pointer}
+#mediaStudio .msGroup{display:flex;gap:4px;margin:8px 12px}
+#mediaStudio .msGroup button{flex:1}
+#mediaStudio p{font-size:12px;line-height:1.5;color:#486176;margin:7px 12px;overflow-wrap:anywhere}
+#mediaStudio :is(#msCurrent,#msNote){color:var(--ink);font-size:13px}
+#mediaStudio .mediaPlayer{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);min-height:0}
+#msStageBox{position:relative;min-width:0;min-height:0;overflow:hidden;background:#1c232b;contain:size layout}
+#msPreview{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:auto;cursor:grab;touch-action:none}
+#msPreview:active{cursor:grabbing}
+#mediaStudio .msPlayerBar{background:#f7f9fb;border-top:1px solid var(--line)}
+#mediaStudio #msClock{white-space:nowrap;color:#3d5971;font-size:12px}
+#mediaStudio #msPlay{min-width:75px}
+#mediaStudio #msSeek{flex:1}
+#mediaStudio footer{background:var(--soft);border-top:1px solid var(--line);font-size:12px;min-height:34px;padding-block:5px}
+#msStatus{flex:1;overflow-wrap:anywhere}
+#mediaStudio .error{color:#a53122;font-weight:600}
+#msOutput{color:#425e76;overflow-wrap:anywhere;max-width:55%;text-align:right}
+@media(max-width:760px),(max-height:400px){
+ #gfemSubpages #mediaStudio[open]{display:block;overflow:auto}
+ #mediaStudio .mediaTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.2fr) auto;gap:6px;padding:7px 9px}
+ #mediaStudio .mediaTools>div{grid-column:1/-1}
+ #mediaStudio .mediaTools label{display:grid;grid-template-columns:auto minmax(0,1fr)}
+ #mediaStudio .mediaTools select{width:100%;min-width:0}
+ #mediaStudio .mediaDesk{display:flex;flex-direction:column}
+ #mediaStudio .mediaPlayer{order:-1;grid-template-rows:clamp(220px,44dvh,540px) auto}
+ #mediaStudio .msPlayerBar{padding:7px 9px;gap:7px;border-bottom:1px solid var(--line)}
+ #mediaStudio .mediaEdit{overflow:visible;border:none}
+ #mediaStudio footer{flex-wrap:wrap}
+ #mediaStudio :is(button,select,input[type=text],input[type=number]){height:33px}
+}
+@media(max-width:540px){
+ #mediaStudio .mediaTools{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mediaStudio .mediaTools label{grid-template-columns:46px minmax(0,1fr)}
+ #mediaStudio .msPlayerBar{flex-wrap:wrap}
+ #mediaStudio #msSeek{order:-1;flex-basis:100%;height:19px}
+ #mediaStudio #msClock{flex:1;text-align:center}
+ #mediaStudio footer{gap:5px}
+ #mediaStudio #msOutput{max-width:none;width:100%;text-align:left}
+}

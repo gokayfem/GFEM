@@ -1,0 +1,48 @@
+namespace gfem
+
+/// Add packed local lower triangles (row order) to lower CSC, leaving
+/// symbolic fill untouched. offsets partitions ids by element. Each id is
+/// a permuted free index or n for a prescribed DOF. Discard l on failure.
+@export("gfem_scatter")
+pub fn scatter(ptr:[u32], col:[u32], offsets:[u32], ids:[u32], lower:[f64], mut l:[f64]) -> i32 {
+    if !valid_sparse(ptr,col,l) || offsets.len()<1 || offsets[0]!=0 { return 0 }
+    let n=ptr.len()-1
+    let count=offsets.len()-1
+    if offsets[count].to_u64()!=ids.len() { return 0 }
+    let k:u64=0
+    for e in 0..count {
+        let start=offsets[e].to_u64()
+        let end=offsets[e+1].to_u64()
+        if end<=start || end>ids.len() { return 0 }
+        let width=end-start
+        if width*(width+1)/2>lower.len()-k { return 0 }
+        for i in start..end {
+            let a=ids[i].to_u64()
+            if a>n { return 0 }
+            for j in start..(i+1) {
+                let b=ids[j].to_u64()
+                let v=lower[k]
+                k+=1
+                if !std.f64.is_finite(v) { return 0 }
+                if a==n || b==n { continue }
+                let c=if a<b { a } else { b }
+                let r=if a<b { b } else { a }
+                let lo=ptr[c].to_u64()
+                let hi=ptr[c+1].to_u64()
+                // At most 32 bisections for u32 column pointers.
+                for step in 0..32 {
+                    if lo>=hi { break }
+                    let mid=(lo+hi)/2
+                    if col[mid].to_u64()<r { lo=mid+1 } else { hi=mid }
+                }
+                if lo>=ptr[c+1].to_u64() || col[lo].to_u64()!=r { return 0 }
+                // A repeated free id folds both symmetric terms onto a diagonal.
+                l[lo]+=v
+                if i!=j && a==b { l[lo]+=v }
+                if !std.f64.is_finite(l[lo]) { return 0 }
+            }
+        }
+    }
+    if k!=lower.len() { return 0 }
+    1
+}

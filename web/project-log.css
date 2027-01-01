@@ -1,0 +1,31 @@
+#pjfoot{align-items:center}
+#pjstatus{flex:1;min-width:0}
+#project #pjmessages{flex:none;padding:2px 7px;color:inherit;background:transparent;border-color:#ffffff80}
+#project #pjmessages:is(:hover,[aria-expanded=true]){color:#174871;background:white}
+#pjmessages::after{content:"";width:5px;height:5px;transform:translateY(2px) rotate(45deg);border:solid currentColor;border-width:1.5px 0 0 1.5px}
+#pjmessages[aria-expanded=true]::after{transform:translateY(-1px) rotate(225deg)}
+#pjscene:has(#pjlog:not([hidden])){overflow:auto}
+#pjlog{flex:0 1 26%;min-height:108px;max-height:220px;display:flex;flex-direction:column;border-top:1px solid #94adbf;font:12px/1.4 "Segoe UI",sans-serif;background:white;color:#203f59}
+#pjlog .pjlogbar{display:flex;align-items:center;gap:6px;background:#dce9f3;padding:3px 6px 3px 10px}
+#pjlog .pjlogbar span{margin-right:auto;color:#45657e;font-variant-numeric:tabular-nums}
+#project #pjlog button{padding:1px 6px;min-height:22px}
+#project #pjlog button:last-child{font-size:17px;line-height:1}
+#pjlog .pjlogscroll{overflow:auto;overscroll-behavior:contain;flex:1;user-select:text}
+#pjlog :focus-visible,#project #pjmessages:focus-visible{outline:2px solid #2185d1;outline-offset:-2px}
+#pjlog table{width:100%;min-width:0;table-layout:fixed;font:inherit;font-variant-numeric:tabular-nums}
+#pjlog :is(th,td){padding:3px 8px;text-align:left;vertical-align:top;font:inherit;min-width:0;overflow-wrap:anywhere;border-bottom:1px solid #dae5ef}
+#pjlog th{position:sticky;top:0;background:#eff4f8;color:#35546e;font-weight:600}
+#pjlog th:first-child{width:68px}
+#pjlog th:nth-child(2){width:23%}
+#pjlog th:nth-child(3){width:64px}
+#pjlog tr:nth-child(even){background:#f7fafd}
+#pjlog td:nth-child(3){font-weight:600;color:#175984}
+#pjlog .pjlogerror td:nth-child(n+3){color:#9a301b}
+#pjlog td:last-child{white-space:pre-wrap}
+@media(max-width:480px){
+ #pjfoot{flex-wrap:wrap;gap:4px 8px}
+ #pjstorage{order:1;flex-basis:100%}
+ #pjlog :is(th,td){padding-inline:4px}
+ #pjlog th:first-child{width:58px}
+ #pjlog th:nth-child(3){width:55px}
+}

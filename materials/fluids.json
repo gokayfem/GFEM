@@ -1,0 +1,4441 @@
+[
+ {
+  "name": "1-Butene · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.403633877e-12,
+   "sound": 214.4570747,
+   "cp": 1545.245546
+  }
+ },
+ {
+  "name": "Acetone · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.902700572e-10,
+   "sound": 1187.257869,
+   "cp": 2130.959445
+  }
+ },
+ {
+  "name": "Air · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.204575182e-12,
+   "mu": 1.820567518e-05,
+   "sound": 343.3438897,
+   "cp": 1006.144032,
+   "k": 0.0258738283,
+   "visc": 1.511377243e-05
+  }
+ },
+ {
+  "name": "Ammonia · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.160589052e-13,
+   "mu": 9.907948577e-06,
+   "sound": 429.506446,
+   "cp": 2163.342439,
+   "k": 0.02464558362,
+   "visc": 1.383677866e-05
+  }
+ },
+ {
+  "name": "Argon · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.661820682e-12,
+   "mu": 2.230653513e-05,
+   "sound": 318.9590594,
+   "cp": 521.6077458,
+   "k": 0.0174962764,
+   "visc": 1.342294952e-05
+  }
+ },
+ {
+  "name": "Benzene · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.78835935e-10,
+   "mu": 0.0006468143499,
+   "sound": 1326.208508,
+   "cp": 1722.208439,
+   "k": 0.1428808848,
+   "visc": 7.359898749e-07
+  }
+ },
+ {
+  "name": "Benzene · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.574607553e-10,
+   "mu": 0.0004945843527,
+   "sound": 1229.38636,
+   "cp": 1777.174011,
+   "k": 0.136128153,
+   "visc": 5.768011535e-07
+  }
+ },
+ {
+  "name": "Benzene · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.357352424e-10,
+   "mu": 0.0003927598669,
+   "sound": 1136.895704,
+   "cp": 1838.586316,
+   "k": 0.1297452937,
+   "visc": 4.699572867e-07
+  }
+ },
+ {
+  "name": "Benzene · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.134926676e-10,
+   "mu": 0.0003197892716,
+   "sound": 1048.119753,
+   "cp": 1904.760613,
+   "k": 0.1235741631,
+   "visc": 3.9310652e-07
+  }
+ },
+ {
+  "name": "CarbonDioxide · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.839344938e-12,
+   "mu": 1.46747828e-05,
+   "sound": 266.5555353,
+   "cp": 846.0552565,
+   "k": 0.01625052374,
+   "visc": 7.978265793e-06
+  }
+ },
+ {
+  "name": "CarbonMonoxide · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.164892244e-12,
+   "sound": 349.0708974,
+   "cp": 1042.072584
+  }
+ },
+ {
+  "name": "CarbonylSulfide · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.52710436e-12,
+   "sound": 223.7174112,
+   "cp": 697.4039468
+  }
+ },
+ {
+  "name": "Chlorine · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.98768433e-12,
+   "sound": 211.8572541,
+   "cp": 489.5859361
+  }
+ },
+ {
+  "name": "CycloHexane · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.78677329e-10,
+   "mu": 0.0009725121942,
+   "sound": 1280.423342,
+   "cp": 1835.543639,
+   "k": 0.1196671727,
+   "visc": 1.248928353e-06
+  }
+ },
+ {
+  "name": "CycloHexane · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.596838848e-10,
+   "mu": 0.0007011129022,
+   "sound": 1182.995869,
+   "cp": 1929.777459,
+   "k": 0.1139884516,
+   "visc": 9.229008489e-07
+  }
+ },
+ {
+  "name": "CycloHexane · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.402268615e-10,
+   "mu": 0.0005305693684,
+   "sound": 1088.622175,
+   "cp": 2025.856447,
+   "k": 0.1092635331,
+   "visc": 7.167658943e-07
+  }
+ },
+ {
+  "name": "CycloHexane · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.201900068e-10,
+   "mu": 0.0004148182097,
+   "sound": 997.2691686,
+   "cp": 2124.202039,
+   "k": 0.1052878049,
+   "visc": 5.75984401e-07
+  }
+ },
+ {
+  "name": "CycloPropane · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.78014284e-12,
+   "sound": 258.1457704,
+   "cp": 1334.64109
+  }
+ },
+ {
+  "name": "Cyclopentane · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.453926947e-10,
+   "mu": 0.0003240292625,
+   "sound": 1230.458291,
+   "cp": 1786.613687,
+   "k": 0.1285322879,
+   "visc": 4.34709469e-07
+  }
+ },
+ {
+  "name": "Cyclopentane · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.599189089e-10,
+   "mu": 0.000373018472,
+   "sound": 1310.155811,
+   "cp": 1717.500708,
+   "k": 0.1343021529,
+   "visc": 4.908661538e-07
+  }
+ },
+ {
+  "name": "Cyclopentane · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.253795691e-10,
+   "mu": 0.0002712453426,
+   "sound": 1126.911947,
+   "cp": 1885.887881,
+   "k": 0.1210307296,
+   "visc": 3.739357354e-07
+  }
+ },
+ {
+  "name": "D4 · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 9.565618699e-10,
+   "sound": 933.3036125,
+   "cp": 1663.462707
+  }
+ },
+ {
+  "name": "D5 · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 9.591158824e-10,
+   "sound": 942.4693361,
+   "cp": 1707.568447
+  }
+ },
+ {
+  "name": "D6 · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 9.739454582e-10,
+   "sound": 675.4916189,
+   "cp": 1569.719444
+  }
+ },
+ {
+  "name": "Deuterium · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.673590518e-13,
+   "sound": 920.4371182,
+   "cp": 7247.336897
+  }
+ },
+ {
+  "name": "Dichloroethane · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.252633635e-09,
+   "sound": 1213.713303,
+   "cp": 1298.930466
+  }
+ },
+ {
+  "name": "DiethylEther · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.135920138e-10,
+   "sound": 972.0648426,
+   "cp": 2317.079689
+  }
+ },
+ {
+  "name": "DimethylCarbonate · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.069897041e-09,
+   "sound": 1219.188958,
+   "cp": 1826.124225
+  }
+ },
+ {
+  "name": "DimethylEther · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.953251338e-12,
+   "mu": 9.065795269e-06,
+   "sound": 242.749232,
+   "cp": 1455.637748,
+   "visc": 4.641386949e-06
+  }
+ },
+ {
+  "name": "Ethane · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.260096755e-12,
+   "mu": 9.207083705e-06,
+   "sound": 308.9706233,
+   "cp": 1737.848725,
+   "k": 0.02035701013,
+   "visc": 7.306648214e-06
+  }
+ },
+ {
+  "name": "Ethanol · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.894214813e-10,
+   "mu": 0.001193789826,
+   "sound": 1158.501696,
+   "cp": 2395.979292,
+   "k": 0.1644976005,
+   "visc": 1.512233774e-06
+  }
+ },
+ {
+  "name": "Ethanol · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.021814076e-10,
+   "mu": 0.001629544599,
+   "sound": 1210.738175,
+   "cp": 2289.550773,
+   "k": 0.1677491717,
+   "visc": 2.031391632e-06
+  }
+ },
+ {
+  "name": "Ethanol · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.720908664e-10,
+   "mu": 0.0008194622686,
+   "sound": 1092.099671,
+   "cp": 2558.843071,
+   "k": 0.1606935917,
+   "visc": 1.061354698e-06
+  }
+ },
+ {
+  "name": "Ethanol · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.540535466e-10,
+   "mu": 0.0005844108477,
+   "sound": 1027.187934,
+   "cp": 2743.637317,
+   "k": 0.1572895454,
+   "visc": 7.750256601e-07
+  }
+ },
+ {
+  "name": "EthylBenzene · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.668988916e-10,
+   "mu": 0.0006701665888,
+   "sound": 1339.814454,
+   "cp": 1730.077869,
+   "k": 0.1290296049,
+   "visc": 7.730619975e-07
+  }
+ },
+ {
+  "name": "EthylBenzene · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.799408908e-10,
+   "mu": 0.0008182283494,
+   "sound": 1404.151716,
+   "cp": 1684.560778,
+   "k": 0.1328293053,
+   "visc": 9.298674013e-07
+  }
+ },
+ {
+  "name": "EthylBenzene · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.493939303e-10,
+   "mu": 0.0005322266056,
+   "sound": 1255.719338,
+   "cp": 1794.559968,
+   "k": 0.1239814013,
+   "visc": 6.26595725e-07
+  }
+ },
+ {
+  "name": "EthylBenzene · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.316691769e-10,
+   "mu": 0.0004354457987,
+   "sound": 1173.533584,
+   "cp": 1862.510955,
+   "k": 0.1190182163,
+   "visc": 5.235805424e-07
+  }
+ },
+ {
+  "name": "EthylBenzene · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.136278199e-10,
+   "mu": 0.000363696912,
+   "sound": 1093.3004,
+   "cp": 1933.14183,
+   "k": 0.1142316609,
+   "visc": 4.470064852e-07
+  }
+ },
+ {
+  "name": "Ethylene · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.173301887e-12,
+   "mu": 1.011202145e-05,
+   "sound": 327.5245508,
+   "cp": 1521.107395,
+   "k": 0.02020299669,
+   "visc": 8.618431081e-06
+  }
+ },
+ {
+  "name": "EthyleneOxide · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.884853125e-12,
+   "sound": 254.6362786,
+   "cp": 1139.705186
+  }
+ },
+ {
+  "name": "Fluorine · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.580284675e-12,
+   "sound": 295.7314639,
+   "cp": 822.3971417
+  }
+ },
+ {
+  "name": "HFE143m · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 4.271109853e-12,
+   "sound": 160.4436528,
+   "cp": 928.7971743
+  }
+ },
+ {
+  "name": "HeavyWater · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.105335579e-09,
+   "mu": 0.001243005056,
+   "sound": 1383.954057,
+   "cp": 4199.605534,
+   "k": 0.59355602,
+   "visc": 1.124549937e-06
+  }
+ },
+ {
+  "name": "HeavyWater · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.105514909e-09,
+   "mu": 0.001980639346,
+   "sound": 1325.612281,
+   "cp": 4241.58244,
+   "k": 0.5711522428,
+   "visc": 1.791598946e-06
+  }
+ },
+ {
+  "name": "HeavyWater · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.099999455e-09,
+   "mu": 0.0007836216062,
+   "sound": 1432.318568,
+   "cp": 4176.81667,
+   "k": 0.6142846709,
+   "visc": 7.123836313e-07
+  }
+ },
+ {
+  "name": "HeavyWater · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.090613936e-09,
+   "mu": 0.0005498064157,
+   "sound": 1455.869647,
+   "cp": 4167.430018,
+   "k": 0.6278668056,
+   "visc": 5.041256099e-07
+  }
+ },
+ {
+  "name": "HeavyWater · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.078219368e-09,
+   "mu": 0.0004132125337,
+   "sound": 1460.66257,
+   "cp": 4163.224917,
+   "k": 0.6354537512,
+   "visc": 3.832360519e-07
+  }
+ },
+ {
+  "name": "Helium · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.663109892e-13,
+   "mu": 1.961758155e-05,
+   "sound": 1007.890745,
+   "cp": 5193.204506,
+   "k": 0.1535046812,
+   "visc": 0.0001179572176
+  }
+ },
+ {
+  "name": "Hydrogen · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.375216565e-14,
+   "mu": 8.796768342e-06,
+   "sound": 1304.669368,
+   "cp": 14287.78339,
+   "k": 0.1833895813,
+   "visc": 0.0001050333239
+  }
+ },
+ {
+  "name": "HydrogenChloride · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.525343765e-12,
+   "sound": 304.7410581,
+   "cp": 810.4098592
+  }
+ },
+ {
+  "name": "HydrogenSulfide · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.428303756e-12,
+   "mu": 1.186374128e-05,
+   "sound": 306.1615662,
+   "cp": 1013.237505,
+   "visc": 8.306175231e-06
+  }
+ },
+ {
+  "name": "IsoButane · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.485813324e-12,
+   "mu": 7.374402864e-06,
+   "sound": 209.3882027,
+   "cp": 1671.136345,
+   "k": 0.01636536673,
+   "visc": 2.966595598e-06
+  }
+ },
+ {
+  "name": "IsoButene · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.403586358e-12,
+   "sound": 213.9255092,
+   "cp": 1613.161946
+  }
+ },
+ {
+  "name": "Isohexane · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.531778164e-10,
+   "sound": 1067.630796,
+   "cp": 2211.630205
+  }
+ },
+ {
+  "name": "Isopentane · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.200634471e-10,
+   "mu": 0.0002025110953,
+   "sound": 984.5775821,
+   "cp": 2247.929173,
+   "k": 0.1032386679,
+   "visc": 3.265973768e-07
+  }
+ },
+ {
+  "name": "Isopentane · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.34945048e-10,
+   "mu": 0.0002324773708,
+   "sound": 1057.02614,
+   "cp": 2172.979752,
+   "k": 0.1079168332,
+   "visc": 3.661377808e-07
+  }
+ },
+ {
+  "name": "Krypton · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 3.491233805e-12,
+   "mu": 2.495159284e-05,
+   "sound": 220.0722349,
+   "cp": 249.2569663,
+   "visc": 7.146926913e-06
+  }
+ },
+ {
+  "name": "MD2M · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.537437484e-10,
+   "sound": 946.3705386,
+   "cp": 1712.764339
+  }
+ },
+ {
+  "name": "MD3M · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.747971332e-10,
+   "sound": 961.8521068,
+   "cp": 1693.690256
+  }
+ },
+ {
+  "name": "MD4M · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.915367444e-10,
+   "sound": 969.2295952,
+   "cp": 1697.134203
+  }
+ },
+ {
+  "name": "MDM · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.203915718e-10,
+   "sound": 934.2860788,
+   "cp": 1771.720011
+  }
+ },
+ {
+  "name": "MM · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.649170106e-10,
+   "sound": 892.7909001,
+   "cp": 1886.616438
+  }
+ },
+ {
+  "name": "Methane · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.681598207e-13,
+   "mu": 1.091365684e-05,
+   "sound": 445.0106227,
+   "cp": 2220.597802,
+   "k": 0.03344755822,
+   "visc": 1.633390171e-05
+  }
+ },
+ {
+  "name": "Methanol · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.910124304e-10,
+   "mu": 0.0005852784661,
+   "sound": 1116.237278,
+   "cp": 2504.59566,
+   "k": 0.2011592099,
+   "visc": 7.399105799e-07
+  }
+ },
+ {
+  "name": "Methanol · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.050451621e-10,
+   "mu": 0.0007410095729,
+   "sound": 1166.393143,
+   "cp": 2424.470677,
+   "k": 0.2040107534,
+   "visc": 9.204571467e-07
+  }
+ },
+ {
+  "name": "Methanol · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.721685579e-10,
+   "mu": 0.0004416235228,
+   "sound": 1052.543285,
+   "cp": 2633.894718,
+   "k": 0.1973489197,
+   "visc": 5.719263214e-07
+  }
+ },
+ {
+  "name": "Methanol · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.528134747e-10,
+   "mu": 0.0003437442067,
+   "sound": 990.7406749,
+   "cp": 2787.918234,
+   "k": 0.1935011538,
+   "visc": 4.566127178e-07
+  }
+ },
+ {
+  "name": "MethylLinoleate · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.85432514e-10,
+   "sound": 1415.565449,
+   "cp": 2305.992122
+  }
+ },
+ {
+  "name": "MethylLinolenate · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.992325194e-10,
+   "sound": 1429.023967,
+   "cp": 2115.836125
+  }
+ },
+ {
+  "name": "MethylOleate · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.738201478e-10,
+   "sound": 1406.821859,
+   "cp": 2239.367101
+  }
+ },
+ {
+  "name": "Neon · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.384670309e-13,
+   "sound": 448.9293987,
+   "cp": 1030.366035
+  }
+ },
+ {
+  "name": "Neopentane · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 3.121590582e-12,
+   "sound": 184.1553395,
+   "cp": 1692.031752
+  }
+ },
+ {
+  "name": "Nitrogen · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.164830179e-12,
+   "mu": 1.753335097e-05,
+   "sound": 349.1044229,
+   "cp": 1041.338571,
+   "k": 0.02548717604,
+   "visc": 1.505228083e-05
+  }
+ },
+ {
+  "name": "NitrousOxide · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.840276204e-12,
+   "sound": 264.9941197,
+   "cp": 878.3144819
+  }
+ },
+ {
+  "name": "Novec649 · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.617524241e-09,
+   "mu": 0.0006707238356,
+   "sound": 520.0143064,
+   "cp": 1099.188675,
+   "k": 0.05872881236,
+   "visc": 4.146607628e-07
+  }
+ },
+ {
+  "name": "Novec649 · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.661331299e-09,
+   "mu": 0.0008492434772,
+   "sound": 567.9576888,
+   "cp": 1092.559544,
+   "k": 0.06145773085,
+   "visc": 5.111824943e-07
+  }
+ },
+ {
+  "name": "Novec649 · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.556172875e-09,
+   "mu": 0.0005006365517,
+   "sound": 456.9030125,
+   "cp": 1113.264569,
+   "k": 0.05513734217,
+   "visc": 3.217101132e-07
+  }
+ },
+ {
+  "name": "OrthoDeuterium · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.673590518e-13,
+   "sound": 920.358747,
+   "cp": 7250.435529
+  }
+ },
+ {
+  "name": "OrthoHydrogen · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.375239e-14,
+   "sound": 1308.456715,
+   "cp": 14086.5986
+  }
+ },
+ {
+  "name": "Oxygen · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.331183812e-12,
+   "mu": 2.027266927e-05,
+   "sound": 325.9962839,
+   "cp": 918.9542648,
+   "k": 0.02594592752,
+   "visc": 1.522905333e-05
+  }
+ },
+ {
+  "name": "ParaDeuterium · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.673590518e-13,
+   "sound": 920.4333232,
+   "cp": 7247.486863
+  }
+ },
+ {
+  "name": "ParaHydrogen · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.375220085e-14,
+   "mu": 8.796768342e-06,
+   "sound": 1294.049689,
+   "cp": 14892.29166,
+   "k": 0.1905692938,
+   "visc": 0.0001050332798
+  }
+ },
+ {
+  "name": "Propylene · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.776283486e-12,
+   "mu": 8.410093639e-06,
+   "sound": 255.1794635,
+   "cp": 1534.094185,
+   "k": 0.01693592018,
+   "visc": 4.734657337e-06
+  }
+ },
+ {
+  "name": "PropyleneGlycol · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.036364395e-09,
+   "mu": 0.0593587039,
+   "sound": 1522.158473,
+   "cp": 2461.262682,
+   "visc": 5.727590043e-05
+  }
+ },
+ {
+  "name": "PropyleneGlycol · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.047645358e-09,
+   "mu": 0.1696230104,
+   "sound": 1563.030922,
+   "cp": 2369.654372,
+   "visc": 0.0001619088073
+  }
+ },
+ {
+  "name": "PropyleneGlycol · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.021091353e-09,
+   "mu": 0.01962076625,
+   "sound": 1466.219934,
+   "cp": 2577.439503,
+   "visc": 1.921548566e-05
+  }
+ },
+ {
+  "name": "PropyleneGlycol · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.005483948e-09,
+   "mu": 0.00832105607,
+   "sound": 1408.928686,
+   "cp": 2689.667532,
+   "visc": 8.275672711e-06
+  }
+ },
+ {
+  "name": "PropyleneGlycol · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 9.89474384e-10,
+   "mu": 0.004238008772,
+   "sound": 1350.682069,
+   "cp": 2799.506584,
+   "visc": 4.283090943e-06
+  }
+ },
+ {
+  "name": "Propyne · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.695794227e-12,
+   "sound": 262.2983906,
+   "cp": 1539.142092
+  }
+ },
+ {
+  "name": "R11 · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.488111675e-09,
+   "mu": 0.0004555736245,
+   "sound": 748.6726629,
+   "cp": 876.0052105,
+   "k": 0.08823691009,
+   "visc": 3.061420941e-07
+  }
+ },
+ {
+  "name": "R11 · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.522881022e-09,
+   "mu": 0.0005339184479,
+   "sound": 799.8732124,
+   "cp": 862.9097559,
+   "k": 0.09262769023,
+   "visc": 3.505976108e-07
+  }
+ },
+ {
+  "name": "R1123 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 3.45077575e-12,
+   "sound": 182.293884,
+   "cp": 843.3793151
+  }
+ },
+ {
+  "name": "R113 · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.575107993e-09,
+   "sound": 715.9140735,
+   "cp": 913.0765821
+  }
+ },
+ {
+  "name": "R1130(E) · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.253844702e-09,
+   "sound": 1031.162331,
+   "cp": 1174.770316
+  }
+ },
+ {
+  "name": "R1132(E) · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.695337185e-12,
+   "sound": 208.4401423,
+   "cp": 945.7190811
+  }
+ },
+ {
+  "name": "R1132a · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.684922037e-12,
+   "mu": 1.260261324e-05,
+   "sound": 209.9725692,
+   "cp": 893.5623566,
+   "k": 0.01551641004,
+   "visc": 4.693846997e-06
+  }
+ },
+ {
+  "name": "R114 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.342170378e-12,
+   "sound": 120.3890456,
+   "cp": 694.6395994
+  }
+ },
+ {
+  "name": "R115 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.549708274e-12,
+   "sound": 128.5288377,
+   "cp": 713.9278896
+  }
+ },
+ {
+  "name": "R116 · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 5.801864807e-12,
+   "mu": 1.388395177e-05,
+   "sound": 137.2061266,
+   "cp": 768.0693316,
+   "k": 0.01440675868,
+   "visc": 2.393015389e-06
+  }
+ },
+ {
+  "name": "R12 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 5.130023501e-12,
+   "mu": 1.159866195e-05,
+   "sound": 148.5666615,
+   "cp": 607.8875792,
+   "k": 0.009701701608,
+   "visc": 2.260937391e-06
+  }
+ },
+ {
+  "name": "R1224YDZ · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.465598023e-12,
+   "sound": 128.4026941,
+   "cp": 797.1290556
+  }
+ },
+ {
+  "name": "R123 · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.476678785e-09,
+   "mu": 0.000442733262,
+   "sound": 722.7019192,
+   "cp": 1013.495182,
+   "k": 0.07783243489,
+   "visc": 2.998169043e-07
+  }
+ },
+ {
+  "name": "R123 · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.51407019e-09,
+   "mu": 0.0005307148534,
+   "sound": 781.1854451,
+   "cp": 995.8540424,
+   "k": 0.08220983302,
+   "visc": 3.505219619e-07
+  }
+ },
+ {
+  "name": "R1233zd(E) · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 5.653662516e-12,
+   "mu": 1.095571425e-05,
+   "sound": 137.9182704,
+   "cp": 792.057814,
+   "k": 0.01023232377,
+   "visc": 1.937808318e-06
+  }
+ },
+ {
+  "name": "R1233zd(E) · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.310030428e-09,
+   "mu": 0.0003741587326,
+   "sound": 769.5356699,
+   "cp": 1145.566886,
+   "k": 0.08886720893,
+   "visc": 2.856107191e-07
+  }
+ },
+ {
+  "name": "R1234yf · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 4.854432573e-12,
+   "mu": 1.124247338e-05,
+   "sound": 149.7265064,
+   "cp": 896.4556973,
+   "k": 0.01341932077,
+   "visc": 2.315919154e-06
+  }
+ },
+ {
+  "name": "R1234ze(E) · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 4.86300118e-12,
+   "mu": 1.16907767e-05,
+   "sound": 149.6438429,
+   "cp": 882.1062866,
+   "k": 0.01336361781,
+   "visc": 2.404025059e-06
+  }
+ },
+ {
+  "name": "R1234ze(Z) · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 4.955025028e-12,
+   "sound": 148.0601904,
+   "cp": 853.3603495
+  }
+ },
+ {
+  "name": "R124 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 5.835866867e-12,
+   "mu": 1.267265316e-05,
+   "sound": 136.5384578,
+   "cp": 735.9285261,
+   "k": 0.01276218138,
+   "visc": 2.171511696e-06
+  }
+ },
+ {
+  "name": "R1243zf · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 4.094034863e-12,
+   "sound": 164.0699975,
+   "cp": 940.5987347
+  }
+ },
+ {
+  "name": "R125 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 5.071519447e-12,
+   "mu": 1.274773087e-05,
+   "sound": 147.3731736,
+   "cp": 789.2734665,
+   "k": 0.0136419554,
+   "visc": 2.513592032e-06
+  }
+ },
+ {
+  "name": "R13 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 4.385058494e-12,
+   "mu": 1.412700521e-05,
+   "sound": 162.1882885,
+   "cp": 639.864883,
+   "k": 0.01201172675,
+   "visc": 3.221622979e-06
+  }
+ },
+ {
+  "name": "R1336mzz(E) · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.118156214e-12,
+   "sound": 121.3431833,
+   "cp": 828.9327161
+  }
+ },
+ {
+  "name": "R1336mzz(Z) · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.377748872e-09,
+   "sound": 645.209312,
+   "cp": 1210.309502
+  }
+ },
+ {
+  "name": "R134a · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 4.336395171e-12,
+   "mu": 1.162253243e-05,
+   "sound": 160.0851758,
+   "cp": 843.7888792,
+   "k": 0.01299081949,
+   "visc": 2.680229078e-06
+  }
+ },
+ {
+  "name": "R13I1 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.342616833e-12,
+   "sound": 117.1367016,
+   "cp": 349.0842378
+  }
+ },
+ {
+  "name": "R14 · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 3.673065494e-12,
+   "mu": 1.699730031e-05,
+   "sound": 178.7386083,
+   "cp": 689.1799152,
+   "k": 0.01562291781,
+   "visc": 4.627551656e-06
+  }
+ },
+ {
+  "name": "R141b · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.243495933e-09,
+   "mu": 0.0004317914289,
+   "sound": 839.4541417,
+   "cp": 1147.321294,
+   "k": 0.09230370675,
+   "visc": 3.472399205e-07
+  }
+ },
+ {
+  "name": "R141b · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.271943107e-09,
+   "mu": 0.0005176821052,
+   "sound": 896.2036067,
+   "cp": 1129.887322,
+   "k": 0.09659495358,
+   "visc": 4.070009911e-07
+  }
+ },
+ {
+  "name": "R142b · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 4.295510522e-12,
+   "sound": 160.7213891,
+   "cp": 845.7811924
+  }
+ },
+ {
+  "name": "R143a · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 3.557969088e-12,
+   "mu": 1.093533445e-05,
+   "sound": 177.8093204,
+   "cp": 937.6107331,
+   "k": 0.01443176919,
+   "visc": 3.07347652e-06
+  }
+ },
+ {
+  "name": "R152A · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.810093281e-12,
+   "mu": 1.093968659e-05,
+   "sound": 201.9443523,
+   "cp": 1041.565539,
+   "k": 0.01367558296,
+   "visc": 3.892997668e-06
+  }
+ },
+ {
+  "name": "R161 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.031291435e-12,
+   "mu": 9.598379994e-06,
+   "sound": 240.2346164,
+   "cp": 1244.46,
+   "k": 0.01494021965,
+   "visc": 4.725259915e-06
+  }
+ },
+ {
+  "name": "R21 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 4.416243753e-12,
+   "sound": 162.0915791,
+   "cp": 616.0596663
+  }
+ },
+ {
+  "name": "R218 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.997680746e-12,
+   "mu": 1.214184603e-05,
+   "sound": 114.916927,
+   "cp": 789.7202475,
+   "k": 0.01209146477,
+   "visc": 1.518170882e-06
+  }
+ },
+ {
+  "name": "R22 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 3.651230999e-12,
+   "mu": 1.354855146e-05,
+   "sound": 180.0891609,
+   "cp": 657.0121222,
+   "k": 0.01117842686,
+   "visc": 3.710680443e-06
+  }
+ },
+ {
+  "name": "R227EA · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.281477964e-12,
+   "mu": 1.136824312e-05,
+   "sound": 120.5193967,
+   "cp": 806.3138897,
+   "k": 0.01295076528,
+   "visc": 1.561254896e-06
+  }
+ },
+ {
+  "name": "R23 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.934602739e-12,
+   "mu": 1.467134135e-05,
+   "sound": 203.0373636,
+   "cp": 729.9608572,
+   "k": 0.01335032129,
+   "visc": 4.999430129e-06
+  }
+ },
+ {
+  "name": "R236EA · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.560138387e-12,
+   "mu": 1.070092231e-05,
+   "sound": 126.9032402,
+   "cp": 860.9169985,
+   "k": 0.0140768992,
+   "visc": 1.631203746e-06
+  }
+ },
+ {
+  "name": "R236EA · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.488038054e-09,
+   "mu": 0.0005115977613,
+   "sound": 669.4579768,
+   "cp": 1232.372408,
+   "k": 0.08720542917,
+   "visc": 3.438069073e-07
+  }
+ },
+ {
+  "name": "R236FA · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.547709206e-12,
+   "mu": 1.075335304e-05,
+   "sound": 127.2823312,
+   "cp": 831.4140741,
+   "k": 0.01224968137,
+   "visc": 1.642307668e-06
+  }
+ },
+ {
+  "name": "R245ca · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.399802842e-09,
+   "sound": 758.5724878,
+   "cp": 1371.698863
+  }
+ },
+ {
+  "name": "R245fa · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 5.8013113e-12,
+   "mu": 1.022283436e-05,
+   "sound": 135.5267624,
+   "cp": 881.1809992,
+   "k": 0.0121686873,
+   "visc": 1.762159248e-06
+  }
+ },
+ {
+  "name": "R245fa · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.391241882e-09,
+   "mu": 0.0005354487499,
+   "sound": 751.9836912,
+   "cp": 1271.805417,
+   "k": 0.09471828909,
+   "visc": 3.848710687e-07
+  }
+ },
+ {
+  "name": "R32 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.191651633e-12,
+   "mu": 1.233697626e-05,
+   "sound": 239.3415029,
+   "cp": 842.3385403,
+   "k": 0.01325153883,
+   "visc": 5.62907721e-06
+  }
+ },
+ {
+  "name": "R365MFC · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.267731375e-09,
+   "sound": 746.1415742,
+   "cp": 1366.988862
+  }
+ },
+ {
+  "name": "R40 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.138370129e-12,
+   "sound": 243.7692787,
+   "cp": 833.9920442
+  }
+ },
+ {
+  "name": "R404A · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 4.131206282e-12,
+   "mu": 1.201763197e-05,
+   "sound": 164.2619763,
+   "cp": 869.3944165,
+   "k": 0.01308538402,
+   "visc": 2.908988598e-06
+  }
+ },
+ {
+  "name": "R407C · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 3.646066141e-12,
+   "mu": 1.203288626e-05,
+   "sound": 176.9060314,
+   "cp": 830.5266569,
+   "k": 0.01286244509,
+   "visc": 3.300238063e-06
+  }
+ },
+ {
+  "name": "R41 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.4274051e-12,
+   "sound": 302.0992593,
+   "cp": 1111.504299
+  }
+ },
+ {
+  "name": "R410A · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 3.060250537e-12,
+   "mu": 1.265290942e-05,
+   "sound": 196.1129713,
+   "cp": 816.6106134,
+   "k": 0.0129597661,
+   "visc": 4.134599199e-06
+  }
+ },
+ {
+  "name": "R507A · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 4.183441764e-12,
+   "mu": 1.197238569e-05,
+   "sound": 163.1693303,
+   "cp": 864.2675437,
+   "k": 0.01310489279,
+   "visc": 2.861850688e-06
+  }
+ },
+ {
+  "name": "RC318 · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.588342397e-12,
+   "sound": 110.2526377,
+   "cp": 783.892787
+  }
+ },
+ {
+  "name": "SES36 · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.384768769e-09,
+   "sound": 677.0587088,
+   "cp": 1068.028153
+  }
+ },
+ {
+  "name": "SulfurDioxide · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.712161626e-12,
+   "sound": 217.0265892,
+   "cp": 648.7261096
+  }
+ },
+ {
+  "name": "SulfurHexafluoride · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.145309479e-12,
+   "mu": 1.499138811e-05,
+   "sound": 133.8546481,
+   "cp": 661.054792,
+   "k": 0.0126158043,
+   "visc": 2.439484645e-06
+  }
+ },
+ {
+  "name": "Tetrahydrofuran · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.87497358e-10,
+   "mu": 0.0004866136621,
+   "sound": 1301.710412,
+   "cp": 1705.887806,
+   "k": 0.1526776215,
+   "visc": 5.482987163e-07
+  }
+ },
+ {
+  "name": "Tetrahydrofuran · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 9.038080598e-10,
+   "mu": 0.0005753480155,
+   "sound": 1374.807265,
+   "cp": 1654.895557,
+   "k": 0.1593026984,
+   "visc": 6.36582081e-07
+  }
+ },
+ {
+  "name": "Tetrahydrofuran · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.653506601e-10,
+   "mu": 0.0003972335695,
+   "sound": 1205.836771,
+   "cp": 1779.890453,
+   "k": 0.1440511534,
+   "visc": 4.590434697e-07
+  }
+ },
+ {
+  "name": "Tetrahydrofuran · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.426182981e-10,
+   "mu": 0.000330300081,
+   "sound": 1112.239264,
+   "cp": 1859.5454,
+   "k": 0.1357357808,
+   "visc": 3.91992533e-07
+  }
+ },
+ {
+  "name": "Toluene · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.66891579e-10,
+   "mu": 0.0005871382681,
+   "sound": 1324.300944,
+   "cp": 1685.361136,
+   "k": 0.1317336208,
+   "visc": 6.772914656e-07
+  }
+ },
+ {
+  "name": "Toluene · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.807975776e-10,
+   "mu": 0.0007166092777,
+   "sound": 1389.858342,
+   "cp": 1640.013028,
+   "k": 0.1358603219,
+   "visc": 8.135913358e-07
+  }
+ },
+ {
+  "name": "Toluene · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.481987451e-10,
+   "mu": 0.0004652922316,
+   "sound": 1239.752722,
+   "cp": 1749.967774,
+   "k": 0.126178938,
+   "visc": 5.485651026e-07
+  }
+ },
+ {
+  "name": "Toluene · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.292302059e-10,
+   "mu": 0.0003797478347,
+   "sound": 1157.989267,
+   "cp": 1818.263234,
+   "k": 0.1206748208,
+   "visc": 4.579522453e-07
+  }
+ },
+ {
+  "name": "Toluene · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.098644885e-10,
+   "mu": 0.0003170817209,
+   "sound": 1078.458397,
+   "cp": 1889.450211,
+   "k": 0.1152441999,
+   "visc": 3.91524416e-07
+  }
+ },
+ {
+  "name": "VinylChloride · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.649392606e-12,
+   "sound": 212.1261272,
+   "cp": 868.7838034
+  }
+ },
+ {
+  "name": "Water · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 9.982071505e-10,
+   "mu": 0.001001596143,
+   "sound": 1482.346175,
+   "cp": 4184.050925,
+   "k": 0.5980123555,
+   "visc": 1.003395079e-06
+  }
+ },
+ {
+  "name": "Water · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 9.999666335e-10,
+   "mu": 0.00151817285,
+   "sound": 1426.169404,
+   "cp": 4205.037692,
+   "k": 0.5677937408,
+   "visc": 1.518223508e-06
+  }
+ },
+ {
+  "name": "Water · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 9.922163529e-10,
+   "mu": 0.0006527287266,
+   "sound": 1528.904484,
+   "cp": 4179.414798,
+   "k": 0.6284856959,
+   "visc": 6.578491926e-07
+  }
+ },
+ {
+  "name": "Water · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 9.831958242e-10,
+   "mu": 0.0004660350781,
+   "sound": 1550.973453,
+   "cp": 4184.953281,
+   "k": 0.6510002829,
+   "visc": 4.740002618e-07
+  }
+ },
+ {
+  "name": "Water · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 9.717903981e-10,
+   "mu": 0.0003540506539,
+   "sound": 1554.430202,
+   "cp": 4196.753264,
+   "k": 0.6669943129,
+   "visc": 3.643282076e-07
+  }
+ },
+ {
+  "name": "Xenon · 20 °C",
+  "group": "Gases",
+  "phase": "supercritical_gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · supercritical gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 5.488514045e-12,
+   "mu": 2.279830948e-05,
+   "sound": 175.5008844,
+   "cp": 160.1852825,
+   "k": 0.005412365693,
+   "visc": 4.153821835e-06
+  }
+ },
+ {
+  "name": "cis-2-Butene · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.411428522e-12,
+   "sound": 214.6757321,
+   "cp": 1478.103714
+  }
+ },
+ {
+  "name": "m-Xylene · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.64211725e-10,
+   "mu": 0.0006176031136,
+   "sound": 1347.645183,
+   "cp": 1695.605006,
+   "k": 0.1311258028,
+   "visc": 7.146432937e-07
+  }
+ },
+ {
+  "name": "m-Xylene · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.76978692e-10,
+   "mu": 0.0007497272644,
+   "sound": 1411.845232,
+   "cp": 1650.011158,
+   "k": 0.1347960865,
+   "visc": 8.548979254e-07
+  }
+ },
+ {
+  "name": "m-Xylene · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.469526856e-10,
+   "mu": 0.0004935054174,
+   "sound": 1262.768323,
+   "cp": 1759.862125,
+   "k": 0.1260283464,
+   "visc": 5.826835735e-07
+  }
+ },
+ {
+  "name": "m-Xylene · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.293741244e-10,
+   "mu": 0.0004061827967,
+   "sound": 1179.606872,
+   "cp": 1827.337043,
+   "k": 0.1208252344,
+   "visc": 4.897461649e-07
+  }
+ },
+ {
+  "name": "m-Xylene · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.114159702e-10,
+   "mu": 0.0003414215881,
+   "sound": 1098.913215,
+   "cp": 1897.429027,
+   "k": 0.1155975994,
+   "visc": 4.207725761e-07
+  }
+ },
+ {
+  "name": "n-Butane · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.495750082e-12,
+   "mu": 7.27913097e-06,
+   "sound": 208.533736,
+   "cp": 1712.852482,
+   "k": 0.0160731328,
+   "visc": 2.91661053e-06
+  }
+ },
+ {
+  "name": "n-Decane · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.304101281e-10,
+   "mu": 0.0009134994598,
+   "sound": 1253.442332,
+   "cp": 2174.149572,
+   "k": 0.1307849079,
+   "visc": 1.250666474e-06
+  }
+ },
+ {
+  "name": "n-Decane · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.420761949e-10,
+   "mu": 0.001165689369,
+   "sound": 1315.3101,
+   "cp": 2120.97999,
+   "k": 0.1347445278,
+   "visc": 1.570848623e-06
+  }
+ },
+ {
+  "name": "n-Decane · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.148680471e-10,
+   "mu": 0.0006905986215,
+   "sound": 1174.492197,
+   "cp": 2249.264792,
+   "k": 0.1256150678,
+   "visc": 9.66050482e-07
+  }
+ },
+ {
+  "name": "n-Decane · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.992584008e-10,
+   "mu": 0.0005428160122,
+   "sound": 1098.933259,
+   "cp": 2328.039841,
+   "k": 0.1205780198,
+   "visc": 7.762738518e-07
+  }
+ },
+ {
+  "name": "n-Decane · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.834914689e-10,
+   "mu": 0.0004392930837,
+   "sound": 1026.130559,
+   "cp": 2409.447102,
+   "k": 0.1156840373,
+   "visc": 6.427191906e-07
+  }
+ },
+ {
+  "name": "n-Dodecane · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.494366695e-10,
+   "mu": 0.001488529864,
+   "sound": 1301.165615,
+   "cp": 2196.371182,
+   "k": 0.1365091934,
+   "visc": 1.986198333e-06
+  }
+ },
+ {
+  "name": "n-Dodecane · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.606012339e-10,
+   "mu": 0.002022077885,
+   "sound": 1363.862692,
+   "cp": 2151.391629,
+   "k": 0.1402211157,
+   "visc": 2.658525644e-06
+  }
+ },
+ {
+  "name": "n-Dodecane · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.346421134e-10,
+   "mu": 0.001060980338,
+   "sound": 1221.851335,
+   "cp": 2262.483063,
+   "k": 0.1317577286,
+   "visc": 1.444213881e-06
+  }
+ },
+ {
+  "name": "n-Dodecane · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.198644843e-10,
+   "mu": 0.000800221078,
+   "sound": 1146.639284,
+   "cp": 2333.855681,
+   "k": 0.1271937851,
+   "visc": 1.11162739e-06
+  }
+ },
+ {
+  "name": "n-Dodecane · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.050132561e-10,
+   "mu": 0.0006284316879,
+   "sound": 1074.804005,
+   "cp": 2408.995687,
+   "k": 0.1227854056,
+   "visc": 8.913757046e-07
+  }
+ },
+ {
+  "name": "n-Heptane · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.838153397e-10,
+   "mu": 0.0004121124456,
+   "sound": 1149.392515,
+   "cp": 2221.889489,
+   "k": 0.1236719323,
+   "visc": 6.02666278e-07
+  }
+ },
+ {
+  "name": "n-Heptane · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.963707542e-10,
+   "mu": 0.0004911455406,
+   "sound": 1212.919443,
+   "cp": 2169.044889,
+   "k": 0.1282304649,
+   "visc": 7.052931756e-07
+  }
+ },
+ {
+  "name": "n-Heptane · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.668222756e-10,
+   "mu": 0.0003336542136,
+   "sound": 1066.749684,
+   "cp": 2298.960505,
+   "k": 0.1177053192,
+   "visc": 5.003645286e-07
+  }
+ },
+ {
+  "name": "n-Heptane · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.494140604e-10,
+   "mu": 0.0002754497519,
+   "sound": 985.9246874,
+   "cp": 2382.473017,
+   "k": 0.1118952368,
+   "visc": 4.241511983e-07
+  }
+ },
+ {
+  "name": "n-Heptane · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.314290683e-10,
+   "mu": 0.0002306535729,
+   "sound": 906.2962487,
+   "cp": 2471.54311,
+   "k": 0.1062625579,
+   "visc": 3.652881764e-07
+  }
+ },
+ {
+  "name": "n-Hexane · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.593844248e-10,
+   "mu": 0.0003131725834,
+   "sound": 1100.746838,
+   "cp": 2251.973342,
+   "k": 0.1215357859,
+   "visc": 4.749468923e-07
+  }
+ },
+ {
+  "name": "n-Hexane · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.727817363e-10,
+   "mu": 0.0003662606611,
+   "sound": 1169.784188,
+   "cp": 2193.469584,
+   "k": 0.1263359547,
+   "visc": 5.443974492e-07
+  }
+ },
+ {
+  "name": "n-Hexane · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.410333898e-10,
+   "mu": 0.0002581630942,
+   "sound": 1010.215317,
+   "cp": 2337.077255,
+   "k": 0.1155372525,
+   "visc": 4.027295587e-07
+  }
+ },
+ {
+  "name": "n-Hexane · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.219604866e-10,
+   "mu": 0.0002156550843,
+   "sound": 921.1198206,
+   "cp": 2429.348282,
+   "k": 0.1099746654,
+   "visc": 3.46734381e-07
+  }
+ },
+ {
+  "name": "n-Nonane · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.180301633e-10,
+   "mu": 0.0006983249604,
+   "sound": 1225.597631,
+   "cp": 2189.539229,
+   "k": 0.1281142648,
+   "visc": 9.725565806e-07
+  }
+ },
+ {
+  "name": "n-Nonane · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.298301206e-10,
+   "mu": 0.0008680483334,
+   "sound": 1286.123258,
+   "cp": 2137.613911,
+   "k": 0.1325923682,
+   "visc": 1.189384089e-06
+  }
+ },
+ {
+  "name": "n-Nonane · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.022361771e-10,
+   "mu": 0.0005461108583,
+   "sound": 1147.775324,
+   "cp": 2263.757219,
+   "k": 0.1225412497,
+   "visc": 7.776740591e-07
+  }
+ },
+ {
+  "name": "n-Nonane · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.862875997e-10,
+   "mu": 0.000442203502,
+   "sound": 1072.720635,
+   "cp": 2342.370179,
+   "k": 0.1173699828,
+   "visc": 6.443413843e-07
+  }
+ },
+ {
+  "name": "n-Nonane · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.700873169e-10,
+   "mu": 0.0003666802323,
+   "sound": 999.8903908,
+   "cp": 2424.299,
+   "k": 0.1125477145,
+   "visc": 5.47212614e-07
+  }
+ },
+ {
+  "name": "n-Octane · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.02612777e-10,
+   "mu": 0.0005440943181,
+   "sound": 1192.995472,
+   "cp": 2209.79567,
+   "k": 0.1261629482,
+   "visc": 7.743871673e-07
+  }
+ },
+ {
+  "name": "n-Octane · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.146293776e-10,
+   "mu": 0.0006648520828,
+   "sound": 1256.564454,
+   "cp": 2158.519893,
+   "k": 0.1309825945,
+   "visc": 9.303453002e-07
+  }
+ },
+ {
+  "name": "n-Octane · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.863588064e-10,
+   "mu": 0.0004305380973,
+   "sound": 1110.132364,
+   "cp": 2283.162937,
+   "k": 0.1200256279,
+   "visc": 6.272784632e-07
+  }
+ },
+ {
+  "name": "n-Octane · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.697514152e-10,
+   "mu": 0.0003505572319,
+   "sound": 1029.350917,
+   "cp": 2361.561647,
+   "k": 0.1141659876,
+   "visc": 5.234139472e-07
+  }
+ },
+ {
+  "name": "n-Octane · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.526797088e-10,
+   "mu": 0.0002914362631,
+   "sound": 950.440764,
+   "cp": 2444.301896,
+   "k": 0.1085562168,
+   "visc": 4.465226346e-07
+  }
+ },
+ {
+  "name": "n-Pentane · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.261935254e-10,
+   "mu": 0.0001891265546,
+   "sound": 1029.467103,
+   "cp": 2293.698569,
+   "k": 0.1138253803,
+   "visc": 3.020257268e-07
+  }
+ },
+ {
+  "name": "n-Pentane · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.40831005e-10,
+   "mu": 0.000220111854,
+   "sound": 1103.191102,
+   "cp": 2229.547814,
+   "k": 0.1194957587,
+   "visc": 3.434787835e-07
+  }
+ },
+ {
+  "name": "n-Perfluorobutane · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.027098336e-11,
+   "sound": 99.82714495,
+   "cp": 864.8072608
+  }
+ },
+ {
+  "name": "n-Perfluorohexane · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.690749807e-09,
+   "sound": 529.084443,
+   "cp": 1038.913507
+  }
+ },
+ {
+  "name": "n-Perfluoropentane · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.62139222e-09,
+   "sound": 486.6142082,
+   "cp": 1037.824884
+  }
+ },
+ {
+  "name": "n-Propane · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 1.86499169e-12,
+   "mu": 8.011311744e-06,
+   "sound": 246.5878416,
+   "cp": 1663.980264,
+   "k": 0.01776338561,
+   "visc": 4.295628655e-06
+  }
+ },
+ {
+  "name": "n-Undecane · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.402932246e-10,
+   "mu": 0.001167081382,
+   "sound": 1289.059663,
+   "cp": 2198.623536,
+   "k": 0.1359121204,
+   "visc": 1.576512311e-06
+  }
+ },
+ {
+  "name": "n-Undecane · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.517937375e-10,
+   "mu": 0.001517851299,
+   "sound": 1355.006619,
+   "cp": 2153.51469,
+   "k": 0.1402478552,
+   "visc": 2.018973055e-06
+  }
+ },
+ {
+  "name": "n-Undecane · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.250563601e-10,
+   "mu": 0.0008673717073,
+   "sound": 1206.236681,
+   "cp": 2264.536343,
+   "k": 0.1303436615,
+   "visc": 1.196281772e-06
+  }
+ },
+ {
+  "name": "n-Undecane · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 7.098415921e-10,
+   "mu": 0.0006731589383,
+   "sound": 1128.23431,
+   "cp": 2335.633761,
+   "k": 0.1250080063,
+   "visc": 9.483227607e-07
+  }
+ },
+ {
+  "name": "n-Undecane · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 6.94556042e-10,
+   "mu": 0.0005389332049,
+   "sound": 1054.14503,
+   "cp": 2410.601909,
+   "k": 0.119897273,
+   "visc": 7.759391213e-07
+  }
+ },
+ {
+  "name": "o-Xylene · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.802337928e-10,
+   "mu": 0.000811241427,
+   "sound": 1366.011323,
+   "cp": 1749.99098,
+   "k": 0.1319118957,
+   "visc": 9.216204077e-07
+  }
+ },
+ {
+  "name": "o-Xylene · 5 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 5 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.928161205e-10,
+   "mu": 0.001019494814,
+   "sound": 1423.972778,
+   "cp": 1707.633525,
+   "k": 0.1354586263,
+   "visc": 1.141886656e-06
+  }
+ },
+ {
+  "name": "o-Xylene · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.633415584e-10,
+   "mu": 0.0006251544817,
+   "sound": 1288.820055,
+   "cp": 1810.658559,
+   "k": 0.1269648652,
+   "visc": 7.241102616e-07
+  }
+ },
+ {
+  "name": "o-Xylene · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.462319147e-10,
+   "mu": 0.0005002260488,
+   "sound": 1211.750769,
+   "cp": 1875.196469,
+   "k": 0.1218638222,
+   "visc": 5.911217009e-07
+  }
+ },
+ {
+  "name": "o-Xylene · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.288153528e-10,
+   "mu": 0.0004114182692,
+   "sound": 1134.992235,
+   "cp": 1942.82484,
+   "k": 0.1167254441,
+   "visc": 4.963931566e-07
+  }
+ },
+ {
+  "name": "p-Xylene · 20 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.610717232e-10,
+   "mu": 0.0006447520738,
+   "sound": 1328.778588,
+   "cp": 1700.509185,
+   "k": 0.1279102349,
+   "visc": 7.487785935e-07
+  }
+ },
+ {
+  "name": "p-Xylene · 40 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 40 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.436933749e-10,
+   "mu": 0.0005104362591,
+   "sound": 1248.484686,
+   "cp": 1765.988874,
+   "k": 0.1227739134,
+   "visc": 6.050020947e-07
+  }
+ },
+ {
+  "name": "p-Xylene · 60 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 60 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.261072623e-10,
+   "mu": 0.0004151843116,
+   "sound": 1169.267608,
+   "cp": 1833.475115,
+   "k": 0.1177248484,
+   "visc": 5.025791814e-07
+  }
+ },
+ {
+  "name": "p-Xylene · 80 °C",
+  "group": "Liquids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · liquid · 80 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 8.082035713e-10,
+   "mu": 0.0003456201928,
+   "sound": 1091.105626,
+   "cp": 1902.577496,
+   "k": 0.1128343776,
+   "visc": 4.276400217e-07
+  }
+ },
+ {
+  "name": "trans-2-Butene · 20 °C",
+  "group": "Gases",
+  "phase": "gas",
+  "source": "https://coolprop.org/fluid_properties/PurePseudoPure.html",
+  "note": "CoolProp 8.2.0 HEOS · gas · 20 °C, 101325 Pa. Constant state. Acoustic speed is for reference only.",
+  "props": {
+   "rho": 2.411280069e-12,
+   "sound": 213.6036179,
+   "cp": 1597.117085
+  }
+ },
+ {
+  "name": "Dynalene SF · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::DSF · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.690473336e-10,
+   "mu": 0.0360038304,
+   "cp": 1966.792135,
+   "k": 0.1346899502,
+   "visc": 4.142907873e-05
+  }
+ },
+ {
+  "name": "Dynalene SF · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::DSF · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.759041774e-10,
+   "mu": 0.1006280994,
+   "cp": 1911.970259,
+   "k": 0.135763283,
+   "visc": 0.0001148848264
+  }
+ },
+ {
+  "name": "Dynalene SF · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::DSF · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.590062783e-10,
+   "mu": 0.0150812353,
+   "cp": 2039.88797,
+   "k": 0.1332375692,
+   "visc": 1.755660661e-05
+  }
+ },
+ {
+  "name": "Dowtherm J · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::DowJ · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.63575725e-10,
+   "mu": 0.0009121226726,
+   "cp": 1828.151456,
+   "k": 0.1283683242,
+   "visc": 1.056216202e-06
+  }
+ },
+ {
+  "name": "Dowtherm J · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::DowJ · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.74616878e-10,
+   "mu": 0.001132195642,
+   "cp": 1784.105851,
+   "k": 0.1315253038,
+   "visc": 1.29450468e-06
+  }
+ },
+ {
+  "name": "Dowtherm J · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::DowJ · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.486512089e-10,
+   "mu": 0.0007120125494,
+   "cp": 1889.790303,
+   "k": 0.1241482681,
+   "visc": 8.389931481e-07
+  }
+ },
+ {
+  "name": "Dowtherm Q · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::DowQ · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.653182139e-10,
+   "mu": 0.003836207599,
+   "cp": 1652.817624,
+   "k": 0.1220035752,
+   "visc": 3.974034203e-06
+  }
+ },
+ {
+  "name": "Dowtherm Q · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::DowQ · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.763249018e-10,
+   "mu": 0.006153246077,
+   "cp": 1605.014497,
+   "k": 0.1237756064,
+   "visc": 6.302457374e-06
+  }
+ },
+ {
+  "name": "Dowtherm Q · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::DowQ · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.50471398e-10,
+   "mu": 0.002294754629,
+   "cp": 1716.277384,
+   "k": 0.119538032,
+   "visc": 2.414333176e-06
+  }
+ },
+ {
+  "name": "Baysilone KT3 (silicone oil) · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::PMS1 · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.07782125e-10,
+   "mu": 0.002922581728,
+   "cp": 1658.774435,
+   "k": 0.1242224439,
+   "visc": 3.219474858e-06
+  }
+ },
+ {
+  "name": "Baysilone KT3 (silicone oil) · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::PMS1 · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.21319625e-10,
+   "mu": 0.003987080084,
+   "cp": 1636.511886,
+   "k": 0.128484949,
+   "visc": 4.327575334e-06
+  }
+ },
+ {
+  "name": "Baysilone KT3 (silicone oil) · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::PMS1 · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.89732125e-10,
+   "mu": 0.002035914231,
+   "cp": 1688.457836,
+   "k": 0.118539104,
+   "visc": 2.288232799e-06
+  }
+ },
+ {
+  "name": "Novec HFE-7100 · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::HFE · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.553116122e-09,
+   "mu": 0.0009516294265,
+   "cp": 1123.587702,
+   "k": 0.9685288431,
+   "visc": 6.127226503e-07
+  }
+ },
+ {
+  "name": "Novec HFE-7100 · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::HFE · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.566893397e-09,
+   "mu": 0.001060954304,
+   "cp": 1110.705882,
+   "k": 0.9697788426,
+   "visc": 6.77106883e-07
+  }
+ },
+ {
+  "name": "Novec HFE-7100 · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::HFE · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.534746422e-09,
+   "mu": 0.0008274565829,
+   "cp": 1140.763462,
+   "k": 0.9668621771,
+   "visc": 5.391487291e-07
+  }
+ },
+ {
+  "name": "Syltherm XLT · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::XLT · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.552773e-10,
+   "mu": 0.001391823485,
+   "cp": 1771.753,
+   "k": 0.1107796047,
+   "visc": 1.627335935e-06
+  }
+ },
+ {
+  "name": "Syltherm XLT · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::XLT · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.7068465e-10,
+   "mu": 0.001812906899,
+   "cp": 1740.253,
+   "k": 0.1139772747,
+   "visc": 2.082162467e-06
+  }
+ },
+ {
+  "name": "Syltherm XLT · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::XLT · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.347341667e-10,
+   "mu": 0.001024193983,
+   "cp": 1813.753,
+   "k": 0.1064015542,
+   "visc": 1.226970243e-06
+  }
+ },
+ {
+  "name": "Syltherm 800 · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::S800 · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.360330317e-10,
+   "mu": 0.01076814878,
+   "cp": 1608.733832,
+   "k": 0.1350161273,
+   "visc": 1.150402648e-05
+  }
+ },
+ {
+  "name": "Syltherm 800 · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::S800 · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.496539916e-10,
+   "mu": 0.01459624474,
+   "cp": 1583.134099,
+   "k": 0.1378421321,
+   "visc": 1.537006622e-05
+  }
+ },
+ {
+  "name": "Syltherm 800 · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::S800 · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.180914134e-10,
+   "mu": 0.007412772202,
+   "cp": 1642.866809,
+   "k": 0.1312495368,
+   "visc": 8.074111242e-06
+  }
+ },
+ {
+  "name": "Paratherm HE · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::PHE · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.626481182e-10,
+   "mu": 0.09388124398,
+   "cp": 1878.186285,
+   "k": 0.1324947656,
+   "visc": 0.0001088291297
+  }
+ },
+ {
+  "name": "Paratherm HE · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::PHE · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.722611545e-10,
+   "mu": 0.2574064934,
+   "cp": 1823.955521,
+   "k": 0.1337006944,
+   "visc": 0.0002951025528
+  }
+ },
+ {
+  "name": "Paratherm HE · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::PHE · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.498307364e-10,
+   "mu": 0.03376493514,
+   "cp": 1950.49397,
+   "k": 0.1308883517,
+   "visc": 3.973136496e-05
+  }
+ },
+ {
+  "name": "Therminol 66 · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::T66 · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.008386675e-09,
+   "mu": 0.1292469736,
+   "cp": 1562.304881,
+   "k": 0.1175720685,
+   "visc": 0.0001281720364
+  }
+ },
+ {
+  "name": "Therminol 66 · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::T66 · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.018215187e-09,
+   "mu": 0.6172658687,
+   "cp": 1511.814927,
+   "k": 0.11809156,
+   "visc": 0.0006062233962
+  }
+ },
+ {
+  "name": "Therminol 66 · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::T66 · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.951946145e-10,
+   "mu": 0.03177045866,
+   "cp": 1630.258126,
+   "k": 0.1167644389,
+   "visc": 3.192386514e-05
+  }
+ },
+ {
+  "name": "Therminol 72 · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::T72 · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.078954085e-09,
+   "mu": 0.0141695914,
+   "cp": 1552.232231,
+   "k": 0.1395765635,
+   "visc": 1.313271028e-05
+  }
+ },
+ {
+  "name": "Therminol 72 · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::T72 · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.092543692e-09,
+   "mu": 0.03843312323,
+   "cp": 1511.583615,
+   "k": 0.1413982682,
+   "visc": 3.517765332e-05
+  }
+ },
+ {
+  "name": "Therminol 72 · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::T72 · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.060834608e-09,
+   "mu": 0.006195134194,
+   "cp": 1606.430385,
+   "k": 0.1371481678,
+   "visc": 5.839868107e-06
+  }
+ },
+ {
+  "name": "Therminol VP-1 · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::TVP1 · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.064001937e-09,
+   "mu": 0.004144292065,
+   "cp": 1545.996459,
+   "k": 0.1362914753,
+   "visc": 3.895004248e-06
+  }
+ },
+ {
+  "name": "Therminol VP-1 · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::TVP1 · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.047990056e-09,
+   "mu": 0.002649120884,
+   "cp": 1604.126312,
+   "k": 0.134347179,
+   "visc": 2.527811088e-06
+  }
+ },
+ {
+  "name": "Citrus oil terpene (d-limonene) · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::TCO · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.429006371e-10,
+   "mu": 0.001474727919,
+   "cp": 1752.816085,
+   "k": 0.1199080062,
+   "visc": 1.749586908e-06
+  }
+ },
+ {
+  "name": "Citrus oil terpene (d-limonene) · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::TCO · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.545731271e-10,
+   "mu": 0.001714709042,
+   "cp": 1674.577585,
+   "k": 0.1226837862,
+   "visc": 2.006509435e-06
+  }
+ },
+ {
+  "name": "Citrus oil terpene (d-limonene) · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::TCO · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.273373171e-10,
+   "mu": 0.001207129926,
+   "cp": 1857.134085,
+   "k": 0.1162069662,
+   "visc": 1.459054126e-06
+  }
+ },
+ {
+  "name": "Ethylene glycol · 20 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEG-20% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.024103841e-09,
+   "mu": 0.001662420239,
+   "cp": 3896.198604,
+   "k": 0.5076648342,
+   "visc": 1.623292651e-06
+  }
+ },
+ {
+  "name": "Ethylene glycol · 20 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEG-20% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.028094805e-09,
+   "mu": 0.00265938269,
+   "cp": 3869.501878,
+   "k": 0.4902169561,
+   "visc": 2.586709589e-06
+  }
+ },
+ {
+  "name": "Ethylene glycol · 20 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEG-20% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.016402401e-09,
+   "mu": 0.001013259593,
+   "cp": 3932.750972,
+   "k": 0.5290777184,
+   "visc": 9.969079097e-07
+  }
+ },
+ {
+  "name": "Ethylene glycol · 30 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEG-30% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.038045507e-09,
+   "mu": 0.002166449509,
+   "cp": 3718.251014,
+   "k": 0.4648972237,
+   "visc": 2.087046757e-06
+  }
+ },
+ {
+  "name": "Ethylene glycol · 30 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEG-30% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.043470019e-09,
+   "mu": 0.003559242724,
+   "cp": 3673.379219,
+   "k": 0.4507385425,
+   "visc": 3.410967885e-06
+  }
+ },
+ {
+  "name": "Ethylene glycol · 30 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEG-30% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.02880016e-09,
+   "mu": 0.001285552697,
+   "cp": 3775.353709,
+   "k": 0.4830271595,
+   "visc": 1.249565024e-06
+  }
+ },
+ {
+  "name": "Ethylene glycol · 50 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEG-50% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.064928663e-09,
+   "mu": 0.003693211431,
+   "cp": 3312.041904,
+   "k": 0.3891483531,
+   "visc": 3.46803646e-06
+  }
+ },
+ {
+  "name": "Ethylene glycol · 50 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEG-50% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.072386013e-09,
+   "mu": 0.006406276968,
+   "cp": 3230.867863,
+   "k": 0.3798830554,
+   "visc": 5.973853529e-06
+  }
+ },
+ {
+  "name": "Ethylene glycol · 50 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEG-50% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.053440767e-09,
+   "mu": 0.0021032809,
+   "cp": 3412.717198,
+   "k": 0.4015375282,
+   "visc": 1.996582025e-06
+  }
+ },
+ {
+  "name": "Propylene glycol · 20 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MPG-20% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.014776585e-09,
+   "mu": 0.002030081218,
+   "cp": 3976.76877,
+   "k": 0.4922134827,
+   "visc": 2.000520359e-06
+  }
+ },
+ {
+  "name": "Propylene glycol · 20 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MPG-20% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.019086091e-09,
+   "mu": 0.003494070118,
+   "cp": 3945.92164,
+   "k": 0.476474619,
+   "visc": 3.428630956e-06
+  }
+ },
+ {
+  "name": "Propylene glycol · 20 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MPG-20% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.006368542e-09,
+   "mu": 0.001169304564,
+   "cp": 4019.028388,
+   "k": 0.5122760022,
+   "visc": 1.161904924e-06
+  }
+ },
+ {
+  "name": "Propylene glycol · 30 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MPG-30% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.023784966e-09,
+   "mu": 0.002964975516,
+   "cp": 3857.00401,
+   "k": 0.444428829,
+   "visc": 2.896092065e-06
+  }
+ },
+ {
+  "name": "Propylene glycol · 30 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MPG-30% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.029893369e-09,
+   "mu": 0.005569380791,
+   "cp": 3816.290612,
+   "k": 0.4324163821,
+   "visc": 5.407725653e-06
+  }
+ },
+ {
+  "name": "Propylene glycol · 30 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MPG-30% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.013432256e-09,
+   "mu": 0.001573125784,
+   "cp": 3910.419406,
+   "k": 0.4605648379,
+   "visc": 1.552275226e-06
+  }
+ },
+ {
+  "name": "Propylene glycol · 50 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MPG-50% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.039060551e-09,
+   "mu": 0.006393611173,
+   "cp": 3530.194859,
+   "k": 0.3594636375,
+   "visc": 6.153261393e-06
+  }
+ },
+ {
+  "name": "Propylene glycol · 50 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MPG-50% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.048172102e-09,
+   "mu": 0.01405394494,
+   "cp": 3472.412699,
+   "k": 0.3521602758,
+   "visc": 1.340805094e-05
+  }
+ },
+ {
+  "name": "Propylene glycol · 50 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MPG-50% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.025371871e-09,
+   "mu": 0.002913715332,
+   "cp": 3606.971389,
+   "k": 0.3695458059,
+   "visc": 2.841618163e-06
+  }
+ },
+ {
+  "name": "Glycerol · 20 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MGL-20% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.046821644e-09,
+   "mu": 0.001746320685,
+   "cp": 3844.032828,
+   "k": 0.5216241999,
+   "visc": 1.668212245e-06
+  }
+ },
+ {
+  "name": "Glycerol · 20 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MGL-20% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.050648224e-09,
+   "mu": 0.002797437633,
+   "cp": 3826.574724,
+   "k": 0.5025951608,
+   "visc": 2.662582555e-06
+  }
+ },
+ {
+  "name": "Glycerol · 20 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MGL-20% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.039670557e-09,
+   "mu": 0.001091970851,
+   "cp": 3870.170149,
+   "k": 0.5450232283,
+   "visc": 1.050304679e-06
+  }
+ },
+ {
+  "name": "Glycerol · 30 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MGL-30% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.072413147e-09,
+   "mu": 0.002460735474,
+   "cp": 3652.958646,
+   "k": 0.4854485109,
+   "visc": 2.294577869e-06
+  }
+ },
+ {
+  "name": "Glycerol · 30 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MGL-30% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.077368984e-09,
+   "mu": 0.004070276624,
+   "cp": 3612.823096,
+   "k": 0.4691129596,
+   "visc": 3.777978283e-06
+  }
+ },
+ {
+  "name": "Glycerol · 30 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MGL-30% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.064201346e-09,
+   "mu": 0.0014672859,
+   "cp": 3708.3796,
+   "k": 0.5063387256,
+   "visc": 1.378767191e-06
+  }
+ },
+ {
+  "name": "Glycerol · 50 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MGL-50% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.126078554e-09,
+   "mu": 0.005957966504,
+   "cp": 3246.576485,
+   "k": 0.4173112834,
+   "visc": 5.290897764e-06
+  }
+ },
+ {
+  "name": "Glycerol · 50 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MGL-50% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.133249924e-09,
+   "mu": 0.0108145924,
+   "cp": 3152.891822,
+   "k": 0.4066968766,
+   "visc": 9.542989742e-06
+  }
+ },
+ {
+  "name": "Glycerol · 50 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MGL-50% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.115787335e-09,
+   "mu": 0.003188884386,
+   "cp": 3369.590324,
+   "k": 0.4320664807,
+   "visc": 2.857967899e-06
+  }
+ },
+ {
+  "name": "Sodium chloride · 10 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MNA-10% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.07058301e-09,
+   "mu": 0.001193316118,
+   "cp": 3722.568303,
+   "k": 0.5887074861,
+   "visc": 1.114641375e-06
+  }
+ },
+ {
+  "name": "Sodium chloride · 10 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MNA-10% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.07541703e-09,
+   "mu": 0.001778370022,
+   "cp": 3697.859657,
+   "k": 0.5640607375,
+   "visc": 1.653656184e-06
+  }
+ },
+ {
+  "name": "Sodium chloride · 10 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MNA-10% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.062298765e-09,
+   "mu": 0.0008040481923,
+   "cp": 3745.940517,
+   "k": 0.6203305764,
+   "visc": 7.568945939e-07
+  }
+ },
+ {
+  "name": "Sodium chloride · 20 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MNA-20% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.147760085e-09,
+   "mu": 0.00153192587,
+   "cp": 3410.628316,
+   "k": 0.5781029468,
+   "visc": 1.334709135e-06
+  }
+ },
+ {
+  "name": "Sodium chloride · 20 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MNA-20% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.154543027e-09,
+   "mu": 0.002300610369,
+   "cp": 3391.50236,
+   "k": 0.5552149051,
+   "visc": 1.99265884e-06
+  }
+ },
+ {
+  "name": "Sodium chloride · 20 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MNA-20% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.137787632e-09,
+   "mu": 0.001046743546,
+   "cp": 3423.449826,
+   "k": 0.6092700964,
+   "visc": 9.199814768e-07
+  }
+ },
+ {
+  "name": "Calcium chloride · 10 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MCA-10% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.085872925e-09,
+   "mu": 0.001298070456,
+   "cp": 3608.560004,
+   "k": 0.5868661496,
+   "visc": 1.195416541e-06
+  }
+ },
+ {
+  "name": "Calcium chloride · 10 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MCA-10% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.087371649e-09,
+   "mu": 0.001916315961,
+   "cp": 3578.108231,
+   "k": 0.563118879,
+   "visc": 1.762337617e-06
+  }
+ },
+ {
+  "name": "Calcium chloride · 10 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MCA-10% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.078143025e-09,
+   "mu": 0.0008628352219,
+   "cp": 3650.528594,
+   "k": 0.618566438,
+   "visc": 8.002975504e-07
+  }
+ },
+ {
+  "name": "Calcium chloride · 20 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MCA-20% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.180566667e-09,
+   "mu": 0.001913135516,
+   "cp": 3111.000277,
+   "k": 0.5746567663,
+   "visc": 1.620523067e-06
+  }
+ },
+ {
+  "name": "Calcium chloride · 20 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MCA-20% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.183897056e-09,
+   "mu": 0.002767295055,
+   "cp": 3070.858934,
+   "k": 0.5528684116,
+   "visc": 2.337445677e-06
+  }
+ },
+ {
+  "name": "Calcium chloride · 20 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MCA-20% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.169848453e-09,
+   "mu": 0.001285154652,
+   "cp": 3152.719015,
+   "k": 0.6043120761,
+   "visc": 1.098565074e-06
+  }
+ },
+ {
+  "name": "Potassium acetate · 10 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MKA-10% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.050909012e-09,
+   "mu": 0.001278475409,
+   "cp": 3819.886243,
+   "k": 0.5647465529,
+   "visc": 1.216542436e-06
+  }
+ },
+ {
+  "name": "Potassium acetate · 10 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MKA-10% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.054629155e-09,
+   "mu": 0.001923211884,
+   "cp": 3806.08256,
+   "k": 0.5416056605,
+   "visc": 1.823590667e-06
+  }
+ },
+ {
+  "name": "Potassium acetate · 10 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MKA-10% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.044296484e-09,
+   "mu": 0.0008400978339,
+   "cp": 3836.474061,
+   "k": 0.5939165123,
+   "visc": 8.044629535e-07
+  }
+ },
+ {
+  "name": "Potassium acetate · 20 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MKA-20% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.101310957e-09,
+   "mu": 0.001664016014,
+   "cp": 3513.576765,
+   "k": 0.5314863208,
+   "visc": 1.510941123e-06
+  }
+ },
+ {
+  "name": "Potassium acetate · 20 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MKA-20% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.106324224e-09,
+   "mu": 0.002504174098,
+   "cp": 3490.39998,
+   "k": 0.5102806888,
+   "visc": 2.263508331e-06
+  }
+ },
+ {
+  "name": "Potassium acetate · 20 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MKA-20% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.093222956e-09,
+   "mu": 0.001097057121,
+   "cp": 3541.280821,
+   "k": 0.5595223963,
+   "visc": 1.003507212e-06
+  }
+ },
+ {
+  "name": "Magnesium chloride · 10 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MMG-10% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.083485099e-09,
+   "mu": 0.00149549563,
+   "cp": 3608.80961,
+   "k": 0.5763347411,
+   "visc": 1.380264142e-06
+  }
+ },
+ {
+  "name": "Magnesium chloride · 10 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MMG-10% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.087885142e-09,
+   "mu": 0.002349916785,
+   "cp": 3582.575435,
+   "k": 0.5494896923,
+   "visc": 2.160078021e-06
+  }
+ },
+ {
+  "name": "Magnesium chloride · 10 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MMG-10% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.075422893e-09,
+   "mu": 0.0008587625284,
+   "cp": 3639.548351,
+   "k": 0.6093338604,
+   "visc": 7.98534729e-07
+  }
+ },
+ {
+  "name": "Magnesium chloride · 20 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MMG-20% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.174900555e-09,
+   "mu": 0.002592406699,
+   "cp": 3109.975981,
+   "k": 0.5479583628,
+   "visc": 2.206490318e-06
+  }
+ },
+ {
+  "name": "Magnesium chloride · 20 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MMG-20% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.180792416e-09,
+   "mu": 0.004176680156,
+   "cp": 3068.366732,
+   "k": 0.5224490187,
+   "visc": 3.537184097e-06
+  }
+ },
+ {
+  "name": "Magnesium chloride · 20 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MMG-20% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 1.166447769e-09,
+   "mu": 0.001477722637,
+   "cp": 3165.11337,
+   "k": 0.5801485787,
+   "visc": 1.266857099e-06
+  }
+ },
+ {
+  "name": "Ethanol · 20 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEA-20% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.689160733e-10,
+   "mu": 0.002164758633,
+   "cp": 4328.658186,
+   "k": 0.4663099504,
+   "visc": 2.234206545e-06
+  }
+ },
+ {
+  "name": "Ethanol · 20 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEA-20% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.744225743e-10,
+   "mu": 0.004062074968,
+   "cp": 4359.548883,
+   "k": 0.4524280491,
+   "visc": 4.168699572e-06
+  }
+ },
+ {
+  "name": "Ethanol · 20 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEA-20% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.588109954e-10,
+   "mu": 0.001164015655,
+   "cp": 4319.994174,
+   "k": 0.4843985605,
+   "visc": 1.214019927e-06
+  }
+ },
+ {
+  "name": "Ethanol · 30 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEA-30% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.540145657e-10,
+   "mu": 0.002659934872,
+   "cp": 4216.106493,
+   "k": 0.4107073133,
+   "visc": 2.78814912e-06
+  }
+ },
+ {
+  "name": "Ethanol · 30 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEA-30% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.62456857e-10,
+   "mu": 0.005153771099,
+   "cp": 4178.880013,
+   "k": 0.4008116299,
+   "visc": 5.354807399e-06
+  }
+ },
+ {
+  "name": "Ethanol · 30 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEA-30% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.409867401e-10,
+   "mu": 0.001365220564,
+   "cp": 4261.037853,
+   "k": 0.4235349792,
+   "visc": 1.450839322e-06
+  }
+ },
+ {
+  "name": "Ethanol · 50 wt% aqueous · 20 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEA-50% · 20 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.135742712e-10,
+   "mu": 0.002859027177,
+   "cp": 3824.461531,
+   "k": 0.3172346688,
+   "visc": 3.129496164e-06
+  }
+ },
+ {
+  "name": "Ethanol · 50 wt% aqueous · 5 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEA-50% · 5 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 9.254574497e-10,
+   "mu": 0.005219026298,
+   "cp": 3687.714546,
+   "k": 0.3134409505,
+   "visc": 5.639401682e-06
+  }
+ },
+ {
+  "name": "Ethanol · 50 wt% aqueous · 40 °C",
+  "group": "Heat transfer fluids",
+  "phase": "liquid",
+  "source": "https://coolprop.org/fluid_properties/Incompressibles.html",
+  "note": "CoolProp 8.2.0 · INCOMP::MEA-50% · 40 °C, 101325 Pa. Constant liquid state.",
+  "props": {
+   "rho": 8.974789099e-10,
+   "mu": 0.001470791196,
+   "cp": 3941.913271,
+   "k": 0.3215217789,
+   "visc": 1.638803074e-06
+  }
+ }
+]

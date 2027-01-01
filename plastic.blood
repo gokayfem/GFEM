@@ -1,0 +1,88 @@
+namespace gfem
+
+/// Small-strain associative J2 plasticity with linear combined hardening.
+/// Input (17 doubles) = E, nu, initial yield stress, H, end-of-step total
+/// strain[6], committed plastic strain[6], accumulated equivalent plastic strain.
+/// An optional 18th double is the Prager kinematic modulus C, default zero.
+/// Output (49 doubles) = stress[6], row-major d(stress)/d(strain)[6,6],
+/// candidate plastic strain[6], candidate accumulated equivalent plastic strain.
+/// Order xx yy zz xy yz xz. All strains use engineering shear, stresses use
+/// tensor shear. Initialize history to zeros. Reuse committed history for all
+/// nonlinear iterations and copy back output[42..49] only after acceptance.
+/// Use disjoint buffers. Returns 1 on success, 0 on invalid data or overflow.
+@export("gfem_j2")
+pub fn j2(x: [f64], mut y: [f64]) -> i32 {
+    if (x.len() != 17 && x.len() != 18) || y.len() != 49 { return 0 }
+    for v in x { if !std.f64.is_finite(v) { return 0 } }
+    let e = x[0]
+    let nu = x[1]
+    let h = x[3]
+    let kin = if x.len() == 18 { x[17] } else { 0.0 }
+    if kin < 0.0 { return 0 }
+    let alpha = x[16]
+    if e <= 0.0 || nu <= -1.0 || nu >= 0.5 || x[2] <= 0.0 || h < 0.0 || alpha < 0.0 { return 0 }
+    let g = e / (2.0 * (1.0 + nu))
+    let bulk = e / (3.0 * (1.0 - 2.0 * nu))
+    let radius = x[2] + h * alpha
+    let denom = 3.0*g + h + kin
+    if !std.f64.is_finite(radius) || !std.f64.is_finite(denom) { return 0 }
+
+    // The plastic strain is isochoric. Its equivalent magnitude cannot
+    // exceed the accumulated path length, even during reversed loading.
+    let tol = 1.0e-12 * (1.0 + alpha)
+    if std.f64.abs(x[10]+x[11]+x[12]) > tol { return 0 }
+    let ep2: f64 = 0.0
+    let trace = x[4]+x[5]+x[6]
+    let pressure = bulk * trace
+    let s: [f64; 6] = [0.0; 6]
+    // Relative trial deviator s = dev(stress_trial) - (2C/3) ep.
+    let back: [f64; 6] = [0.0; 6]
+    let q2: f64 = 0.0
+    for i in 0..6 {
+        let ep = x[10+i]
+        let elastic = x[4+i] - ep
+        if i < 3 {
+            ep2 += ep*ep
+            back[i] = (2.0/3.0)*kin*ep
+            s[i] = 2.0*g * (elastic - trace/3.0) - back[i]
+            q2 += 1.5*s[i]*s[i]
+        } else {
+            ep2 += 0.5*ep*ep
+            back[i] = (kin/3.0)*ep
+            s[i] = g * elastic - back[i]
+            q2 += 3.0*s[i]*s[i]
+        }
+    }
+    if std.f64.sqrt(ep2*(2.0/3.0)) > alpha + tol || !std.f64.is_finite(q2) { return 0 }
+    let q = std.f64.sqrt(q2)
+    let dp: f64 = 0.0
+    let beta: f64 = 1.0
+    let correction: f64 = 0.0
+    let n: [f64; 6] = [0.0; 6]
+    if q > radius {
+        dp = (q-radius)/denom
+        beta = (radius+(h+kin)*dp)/q
+        // dq / d(strain) = 3G n. Differentiate beta(q) s_trial.
+        correction = 3.0*g * (3.0*g/denom) * (radius/q)
+        for i in 0..6 { n[i] = s[i]/q }
+    }
+    let candidate: [f64; 49] = [0.0; 49]
+    candidate[48] = alpha + dp
+    for i in 0..6 {
+        candidate[i] = beta*s[i] + back[i]
+        if i < 3 { candidate[i] += pressure }
+        let flow = if i < 3 { 1.5 } else { 3.0 }
+        candidate[42+i] = x[10+i] + flow*dp*n[i]
+        for j in 0..6 {
+            let c = -correction*n[i]*n[j]
+            if i < 3 && j < 3 { c += bulk - (2.0/3.0)*g*beta }
+            if i == j {
+                if i < 3 { c += 2.0*g*beta } else { c += g*beta }
+            }
+            candidate[6+6*i+j] = c
+        }
+    }
+    for v in candidate { if !std.f64.is_finite(v) { return 0 } }
+    for i in 0..49 { y[i] = candidate[i] }
+    1
+}

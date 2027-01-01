@@ -1,0 +1,451 @@
+[
+  {
+    "name": "Q345 steel (narrow box bridge)",
+    "group": "Bridge materials",
+    "source": "https://www.mdpi.com/2075-5309/14/4/912",
+    "author": "Chen et al. (2024)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 206000,
+      "nu": 0.3,
+      "rho": 7.85e-9
+    },
+    "note": "Bridge FE model, material definitions. Abaqus 2022. Steel components of a composite bridge. Elastic inputs only."
+  },
+  {
+    "name": "C40 concrete (narrow box bridge)",
+    "group": "Bridge materials",
+    "source": "https://www.mdpi.com/2075-5309/14/4/912",
+    "author": "Chen et al. (2024)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 32500,
+      "nu": 0.2,
+      "rho": 2.5e-9
+    },
+    "note": "Bridge FE model, material definitions. Abaqus 2022. Deck concrete. Initial stiffness only, without damage or plasticity."
+  },
+  {
+    "name": "Steel (adjacent high-rise frames)",
+    "group": "Building materials",
+    "source": "https://www.mdpi.com/2075-5309/14/9/2779",
+    "author": "Ebadi-Jamkhaneh (2024)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 200000,
+      "nu": 0.3,
+      "rho": 7.85e-9
+    },
+    "note": "Steel component model. Abaqus 6.14. Steel in reinforced concrete buildings under seismic excitation. Pre-yield stiffness only."
+  },
+  {
+    "name": "Wheel (curve squeal)",
+    "group": "Railway components",
+    "source": "https://www.mdpi.com/2076-3417/13/21/11615",
+    "author": "Gao et al. (2023)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 180000,
+      "nu": 0.28,
+      "rho": 7.8e-9
+    },
+    "note": "Table 1. Abaqus 2022 complex eigenvalue study. Wheel material under curve squeal analysis. No grade specified."
+  },
+  {
+    "name": "Rail (curve squeal)",
+    "group": "Railway components",
+    "source": "https://www.mdpi.com/2076-3417/13/21/11615",
+    "author": "Gao et al. (2023)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 210000,
+      "nu": 0.3,
+      "rho": 7.8e-9
+    },
+    "note": "Table 1. Abaqus 2022 complex eigenvalue study. Rail in the wheel–rail friction system. No grade specified."
+  },
+  {
+    "name": "Sleeper and track plate (curve squeal)",
+    "group": "Railway components",
+    "source": "https://www.mdpi.com/2076-3417/13/21/11615",
+    "author": "Gao et al. (2023)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 34500,
+      "nu": 0.2,
+      "rho": 2.5e-9
+    },
+    "note": "Table 1. Abaqus 2022 complex eigenvalue study. Both components share the same published elastic constants."
+  },
+  {
+    "name": "Metro rail (floor vibration study)",
+    "group": "Railway components",
+    "source": "https://www.mdpi.com/2075-5309/15/18/3260",
+    "author": "Jing et al. (2025)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 206000,
+      "nu": 0.3,
+      "rho": 7.85e-9
+    },
+    "note": "Table 8. Abaqus dynamic explicit model. Rail above the modeled trackbed. No grade specified."
+  },
+  {
+    "name": "Metro sleeper (floor vibration study)",
+    "group": "Railway components",
+    "source": "https://www.mdpi.com/2075-5309/15/18/3260",
+    "author": "Jing et al. (2025)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 32500,
+      "nu": 0.2,
+      "rho": 2.5e-9
+    },
+    "note": "Table 8. Abaqus dynamic explicit model. Sleeper in the trackbed beneath the rail."
+  },
+  {
+    "name": "Ballast (metro trackbed)",
+    "group": "Railway components",
+    "source": "https://www.mdpi.com/2075-5309/15/18/3260",
+    "author": "Jing et al. (2025)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 130,
+      "nu": 0.35,
+      "rho": 1.8e-9
+    },
+    "note": "Table 8. Abaqus dynamic explicit model. Equivalent continuum for vibration transmission through the trackbed."
+  },
+  {
+    "name": "ABS laminate (ultrasonic welding)",
+    "group": "Polymers",
+    "source": "https://www.mdpi.com/1996-1944/17/15/3638",
+    "author": "Zhi et al. (2024)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 2000,
+      "nu": 0.394,
+      "rho": 1.1e-9,
+      "k": 0.2256
+    },
+    "note": "Table 1. Abaqus ultrasonic welding model. Two 2 mm laminates in a C3D8T model. Constant elastic and conductivity inputs only."
+  },
+  {
+    "name": "Carbon steel plate (induction heating, 0 °C)",
+    "group": "Carbon steel",
+    "source": "https://www.mdpi.com/2076-3417/10/7/2304",
+    "author": "Chang et al. (2020)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 206000,
+      "nu": 0.267,
+      "rho": 7.842e-9,
+      "alpha": 12,
+      "k": 66.97,
+      "cp": 450.36
+    },
+    "note": "Table 1. Abaqus/Standard 6.14 line heating. Single temperature point at 0 °C. Bilinear hardening omitted."
+  },
+  {
+    "name": "Carbon steel plate (induction heating, 200 °C)",
+    "group": "Carbon steel",
+    "source": "https://www.mdpi.com/2076-3417/10/7/2304",
+    "author": "Chang et al. (2020)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 196000,
+      "nu": 0.322,
+      "rho": 7.822e-9,
+      "alpha": 14,
+      "k": 57.38,
+      "cp": 498.1
+    },
+    "note": "Table 1. Abaqus/Standard 6.14 line heating. Single temperature point at 200 °C. Bilinear hardening omitted."
+  },
+  {
+    "name": "Carbon steel plate (induction heating, 400 °C)",
+    "group": "Carbon steel",
+    "source": "https://www.mdpi.com/2076-3417/10/7/2304",
+    "author": "Chang et al. (2020)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 166000,
+      "nu": 0.24,
+      "rho": 7.802e-9,
+      "alpha": 15.4,
+      "k": 47.92,
+      "cp": 537.42
+    },
+    "note": "Table 1. Abaqus/Standard 6.14 line heating. Single temperature point at 400 °C. Bilinear hardening omitted."
+  },
+  {
+    "name": "Carbon steel plate (induction heating, 600 °C)",
+    "group": "Carbon steel",
+    "source": "https://www.mdpi.com/2076-3417/10/7/2304",
+    "author": "Chang et al. (2020)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 135000,
+      "nu": 0.223,
+      "rho": 7.782e-9,
+      "alpha": 16.4,
+      "k": 39.3,
+      "cp": 812
+    },
+    "note": "Table 1. Abaqus/Standard 6.14 line heating. Single temperature point at 600 °C. Bilinear hardening omitted."
+  },
+  {
+    "name": "Carbon steel plate (induction heating, 800 °C)",
+    "group": "Carbon steel",
+    "source": "https://www.mdpi.com/2076-3417/10/7/2304",
+    "author": "Chang et al. (2020)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 113000,
+      "nu": 0.223,
+      "rho": 7.761e-9,
+      "alpha": 16.9,
+      "k": 31.02,
+      "cp": 1026.32
+    },
+    "note": "Table 1. Abaqus/Standard 6.14 line heating. Single temperature point at 800 °C. Bilinear hardening omitted."
+  },
+  {
+    "name": "Casting roll (25 °C)",
+    "group": "Roll materials",
+    "source": "https://www.mdpi.com/2504-4494/8/4/149",
+    "author": "Shevchenko et al. (2024)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 210000,
+      "nu": 0.3,
+      "rho": 7.83e-9,
+      "alpha": 12.38,
+      "k": 30.3,
+      "cp": 502
+    },
+    "note": "Section 2.1.1 and Table 2. Abaqus 2020 plane strain. Roll at 25 °C. Expansion reference 25 °C. Excludes cyclic hardening and fatigue."
+  },
+  {
+    "name": "Casting roll (100 °C)",
+    "group": "Roll materials",
+    "source": "https://www.mdpi.com/2504-4494/8/4/149",
+    "author": "Shevchenko et al. (2024)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 200000,
+      "nu": 0.3,
+      "rho": 7.83e-9,
+      "alpha": 12.38,
+      "k": 30.48,
+      "cp": 502
+    },
+    "note": "Section 2.1.1 and Table 2. Abaqus 2020 plane strain. Roll at 100 °C. Expansion reference 25 °C. Excludes cyclic hardening and fatigue."
+  },
+  {
+    "name": "Casting roll (200 °C)",
+    "group": "Roll materials",
+    "source": "https://www.mdpi.com/2504-4494/8/4/149",
+    "author": "Shevchenko et al. (2024)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 197000,
+      "nu": 0.3,
+      "rho": 7.83e-9,
+      "alpha": 13.03,
+      "k": 30.9,
+      "cp": 502
+    },
+    "note": "Section 2.1.1 and Table 2. Abaqus 2020 plane strain. Roll at 200 °C. Expansion reference 25 °C. Excludes cyclic hardening and fatigue."
+  },
+  {
+    "name": "Casting roll (300 °C)",
+    "group": "Roll materials",
+    "source": "https://www.mdpi.com/2504-4494/8/4/149",
+    "author": "Shevchenko et al. (2024)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 188000,
+      "nu": 0.3,
+      "rho": 7.83e-9,
+      "alpha": 13.62,
+      "k": 31.56,
+      "cp": 502
+    },
+    "note": "Section 2.1.1 and Table 2. Abaqus 2020 plane strain. Roll at 300 °C. Expansion reference 25 °C. Excludes cyclic hardening and fatigue."
+  },
+  {
+    "name": "Casting roll (400 °C)",
+    "group": "Roll materials",
+    "source": "https://www.mdpi.com/2504-4494/8/4/149",
+    "author": "Shevchenko et al. (2024)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 194000,
+      "nu": 0.3,
+      "rho": 7.83e-9,
+      "alpha": 14.06,
+      "k": 31.2,
+      "cp": 502
+    },
+    "note": "Section 2.1.1 and Table 2. Abaqus 2020 plane strain. Roll at 400 °C. Expansion reference 25 °C. Excludes cyclic hardening and fatigue."
+  },
+  {
+    "name": "Casting roll (500 °C)",
+    "group": "Roll materials",
+    "source": "https://www.mdpi.com/2504-4494/8/4/149",
+    "author": "Shevchenko et al. (2024)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 185000,
+      "nu": 0.3,
+      "rho": 7.83e-9,
+      "alpha": 14.35,
+      "k": 32,
+      "cp": 502
+    },
+    "note": "Section 2.1.1 and Table 2. Abaqus 2020 plane strain. Roll at 500 °C. Expansion reference 25 °C. Excludes cyclic hardening and fatigue."
+  },
+  {
+    "name": "Casting roll (600 °C)",
+    "group": "Roll materials",
+    "source": "https://www.mdpi.com/2504-4494/8/4/149",
+    "author": "Shevchenko et al. (2024)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 140000,
+      "nu": 0.3,
+      "rho": 7.83e-9,
+      "alpha": 14.65,
+      "k": 32.8,
+      "cp": 502
+    },
+    "note": "Section 2.1.1 and Table 2. Abaqus 2020 plane strain. Roll at 600 °C. Expansion reference 25 °C. Excludes cyclic hardening and fatigue."
+  },
+  {
+    "name": "Casting roll (660 °C)",
+    "group": "Roll materials",
+    "source": "https://www.mdpi.com/2504-4494/8/4/149",
+    "author": "Shevchenko et al. (2024)",
+    "license": "CC BY 4.0",
+    "props": {
+      "E": 124000,
+      "nu": 0.3,
+      "rho": 7.83e-9,
+      "alpha": 14.65,
+      "k": 32.8,
+      "cp": 502
+    },
+    "note": "Section 2.1.1 and Table 2. Abaqus 2020 plane strain. Roll at 660 °C. Expansion reference 25 °C. Excludes cyclic hardening and fatigue."
+  },
+  {
+    "name": "Carbon–carbon adherend (400 °C)",
+    "group": "Directional composites",
+    "source": "https://www.mdpi.com/2073-8994/11/12/1437",
+    "author": "Zhang et al. (2019)",
+    "license": "CC BY 4.0",
+    "props": {
+      "rho": 1.65e-9,
+      "ortho": [
+        90000,
+        90000,
+        15500,
+        0.035,
+        0.032,
+        0.032,
+        23800,
+        5400,
+        5400
+      ]
+    },
+    "note": "Table 1. Abaqus 6.14 joint model. C/C plates at 400 °C, source axes 1–3. Elastic subset. Adhesive, damage and failure properties excluded."
+  },
+  {
+    "name": "Carbon–carbon adherend (600 °C)",
+    "group": "Directional composites",
+    "source": "https://www.mdpi.com/2073-8994/11/12/1437",
+    "author": "Zhang et al. (2019)",
+    "license": "CC BY 4.0",
+    "props": {
+      "rho": 1.65e-9,
+      "ortho": [
+        92500,
+        92500,
+        13000,
+        0.035,
+        0.032,
+        0.032,
+        25700,
+        6100,
+        6100
+      ]
+    },
+    "note": "Table 1. Abaqus 6.14 joint model. C/C plates at 600 °C, source axes 1–3. Elastic subset. Adhesive, damage and failure properties excluded."
+  },
+  {
+    "name": "Carbon–carbon adherend (800 °C)",
+    "group": "Directional composites",
+    "source": "https://www.mdpi.com/2073-8994/11/12/1437",
+    "author": "Zhang et al. (2019)",
+    "license": "CC BY 4.0",
+    "props": {
+      "rho": 1.65e-9,
+      "ortho": [
+        95000,
+        95000,
+        10300,
+        0.035,
+        0.032,
+        0.032,
+        27600,
+        6800,
+        6800
+      ]
+    },
+    "note": "Table 1. Abaqus 6.14 joint model. C/C plates at 800 °C, source axes 1–3. Elastic subset. Adhesive, damage and failure properties excluded."
+  },
+  {
+    "name": "UD composite (wind turbine blade skin)",
+    "group": "Directional composites",
+    "source": "https://www.mdpi.com/2571-631X/4/2/20",
+    "author": "Navadeh et al. (2021)",
+    "license": "CC BY 4.0",
+    "props": {
+      "rho": 1.86e-9,
+      "ortho": [
+        37000,
+        18000,
+        18000,
+        0.25,
+        0.3,
+        0.25,
+        8000,
+        6900,
+        8000
+      ]
+    },
+    "note": "Tables 2–3. Abaqus S4R wind turbine blade model. Table 2. Axis 1 follows fibers, 2 is transverse and 3 is through the thickness. Ply constants only."
+  },
+  {
+    "name": "Longleaf pine (blade stiffener)",
+    "group": "Directional wood",
+    "source": "https://www.mdpi.com/2571-631X/4/2/20",
+    "author": "Navadeh et al. (2021)",
+    "license": "CC BY 4.0",
+    "props": {
+      "rho": 5.9e-10,
+      "ortho": [
+        15070,
+        1537.1,
+        828.9,
+        0.332,
+        0.384,
+        0.365,
+        1070,
+        180.8,
+        904.2
+      ]
+    },
+    "note": "Tables 2–3. Abaqus S4R wind turbine blade model. Table 3. Stiffener along the blade span. Check alignment of the published 1–3 directions with the wood grain."
+  }
+]

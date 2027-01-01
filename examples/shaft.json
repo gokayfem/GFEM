@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "n": 8,
+  "arch": false,
+  "E": 210,
+  "nu": 0.3,
+  "rho": 7850,
+  "alpha": 12,
+  "temp": 0,
+  "weight": false,
+  "bc": "clamp",
+  "base": 0,
+  "stroke": 0,
+  "loads": [
+    {
+      "type": "couple",
+      "side": 1,
+      "val": 200,
+      "dir": 0,
+      "offset": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "shaft": {
+    "length": 140,
+    "outer": 44,
+    "inner": 20,
+    "seat": 32
+  }
+}

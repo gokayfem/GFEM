@@ -1,0 +1,131 @@
+namespace gfem
+
+priv fn sph_bucket(a:u64,b:u64,c:u64,m:u64) -> u64 {
+    ((a*73856093) ^ (b*19349663) ^ (c*83492791)) % m
+}
+
+// Scratch layout: 2n cell offsets or hash heads, n sorted IDs or links,
+// 3n biased coordinates. Use hash chains for sparse or very large domains.
+// Each chain terminates at n. Reverse insertion visits particles in ascending
+// order within each cell. Compare all three cell keys to resolve collisions.
+@export("gfem_sph_neighbors")
+pub fn sph_neighbors(x:[f64], params:[f64], mut scratch:[u32], mut csr:[u32], mut ids:[u32]) -> i32 {
+    sph_grid_rows(x,params,mut scratch,mut csr,mut ids,x.len()/3)
+}
+
+fn sph_grid_rows(x:[f64], params:[f64], mut scratch:[u32], mut csr:[u32], mut ids:[u32], nf:u64) -> i32 {
+    let n=x.len()/3
+    if nf>n { return 0 }
+    if n==0 || n>4294967295 || x.len()!=3*n || params.len()==0 { return 0 }
+    if scratch.len()<6*n || csr.len()!=n+1 { return 0 }
+    for v in params { if !std.f64.is_finite(v) { return 0 } }
+    let h=params[0]
+    let hh=h*h
+    if h<=0.0 || !std.f64.is_finite(hh) || hh<2.2250738585072014e-308 { return 0 }
+    let m=2*n
+    let base=3*n
+    let lo=[4294967295u64,4294967295u64,4294967295u64]
+    let hi=[0u64,0u64,0u64]
+    for k in 0..base {
+        let q=x[k]/h
+        if !std.f64.is_finite(q) || std.f64.abs(q)>2147483646.0 { return 0 }
+        scratch[base+k]=(std.f64.floor(q)+2147483648.0).to_u32()
+        let axis=k%3
+        let key=scratch[base+k].to_u64()
+        if key<lo[axis] {lo[axis]=key}
+        if key>hi[axis] {hi[axis]=key}
+    }
+    // One guard cell on every face allows three adjacent z cells to
+    // share a single range. Check products before multiplying large spans.
+    let nx=hi[0]-lo[0]+3
+    let ny=hi[1]-lo[1]+3
+    let nz=hi[2]-lo[2]+3
+    if nx<=m/ny && nx*ny<=m/nz && nx*ny*nz<=4294967295 {
+        let cells=nx*ny*nz
+        let stride=ny*nz
+        for k in 0..cells {scratch[k]=0}
+        for i in 0..n {
+            let p=base+3*i
+            let key=(scratch[p].to_u64()-lo[0]+1)*stride+(scratch[p+1].to_u64()-lo[1]+1)*nz+(scratch[p+2].to_u64()-lo[2]+1)
+            scratch[base+i]=key.to_u32()
+            scratch[key]+=1
+        }
+        // Convert cell counts to ends, then backfill particles in stable
+        // order. The remaining cursors are the starts of each cell.
+        for k in 1..cells {scratch[k]+=scratch[k-1]}
+        for step in 0..n {
+            let i=n-1-step
+            let key=scratch[base+i].to_u64()
+            scratch[key]-=1
+            scratch[m+scratch[key].to_u64()]=i.to_u32()
+        }
+        let count:u64=0
+        csr[0]=0
+        for i in 0..nf {
+            let first=scratch[base+i].to_u64()-stride-nz-1
+            let a=x[3*i]
+            let b=x[3*i+1]
+            let c=x[3*i+2]
+            for u in 0..3 {
+                for v in 0..3 {
+                    let key=first+u*stride+v*nz
+                    let end=if key+3==cells {n} else {scratch[key+3].to_u64()}
+                    for k in scratch[key].to_u64()..end {
+                        let j=scratch[m+k].to_u64()
+                        let dx=a-x[3*j]
+                        let dy=b-x[3*j+1]
+                        let dz=c-x[3*j+2]
+                        if j!=i && dx*dx+dy*dy+dz*dz<hh {
+                            if count>=ids.len() || count>=4294967295 {return -10}
+                            ids[count]=j.to_u32()
+                            count+=1
+                        }
+                    }
+                }
+            }
+            csr[i+1]=count.to_u32()
+        }
+        for i in nf..n {csr[i+1]=count.to_u32()}
+        return 1
+    }
+    for k in 0..m {scratch[k]=n.to_u32()}
+    for step in 0..n {
+        let i=n-1-step
+        let p=base+3*i
+        let bucket=sph_bucket(scratch[p].to_u64(),scratch[p+1].to_u64(),scratch[p+2].to_u64(),m)
+        scratch[m+i]=scratch[bucket]
+        scratch[bucket]=i.to_u32()
+    }
+    let count:u64=0
+    csr[0]=0
+    for i in 0..nf {
+        let p=base+3*i
+        let a=scratch[p].to_u64()-1
+        let b=scratch[p+1].to_u64()-1
+        let c=scratch[p+2].to_u64()-1
+        for u in a..(a+3) {
+            for v in b..(b+3) {
+                for w in c..(c+3) {
+                    let j=scratch[sph_bucket(u,v,w,m)].to_u64()
+                    while j<n {
+                        let t=base+3*j
+                        if j!=i && scratch[t].to_u64()==u && scratch[t+1].to_u64()==v && scratch[t+2].to_u64()==w {
+                            let dx=x[3*i]-x[3*j]
+                            let dy=x[3*i+1]-x[3*j+1]
+                            let dz=x[3*i+2]-x[3*j+2]
+                            if dx*dx+dy*dy+dz*dz<hh {
+                                if count>=ids.len() || count>=4294967295 { return -10 }
+                                ids[count]=j.to_u32()
+                                count+=1
+                            }
+                        }
+                        j=scratch[m+j].to_u64()
+                    }
+                }
+            }
+        }
+        csr[i+1]=count.to_u32()
+    }
+    for i in nf..n { csr[i+1]=count.to_u32() }
+    1
+}

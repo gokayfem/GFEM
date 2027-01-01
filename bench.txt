@@ -1,0 +1,11 @@
+v24.15.0 AMD Ryzen 7 5800X 8-Core Processor             
+max field difference / max(1, peak reference magnitude) 8.869046920242969e-13
+Original dense JS 48 cells vary material and load 19.160 ms median 27.307 ms p95
+Original dense JS 48 cells vary load 18.160 ms median 22.697 ms p95
+Blood banded Wasm 48 cells vary material and load 1.260 ms median 1.651 ms p95
+Blood banded Wasm 48 cells vary load 0.634 ms median 0.769 ms p95
+Blood banded Wasm 384 cells vary material and load 7.678 ms median 9.170 ms p95
+Blood banded Wasm 384 cells vary load 3.841 ms median 4.394 ms p95
+nodes=873 cells=384 width=42 energy=80.671222234063123 free_residual_inf=4.5915271584817674e-10 scale=2671525.603310863
+assemble_ms=0.984500 factor_ms=2.072500 repeats=200 rhs_sample_mean_ms=0.260158
+Native CLI vs WASM passed

@@ -1,0 +1,78 @@
+namespace gfem
+
+priv fn j2_input() -> [f64; 17] {
+    let x: [f64; 17] = [0.0; 17]
+    x[0] = 210000.0
+    x[1] = 0.3
+    x[2] = 250.0
+    x[3] = 1200.0
+    x
+}
+
+test "J2 central differences on elastic and plastic branches" {
+    let x = j2_input()
+    let y: [f64; 49] = [0.0; 49]
+    let plus: [f64; 49] = [0.0; 49]
+    let minus: [f64; 49] = [0.0; 49]
+    let step = 1.0e-8
+    for stage in 0..3 {
+        let scale = if stage == 0 { 0.0001 } else if stage == 1 { 0.003 } else { -0.002 }
+        x[4] = scale
+        x[5] = -0.4*scale
+        x[6] = 0.1*scale
+        x[7] = 0.5*scale
+        x[8] = -0.6*scale
+        x[9] = 0.7*scale
+        assert j2(x, mut y) == 1
+        if stage == 0 { assert y[48] == 0.0 } else { assert y[48] > x[16] }
+        for j in 0..6 {
+            let base = x[4+j]
+            x[4+j] = base + step
+            assert j2(x, mut plus) == 1
+            x[4+j] = base - step
+            assert j2(x, mut minus) == 1
+            x[4+j] = base
+            for i in 0..6 {
+                let slope = (plus[i]-minus[i])/(2.0*step)
+                assert std.f64.abs(slope-y[6+6*i+j]) < 0.0001
+            }
+        }
+        for k in 0..7 { x[10+k] = y[42+k] }
+    }
+}
+
+test "J2 pure shear return, hardening and elastic unloading" {
+    let x = j2_input()
+    let y: [f64; 49] = [0.0; 49]
+    x[7] = 0.01
+    assert j2(x, mut y) == 1
+    let g = x[0]/(2.0*(1.0+x[1]))
+    let root = std.f64.sqrt(3.0)
+    let dp = (root*g*x[7]-x[2])/(3.0*g+x[3])
+    assert std.f64.abs(y[48]-dp) < 1.0e-14
+    assert std.f64.abs(y[45]-root*dp) < 1.0e-14
+    assert std.f64.abs(root*y[3]-x[2]-x[3]*dp) < 1.0e-10
+    let tau = y[3]
+    for k in 0..7 { x[10+k] = y[42+k] }
+    x[7] -= 0.0001
+    assert j2(x, mut y) == 1
+    assert std.f64.abs(y[3]-tau+g*0.0001) < 1.0e-10
+    for k in 0..7 { assert y[42+k] == x[10+k] }
+}
+
+test "J2 rejects malformed data without publishing a candidate" {
+    let x = j2_input()
+    let y: [f64; 49] = [9.0; 49]
+    let short: [f64; 16] = [0.0; 16]
+    assert j2(short, mut y) == 0
+    assert j2(x, mut short) == 0
+    x[1] = 0.5
+    assert j2(x, mut y) == 0
+    x[1] = 0.3
+    x[16] = -1.0
+    assert j2(x, mut y) == 0
+    x[16] = 0.0
+    x[13] = 0.01
+    assert j2(x, mut y) == 0
+    for v in y { assert v == 9.0 }
+}

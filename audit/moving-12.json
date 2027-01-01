@@ -1,0 +1,284 @@
+{
+  "durationSeconds": 0.000216,
+  "zPlanesMm": [
+    0,
+    2,
+    4,
+    5
+  ],
+  "rows": [
+    {
+      "N": 4,
+      "cells": 288,
+      "steps": 360,
+      "dtSeconds": 6e-7,
+      "limitSeconds": 0.000003126943839882287,
+      "peakAbsCellMPa": 0.060024958200944944,
+      "meanPressureMPa": 0.0162466009169209,
+      "finalMeanPressureMPa": 0.007886048737078048,
+      "peakMotionMm": 0.13617018962842142,
+      "meanMotionMm": 0.07568463560350569,
+      "peakSolidNmm": 0.037291374515598885,
+      "meanSolidNmm": 0.025144695504655618,
+      "maxEnergyError": 0.00003473731617345611,
+      "maxWorkDefect": 0.00003990406221826176,
+      "minJ": 0.9826572728463129
+    },
+    {
+      "N": 4,
+      "cells": 288,
+      "steps": 720,
+      "dtSeconds": 3e-7,
+      "limitSeconds": 0.000003126943839882287,
+      "peakAbsCellMPa": 0.060027548629430674,
+      "meanPressureMPa": 0.016246618432295436,
+      "finalMeanPressureMPa": 0.007886467311769075,
+      "peakMotionMm": 0.13617327610256746,
+      "meanMotionMm": 0.07568436480456177,
+      "peakSolidNmm": 0.037290443441701716,
+      "meanSolidNmm": 0.025145006002884957,
+      "maxEnergyError": 0.000008684152185331564,
+      "maxWorkDefect": 0.000009977404881515186,
+      "minJ": 0.9826632334070017
+    },
+    {
+      "N": 6,
+      "cells": 648,
+      "steps": 360,
+      "dtSeconds": 6e-7,
+      "limitSeconds": 0.0000026666666666666664,
+      "peakAbsCellMPa": 0.07127652808350719,
+      "meanPressureMPa": 0.010858923151656407,
+      "finalMeanPressureMPa": 0.0029051695581878926,
+      "peakMotionMm": 0.16199445513323457,
+      "meanMotionMm": 0.0803455325681726,
+      "peakSolidNmm": 0.03929562911163163,
+      "meanSolidNmm": 0.027731830801990418,
+      "maxEnergyError": 0.000040955366977032635,
+      "maxWorkDefect": 0.000051129074053992855,
+      "minJ": 0.9779844301683016
+    },
+    {
+      "N": 6,
+      "cells": 648,
+      "steps": 720,
+      "dtSeconds": 3e-7,
+      "limitSeconds": 0.0000026666666666666664,
+      "peakAbsCellMPa": 0.07127884003491618,
+      "meanPressureMPa": 0.010858922036159178,
+      "finalMeanPressureMPa": 0.0029054577634202014,
+      "peakMotionMm": 0.16199229323892364,
+      "meanMotionMm": 0.08034502654442752,
+      "peakSolidNmm": 0.03929673187763244,
+      "meanSolidNmm": 0.027732238859217013,
+      "maxEnergyError": 0.000010238784297648764,
+      "maxWorkDefect": 0.000012782815132858724,
+      "minJ": 0.9779900715178015
+    },
+    {
+      "N": 8,
+      "cells": 1152,
+      "steps": 360,
+      "dtSeconds": 6e-7,
+      "limitSeconds": 0.000002,
+      "peakAbsCellMPa": 0.07179775036806567,
+      "meanPressureMPa": 0.008895767631054772,
+      "finalMeanPressureMPa": 0.0018560625426850442,
+      "peakMotionMm": 0.17682898819005985,
+      "meanMotionMm": 0.0812351280572317,
+      "peakSolidNmm": 0.04010581502386119,
+      "meanSolidNmm": 0.02864311021564944,
+      "maxEnergyError": 0.000044818254175721876,
+      "maxWorkDefect": 0.00005572039866188253,
+      "minJ": 0.9706363283521054
+    },
+    {
+      "N": 8,
+      "cells": 1152,
+      "steps": 720,
+      "dtSeconds": 3e-7,
+      "limitSeconds": 0.000002,
+      "peakAbsCellMPa": 0.07179978690579013,
+      "meanPressureMPa": 0.00889574631162787,
+      "finalMeanPressureMPa": 0.0018563021540890336,
+      "peakMotionMm": 0.17682565220333457,
+      "meanMotionMm": 0.08123440988218149,
+      "peakSolidNmm": 0.0401082463617012,
+      "meanSolidNmm": 0.028643565167198196,
+      "maxEnergyError": 0.000011205747646450282,
+      "maxWorkDefect": 0.000013932935140961077,
+      "minJ": 0.9706487549929178
+    },
+    {
+      "N": 12,
+      "cells": 2592,
+      "steps": 360,
+      "dtSeconds": 6e-7,
+      "limitSeconds": 0.0000013333333333333321,
+      "peakAbsCellMPa": 0.07216738498914681,
+      "meanPressureMPa": 0.007598504015489052,
+      "finalMeanPressureMPa": 0.001553533714748052,
+      "peakMotionMm": 0.1873933095986152,
+      "meanMotionMm": 0.08145752835361653,
+      "peakSolidNmm": 0.041121433615717344,
+      "meanSolidNmm": 0.0295522827781009,
+      "maxEnergyError": 0.0000497343767950515,
+      "maxWorkDefect": 0.00006181292553620976,
+      "minJ": 0.9606815816227431
+    },
+    {
+      "N": 12,
+      "cells": 2592,
+      "steps": 720,
+      "dtSeconds": 3e-7,
+      "limitSeconds": 0.0000013333333333333321,
+      "peakAbsCellMPa": 0.07216933144457904,
+      "meanPressureMPa": 0.007598468775578111,
+      "finalMeanPressureMPa": 0.0015541163142185313,
+      "peakMotionMm": 0.18738862542258727,
+      "meanMotionMm": 0.08145665742816502,
+      "peakSolidNmm": 0.041123875798900214,
+      "meanSolidNmm": 0.02955279960008814,
+      "maxEnergyError": 0.000012433483203899376,
+      "maxWorkDefect": 0.00001545392021357764,
+      "minJ": 0.960693850832981
+    }
+  ],
+  "time": [
+    {
+      "from": [
+        4,
+        360
+      ],
+      "to": [
+        4,
+        720
+      ],
+      "percent": {
+        "peakAbsCellMPa": 0.004315585655323417,
+        "meanPressureMPa": 0.00010780947119481965,
+        "peakMotionMm": 0.0022666298361340154,
+        "meanMotionMm": -0.0003577990985381696,
+        "peakSolidNmm": -0.002496754032976778,
+        "meanSolidNmm": 0.001234845851616484
+      },
+      "energyDriftReduction": 4.000081462428889
+    },
+    {
+      "from": [
+        6,
+        360
+      ],
+      "to": [
+        6,
+        720
+      ],
+      "percent": {
+        "peakAbsCellMPa": 0.0032436363991639183,
+        "meanPressureMPa": -0.000010272632133823123,
+        "peakMotionMm": -0.0013345483394155977,
+        "meanMotionMm": -0.0006298094354595385,
+        "peakSolidNmm": 0.0028063324744698193,
+        "meanSolidNmm": 0.0014714399114490462
+      },
+      "energyDriftReduction": 4.000022442746219
+    },
+    {
+      "from": [
+        8,
+        360
+      ],
+      "to": [
+        8,
+        720
+      ],
+      "percent": {
+        "peakAbsCellMPa": 0.002836492388724743,
+        "meanPressureMPa": -0.00023965809118342563,
+        "peakMotionMm": -0.0018865609985208032,
+        "meanMotionMm": -0.0008840695735701232,
+        "peakSolidNmm": 0.006062307519649757,
+        "meanSolidNmm": 0.0015883454880905035
+      },
+      "energyDriftReduction": 3.9995773231533773
+    },
+    {
+      "from": [
+        12,
+        360
+      ],
+      "to": [
+        12,
+        720
+      ],
+      "percent": {
+        "peakAbsCellMPa": 0.0026971400342912233,
+        "meanPressureMPa": -0.00046377432806332664,
+        "peakMotionMm": -0.002499649554166261,
+        "meanMotionMm": -0.0010691773604132315,
+        "peakSolidNmm": 0.005938954380080297,
+        "meanSolidNmm": 0.0017488394758569115
+      },
+      "energyDriftReduction": 4.000035708372844
+    }
+  ],
+  "space": [
+    {
+      "from": [
+        4,
+        720
+      ],
+      "to": [
+        6,
+        720
+      ],
+      "percent": {
+        "peakAbsCellMPa": 18.743546358928185,
+        "meanPressureMPa": -33.161955631495964,
+        "peakMotionMm": 18.960414168863025,
+        "meanMotionMm": 6.158024516557514,
+        "peakSolidNmm": 5.3801678144891785,
+        "meanSolidNmm": 10.289251297196799
+      },
+      "energyDriftReduction": 0.8481624314837645
+    },
+    {
+      "from": [
+        6,
+        720
+      ],
+      "to": [
+        8,
+        720
+      ],
+      "percent": {
+        "peakAbsCellMPa": 0.7308576719525117,
+        "meanPressureMPa": -18.078919049184794,
+        "peakMotionMm": 9.156830036681507,
+        "meanMotionMm": 1.1069550611974455,
+        "peakSolidNmm": 2.065094081094987,
+        "meanSolidNmm": 3.286162046301211
+      },
+      "energyDriftReduction": 0.9137082701386882
+    },
+    {
+      "from": [
+        8,
+        720
+      ],
+      "to": [
+        12,
+        720
+      ],
+      "percent": {
+        "peakAbsCellMPa": 0.5146875147050256,
+        "meanPressureMPa": -14.583121984425896,
+        "peakMotionMm": 5.973665634840231,
+        "meanMotionMm": 0.27358793681873106,
+        "peakSolidNmm": 2.5322210002400647,
+        "meanSolidNmm": 3.174306087885914
+      },
+      "energyDriftReduction": 0.901255703062835
+    }
+  ]
+}

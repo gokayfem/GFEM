@@ -1,0 +1,444 @@
+[
+  {
+    "name": "Brass (5G cavity filter)",
+    "group": "Copper alloys",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.rf.cavity_filter_5g/cavity_filter_5g.html",
+    "props": {
+      "E": 110000,
+      "nu": 0.33,
+      "rho": 8.7e-9,
+      "alpha": 19,
+      "k": 105,
+      "cp": 380
+    },
+    "note": "Connector domains. Constant inputs in the 5G cavity filter, with reference temperature 20 °C."
+  },
+  {
+    "name": "FR4-like coax dielectric (5G cavity filter)",
+    "group": "Dielectrics",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.rf.cavity_filter_5g/cavity_filter_5g.html",
+    "props": {
+      "E": 25000,
+      "nu": 0.2,
+      "rho": 2e-9,
+      "alpha": 18,
+      "k": 0.25,
+      "cp": 1350
+    },
+    "note": "Illustrative connector dielectric, reference 20 °C. This model approximates FR4 and does not specify a laminate grade."
+  },
+  {
+    "name": "Brass (transducer membrane)",
+    "group": "Copper alloys",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.piezoacoustic_transducer/piezoacoustic_transducer.html",
+    "props": {
+      "E": 100000,
+      "nu": 0.3,
+      "rho": 8.9e-9
+    },
+    "note": "Membrane of the piezoacoustic transducer. Grade unspecified."
+  },
+  {
+    "name": "Silver (heating circuit)",
+    "group": "Conductors",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.heat.heating_circuit/heating_circuit.html",
+    "props": {
+      "E": 83000,
+      "nu": 0.37,
+      "rho": 1.05e-8,
+      "alpha": 18.9,
+      "k": 420,
+      "cp": 230
+    },
+    "note": "Silver circuit layer on the heating assembly. Layer thickness and electrical model excluded."
+  },
+  {
+    "name": "Nichrome (heating circuit)",
+    "group": "Resistance alloys",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.heat.heating_circuit/heating_circuit.html",
+    "props": {
+      "E": 213000,
+      "nu": 0.33,
+      "rho": 9e-9,
+      "alpha": 10,
+      "k": 15,
+      "cp": 20
+    },
+    "note": "Heater layer. The example specifies cp = 20 J/(kg·K). Verify this unusually low input before reuse."
+  },
+  {
+    "name": "Iron (motor shaft)",
+    "group": "Ferrous metals",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.acdc.pm_motor_2d_introduction/pm_motor_2d_introduction.html",
+    "props": {
+      "E": 200000,
+      "nu": 0.29,
+      "rho": 7.87e-9,
+      "alpha": 12.2,
+      "k": 76.2,
+      "cp": 440
+    },
+    "note": "Shaft material in the 2D permanent-magnet motor. Magnetic and electrical data excluded."
+  },
+  {
+    "name": "Silicon (accelerometer)",
+    "group": "Semiconductors",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.mems.squeeze_film_accelerometer/squeeze_film_accelerometer.html",
+    "props": {
+      "E": 170000,
+      "nu": 0.28,
+      "rho": 2.329e-9
+    },
+    "note": "Isotropic approximation for the squeeze-film accelerometer structure. No crystal orientation specified here."
+  },
+  {
+    "name": "Soft iron (interior PM rotor)",
+    "group": "Ferrous metals",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.acdc.interior_pm_motor_stress_analysis/interior_pm_motor_stress_analysis.html",
+    "props": {
+      "E": 185000,
+      "nu": 0.3,
+      "rho": 7.5e-9
+    },
+    "note": "Mechanical inputs for the interior permanent-magnet motor stress study."
+  },
+  {
+    "name": "Sintered NdFeB (interior PM rotor)",
+    "group": "Magnets",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.acdc.interior_pm_motor_stress_analysis/interior_pm_motor_stress_analysis.html",
+    "props": {
+      "E": 160000,
+      "nu": 0.24,
+      "rho": 7.5e-9
+    },
+    "note": "Sintered magnet in the motor stress analysis. Mechanical properties only."
+  },
+  {
+    "name": "Structural steel (ball check valve)",
+    "group": "Steels",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.ball_check_valve/ball_check_valve.html",
+    "props": {
+      "E": 200000,
+      "nu": 0.3,
+      "rho": 7.85e-9
+    },
+    "note": "Linear elastic inputs for the ball check valve. No grade or yield strength inferred."
+  },
+  {
+    "name": "Nylon (ball check valve)",
+    "group": "Polymers",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.ball_check_valve/ball_check_valve.html",
+    "props": {
+      "E": 2000,
+      "nu": 0.4,
+      "rho": 1.15e-9
+    },
+    "note": "Ball check valve material. Moisture condition and polymer grade unspecified."
+  },
+  {
+    "name": "Silicone (receiver tubing)",
+    "group": "Polymers",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.aco.lumped_receiver_vibroacoustic/lumped_receiver_vibroacoustic.html",
+    "props": {
+      "E": 7,
+      "nu": 0.47,
+      "rho": 1.1e-9
+    },
+    "note": "Small-signal vibroacoustic receiver tubing. Nearly incompressible. Check locking."
+  },
+  {
+    "name": "Concrete (acoustic transmission)",
+    "group": "Construction",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.aco.sound_transmission_loss_concrete/sound_transmission_loss_concrete.html",
+    "props": {
+      "E": 31600,
+      "nu": 0.2,
+      "rho": 2.275e-9
+    },
+    "note": "Elastic model for sound transmission. Excludes cracking and damage."
+  },
+  {
+    "name": "Polyisobutylene (unloaded SAW coating)",
+    "group": "Polymers",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.mems.saw_gas_sensor/saw_gas_sensor.html",
+    "props": {
+      "E": 10000,
+      "nu": 0.48,
+      "rho": 9.18e-10
+    },
+    "note": "SAW sensor coating at 25 °C before additional dichloromethane uptake, switch = 0. Frequency-specific context."
+  },
+  {
+    "name": "Glass (solar panel model)",
+    "group": "Effective properties",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.cfd.solar_panel/solar_panel.html",
+    "props": {
+      "E": 3500,
+      "nu": 0.33,
+      "rho": 1e-9
+    },
+    "note": "Model-specific panel inputs, including E = 35e8 Pa. Do not interpret as bulk glass data."
+  },
+  {
+    "name": "Battery (phone drop model)",
+    "group": "Effective properties",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.nsm.phone_drop_test/phone_drop_test.html",
+    "props": {
+      "E": 5000,
+      "nu": 0.2,
+      "rho": 1e-9
+    },
+    "note": "Equivalent solid assigned to the battery domain during a phone drop."
+  },
+  {
+    "name": "Thermoset (accumulator valve seat)",
+    "group": "Polymers",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.nsm.diaphragm_accumulator/diaphragm_accumulator.html",
+    "props": {
+      "E": 1100,
+      "nu": 0.35,
+      "rho": 1.3e-9
+    },
+    "note": "Linear elastic valve seat in the axisymmetric diaphragm accumulator model."
+  },
+  {
+    "name": "CR-39 (eyeglass lenses)",
+    "group": "Polymers",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.fatigue.eyeglass_frame_fatigue/eyeglass_frame_fatigue.html",
+    "props": {
+      "E": 2100,
+      "nu": 0.4,
+      "rho": 1.3e-9
+    },
+    "note": "Lens domains in the eyeglass frame fatigue example. Elastic properties only."
+  },
+  {
+    "name": "Titanium (bipolar plate)",
+    "group": "Titanium",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.bipolar_plate/bipolar_plate.html",
+    "props": {
+      "E": 105000,
+      "nu": 0.33,
+      "rho": 4.94e-9,
+      "alpha": 7.06,
+      "k": 7.5,
+      "cp": 710
+    },
+    "note": "Bipolar plate and manifold, domains 1 and 2. Model constants, grade unspecified."
+  },
+  {
+    "name": "Steel (rate-dependent tensile test)",
+    "group": "Steels",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.nsm.strain_rate_dependent_plasticity/strain_rate_dependent_plasticity.html",
+    "props": {
+      "E": 200000,
+      "nu": 0.3,
+      "rho": 7.85e-9,
+      "alpha": 12.3,
+      "k": 44.5,
+      "cp": 475
+    },
+    "note": "Reference temperature 293.15 K. Elastic and heat inputs only. Johnson–Cook hardening and plastic heating excluded."
+  },
+  {
+    "name": "Steel (brake disc)",
+    "group": "Steels",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.disc_brake_wear/disc_brake_wear.html",
+    "props": {
+      "E": 210000,
+      "nu": 0.3,
+      "rho": 7.85e-9
+    },
+    "note": "Disc in the pad wear model. Wear law excluded."
+  },
+  {
+    "name": "Brake pad (wear model)",
+    "group": "Effective properties",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.disc_brake_wear/disc_brake_wear.html",
+    "props": {
+      "E": 10000,
+      "nu": 0.1,
+      "rho": 2e-9
+    },
+    "note": "Brake pad effective elastic inputs. No wear parameters."
+  },
+  {
+    "name": "AISI 4130 steel (mountain bike fork)",
+    "group": "Steels",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.mountain_bike_fork/mountain_bike_fork.html",
+    "props": {
+      "E": 210000,
+      "nu": 0.29,
+      "rho": 7.8e-9
+    },
+    "note": "Elastic inputs for the fork assembly. Heat treatment unspecified."
+  },
+  {
+    "name": "Magnetostrictive core (transducer)",
+    "group": "Magnets",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.nonlinear_magnetostriction/nonlinear_magnetostriction.html",
+    "props": {
+      "E": 60000,
+      "nu": 0.45,
+      "rho": 7.87e-9
+    },
+    "note": "Mechanical part of the nonlinear magnetostriction example. No magnetic coupling."
+  },
+  {
+    "name": "Aluminum (phononic crystal)",
+    "group": "Aluminum",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.phononic_crystal/phononic_crystal.html",
+    "props": {
+      "E": 69900,
+      "nu": 0.3,
+      "rho": 2.7e-9
+    },
+    "note": "Isotropic aluminum in the periodic cell. Alloy unspecified."
+  },
+  {
+    "name": "Metglas (cell rover)",
+    "group": "Magnets",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.piezomagnetic_cell_rover/piezomagnetic_cell_rover.html",
+    "props": {
+      "E": 152000,
+      "nu": 0.22,
+      "rho": 7.9e-9
+    },
+    "note": "Piezomagnetic cell rover model. No magnetic coupling or damping."
+  },
+  {
+    "name": "Epoxy mold compound (pressure sensor)",
+    "group": "Polymers",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.pressure_sensor_hygroscopic_swelling/pressure_sensor_hygroscopic_swelling.html",
+    "props": {
+      "E": 22000,
+      "nu": 0.4,
+      "rho": 1.9e-9
+    },
+    "note": "Pressure sensor encapsulant. Mechanical inputs only, without hygroscopic swelling."
+  },
+  {
+    "name": "Flexible foam (shear bender)",
+    "group": "Foams",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.shear_bender/shear_bender.html",
+    "props": {
+      "E": 35.3,
+      "nu": 0.383,
+      "rho": 3.2e-11
+    },
+    "note": "Lightweight sandwich core in domains 2 and 5."
+  },
+  {
+    "name": "Modified nylon (snap hook)",
+    "group": "Polymers",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.snap_hook_elastic/snap_hook_elastic.html",
+    "props": {
+      "E": 10000,
+      "nu": 0.35,
+      "rho": 1.15e-9
+    },
+    "note": "Elastic snap hook. The mating lock is rigid in the source study."
+  },
+  {
+    "name": "Beam material (temperature gradients)",
+    "group": "Benchmark solids",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.thermally_loaded_beam/thermally_loaded_beam.html",
+    "props": {
+      "E": 210000,
+      "nu": 0.3,
+      "rho": 7.8e-9,
+      "alpha": 11
+    },
+    "note": "Unspecified beam material with prescribed cross-section temperature gradients."
+  },
+  {
+    "name": "Aluminum (composite transducer)",
+    "group": "Aluminum",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.mems.composite_transducer/composite_transducer.html",
+    "props": {
+      "E": 70300,
+      "nu": 0.345,
+      "rho": 2.69e-9
+    },
+    "note": "Face layers surrounding the adhesive and piezoceramic."
+  },
+  {
+    "name": "Adhesive (composite transducer)",
+    "group": "Polymers",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.mems.composite_transducer/composite_transducer.html",
+    "props": {
+      "E": 10000,
+      "nu": 0.38,
+      "rho": 1.7e-9
+    },
+    "note": "Bond layer in the composite transducer. Adhesive chemistry unspecified."
+  },
+  {
+    "name": "Polysilicon (residual stress resonator)",
+    "group": "Semiconductors",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.mems.residual_stress_resonator_2d/residual_stress_resonator_2d.html",
+    "props": {
+      "E": 155000,
+      "nu": 0.23,
+      "rho": 2.33e-9
+    },
+    "note": "2D resonator cooling from 605 °C to 25 °C. The source uses a thermal expansion expression, omitted here."
+  },
+  {
+    "name": "Copper alloy (crimp wires)",
+    "group": "Copper alloys",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.nsm.cable_crimping/cable_crimping.html",
+    "props": {
+      "E": 130000,
+      "nu": 0.34,
+      "rho": 8.96e-9
+    },
+    "note": "Representative wire alloy for cable crimping. Initial elastic response only."
+  },
+  {
+    "name": "Copper alloy (crimp terminal)",
+    "group": "Copper alloys",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.nsm.cable_crimping/cable_crimping.html",
+    "props": {
+      "E": 135000,
+      "nu": 0.35,
+      "rho": 8.3e-9
+    },
+    "note": "Representative terminal alloy for cable crimping. Initial elastic response only."
+  },
+  {
+    "name": "Nitinol (stent, austenite)",
+    "group": "Shape memory alloys",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.nsm.sma_stent/sma_stent.html",
+    "props": {
+      "E": 55000,
+      "nu": 0.33,
+      "rho": 6.5e-9,
+      "cp": 400
+    },
+    "note": "Austenitic phase constants only. No phase transformation or superelasticity."
+  },
+  {
+    "name": "Nitinol (stent, martensite)",
+    "group": "Shape memory alloys",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.nsm.sma_stent/sma_stent.html",
+    "props": {
+      "E": 46000,
+      "nu": 0.33,
+      "rho": 6.5e-9,
+      "cp": 400
+    },
+    "note": "Martensitic phase constants only. No phase transformation or superelasticity."
+  },
+  {
+    "name": "Steel approximation (rotor whirl)",
+    "group": "Steels",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.rotor.rotor_whirl/rotor_whirl.html",
+    "props": {
+      "E": 205000,
+      "nu": 0.3,
+      "rho": 7.8e-9
+    },
+    "note": "Rotor shaft parameters chosen to approximate steel. Alloy and treatment unspecified."
+  }
+]

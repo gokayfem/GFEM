@@ -1,0 +1,53 @@
+namespace gfem
+
+test "mobility distinguishes a hinge from minimal 3-2-1 restraints" {
+    let x: [f64; 24] = [
+        0.0,0.0,0.0, 1.0,0.0,0.0, 0.0,1.0,0.0, 1.0,1.0,0.0,
+        0.0,0.0,1.0, 1.0,0.0,1.0, 0.0,1.0,1.0, 1.0,1.0,1.0
+    ]
+    let h: [u32; 8] = [0,1,2,3,4,5,6,7]
+    let fix: [u32; 24] = [0; 24]
+    assert mobility(x,h,fix) == -1
+    for i in 0..6 { fix[i] = 1 }
+    assert mobility(x,h,fix) == -1
+    fix[3] = 0
+    fix[8] = 1
+    assert mobility(x,h,fix) == 1
+    fix[8] = 2
+    assert mobility(x,h,fix) == 0
+    fix[8] = 1
+    h[7] = 8
+    assert mobility(x,h,fix) == 0
+    h[7] = 2
+    assert mobility(x,h,fix) == 0
+}
+
+test "mobility audits disconnected bodies in their own coordinate scales" {
+    let x: [f64; 48] = [0.0; 48]
+    let h: [u32; 16] = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    for i in 0..24 {
+        let a = ((i/3 >> (i%3))%2).to_f64()
+        x[i] = a*1e-20
+        x[24+i] = 1e14+a
+    }
+    let fix: [u32; 48] = [0; 48]
+    for i in 0..12 { fix[i] = 1 }
+    assert mobility(x,h,fix) == -1
+    for i in 24..36 { fix[i] = 1 }
+    assert mobility(x,h,fix) == 1
+    h[15] = 0
+    assert mobility(x,h,fix) == 0
+}
+
+test "mobility merges preexisting trees through shared nodes" {
+    let x: [f64; 48] = [0.0; 48]
+    let h: [u32; 24] = [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,1,8,3,10,5,12,7,14]
+    for i in 0..24 {
+        let a = ((i/3 >> (i%3))%2).to_f64()
+        x[i] = a
+        x[24+i] = if i%3 == 0 { a+2.0 } else { a }
+    }
+    let fix: [u32; 48] = [0; 48]
+    for i in 24..36 { fix[i] = 1 }
+    assert mobility(x,h,fix) == 1
+}

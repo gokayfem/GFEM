@@ -1,0 +1,61 @@
+namespace gfem
+
+/// HEX8 small-strain isotropic elasticity. Each quadrature row stores
+/// eight physical shape gradients followed by its weighted volume.
+pub fn stress(g: [f64], u: [f64], e: f64, nu: f64, eigen: f64, mut fint: [f64], mut samples: [f64]) -> f64 {
+    let mu = e / (2.0 * (1.0 + nu))
+    let lambda = 2.0 * mu * nu / (1.0 - 2.0 * nu)
+    let energy: f64 = 0.0
+    for i in 0..24 { fint[i] = 0.0 }
+    for q in 0..8 {
+        let row = 25 * q
+        let dv = g[row + 24]
+        // H_ij = du_i/dx_j, including the infinitesimal rotation.
+        let h: [f64; 9] = [0.0; 9]
+        for a in 0..8 {
+            let k = 3 * a
+            for i in 0..3 {
+                for j in 0..3 {
+                    h[3*i+j] += u[k+i] * g[row+k+j]
+                }
+            }
+        }
+        let xx = h[0] - eigen
+        let yy = h[4] - eigen
+        let zz = h[8] - eigen
+        // Engineering shear strains pair directly with shear stresses.
+        let xy = h[1] + h[3]
+        let yz = h[5] + h[7]
+        let xz = h[2] + h[6]
+        let p = lambda * (xx + yy + zz)
+        let sx = p + 2.0 * mu * xx
+        let sy = p + 2.0 * mu * yy
+        let sz = p + 2.0 * mu * zz
+        let txy = mu * xy
+        let tyz = mu * yz
+        let txz = mu * xz
+        energy += 0.5 * dv * (sx*xx + sy*yy + sz*zz + txy*xy + tyz*yz + txz*xz)
+        for a in 0..8 {
+            let k = 3 * a
+            let dx = g[row+k]
+            let dy = g[row+k+1]
+            let dz = g[row+k+2]
+            fint[k] += dv * (dx*sx + dy*txy + dz*txz)
+            fint[k+1] += dv * (dx*txy + dy*sy + dz*tyz)
+            fint[k+2] += dv * (dx*txz + dy*tyz + dz*sz)
+        }
+        let b = q * 8
+        samples[b] = sx
+        samples[b+1] = sy
+        samples[b+2] = sz
+        samples[b+3] = txy
+        samples[b+4] = tyz
+        samples[b+5] = txz
+        let normal = (sx-sy)*(sx-sy) + (sy-sz)*(sy-sz) + (sz-sx)*(sz-sx)
+        samples[b+6] = std.f64.sqrt(0.5 * normal + 3.0 * (txy*txy + tyz*tyz + txz*txz))
+        let norm2: f64 = 0.0
+        for i in 0..9 { norm2 += h[i] * h[i] }
+        samples[b+7] = std.f64.sqrt(norm2)
+    }
+    energy
+}

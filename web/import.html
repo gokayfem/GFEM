@@ -1,0 +1,68 @@
+<section id=import hidden>
+<div class=kicker>Gmsh 4.1 ASCII &nbsp; / &nbsp; Static elasticity &nbsp; / &nbsp; Blood WebAssembly</div>
+<h1>Imported mesh</h1>
+<div class=options><button id=miOpen title="Gmsh 4.1 ASCII with Hex8 volumes and Quad4 surfaces. Coordinates in millimeters. Maximum 8 MiB.">Open .msh</button><input hidden id=miFile type=file accept=".msh"><strong id=miName></strong>
+<div class=actions><button id=miDemo>Load sample</button><button id=miDownload>Get sample .msh</button></div></div>
+<div class=layout>
+<div>
+<div class=stage>
+<div class=row><span id=miCounts></span>
+<select id=miDisplay disabled aria-label="Imported mesh field">
+<option value=setup>Setup</option>
+<option value=vm>Element peak von Mises (MPa)</option>
+<option value=u>Element max nodal |U| (mm)</option>
+</select><button id=miReset>Reset view</button></div>
+<canvas id=miView tabindex=0 aria-label="Undeformed mesh. Drag or use the arrow keys to rotate."></canvas>
+<div id=miAssignments class=row><span><span aria-hidden="true" style="color:#3162cd">■</span> Support</span><span><span aria-hidden="true" style="color:#e7603e">■</span> Load</span><span><span aria-hidden="true" style="color:#9955bf">■</span> Both</span><small>Drag to orbit</small></div>
+<div id=miLegend class=rbar hidden><span id=miSource></span>
+<div class=miScale><span>0</span><span id=miRamp></span><span id=miHi></span></div>
+</div>
+</div>
+<div id=miStatus class=stamp role=status></div>
+<div class=panel id=miSummary hidden></div>
+<p class=caption>Use millimeters and export linear Hex8 volumes with Quad4 boundary groups. Files up to 8 MiB stay in this browser. The static solver has separate memory limits. Setup marks assigned faces, including dashed outlines for hidden selections. Results color exterior faces by the owning element’s peak value. Equal color intervals run from zero to the maximum over all elements, including interior ones. Geometry remains undeformed.</p>
+</div>
+<div class="panel edit">
+<div class=subnav><button class=active id=miSimple>Setup</button><button id=miAdvanced>Advanced JSON</button></div>
+<div id=miForm>
+<div class=kicker>Material · all regions</div>
+<small id=miRegions></small><label>Brick<select id=miBrick><option value=0>Hex8 · standard</option><option value=1>Hex8I · enhanced</option></select></label>
+<div class=inline>
+<label>E · MPa<input type=number step=any id=miE value=70000></label>
+<label>Poisson ratio<input type=number step=any id=miNu value=0.33></label>
+<label>Free strain<input type=number step=any id=miStrain value=0></label>
+</div>
+<div class=kicker>Support · blank means free</div>
+<label>Surface<select id=miSupport></select></label>
+<div class=inline>
+<label>X · mm<input id=miUx type=number step=any placeholder=Free value=0></label>
+<label>Y · mm<input id=miUy type=number step=any placeholder=Free value=0></label>
+<label>Z · mm<input id=miUz type=number step=any placeholder=Free value=0></label>
+</div>
+<div class=kicker>Load</div>
+<div class=inline>
+<label>Surface<select id=miLoad></select></label>
+<label>Distribution<select id=miMode><option value=2>Total force · N</option><option value=0>Pressure · MPa</option><option value=1>Traction · MPa</option><option value=3>Remote force · N</option><option value=4>Couple · N·mm</option></select></label>
+</div>
+<div class=inline>
+<label><span id=miFirst>X</span><input id=miFx type=number step=any value=1000></label>
+<label>Y<input id=miFy type=number step=any value=0></label>
+<label>Z<input id=miFz type=number step=any value=0></label>
+</div>
+<div id=miOffset hidden>
+<small>Offset from the surface centroid</small>
+<div class=inline>
+<label>X · mm<input id=miDx type=number step=any value=0></label>
+<label>Y · mm<input id=miDy type=number step=any value=0></label>
+<label>Z · mm<input id=miDz type=number step=any value=0></label>
+</div></div></div>
+<div hidden id=miCode>
+<small>Edit materials by region, add supports or combine loads. Returning to Setup discards JSON edits.</small>
+<textarea id=miJson rows=17 aria-label="Mesh configuration JSON" spellcheck=false></textarea>
+<small>Material arrays give E (MPa), ν, free strain and density (t/mm³). Motion uses mm or null for free. Load arrays give mode, XYZ values and XYZ centroid offset (mm). Modes are 0 pressure (first value only, inward MPa), 1 traction (MPa), 2 force (N), 3 remote force (N) and 4 couple (N·mm).</small>
+</div>
+<hr>
+<div class=actions><button id=miSolve>Solve</button><button id=miVTU disabled>Results .vtu</button><button id=miNative disabled>Case .gfem</button></div>
+</div>
+</div>
+</section>

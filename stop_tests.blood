@@ -1,0 +1,43 @@
+namespace gfem
+
+test "An open stop preserves the entire linear trajectory" {
+    let k: [f64; 1] = [1.0]
+    let fix: [u32; 1] = [0]
+    let f: [f64; 5] = [0.0,2.0,0.0,0.0,0.0]
+    let stop: [f64; 3] = [1.0,3.0,1000.0]
+    let y: [f64; 15] = [0.0; 15]
+    let ref_y: [f64; 15] = [0.0; 15]
+    assert dynamic(k, k, fix, f, 2.0, mut ref_y) == 1
+    assert dynamic_stop(k, k, fix, f, 2.0, stop, mut y) == 1
+    for i in 0..15 { assert y[i] == ref_y[i] }
+}
+
+test "Unit oscillator compresses a spring stop and releases it" {
+    let k: [f64; 1] = [1.0]
+    let fix: [u32; 1] = [0]
+    let f: [f64; 3] = [0.0,4.0,-6.0]
+    let stop: [f64; 3] = [1.0,1.0,2.0]
+    let y: [f64; 9] = [0.0; 9]
+    assert dynamic_stop(k, k, fix, f, 2.0, stop, mut y) == 1
+    let expected: [f64; 9] = [0.0,0.0,0.0, 1.5,1.5,1.5, 0.0,-3.0,-6.0]
+    for i in 0..9 { assert std.f64.abs(y[i] - expected[i]) < 1.0e-12 }
+}
+
+test "A relative stop couples distant DOFs and leaves the clamp fixed" {
+    let k: [f64; 3] = [1.0; 3]
+    let fix: [u32; 3] = [0,1,0]
+    // At dt=1 the first step has acceleration = 4u. For u=(2,0,-1)
+    // the overlap is 2, giving a reaction of 6 along (1,8,-1).
+    let f: [f64; 6] = [0.0,0.0,0.0,16.0,0.0,-11.0]
+    let stop: [f64; 5] = [1.0,8.0,-1.0,1.0,3.0]
+    let y: [f64; 18] = [0.0; 18]
+    assert dynamic_stop(k, k, fix, f, 1.0, stop, mut y) == 1
+    let expected: [f64; 9] = [2.0,0.0,-1.0,4.0,0.0,-2.0,8.0,0.0,-4.0]
+    for i in 0..9 { assert std.f64.abs(y[9+i] - expected[i]) < 1.0e-12 }
+    assert dynamic_stop(k, k, fix, f, 1.0, stop[0..4], mut y) == 0
+    stop[3] = -1.0
+    assert dynamic_stop(k, k, fix, f, 1.0, stop, mut y) == 0
+    stop[3] = 0.0
+    stop[4] = 0.0
+    assert dynamic_stop(k, k, fix, f, 1.0, stop, mut y) == 0
+}

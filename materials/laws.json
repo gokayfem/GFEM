@@ -1,0 +1,512 @@
+[
+  {
+    "name": "Isotropic linear elasticity",
+    "group": "Elasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-linearelastic.htm"
+  },
+  {
+    "name": "Transversely isotropic elasticity",
+    "group": "Elasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-linearelastic.htm"
+  },
+  {
+    "name": "Orthotropic linear elasticity",
+    "group": "Elasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-linearelastic.htm"
+  },
+  {
+    "name": "Fully anisotropic elasticity",
+    "group": "Elasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-linearelastic.htm"
+  },
+  {
+    "name": "Tension-only elasticity",
+    "group": "Elasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nocompnoten.htm"
+  },
+  {
+    "name": "Compression-only elasticity",
+    "group": "Elasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nocompnoten.htm"
+  },
+  {
+    "name": "Porous elasticity",
+    "group": "Elasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-elasticporous.htm"
+  },
+  {
+    "name": "Hypoelasticity",
+    "group": "Elasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hypoelastic.htm"
+  },
+  {
+    "name": "Superelasticity",
+    "group": "Elasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-superelasticity.htm"
+  },
+  {
+    "name": "Arruda–Boyce",
+    "group": "Hyperelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+  },
+  {
+    "name": "Hencky",
+    "group": "Hyperelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+  },
+  {
+    "name": "Marlow",
+    "group": "Hyperelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+  },
+  {
+    "name": "Mooney–Rivlin",
+    "group": "Hyperelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+  },
+  {
+    "name": "Neo-Hookean",
+    "group": "Hyperelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+  },
+  {
+    "name": "Ogden",
+    "group": "Hyperelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+  },
+  {
+    "name": "Polynomial hyperelasticity",
+    "group": "Hyperelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+  },
+  {
+    "name": "Reduced polynomial hyperelasticity",
+    "group": "Hyperelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+  },
+  {
+    "name": "Valanis–Landel",
+    "group": "Hyperelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+  },
+  {
+    "name": "Van der Waals",
+    "group": "Hyperelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+  },
+  {
+    "name": "Yeoh",
+    "group": "Hyperelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperelastic.htm"
+  },
+  {
+    "name": "Generalized Fung",
+    "group": "Anisotropic hyperelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-anisohyperelastic.htm"
+  },
+  {
+    "name": "Holzapfel–Gasser–Ogden",
+    "group": "Anisotropic hyperelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-anisohyperelastic.htm"
+  },
+  {
+    "name": "Holzapfel–Ogden",
+    "group": "Anisotropic hyperelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-anisohyperelastic.htm"
+  },
+  {
+    "name": "Kaliske–Schmidt",
+    "group": "Anisotropic hyperelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-anisohyperelastic.htm"
+  },
+  {
+    "name": "Mullins softening",
+    "group": "Elastomers",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-mullins.htm"
+  },
+  {
+    "name": "Permanent set",
+    "group": "Elastomers",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-permanentset.htm"
+  },
+  {
+    "name": "Hyperelastic foam",
+    "group": "Foams",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hyperfoam.htm"
+  },
+  {
+    "name": "Elastomeric foam softening",
+    "group": "Foams",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-foamdissipation.htm"
+  },
+  {
+    "name": "Low-density foam",
+    "group": "Foams",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-lowdensfoam.htm"
+  },
+  {
+    "name": "Crushable foam with volumetric hardening",
+    "group": "Foams",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-crushfoam.htm"
+  },
+  {
+    "name": "Crushable foam with isotropic hardening",
+    "group": "Foams",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-crushfoam.htm"
+  },
+  {
+    "name": "Linear time-domain viscoelasticity",
+    "group": "Viscoelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-timevisco.htm"
+  },
+  {
+    "name": "Linear frequency-domain viscoelasticity",
+    "group": "Viscoelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-freqvisco.htm"
+  },
+  {
+    "name": "Glass structural relaxation",
+    "group": "Viscoelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-structrelaxation.htm"
+  },
+  {
+    "name": "Elastomer hysteresis",
+    "group": "Viscoelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hysteresis.htm"
+  },
+  {
+    "name": "Parallel rheological framework",
+    "group": "Viscoelasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nonlinvisco.htm"
+  },
+  {
+    "name": "Von Mises plasticity",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-metalplastic.htm"
+  },
+  {
+    "name": "Perfect plasticity",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-metalplastic.htm"
+  },
+  {
+    "name": "Isotropic hardening",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-metalplastic.htm"
+  },
+  {
+    "name": "Linear kinematic hardening",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hardening.htm"
+  },
+  {
+    "name": "Multilinear kinematic hardening",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hardening.htm"
+  },
+  {
+    "name": "Combined nonlinear isotropic and kinematic hardening",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-hardening.htm"
+  },
+  {
+    "name": "Rate-dependent yielding",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedependent.htm"
+  },
+  {
+    "name": "Hill anisotropic yield and creep",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-anisoyield.htm"
+  },
+  {
+    "name": "Tresca yield",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nonquadraticyield.htm"
+  },
+  {
+    "name": "Hosford yield",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nonquadraticyield.htm"
+  },
+  {
+    "name": "Barlat Yld91",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nonquadraticyield.htm"
+  },
+  {
+    "name": "Barlat Yld2000-2d",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-nonquadraticyield.htm"
+  },
+  {
+    "name": "Johnson–Cook plasticity",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-johnsoncook.htm"
+  },
+  {
+    "name": "Porous metal plasticity",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-pormetalplas.htm"
+  },
+  {
+    "name": "Cast iron plasticity",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-castironplasticity.htm"
+  },
+  {
+    "name": "Two-layer viscoplasticity",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscous.htm"
+  },
+  {
+    "name": "ORNL plasticity and creep",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ornl.htm"
+  },
+  {
+    "name": "Deformation plasticity",
+    "group": "Metal plasticity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-deformationplast.htm"
+  },
+  {
+    "name": "Time-hardening creep",
+    "group": "Creep and swelling",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+  },
+  {
+    "name": "Strain-hardening creep",
+    "group": "Creep and swelling",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+  },
+  {
+    "name": "Time power law creep",
+    "group": "Creep and swelling",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+  },
+  {
+    "name": "Power law creep",
+    "group": "Creep and swelling",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+  },
+  {
+    "name": "Hyperbolic sine creep",
+    "group": "Creep and swelling",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+  },
+  {
+    "name": "Anand model",
+    "group": "Creep and swelling",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+  },
+  {
+    "name": "Darveaux model",
+    "group": "Creep and swelling",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+  },
+  {
+    "name": "Double power creep",
+    "group": "Creep and swelling",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+  },
+  {
+    "name": "Volumetric swelling",
+    "group": "Creep and swelling",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+  },
+  {
+    "name": "Anisotropic swelling",
+    "group": "Creep and swelling",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-ratedepcreep.htm"
+  },
+  {
+    "name": "Extended Drucker–Prager",
+    "group": "Geomaterials",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-druckerprager.htm"
+  },
+  {
+    "name": "Modified Drucker–Prager cap",
+    "group": "Geomaterials",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-capplastic.htm"
+  },
+  {
+    "name": "Soft rock plasticity",
+    "group": "Geomaterials",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-softrockplasticity.htm"
+  },
+  {
+    "name": "Mohr–Coulomb",
+    "group": "Geomaterials",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-mohrcoulomb.htm"
+  },
+  {
+    "name": "Critical state clay plasticity",
+    "group": "Geomaterials",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-clayplastic.htm"
+  },
+  {
+    "name": "Jointed material",
+    "group": "Geomaterials",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-jointedmat.htm"
+  },
+  {
+    "name": "Smeared cracking",
+    "group": "Concrete",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-concrete.htm"
+  },
+  {
+    "name": "Brittle cracking",
+    "group": "Concrete",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-cracking.htm"
+  },
+  {
+    "name": "Concrete damaged plasticity",
+    "group": "Concrete",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-concretedamaged.htm"
+  },
+  {
+    "name": "Fabric behavior",
+    "group": "Other mechanical models",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-fabric.htm"
+  },
+  {
+    "name": "Plasticity of superelastic materials",
+    "group": "Other mechanical models",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-plastsuperelastic.htm"
+  },
+  {
+    "name": "Bidirectional fabric composite plasticity",
+    "group": "Other mechanical models",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-plastplyfabric.htm"
+  },
+  {
+    "name": "Paperboard",
+    "group": "Other mechanical models",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-paperboard.htm"
+  },
+  {
+    "name": "Ductile fracture criterion",
+    "group": "Metal damage",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm"
+  },
+  {
+    "name": "Shear fracture criterion",
+    "group": "Metal damage",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm"
+  },
+  {
+    "name": "Forming limit diagram (FLD)",
+    "group": "Metal damage",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm"
+  },
+  {
+    "name": "Forming limit stress diagram (FLSD)",
+    "group": "Metal damage",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm"
+  },
+  {
+    "name": "Marciniak–Kuczynski criterion",
+    "group": "Metal damage",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm"
+  },
+  {
+    "name": "Müschenborn–Sonne criterion",
+    "group": "Metal damage",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitductile.htm"
+  },
+  {
+    "name": "Ductile low-cycle fatigue damage",
+    "group": "Metal damage",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEMATRefMap/simamat-c-damagefatigue.htm"
+  },
+  {
+    "name": "Hashin criterion",
+    "group": "Composite damage",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitfibercomposite.htm"
+  },
+  {
+    "name": "LaRC05 criterion",
+    "group": "Composite damage",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitfibercomposite.htm"
+  },
+  {
+    "name": "Ply fabric damage criterion",
+    "group": "Composite damage",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damageinitfibercomposite.htm"
+  },
+  {
+    "name": "Multiscale fiber composite damage",
+    "group": "Composite damage",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-damagefibercompositemfh.htm"
+  },
+  {
+    "name": "Cohesive traction–separation",
+    "group": "Interfaces",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEELMRefMap/simaelm-c-cohesivebehavior.htm"
+  },
+  {
+    "name": "Mie–Grüneisen",
+    "group": "Equation of state",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-eos.htm"
+  },
+  {
+    "name": "Tabulated equation of state",
+    "group": "Equation of state",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-eos.htm"
+  },
+  {
+    "name": "P–alpha",
+    "group": "Equation of state",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-eos.htm"
+  },
+  {
+    "name": "Ideal gas",
+    "group": "Equation of state",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-eos.htm"
+  },
+  {
+    "name": "Newtonian",
+    "group": "Viscosity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+  },
+  {
+    "name": "Power law viscosity",
+    "group": "Viscosity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+  },
+  {
+    "name": "Carreau–Yasuda",
+    "group": "Viscosity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+  },
+  {
+    "name": "Cross viscosity",
+    "group": "Viscosity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+  },
+  {
+    "name": "Herschel–Bulkley",
+    "group": "Viscosity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+  },
+  {
+    "name": "Bingham plastic",
+    "group": "Viscosity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+  },
+  {
+    "name": "Powell–Eyring",
+    "group": "Viscosity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+  },
+  {
+    "name": "Ellis–Meter",
+    "group": "Viscosity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+  },
+  {
+    "name": "Tabulated viscosity",
+    "group": "Viscosity",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEMATRefMap/simamat-c-viscosity.htm"
+  }
+]

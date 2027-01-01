@@ -1,0 +1,57 @@
+name: GFEM regression checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  wasm:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node build-web.js
+      - run: git diff --exit-code -- GFEM.html
+      - run: node verify.js --wasm-only
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install the pinned Blood compiler
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o blood.tar.gz https://github.com/anomalyco/blood/releases/download/v0.0.28/blood-0.0.28-linux-x86_64.tar.gz
+          echo "6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b  blood.tar.gz" | sha256sum -c -
+          mkdir toolchain
+          tar xzf blood.tar.gz -C toolchain
+          dirname "$(find "$RUNNER_TEMP/toolchain" -type f -name blood -executable -print -quit)" >> "$GITHUB_PATH"
+      - name: Build both targets and test the CLI
+        run: sh build.sh
+      - name: Verify the freshly compiled solver
+        run: node verify.js --wasm-only
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: node ui-smoke.cjs
+        env:
+          BROWSER_CHANNEL: chrome

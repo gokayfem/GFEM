@@ -1,0 +1,27 @@
+<section id=points hidden>
+<div class=kicker>Material point &nbsp; / &nbsp; Blood WebAssembly</div>
+<h1>Material response</h1>
+<p>Choose a material law and adjust its properties. Move the marker along the curve to inspect one loading state.</p>
+<div class=layout>
+<div class=stage>
+<div class=row><span id=ptY></span><output id=ptValue for=ptCursor></output></div>
+<div id=ptError role=alert></div>
+<canvas id=ptPlot role=img aria-labelledby="ptY ptX"></canvas>
+<div class=row><label for=ptCursor id=ptX></label><input type=range id=ptCursor min=0 max=180><output id=ptState for=ptCursor></output></div>
+</div>
+<div class=panel>
+<button type=button data-catalog="points">Material library…</button>
+<label for=ptModel>Material law</label>
+<select id=ptModel>
+<option>Orthotropic elasticity</option>
+<option>Maxwell relaxation</option>
+<option>Neo-Hookean elasticity</option>
+<option id=ptLibrary value=library disabled>Library · rotated stiffness</option>
+</select>
+<div id=ptCard hidden style="overflow-wrap:anywhere"></div>
+<div id=ptFields></div>
+<button id=ptReset>Reset preset</button>
+</div></div>
+<p class=caption id=ptNote></p>
+</section>
+

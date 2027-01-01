@@ -1,0 +1,290 @@
+{
+  "format": "gfem-project",
+  "version": 1,
+  "units": "mm-N-s-t-°C",
+  "name": "Thermal interface resistance",
+  "seq": 2,
+  "parts": [
+    {
+      "id": 1,
+      "name": "Two 10 mm slabs",
+      "model": {
+        "nodes": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0
+          ],
+          [
+            10,
+            10,
+            0
+          ],
+          [
+            0,
+            20,
+            0
+          ],
+          [
+            10,
+            20,
+            0
+          ],
+          [
+            0,
+            0,
+            10
+          ],
+          [
+            10,
+            0,
+            10
+          ],
+          [
+            0,
+            10,
+            10
+          ],
+          [
+            10,
+            10,
+            10
+          ],
+          [
+            0,
+            20,
+            10
+          ],
+          [
+            10,
+            20,
+            10
+          ],
+          [
+            10,
+            0,
+            0
+          ],
+          [
+            20,
+            0,
+            0
+          ],
+          [
+            10,
+            10,
+            0
+          ],
+          [
+            20,
+            10,
+            0
+          ],
+          [
+            10,
+            20,
+            0
+          ],
+          [
+            20,
+            20,
+            0
+          ],
+          [
+            10,
+            0,
+            10
+          ],
+          [
+            20,
+            0,
+            10
+          ],
+          [
+            10,
+            10,
+            10
+          ],
+          [
+            20,
+            10,
+            10
+          ],
+          [
+            10,
+            20,
+            10
+          ],
+          [
+            20,
+            20,
+            10
+          ]
+        ],
+        "elements": [
+          {
+            "type": "Hex8",
+            "nodes": [
+              0,
+              1,
+              3,
+              2,
+              6,
+              7,
+              9,
+              8
+            ]
+          },
+          {
+            "type": "Hex8",
+            "nodes": [
+              2,
+              3,
+              5,
+              4,
+              8,
+              9,
+              11,
+              10
+            ]
+          },
+          {
+            "type": "Hex8",
+            "nodes": [
+              12,
+              13,
+              15,
+              14,
+              18,
+              19,
+              21,
+              20
+            ]
+          },
+          {
+            "type": "Hex8",
+            "nodes": [
+              14,
+              15,
+              17,
+              16,
+              20,
+              21,
+              23,
+              22
+            ]
+          }
+        ],
+        "groups": {
+          "Hot": [
+            [
+              2,
+              8,
+              0,
+              6
+            ],
+            [
+              4,
+              10,
+              2,
+              8
+            ]
+          ],
+          "Cold": [
+            [
+              23,
+              17,
+              21,
+              15
+            ],
+            [
+              21,
+              15,
+              19,
+              13
+            ]
+          ],
+          "Left": [
+            [
+              11,
+              5,
+              9,
+              3
+            ],
+            [
+              9,
+              3,
+              7,
+              1
+            ]
+          ],
+          "Right": [
+            [
+              14,
+              20,
+              12,
+              18
+            ],
+            [
+              16,
+              22,
+              14,
+              20
+            ]
+          ]
+        },
+        "props": {
+          "rho": 1e-9,
+          "E": 50000,
+          "nu": 0.3
+        },
+        "name": "Two 10 mm slabs",
+        "notes": "Thermal example. Distinct nodes meet at x = 10 mm. Outside faces held at 120 and 20 °C. No mechanical bond.",
+        "supports": [],
+        "loads": []
+      }
+    }
+  ],
+  "studies": [
+    {
+      "name": "Steady heat across matching faces",
+      "id": 2,
+      "kind": "thermal",
+      "part": 1,
+      "options": {
+        "k": 10,
+        "boundaries": [
+          {
+            "group": "Hot",
+            "temperature": 120
+          },
+          {
+            "group": "Cold",
+            "temperature": 20
+          }
+        ],
+        "interfaces": [
+          {
+            "from": "Left",
+            "to": "Right",
+            "conductance": 500
+          }
+        ]
+      },
+      "loadcase": null,
+      "temperature": null,
+      "material": null
+    }
+  ],
+  "cases": []
+}

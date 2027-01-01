@@ -1,0 +1,42 @@
+<section id="project" hidden>
+<div id="pjCommands" class="pjbar" aria-label="Project commands">
+<div class="pjGroup pjTools">
+<button id="pjnew">New</button><button id="pjopen">Open</button><input id="pjfile" type="file" accept=".json" hidden>
+<button id="pjsave">Save project</button><button id="pjundo">Undo</button></div>
+<div class="pjGroup pjTools"><button id="pjbuild">Build mesh</button><button id="pjtake">From Elements</button></div>
+<div class="pjGroup combo"><label for="pjexample">Example library</label><select id="pjexample" aria-label="Example"></select><button id="pjaddExample">Add example</button></div>
+<div class="pjGroup combo"><label for="pjtype">Analysis type</label><select id="pjtype" aria-label="New study type"></select><button id="pjadd" title="Use the selected mesh in a new study">+ Study</button></div>
+<div class="pjRun"><button id="pjcancel" hidden>Cancel run</button><button id="pjrun">Run study</button></div>
+</div>
+<div id="pjwork">
+<aside>
+<div class="dock-head"><strong>Model outline</strong><button id="pjfilterBtn" aria-expanded="false" title="Filter outline" aria-label="Filter outline"></button><button id="pjfold" title="Collapse branches" aria-label="Collapse branches"></button></div>
+<input type="search" id="pjfilter" aria-label="Filter outline" placeholder="Filter parts, studies and active items" hidden>
+<div class="pjname"><input id="pjname" aria-label="Project name" title="Edit project name" maxlength="220"></div>
+<div id="pjtasks" aria-label="Model outline"></div>
+<div id="pjtabs" class="pjbar"><button id="pjdetails">Setup</button><button id="pjresults">Results</button></div>
+<div id="pjpanel"></div>
+</aside>
+<div id="pjscene">
+<div class="pjbar">
+<button id="pjfit">Fit</button><button id="pjreset">Reset</button>
+<label><input type=checkbox id="pjwire" checked> Mesh</label><label><input type=checkbox id="pjdots"> Nodes</label>
+<select id="pjmode" aria-label="Eigenmode" hidden></select>
+<select id="pjmag" aria-label="Magnification"><option value="auto">Auto scale</option><option value="1">True scale</option><option value="0">Undeformed</option></select>
+<select id="pjfield" aria-label="Field"></select><input type="hidden" id="pjquantity" value="bc"><button id="pjfocus" aria-label="Expand graphics" title="Expand graphics (Shift+F)" aria-pressed="false"></button>
+</div>
+<div id="pjview"><canvas id="pjgpu"></canvas><canvas id="pjink" aria-label="Project mesh"></canvas><span id="pjprobe"></span></div>
+<div id="pjtimebar" class="pjbar" hidden>
+<button id="pjplay">Play</button>
+<select id="pjspeed" aria-label="Playback speed" title="Playback speed · 1× spans the saved range in 3 seconds">
+<option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+</select>
+<input type="range" id="pjtime" min="0" step="1" style="flex:1;min-width:72px" aria-label="Result frame"><output id="pjat"></output>
+</div>
+<div id="pjhistory" hidden><div class="pjbar"><select id="pjcurve" aria-label="Curve"></select><span id="pjreadout"></span></div><canvas aria-label="Study history" id="pjplot"></canvas></div>
+</div>
+</div>
+<div id="pjfoot"><span id="pjstatus" role="status"></span><span id="pjmeshStats"></span><label id="pjUnitLabel">View units <select aria-label="Project view units" title="Units for field plots, supported readouts, and new load and support edits. Saved data keep their original units." id="pjUnits">
+<option value="base">mm · N · MPa · °C</option><option value="kn">mm · kN · MPa · °C</option><option value="si">m · N · Pa · K</option><option value="us">in · lbf · psi · °F</option><option value="kip">in · kip · ksi · °F</option>
+</select></label><span id="pjstorage"></span></div>
+</section>

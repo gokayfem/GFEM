@@ -1,0 +1,144 @@
+namespace gfem
+
+priv fn valid_cells(n: u64, h: [u32], p: [f64], ng: u64) -> bool {
+    let ne = h.len()/8
+    if n == 0 || n%3 != 0 || ne == 0 || h.len()%8 != 0 || p.len()!=4*ne || ng!=200*ne { return false }
+    for i in h { if i.to_u64() >= n/3 { return false } }
+    for v in p { if !std.f64.is_finite(v) { return false } }
+    for i in 0..ne {
+        if p[4*i]<=0.0 || p[4*i+1]<= -1.0 || p[4*i+1]>=0.5 || p[4*i+3]<0.0 { return false }
+    }
+    true
+}
+
+priv fn gather(h: [u32], t:u64, x:[f64], mut local:[f64], mut map:[u64]) {
+    for i in 0..24 {
+        let j=3*h[8*t+i/3].to_u64()+i%3
+        map[i]=j
+        local[i]=x[j]
+    }
+}
+
+priv fn basis_mass(mut shape:[f64]) {
+    for q in 0..8 {
+        for i in 0..8 {
+            let a:f64=1.0
+            for d in 0..3 {
+                let same = (i >> d)%2 == (q >> (2-d))%2
+                a *= if same { 0.7886751345948129 } else { 0.2113248654051871 }
+            }
+            shape[8*q+i]=a
+        }
+    }
+}
+
+@export("gfem_build")
+pub fn assemble(x:[f64],h:[u32],p:[f64],mut k:[f64],mut mass:[f64],mut b:[f64],mut g:[f64]) -> i32 {
+    let n=x.len()
+    if !valid_cells(n,h,p,g.len()) || b.len()!=n || k.len()==0 || k.len()%n!=0 { return 0 }
+    let w=k.len()/n
+    if mass.len()!=0 && mass.len()!=k.len() { return 0 }
+    for v in x { if !std.f64.is_finite(v) { return 0 } }
+    for i in 0..k.len(){ k[i]=0.0 }
+    for i in 0..mass.len(){ mass[i]=0.0 }
+    for i in 0..n { b[i]=0.0 }
+    let map:[u64;24]=[0;24]
+    let local:[f64;24]=[0.0;24]
+    let ke:[f64;576]=[0.0;576]
+    let be:[f64;24]=[0.0;24]
+    let shape:[f64;64]=[0.0;64]
+    basis_mass(mut shape)
+    for t in 0..h.len()/8 {
+        gather(h,t,x,mut local,mut map)
+        if !bounds(local) { return -2 }
+        if !hex(local,p[4*t],p[4*t+1],p[4*t+2],mut ke,mut be,mut g[t*200..(t+1)*200]) { return -2 }
+        for i in 0..24 {
+            let a=map[i]
+            b[a]+=be[i]
+            for j in 0..24 {
+                let c=map[j]
+                if a<c { continue }
+                if a-c>=w { return -3 }
+                let pos=a*w+(a-c)
+                k[pos]+=ke[24*i+j]
+                if mass.len()>0 && i%3==0 && j%3==0 {
+                    let v=0.0
+                    for q in 0..8 {
+                        v+=g[200*t+25*q+24]*shape[q*8+i/3]*shape[q*8+j/3]
+                    }
+                    for d in 0..3 { mass[pos+d*w]+=v*p[4*t+3] }
+                }
+            }
+        }
+    }
+    for v in k { if !std.f64.is_finite(v) {return 0} }
+    for v in b { if !std.f64.is_finite(v) {return 0} }
+    for v in mass { if !std.f64.is_finite(v) {return 0} }
+    1
+}
+
+@export("gfem_prepare")
+pub fn prepare(k:[f64],fix:[u32],mut fac:[f64])->i32 {
+    let n=fix.len()
+    if n==0 || k.len()%n!=0 || k.len()==0 || fac.len()!=k.len() {return 0}
+    let w=k.len()/n
+    for i in 0..n {
+        if fix[i]>1 { return 0 }
+        for d in 0..w {
+            let j=i*w+d
+            if d>i || fix[i]!=0 || fix[i-d]!=0 {
+                fac[j]=if d==0 { 1.0 } else { 0.0 }
+            } else { fac[j]=k[j] }
+        }
+    }
+    if !factor(mut fac,w) { return -4 }
+    1
+}
+
+@export("gfem_rhs")
+pub fn response(k:[f64],fac:[f64],fix:[u32],b:[f64],f:[f64],prescribed:[f64],mut u:[f64])->i32 {
+    let n=fix.len()
+    if n==0 || k.len()%n!=0 || k.len()==0 || k.len()!=fac.len() {return 0}
+    if b.len()!=n || f.len()!=n || prescribed.len()!=n || u.len()!=n {return 0}
+    let w=k.len()/n
+    for i in 0..n {
+        if fix[i]>1 || !std.f64.is_finite(f[i]) || !std.f64.is_finite(prescribed[i]) {return 0}
+        u[i]=if fix[i]==1 {prescribed[i]} else {b[i]+f[i]}
+    }
+    for i in 0..n {
+        if fix[i]==1 && prescribed[i]!=0.0 {
+            let lo=if i>=w {i-w+1} else {0}
+            let hi=if i+w<n {i+w} else {n}
+            for j in lo..hi {
+                if fix[j]==0 {
+                    let idx=if j<i {i*w+i-j} else {j*w+j-i}
+                    u[j]-=k[idx]*prescribed[i]
+                }
+            }
+        }
+    }
+    backsolve(fac,w,mut u)
+    for v in u {if !std.f64.is_finite(v) {return 0}}
+    1
+}
+
+@export("gfem_sample")
+pub fn recover(h:[u32],p:[f64],g:[f64],u:[f64],mut internal:[f64],mut samples:[f64])->i32 {
+    let ne=h.len()/8
+    if !valid_cells(u.len(),h,p,g.len()) || internal.len()!=u.len() || samples.len()!=ne*64+1 {return 0}
+    for i in 0..u.len() { internal[i]=0.0 }
+    let map:[u64;24]=[0;24]
+    let local:[f64;24]=[0.0;24]
+    let fe:[f64;24]=[0.0;24]
+    let energy=0.0
+    for t in 0..ne {
+        gather(h,t,u,mut local,mut map)
+        energy+=stress(g[t*200..(t+1)*200],local,p[4*t],p[4*t+1],p[4*t+2],mut fe,mut samples[t*64..(t+1)*64])
+        for i in 0..24 {internal[map[i]]+=fe[i]}
+    }
+    samples[ne*64]=energy
+    for v in samples {if !std.f64.is_finite(v) {return 0}}
+    for v in internal {if !std.f64.is_finite(v) {return 0}}
+    1
+}
+

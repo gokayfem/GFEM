@@ -1,0 +1,516 @@
+GFEM 0.18 performance checks
+
+ui-edge-quality
+{"browser":"159.0.4402.78","renderer":"ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)","slices":64,"steps":16,"rows":[{"slope":0,"width":0.75,"spatial":{"area":0.030316742081448272,"change":0.04264705882353239},"temporal":{"area":0.02744343891402898,"change":0.042258672699853}},{"slope":0,"width":1.5,"spatial":{"area":0.04389140271492903,"change":0.06312217194570124},"temporal":{"area":0.04088235294117244,"change":0.060731523378584756}},{"slope":0,"width":2.5,"spatial":{"area":0.03801494155354488,"change":0.057245603661042074},"temporal":{"area":0.03699555652680445,"change":0.05662943061840362}},{"slope":0.147,"width":0.75,"spatial":{"area":0.02810616783519788,"change":0.039777609522833},"temporal":{"area":0.02536735277729111,"change":0.03972582281383063}},{"slope":0.147,"width":1.5,"spatial":{"area":0.011268292403186431,"change":0.014183129395633218},"temporal":{"area":0.016214800626711396,"change":0.011701664830312746}},{"slope":0.147,"width":2.5,"spatial":{"area":0.005949518775076842,"change":0.009774521512576096},"temporal":{"area":0.010630779126698275,"change":0.009907070726360451}},{"slope":0.39,"width":0.75,"spatial":{"area":0.027880162803851707,"change":0.042508737637052804},"temporal":{"area":0.02499363866042648,"change":0.04186771628095855}},{"slope":0.39,"width":1.5,"spatial":{"area":0.015221069666513173,"change":0.01932212117806306},"temporal":{"area":0.017207623102921944,"change":0.013959446174364697}},{"slope":0.39,"width":2.5,"spatial":{"area":0.013856956812248172,"change":0.020951773539536846},"temporal":{"area":0.01239601132167924,"change":0.015834427866903422}},{"slope":-0.72,"width":0.75,"spatial":{"area":0.03273255254865179,"change":0.04971887027934988},"temporal":{"area":0.029341446113246784,"change":0.04813103312601462}},{"slope":-0.72,"width":1.5,"spatial":{"area":0.023459921101033968,"change":0.03589173086363338},"temporal":{"area":0.023936565198836517,"change":0.023986932994863003}},{"slope":-0.72,"width":2.5,"spatial":{"area":0.025761536431217296,"change":0.045880831933032884},"temporal":{"area":0.019754198501944174,"change":0.02953460670344492}}],"summary":{"area":{"spatial":0.024704938727241624,"temporal":0.02376364698431348,"deltaPercent":-3.810135913796864,"improved":8,"regressed":4,"unchanged":0},"change":{"spatial":0.03675201335766557,"temporal":0.0328556956844912,"deltaPercent":-10.601644147372124,"improved":11,"regressed":1,"unchanged":0}}}
+
+ui-bvh-memory
+msedge 159.0.4402.78 rotor · 16384 rays · median of 7 CPU runs
+┌─────────┬─────┬────────┬───────────┬───────────┬────────────┬────────┬───────┬──────┬─────────┬────────┐
+│ (index) │ cap │ nodes  │ treeBytes │ meshBytes │ totalBytes │ visits │ tests │ hits │ buildMs │ walkMs │
+├─────────┼─────┼────────┼───────────┼───────────┼────────────┼────────┼───────┼──────┼─────────┼────────┤
+│ 0       │ 1   │ 172799 │ 5529568   │ 9676800   │ 15206368   │ 372094 │ 18442 │ 1501 │ 126.5   │ 9.3    │
+│ 1       │ 4   │ 107207 │ 3430624   │ 9676800   │ 13107424   │ 349938 │ 27098 │ 1501 │ 127.7   │ 8.7    │
+└─────────┴─────┴────────┴───────────┴───────────┴────────────┴────────┴───────┴──────┴─────────┴────────┘
+
+ui-perf-fields
+{
+  frames: 61,
+  vertices: 108,
+  renders: 7,
+  scalarBytes: 9072,
+  originalBytes: 26784,
+  samplingMsPer1000: [ 3.399999998509884, 17 ]
+}
+
+ui-perf-shadow
+{
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "triangles": 86400,
+  "exactImageComparisons": 22,
+  "order": [
+    "reference",
+    "trial"
+  ],
+  "shadowPasses": {
+    "fixed": [
+      60,
+      1
+    ],
+    "rotation": [
+      60,
+      60
+    ]
+  },
+  "medianMsPerDraw": {
+    "fixed": [
+      0.31,
+      0.281
+    ],
+    "rotation": [
+      0.294,
+      0.298
+    ]
+  }
+}
+
+ui-perf-trace
+Cache hits 3 of 11 captures, original PNG identical 597217 bytes
+┌─────────┬────────────────────┬───────┬───────────┬───────┬────────────┐
+│ (index) │ label              │ hit   │ normalsMs │ bvhMs │ totalCpuMs │
+├─────────┼────────────────────┼───────┼───────────┼───────┼────────────┤
+│ 0       │ 'original preview' │ false │ 45.2      │ 118.5 │ 163.7      │
+│ 1       │ 'original export'  │ false │ 44.6      │ 123.2 │ 167.8      │
+│ 2       │ 'cold preview'     │ false │ 44.4      │ 119.7 │ 164.1      │
+│ 3       │ 'repeat preview'   │ true  │ 0         │ 0     │ 0          │
+│ 4       │ 'same PNG'         │ true  │ 0         │ 0     │ 0          │
+│ 5       │ 'load 160%'        │ false │ 46.1      │ 122.7 │ 168.8      │
+│ 6       │ 'shape 50%'        │ false │ 46        │ 116.5 │ 162.5      │
+│ 7       │ 'evicted load'     │ false │ 46.2      │ 117.4 │ 163.6      │
+│ 8       │ 'light change'     │ true  │ 0         │ 0     │ 0          │
+│ 9       │ 'flat normals'     │ false │ 0         │ 113.5 │ 113.5      │
+│ 10      │ 'reopen'           │ false │ 47.2      │ 117   │ 164.2      │
+│ 11      │ 'new source'       │ false │ 4.6       │ 15    │ 19.6       │
+│ 12      │ 'first iteration'  │ false │ 4.9       │ 11.3  │ 16.2       │
+└─────────┴────────────────────┴───────┴───────────┴───────┴────────────┘
+
+ui-solve-throughput
+{
+  "channel": "msedge",
+  "version": "159.0.4402.78",
+  "summary": {
+    "alone": {
+      "workerMs": 193.6000000005588,
+      "wallMs": 202.40000000037253,
+      "solvesPerSecond": 5.1652892561834385,
+      "throughputVsAlone": 1
+    },
+    "preview": {
+      "workerMs": 190.84999999962747,
+      "wallMs": 199.29999999981374,
+      "solvesPerSecond": 5.239717055289242,
+      "throughputVsAlone": 1.0144092219069252
+    },
+    "export": {
+      "workerMs": 190.80000000074506,
+      "wallMs": 202.59999999962747,
+      "solvesPerSecond": 5.241090146730058,
+      "throughputVsAlone": 1.014675052409868
+    }
+  },
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 640,
+  "height": 360,
+  "trials": [
+    {
+      "mode": "alone",
+      "workerMs": 202.7000000011176,
+      "wallMs": 209.80000000074506,
+      "draws": 0,
+      "overlapping": 0,
+      "bytes": 0,
+      "skipped": 0,
+      "submitMs": 0
+    },
+    {
+      "mode": "preview",
+      "workerMs": 203.30000000074506,
+      "wallMs": 211.39999999850988,
+      "draws": 30,
+      "overlapping": 29,
+      "bytes": 0,
+      "skipped": 1,
+      "submitMs": 5.899999992921948
+    },
+    {
+      "mode": "export",
+      "workerMs": 193.59999999962747,
+      "wallMs": 204.5,
+      "draws": 16,
+      "overlapping": 14,
+      "bytes": 5290053,
+      "skipped": 0,
+      "submitMs": 3.700000001117587
+    },
+    {
+      "mode": "preview",
+      "workerMs": 195.7999999988824,
+      "wallMs": 202.80000000074506,
+      "draws": 29,
+      "overlapping": 28,
+      "bytes": 0,
+      "skipped": 1,
+      "submitMs": 4.699999997392297
+    },
+    {
+      "mode": "export",
+      "workerMs": 189.89999999850988,
+      "wallMs": 205.09999999962747,
+      "draws": 16,
+      "overlapping": 14,
+      "bytes": 5290053,
+      "skipped": 0,
+      "submitMs": 3.199999999254942
+    },
+    {
+      "mode": "alone",
+      "workerMs": 193.59999999962747,
+      "wallMs": 200.5,
+      "draws": 0,
+      "overlapping": 0,
+      "bytes": 0,
+      "skipped": 0,
+      "submitMs": 0
+    },
+    {
+      "mode": "export",
+      "workerMs": 188.5,
+      "wallMs": 200.69999999925494,
+      "draws": 12,
+      "overlapping": 11,
+      "bytes": 3968668,
+      "skipped": 0,
+      "submitMs": 2.099999999627471
+    },
+    {
+      "mode": "alone",
+      "workerMs": 191.80000000074506,
+      "wallMs": 204.5,
+      "draws": 0,
+      "overlapping": 0,
+      "bytes": 0,
+      "skipped": 0,
+      "submitMs": 0
+    },
+    {
+      "mode": "preview",
+      "workerMs": 186.80000000074506,
+      "wallMs": 195.7999999988824,
+      "draws": 26,
+      "overlapping": 26,
+      "bytes": 0,
+      "skipped": 1,
+      "submitMs": 4.8000000063329935
+    },
+    {
+      "mode": "export",
+      "workerMs": 199.90000000037253,
+      "wallMs": 207.59999999962747,
+      "draws": 18,
+      "overlapping": 17,
+      "bytes": 5950097,
+      "skipped": 0,
+      "submitMs": 3.699999997392297
+    },
+    {
+      "mode": "preview",
+      "workerMs": 186.2000000011176,
+      "wallMs": 193.69999999925494,
+      "draws": 26,
+      "overlapping": 26,
+      "bytes": 0,
+      "skipped": 2,
+      "submitMs": 4.400000002235174
+    },
+    {
+      "mode": "alone",
+      "workerMs": 193.60000000149012,
+      "wallMs": 203,
+      "draws": 0,
+      "overlapping": 0,
+      "bytes": 0,
+      "skipped": 0,
+      "submitMs": 0
+    },
+    {
+      "mode": "preview",
+      "workerMs": 187,
+      "wallMs": 195,
+      "draws": 28,
+      "overlapping": 27,
+      "bytes": 0,
+      "skipped": 0,
+      "submitMs": 3.399999998509884
+    },
+    {
+      "mode": "alone",
+      "workerMs": 194.5,
+      "wallMs": 201.80000000074506,
+      "draws": 0,
+      "overlapping": 0,
+      "bytes": 0,
+      "skipped": 0,
+      "submitMs": 0
+    },
+    {
+      "mode": "export",
+      "workerMs": 191.40000000037253,
+      "wallMs": 199.59999999962747,
+      "draws": 16,
+      "overlapping": 15,
+      "bytes": 5290053,
+      "skipped": 0,
+      "submitMs": 3.200000001117587
+    },
+    {
+      "mode": "alone",
+      "workerMs": 193.09999999962747,
+      "wallMs": 201.5,
+      "draws": 0,
+      "overlapping": 0,
+      "bytes": 0,
+      "skipped": 0,
+      "submitMs": 0
+    },
+    {
+      "mode": "export",
+      "workerMs": 190.2000000011176,
+      "wallMs": 197.2999999988824,
+      "draws": 18,
+      "overlapping": 17,
+      "bytes": 5950097,
+      "skipped": 0,
+      "submitMs": 2.699999999254942
+    },
+    {
+      "mode": "preview",
+      "workerMs": 194.69999999925494,
+      "wallMs": 207.59999999962747,
+      "draws": 29,
+      "overlapping": 28,
+      "bytes": 0,
+      "skipped": 1,
+      "submitMs": 5.200000001117587
+    }
+  ]
+}
+
+ui-solve-throughput-hd
+{
+  "channel": "msedge",
+  "version": "159.0.4402.78",
+  "summary": {
+    "alone": {
+      "workerMs": 194.74999999906868,
+      "wallMs": 204.90000000037253,
+      "solvesPerSecond": 5.134788190011719,
+      "throughputVsAlone": 1
+    },
+    "preview": {
+      "workerMs": 190.75,
+      "wallMs": 201.45000000018626,
+      "solvesPerSecond": 5.242463958060289,
+      "throughputVsAlone": 1.0209698558273588
+    },
+    "export": {
+      "workerMs": 192.95000000018626,
+      "wallMs": 205.90000000037253,
+      "solvesPerSecond": 5.182689816009509,
+      "throughputVsAlone": 1.009328841663025
+    }
+  },
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1280,
+  "height": 720,
+  "trials": [
+    {
+      "mode": "alone",
+      "workerMs": 223.59999999962747,
+      "wallMs": 231.19999999925494,
+      "draws": 0,
+      "overlapping": 0,
+      "bytes": 0,
+      "skipped": 0,
+      "submitMs": 0
+    },
+    {
+      "mode": "preview",
+      "workerMs": 226.30000000074506,
+      "wallMs": 234.59999999962747,
+      "draws": 32,
+      "overlapping": 32,
+      "bytes": 0,
+      "skipped": 2,
+      "submitMs": 7.900000004097819
+    },
+    {
+      "mode": "export",
+      "workerMs": 215.19999999925494,
+      "wallMs": 238.69999999925494,
+      "draws": 6,
+      "overlapping": 6,
+      "bytes": 7434359,
+      "skipped": 0,
+      "submitMs": 2.099999999627471
+    },
+    {
+      "mode": "preview",
+      "workerMs": 222.59999999962747,
+      "wallMs": 229.5,
+      "draws": 33,
+      "overlapping": 33,
+      "bytes": 0,
+      "skipped": 0,
+      "submitMs": 6.399999998509884
+    },
+    {
+      "mode": "export",
+      "workerMs": 193.30000000074506,
+      "wallMs": 206.09999999962747,
+      "draws": 6,
+      "overlapping": 5,
+      "bytes": 7434359,
+      "skipped": 0,
+      "submitMs": 2.200000001117587
+    },
+    {
+      "mode": "alone",
+      "workerMs": 207.10000000149012,
+      "wallMs": 214.30000000074506,
+      "draws": 0,
+      "overlapping": 0,
+      "bytes": 0,
+      "skipped": 0,
+      "submitMs": 0
+    },
+    {
+      "mode": "export",
+      "workerMs": 192.59999999962747,
+      "wallMs": 205.7000000011176,
+      "draws": 6,
+      "overlapping": 5,
+      "bytes": 7434359,
+      "skipped": 0,
+      "submitMs": 1.1999999973922968
+    },
+    {
+      "mode": "alone",
+      "workerMs": 195.69999999925494,
+      "wallMs": 208.80000000074506,
+      "draws": 0,
+      "overlapping": 0,
+      "bytes": 0,
+      "skipped": 0,
+      "submitMs": 0
+    },
+    {
+      "mode": "preview",
+      "workerMs": 186.69999999925494,
+      "wallMs": 193.89999999850988,
+      "draws": 27,
+      "overlapping": 26,
+      "bytes": 0,
+      "skipped": 1,
+      "submitMs": 4.799999997019768
+    },
+    {
+      "mode": "export",
+      "workerMs": 196.90000000037253,
+      "wallMs": 207,
+      "draws": 6,
+      "overlapping": 6,
+      "bytes": 7434359,
+      "skipped": 0,
+      "submitMs": 1.9999999981373549
+    },
+    {
+      "mode": "preview",
+      "workerMs": 187.30000000074506,
+      "wallMs": 195.80000000074506,
+      "draws": 25,
+      "overlapping": 24,
+      "bytes": 0,
+      "skipped": 3,
+      "submitMs": 4.49999999627471
+    },
+    {
+      "mode": "alone",
+      "workerMs": 193.7999999988824,
+      "wallMs": 201,
+      "draws": 0,
+      "overlapping": 0,
+      "bytes": 0,
+      "skipped": 0,
+      "submitMs": 0
+    },
+    {
+      "mode": "preview",
+      "workerMs": 185.30000000074506,
+      "wallMs": 192.09999999962747,
+      "draws": 23,
+      "overlapping": 23,
+      "bytes": 0,
+      "skipped": 5,
+      "submitMs": 3.199999999254942
+    },
+    {
+      "mode": "alone",
+      "workerMs": 192.90000000037253,
+      "wallMs": 200,
+      "draws": 0,
+      "overlapping": 0,
+      "bytes": 0,
+      "skipped": 0,
+      "submitMs": 0
+    },
+    {
+      "mode": "export",
+      "workerMs": 187.69999999925494,
+      "wallMs": 194.7000000011176,
+      "draws": 6,
+      "overlapping": 5,
+      "bytes": 7434359,
+      "skipped": 0,
+      "submitMs": 2.1999999955296516
+    },
+    {
+      "mode": "alone",
+      "workerMs": 193.09999999962747,
+      "wallMs": 200.5,
+      "draws": 0,
+      "overlapping": 0,
+      "bytes": 0,
+      "skipped": 0,
+      "submitMs": 0
+    },
+    {
+      "mode": "export",
+      "workerMs": 189.19999999925494,
+      "wallMs": 203.40000000037253,
+      "draws": 6,
+      "overlapping": 6,
+      "bytes": 7434359,
+      "skipped": 0,
+      "submitMs": 1
+    },
+    {
+      "mode": "preview",
+      "workerMs": 194.19999999925494,
+      "wallMs": 207.09999999962747,
+      "draws": 26,
+      "overlapping": 25,
+      "bytes": 0,
+      "skipped": 3,
+      "submitMs": 5.199999997392297
+    }
+  ]
+}
+
+test-multilevel
+Wasm passed multigrid and Schwarz FE comparisons, residuals, reuse, scaling and restrictions.
+┌─────────┬─────────┬───────────────┬──────────┬──────┬────────────┬───────────────────────┬───────────────────┐
+│ (index) │ backend │ solver        │ elements │ free │ iterations │ relativeResidual      │ medianFullSolveMs │
+├─────────┼─────────┼───────────────┼──────────┼──────┼────────────┼───────────────────────┼───────────────────┤
+│ 0       │ 'Wasm'  │ 'sparse'      │ 256      │ 1200 │ '-'        │ '-'                   │ 20.797            │
+│ 1       │ 'Wasm'  │ 'pcg'         │ 256      │ 1200 │ 89         │ 9.72222702772731e-11  │ 16.679            │
+│ 2       │ 'Wasm'  │ 'pcg-mg'      │ 256      │ 1200 │ 43         │ 6.11052895230005e-11  │ 25.066            │
+│ 3       │ 'Wasm'  │ 'pcg-schwarz' │ 256      │ 1200 │ 101        │ 8.542066313564708e-11 │ 35.837            │
+└─────────┴─────────┴───────────────┴──────────┴──────┴────────────┴───────────────────────┴───────────────────┘
+Windows DLL passed multigrid and Schwarz FE comparisons, residuals, reuse, scaling and restrictions.
+┌─────────┬───────────────┬───────────────┬──────────┬──────┬────────────┬───────────────────────┬───────────────────┐
+│ (index) │ backend       │ solver        │ elements │ free │ iterations │ relativeResidual      │ medianFullSolveMs │
+├─────────┼───────────────┼───────────────┼──────────┼──────┼────────────┼───────────────────────┼───────────────────┤
+│ 0       │ 'Windows DLL' │ 'sparse'      │ 256      │ 1200 │ '-'        │ '-'                   │ 16.442            │
+│ 1       │ 'Windows DLL' │ 'pcg'         │ 256      │ 1200 │ 89         │ 9.72222702772731e-11  │ 14.724            │
+│ 2       │ 'Windows DLL' │ 'pcg-mg'      │ 256      │ 1200 │ 43         │ 6.11052895230005e-11  │ 23.207            │
+│ 3       │ 'Windows DLL' │ 'pcg-schwarz' │ 256      │ 1200 │ 101        │ 8.542066313564708e-11 │ 31.11             │
+└─────────┴───────────────┴───────────────┴──────────┴──────┴────────────┴───────────────────────┴───────────────────┘

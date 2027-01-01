@@ -1,0 +1,626 @@
+[
+  {
+    "name": "PEEK (polyether ether ketone, joint resin)",
+    "group": "Resins",
+    "source": "https://www.mdpi.com/1996-1944/18/11/2423",
+    "props": {
+      "E": 4600,
+      "nu": 0.37,
+      "rho": 1.3e-9,
+      "alpha": 50,
+      "k": 0.24,
+      "cp": 1000
+    },
+    "note": "Takamura et al. (2025), “Numerical Analysis on Optimal Adhesive Thickness in CFRP Single-Lap Joints Considering Material Properties”, Table 2. CFRP joint adhesive model. Elastic subset only. Specific heat converted from mJ/(tonne·K)."
+  },
+  {
+    "name": "PPS (polyphenylene sulfide, joint resin)",
+    "group": "Resins",
+    "source": "https://www.mdpi.com/1996-1944/18/11/2423",
+    "props": {
+      "E": 3697,
+      "nu": 0.35,
+      "rho": 1.35e-9,
+      "alpha": 49,
+      "k": 0.29,
+      "cp": 1000
+    },
+    "note": "Takamura et al. (2025), “Numerical Analysis on Optimal Adhesive Thickness in CFRP Single-Lap Joints Considering Material Properties”, Table 2. CFRP joint adhesive model. Elastic subset only. Specific heat converted from mJ/(tonne·K)."
+  },
+  {
+    "name": "Epoxy (lap joint resin)",
+    "group": "Resins",
+    "source": "https://www.mdpi.com/1996-1944/18/11/2423",
+    "props": {
+      "E": 3400,
+      "nu": 0.396,
+      "rho": 1.23e-9,
+      "alpha": 60,
+      "k": 0.168,
+      "cp": 1060
+    },
+    "note": "Takamura et al. (2025), “Numerical Analysis on Optimal Adhesive Thickness in CFRP Single-Lap Joints Considering Material Properties”, Table 2. CFRP joint adhesive model. Elastic subset only. Specific heat converted from mJ/(tonne·K)."
+  },
+  {
+    "name": "PA12 (nylon 12, SLS powder)",
+    "group": "Printing polymers",
+    "source": "https://www.mdpi.com/1996-1944/16/5/1930",
+    "props": {
+      "E": 1650,
+      "nu": 0.35,
+      "rho": 9.3e-10
+    },
+    "note": "Gelaziene and Milasiene (2023), “Influence of the Type of Plastic and Printing Technologies on the Compressive Behavior of 3D-Printed Heel Prototypes”, Table 1. Producer data reported for the printing study. Infill, raster and build orientation can change the effective properties."
+  },
+  {
+    "name": "PETG (FDM filament)",
+    "group": "Printing polymers",
+    "source": "https://www.mdpi.com/1996-1944/16/5/1930",
+    "props": {
+      "E": 1940,
+      "nu": 0.4,
+      "rho": 1.27e-9
+    },
+    "note": "Gelaziene and Milasiene (2023), “Influence of the Type of Plastic and Printing Technologies on the Compressive Behavior of 3D-Printed Heel Prototypes”, Table 1. Producer data reported for the printing study. Infill, raster and build orientation can change the effective properties."
+  },
+  {
+    "name": "PA nylon (FDM filament)",
+    "group": "Printing polymers",
+    "source": "https://www.mdpi.com/1996-1944/16/5/1930",
+    "props": {
+      "E": 1000,
+      "nu": 0.3,
+      "rho": 1.157e-9
+    },
+    "note": "Gelaziene and Milasiene (2023), “Influence of the Type of Plastic and Printing Technologies on the Compressive Behavior of 3D-Printed Heel Prototypes”, Table 1. Producer data reported for the printing study. Infill, raster and build orientation can change the effective properties."
+  },
+  {
+    "name": "TPC (FDM filament)",
+    "group": "Printing polymers",
+    "source": "https://www.mdpi.com/1996-1944/16/5/1930",
+    "props": {
+      "E": 95,
+      "nu": 0.48,
+      "rho": 1.14e-9
+    },
+    "note": "Gelaziene and Milasiene (2023), “Influence of the Type of Plastic and Printing Technologies on the Compressive Behavior of 3D-Printed Heel Prototypes”, Table 1. Producer data reported for the printing study. Infill, raster and build orientation can change the effective properties."
+  },
+  {
+    "name": "ABS (FDM filament)",
+    "group": "Printing polymers",
+    "source": "https://www.mdpi.com/1996-1944/16/5/1930",
+    "props": {
+      "E": 1900,
+      "nu": 0.39,
+      "rho": 1.02e-9
+    },
+    "note": "Gelaziene and Milasiene (2023), “Influence of the Type of Plastic and Printing Technologies on the Compressive Behavior of 3D-Printed Heel Prototypes”, Table 1. Producer data reported for the printing study. Infill, raster and build orientation can change the effective properties."
+  },
+  {
+    "name": "PLA (FDM filament)",
+    "group": "Printing polymers",
+    "source": "https://www.mdpi.com/1996-1944/16/5/1930",
+    "props": {
+      "E": 2300,
+      "nu": 0.35,
+      "rho": 1.3e-9
+    },
+    "note": "Gelaziene and Milasiene (2023), “Influence of the Type of Plastic and Printing Technologies on the Compressive Behavior of 3D-Printed Heel Prototypes”, Table 1. Producer data reported for the printing study. Infill, raster and build orientation can change the effective properties."
+  },
+  {
+    "name": "Photopolymer (SLA)",
+    "group": "Printing polymers",
+    "source": "https://www.mdpi.com/1996-1944/16/5/1930",
+    "props": {
+      "E": 1500,
+      "nu": 0.45,
+      "rho": 1.12e-9
+    },
+    "note": "Gelaziene and Milasiene (2023), “Influence of the Type of Plastic and Printing Technologies on the Compressive Behavior of 3D-Printed Heel Prototypes”, Table 1. Producer data reported for the printing study. Infill, raster and build orientation can change the effective properties."
+  },
+  {
+    "name": "POM (polyoxymethylene, balustrade)",
+    "group": "Engineering plastics",
+    "source": "https://www.mdpi.com/2075-5309/12/10/1664",
+    "props": {
+      "E": 2413,
+      "nu": 0.45,
+      "rho": 1.25e-9
+    },
+    "note": "Rizzi et al. (2022), “Simplified Models to Capture the Effects of Restraints in Glass Balustrades under Quasi-Static Lateral Load or Soft-Body Impact”, Table 2. Linear elastic values from the refined glass balustrade model. Loading duration and temperature affect polymer stiffness."
+  },
+  {
+    "name": "PVB (polyvinyl butyral, interlayer)",
+    "group": "Engineering plastics",
+    "source": "https://www.mdpi.com/2075-5309/12/10/1664",
+    "props": {
+      "E": 180,
+      "nu": 0.485,
+      "rho": 1.25e-9
+    },
+    "note": "Rizzi et al. (2022), “Simplified Models to Capture the Effects of Restraints in Glass Balustrades under Quasi-Static Lateral Load or Soft-Body Impact”, Table 2. Linear elastic values from the refined glass balustrade model. Loading duration and temperature affect polymer stiffness."
+  },
+  {
+    "name": "PMMA (acrylic, mixed-mode specimen)",
+    "group": "Engineering plastics",
+    "source": "https://www.mdpi.com/2073-4360/13/8/1290",
+    "props": {
+      "E": 2842,
+      "nu": 0.401,
+      "rho": 1.19e-9
+    },
+    "note": "Braun et al. (2021), “Mixed Mode Crack Propagation in Polymers Using a Discrete Lattice Method”, Table 2. Elastic subset from a crack propagation model. Fracture properties omitted."
+  },
+  {
+    "name": "Fly ash and HDPE (bellows material A)",
+    "group": "Engineering plastics",
+    "source": "https://www.mdpi.com/2073-4360/13/23/4204",
+    "props": {
+      "E": 1451.1,
+      "nu": 0.38,
+      "rho": 9.7e-10
+    },
+    "note": "Wu et al. (2021), “Preparation and Finite Element Analysis of Fly Ash/HDPE Composites for Large Diameter Bellows”, Table 2. Bellows model input from the simulation table. Formulation-specific values."
+  },
+  {
+    "name": "PC (polycarbonate, sandwich core)",
+    "group": "Engineering plastics",
+    "source": "https://www.mdpi.com/2504-477X/8/1/18",
+    "props": {
+      "E": 2600,
+      "nu": 0.38,
+      "rho": 1.33e-9,
+      "k": 0.2,
+      "cp": 1630
+    },
+    "note": "Latsuzbaya et al. (2024), “Thermomechanical Analysis of Thermoplastic Mono-Material Sandwich Structures with Honeycomb Core”, Table 1. Polycarbonate matrix and core in a thermoforming study. The woven fabric uses separate properties."
+  },
+  {
+    "name": "PET (polyethylene terephthalate, matrix)",
+    "group": "Engineering plastics",
+    "source": "https://www.mdpi.com/1996-1944/15/22/8007",
+    "props": {
+      "E": 3700,
+      "nu": 0.44,
+      "rho": 1.33e-9
+    },
+    "note": "Jeon et al. (2022), “Analysis of Elastic Properties of Al/PET Isotropic Composite Materials Using Finite Element Method”, Table 1. PET matrix before aluminum powder addition."
+  },
+  {
+    "name": "PA6 (nylon 6, net)",
+    "group": "Engineering plastics",
+    "source": "https://www.mdpi.com/2077-1312/12/12/2268",
+    "props": {
+      "E": 1111,
+      "nu": 0.3499,
+      "rho": 1.14e-9
+    },
+    "note": "Viegas et al. (2024), “One-Way CFD/FEM Analysis of a Fish Cage in Current Conditions”, Table 3. Net material inputs. Use separately from the structural response of the assembled net."
+  },
+  {
+    "name": "PE (polyethylene, net)",
+    "group": "Engineering plastics",
+    "source": "https://www.mdpi.com/2077-1312/12/12/2268",
+    "props": {
+      "E": 1100,
+      "nu": 0.42,
+      "rho": 9.5e-10
+    },
+    "note": "Viegas et al. (2024), “One-Way CFD/FEM Analysis of a Fish Cage in Current Conditions”, Table 3. Net material inputs. Use separately from the structural response of the assembled net."
+  },
+  {
+    "name": "HDPE (high-density polyethylene, net)",
+    "group": "Engineering plastics",
+    "source": "https://www.mdpi.com/2077-1312/12/12/2268",
+    "props": {
+      "E": 1080,
+      "nu": 0.4183,
+      "rho": 9.585e-10
+    },
+    "note": "Viegas et al. (2024), “One-Way CFD/FEM Analysis of a Fish Cage in Current Conditions”, Table 3. Net material inputs. Use separately from the structural response of the assembled net."
+  },
+  {
+    "name": "PET (polyethylene terephthalate, net)",
+    "group": "Engineering plastics",
+    "source": "https://www.mdpi.com/2077-1312/12/12/2268",
+    "props": {
+      "E": 2898,
+      "nu": 0.3887,
+      "rho": 1.339e-9
+    },
+    "note": "Viegas et al. (2024), “One-Way CFD/FEM Analysis of a Fish Cage in Current Conditions”, Table 3. Net material inputs. Use separately from the structural response of the assembled net."
+  },
+  {
+    "name": "PTFE (polytetrafluoroethylene, bushing)",
+    "group": "Engineering plastics",
+    "source": "https://www.mdpi.com/2076-3417/15/5/2368",
+    "props": {
+      "E": 500,
+      "nu": 0.38,
+      "rho": 2.25e-9
+    },
+    "note": "Mukras (2025), “Influence of Geometric Parameters on Journal Bearing Wear: A Finite Element Analysis and Elastic Foundation Approach”, Table 2. Journal bearing simulation. Elastic input excludes wear and time-dependent deformation."
+  },
+  {
+    "name": "PTFE (space mechanism)",
+    "group": "Engineering plastics",
+    "source": "https://www.mdpi.com/2076-3417/16/4/1992",
+    "props": {
+      "E": 400,
+      "nu": 0.4,
+      "rho": 2.2e-9
+    },
+    "note": "Tomasi et al. (2026), “Analysis of a Space Mechanism Guiding System Behavior Based on Ground and Flight Testing”, Table 2. Guiding mechanism FE model. Elastic constants only, without electrical coupling."
+  },
+  {
+    "name": "Piezo ceramic (PIC, actuator surrogate)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2076-3417/16/4/1992",
+    "props": {
+      "E": 77000,
+      "nu": 0.33,
+      "rho": 7.7e-9
+    },
+    "note": "Tomasi et al. (2026), “Analysis of a Space Mechanism Guiding System Behavior Based on Ground and Flight Testing”, Table 2. Guiding mechanism FE model. Elastic constants only, without electrical coupling."
+  },
+  {
+    "name": "Cyanoacrylate adhesive (interlayer)",
+    "group": "Adhesives",
+    "source": "https://www.mdpi.com/1996-1944/15/4/1307",
+    "props": {
+      "E": 1700,
+      "nu": 0.4,
+      "rho": 1.248e-9
+    },
+    "note": "Wilde et al. (2022), “Elastodynamic Behaviour of Laminate Structures with Soft Thin Interlayers: Theory and Experiment”, Table 1. Reference values for laminate interlayers. The experimental estimates in Table 2 are separate."
+  },
+  {
+    "name": "Two-component epoxy adhesive (interlayer)",
+    "group": "Adhesives",
+    "source": "https://www.mdpi.com/1996-1944/15/4/1307",
+    "props": {
+      "E": 2750,
+      "nu": 0.35,
+      "rho": 1.345e-9
+    },
+    "note": "Wilde et al. (2022), “Elastodynamic Behaviour of Laminate Structures with Soft Thin Interlayers: Theory and Experiment”, Table 1. Reference values for laminate interlayers. The experimental estimates in Table 2 are separate."
+  },
+  {
+    "name": "Two-sided epoxy tape (interlayer)",
+    "group": "Adhesives",
+    "source": "https://www.mdpi.com/1996-1944/15/4/1307",
+    "props": {
+      "E": 500,
+      "nu": 0.4,
+      "rho": 9.3e-10
+    },
+    "note": "Wilde et al. (2022), “Elastodynamic Behaviour of Laminate Structures with Soft Thin Interlayers: Theory and Experiment”, Table 1. Reference values for laminate interlayers. The experimental estimates in Table 2 are separate."
+  },
+  {
+    "name": "Hysol EA 9460 (fan blade joint)",
+    "group": "Adhesives",
+    "source": "https://www.mdpi.com/2504-477X/10/3/166",
+    "props": {
+      "E": 1669,
+      "nu": 0.332,
+      "rho": 1.55e-9
+    },
+    "note": "Yadav et al. (2026), “Design of Metal Leading Edge Cap Joint on Thin Wall Composite Fan Blade in Aircraft Engine”, Table 3. Elastic subset of the adhesive model. The study also specifies nonlinear behavior."
+  },
+  {
+    "name": "Epoxy resin (phononic crystal)",
+    "group": "Resins",
+    "source": "https://www.mdpi.com/1996-1944/16/11/3982",
+    "props": {
+      "E": 4350,
+      "nu": 0.38,
+      "rho": 1.18e-9
+    },
+    "note": "Xu and Chen (2023), “Low Frequency Attenuation Characteristics of Two-Dimensional Hollow Scatterer Locally Resonant Phonon Crystals”, Table 1. Phononic crystal host resin. The modulus column is scaled by 10¹⁰ Pa."
+  },
+  {
+    "name": "TPU (thermoplastic polyurethane, solid core model)",
+    "group": "Printing polymers",
+    "source": "https://www.mdpi.com/2073-4360/18/23/2968",
+    "props": {
+      "E": 63,
+      "nu": 0.3,
+      "rho": 1.22e-9
+    },
+    "note": "Abdelsalam et al. (2026), “Topological Influence on the Flexural Mechanics of Additively Manufactured Sandwich Structures with Fiber-Reinforced Polyamide and Cellular Thermoplastic Polyurethane”, Table 4. Study assumes ν = 0.30. E is a flexural surrogate. Density was inactive in the static baseline. Use only to reproduce the model."
+  },
+  {
+    "name": "PA-CF (carbon-filled polyamide, face model)",
+    "group": "Printing polymers",
+    "source": "https://www.mdpi.com/2073-4360/18/23/2968",
+    "props": {
+      "E": 3606,
+      "nu": 0.3,
+      "rho": 1e-9
+    },
+    "note": "Abdelsalam et al. (2026), “Topological Influence on the Flexural Mechanics of Additively Manufactured Sandwich Structures with Fiber-Reinforced Polyamide and Cellular Thermoplastic Polyurethane”, Table 4. Study assumes ν = 0.30. E is a flexural surrogate. Density was inactive in the static baseline. Use only to reproduce the model."
+  },
+  {
+    "name": "PA-GF (glass-filled polyamide, face model)",
+    "group": "Printing polymers",
+    "source": "https://www.mdpi.com/2073-4360/18/23/2968",
+    "props": {
+      "E": 2820,
+      "nu": 0.3,
+      "rho": 1.07e-9
+    },
+    "note": "Abdelsalam et al. (2026), “Topological Influence on the Flexural Mechanics of Additively Manufactured Sandwich Structures with Fiber-Reinforced Polyamide and Cellular Thermoplastic Polyurethane”, Table 4. Study assumes ν = 0.30. E is a flexural surrogate. Density was inactive in the static baseline. Use only to reproduce the model."
+  },
+  {
+    "name": "PDMS (polydimethylsiloxane, sensor film)",
+    "group": "Elastomers",
+    "source": "https://www.mdpi.com/1424-8220/17/8/1764",
+    "props": {
+      "E": 7,
+      "nu": 0.48,
+      "rho": 9.6e-10,
+      "alpha": 300
+    },
+    "note": "Guo et al. (2017), “Optimization of a VOC Sensor with a Bilayered Diaphragm Using FBAR as Strain Sensing Elements”, Table 2. VOC sensor film. Small-strain approximation for the 20 µm PDMS layer."
+  },
+  {
+    "name": "Silicone conformal coating A (−40 °C)",
+    "group": "Elastomers",
+    "source": "https://www.mdpi.com/2076-3417/12/21/11268",
+    "props": {
+      "E": 160.1,
+      "nu": 0.49,
+      "rho": 1.12e-9,
+      "alpha": 300,
+      "k": 0.2,
+      "cp": 1500
+    },
+    "note": "Zou and Descamps (2022), “Method to Predict Performances of PCB Silicone Conformal Coating under Thermal Aging”, Table 2. Silicone coating study. Temperature-specific constants, no aging evolution. Check near-incompressible locking."
+  },
+  {
+    "name": "Silicone conformal coating A (125 °C)",
+    "group": "Elastomers",
+    "source": "https://www.mdpi.com/2076-3417/12/21/11268",
+    "props": {
+      "E": 1.28,
+      "nu": 0.49,
+      "rho": 1.12e-9,
+      "alpha": 300,
+      "k": 0.2,
+      "cp": 1500
+    },
+    "note": "Zou and Descamps (2022), “Method to Predict Performances of PCB Silicone Conformal Coating under Thermal Aging”, Table 2. Silicone coating study. Temperature-specific constants, no aging evolution. Check near-incompressible locking."
+  },
+  {
+    "name": "Silicone conformal coating B (−40 °C)",
+    "group": "Elastomers",
+    "source": "https://www.mdpi.com/2076-3417/12/21/11268",
+    "props": {
+      "E": 1.33,
+      "nu": 0.49,
+      "rho": 9.8e-10,
+      "alpha": 490,
+      "k": 0.2,
+      "cp": 1500
+    },
+    "note": "Zou and Descamps (2022), “Method to Predict Performances of PCB Silicone Conformal Coating under Thermal Aging”, Table 2. Silicone coating study. Temperature-specific constants, no aging evolution. Check near-incompressible locking."
+  },
+  {
+    "name": "Silicone conformal coating B (125 °C)",
+    "group": "Elastomers",
+    "source": "https://www.mdpi.com/2076-3417/12/21/11268",
+    "props": {
+      "E": 1.92,
+      "nu": 0.49,
+      "rho": 9.8e-10,
+      "alpha": 490,
+      "k": 0.2,
+      "cp": 1500
+    },
+    "note": "Zou and Descamps (2022), “Method to Predict Performances of PCB Silicone Conformal Coating under Thermal Aging”, Table 2. Silicone coating study. Temperature-specific constants, no aging evolution. Check near-incompressible locking."
+  },
+  {
+    "name": "PCB (coating study)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2076-3417/12/21/11268",
+    "props": {
+      "E": 22000,
+      "nu": 0.15,
+      "rho": 1.9e-9,
+      "alpha": 18,
+      "k": 0.3,
+      "cp": 1369
+    },
+    "note": "Zou and Descamps (2022), “Method to Predict Performances of PCB Silicone Conformal Coating under Thermal Aging”, Table 2. Effective isotropic board properties for the coating study. No stackup resolution."
+  },
+  {
+    "name": "Chip (coating study, package surrogate)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2076-3417/12/21/11268",
+    "props": {
+      "E": 10000,
+      "nu": 0.3,
+      "rho": 1.2e-9,
+      "alpha": 50,
+      "k": 0.2,
+      "cp": 1100
+    },
+    "note": "Zou and Descamps (2022), “Method to Predict Performances of PCB Silicone Conformal Coating under Thermal Aging”, Table 8. Effective chip model in the coating analysis. Use only for the 2D package approximation."
+  },
+  {
+    "name": "AlN (aluminum nitride, power substrate)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2079-9292/11/1/62",
+    "props": {
+      "E": 310000,
+      "nu": 0.2,
+      "rho": 3.3e-9,
+      "alpha": 4.5,
+      "k": 170,
+      "cp": 750
+    },
+    "note": "Yan et al. (2021), “Study of Thermal Stress Fluctuations at the Die-Attach Solder Interface Using the Finite Element Method”, Table 1. Die-attach FEM study. Reported scalar inputs only. Solder entries are discrete temperature snapshots and omit creep."
+  },
+  {
+    "name": "Copper (die-attach model)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2079-9292/11/1/62",
+    "props": {
+      "E": 110000,
+      "nu": 0.34,
+      "rho": 8.9e-9,
+      "alpha": 17.5,
+      "k": 383,
+      "cp": 390
+    },
+    "note": "Yan et al. (2021), “Study of Thermal Stress Fluctuations at the Die-Attach Solder Interface Using the Finite Element Method”, Table 1. Die-attach FEM study. Reported scalar inputs only. Solder entries are discrete temperature snapshots and omit creep."
+  },
+  {
+    "name": "SAC405 solder (25 °C)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2079-9292/11/1/62",
+    "props": {
+      "E": 8210,
+      "nu": 0.38,
+      "rho": 7.41e-9,
+      "alpha": 26,
+      "k": 62,
+      "cp": 236
+    },
+    "note": "Yan et al. (2021), “Study of Thermal Stress Fluctuations at the Die-Attach Solder Interface Using the Finite Element Method”, Table 1. Die-attach FEM study. Reported scalar inputs only. Solder entries are discrete temperature snapshots and omit creep."
+  },
+  {
+    "name": "SAC405 solder (50 °C)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2079-9292/11/1/62",
+    "props": {
+      "E": 6330,
+      "nu": 0.38,
+      "rho": 7.41e-9,
+      "alpha": 26,
+      "k": 62,
+      "cp": 236
+    },
+    "note": "Yan et al. (2021), “Study of Thermal Stress Fluctuations at the Die-Attach Solder Interface Using the Finite Element Method”, Table 1. Die-attach FEM study. Reported scalar inputs only. Solder entries are discrete temperature snapshots and omit creep."
+  },
+  {
+    "name": "SAC405 solder (75 °C)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2079-9292/11/1/62",
+    "props": {
+      "E": 5650,
+      "nu": 0.38,
+      "rho": 7.41e-9,
+      "alpha": 26,
+      "k": 62,
+      "cp": 236
+    },
+    "note": "Yan et al. (2021), “Study of Thermal Stress Fluctuations at the Die-Attach Solder Interface Using the Finite Element Method”, Table 1. Die-attach FEM study. Reported scalar inputs only. Solder entries are discrete temperature snapshots and omit creep."
+  },
+  {
+    "name": "SAC405 solder (100 °C)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2079-9292/11/1/62",
+    "props": {
+      "E": 4620,
+      "nu": 0.38,
+      "rho": 7.41e-9,
+      "alpha": 26,
+      "k": 62,
+      "cp": 236
+    },
+    "note": "Yan et al. (2021), “Study of Thermal Stress Fluctuations at the Die-Attach Solder Interface Using the Finite Element Method”, Table 1. Die-attach FEM study. Reported scalar inputs only. Solder entries are discrete temperature snapshots and omit creep."
+  },
+  {
+    "name": "SAC405 solder (155 °C)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2079-9292/11/1/62",
+    "props": {
+      "E": 2580,
+      "nu": 0.38,
+      "rho": 7.41e-9,
+      "alpha": 26,
+      "k": 62,
+      "cp": 236
+    },
+    "note": "Yan et al. (2021), “Study of Thermal Stress Fluctuations at the Die-Attach Solder Interface Using the Finite Element Method”, Table 1. Die-attach FEM study. Reported scalar inputs only. Solder entries are discrete temperature snapshots and omit creep."
+  },
+  {
+    "name": "FR-4 (PCB reflow, 30 °C)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2227-7390/10/17/3055",
+    "props": {
+      "E": 22400,
+      "nu": 0.39,
+      "rho": 1.82e-9,
+      "k": 0.29,
+      "cp": 840
+    },
+    "note": "Guo et al. (2022), “Reliability Sensibility Analysis of the PCB Assembly concerning Warpage during the Reflow Soldering Process”, Table 2. Effective reflow model values. Only thermal properties tabulated at the selected temperature or held constant are included."
+  },
+  {
+    "name": "FR-4 (PCB reflow, 95 °C)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2227-7390/10/17/3055",
+    "props": {
+      "E": 20680,
+      "nu": 0.39,
+      "rho": 1.82e-9,
+      "k": 0.29,
+      "cp": 840
+    },
+    "note": "Guo et al. (2022), “Reliability Sensibility Analysis of the PCB Assembly concerning Warpage during the Reflow Soldering Process”, Table 2. Effective reflow model values. Only thermal properties tabulated at the selected temperature or held constant are included."
+  },
+  {
+    "name": "FR-4 (PCB reflow, 150 °C)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2227-7390/10/17/3055",
+    "props": {
+      "E": 17920,
+      "nu": 0.39,
+      "rho": 1.82e-9,
+      "k": 0.29,
+      "cp": 840
+    },
+    "note": "Guo et al. (2022), “Reliability Sensibility Analysis of the PCB Assembly concerning Warpage during the Reflow Soldering Process”, Table 2. Effective reflow model values. Only thermal properties tabulated at the selected temperature or held constant are included."
+  },
+  {
+    "name": "Silicon die (reflow, 27 °C)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2227-7390/10/17/3055",
+    "props": {
+      "E": 167000,
+      "nu": 0.3,
+      "rho": 2.33e-9,
+      "k": 156,
+      "cp": 713
+    },
+    "note": "Guo et al. (2022), “Reliability Sensibility Analysis of the PCB Assembly concerning Warpage during the Reflow Soldering Process”, Table 2. Effective reflow model values. Only thermal properties tabulated at the selected temperature or held constant are included."
+  },
+  {
+    "name": "Silicon die (reflow, 127 °C)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2227-7390/10/17/3055",
+    "props": {
+      "E": 167000,
+      "nu": 0.3,
+      "rho": 2.33e-9,
+      "k": 105,
+      "cp": 785
+    },
+    "note": "Guo et al. (2022), “Reliability Sensibility Analysis of the PCB Assembly concerning Warpage during the Reflow Soldering Process”, Table 2. Effective reflow model values. Only thermal properties tabulated at the selected temperature or held constant are included."
+  },
+  {
+    "name": "Silicon die (reflow, 227 °C)",
+    "group": "Electronics",
+    "source": "https://www.mdpi.com/2227-7390/10/17/3055",
+    "props": {
+      "E": 167000,
+      "nu": 0.3,
+      "rho": 2.33e-9,
+      "k": 80,
+      "cp": 832
+    },
+    "note": "Guo et al. (2022), “Reliability Sensibility Analysis of the PCB Assembly concerning Warpage during the Reflow Soldering Process”, Table 2. Effective reflow model values. Only thermal properties tabulated at the selected temperature or held constant are included."
+  }
+]

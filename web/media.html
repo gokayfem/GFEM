@@ -1,0 +1,129 @@
+<div class="mediaTools">
+ <div><strong>Media</strong><span id="msSubject"></span></div>
+ <button id="msLive" hidden>Run fluids live</button>
+ <label>Frame<select id="msAspect"><option value="0">16 : 9</option><option value="1">9 : 16</option><option value="2">1 : 1</option><option value="3">4 : 5</option></select></label>
+ <label>Size<select id="msSize"><option value="540">540</option><option value="720">720</option><option value="1080">1080</option><option value="2160">2160</option></select></label>
+ <select id="msExport" aria-label="Export format"><option value="png">PNG still</option><option value="webm">WebM clip</option><option value="zip">PNG sequence</option><option value="glb">GLB geometry</option></select>
+ <button id="msSave" class="msPrimary">Export</button>
+</div>
+<div class="mediaDesk">
+ <div class="mediaEdit">
+  <div class="msTabs"><button data-tab="Look">Surface</button><button data-tab="Motion">Motion</button><button data-tab="Photo" data-geo>Photo</button><button data-tab="Shader" data-geo>GLSL</button><button data-tab="Study">Source</button></div>
+  <div id="msLook">
+   <h3>Surface shader</h3>
+   <div class="msChecks" data-fluid><label><input id="msLiquid" type="checkbox">Liquid surface</label></div>
+   <label data-geo>Finish<select id="msFinish"><option value="0">Titanium</option><option value="1">Copper</option><option value="2">Porcelain</option><option value="3">Snow</option><option value="4">Stone</option></select></label>
+   <label data-color>Palette<select id="msPalette"></select></label>
+   <label data-field>Field mix<input id="msBlend" type="range" min="0" max="100"></label>
+   <label data-geo>Light angle<input id="msLight" type="range" min="-180" max="180"></label>
+   <label>Background<select id="msStage"><option value="0">Midnight</option><option value="1">Frost</option><option value="2">Black</option><option value="3">Transparent</option><option value="4">Environment</option></select></label>
+   <label data-geo>Pass<select id="msDebug"><option value="0">Studio lighting</option><option value="2">Unlit data</option><option value="1">Normals</option><option value="3">Depth</option><option value="4">Matte</option></select></label>
+   <div class="msChecks"><label data-field><input id="msContours" type="checkbox">Isolines</label><label data-geo><input id="msSmooth" type="checkbox">Smooth shading</label><label data-geo><input id="msAa" type="checkbox">Smooth edges</label><label data-geo title="Reprojects the previous view while orbiting a fixed sample. Pauses for changing results, cuts, Economy and exports."><input id="msTemporal" type="checkbox">Steady edges in motion</label></div>
+   <section data-geo>
+    <h3>Lighting</h3>
+    <div class="msChecks"><label><input id="msOutdoor" type="checkbox">PBR lighting</label><label><input id="msEnv" type="checkbox">Workshop HDR</label></div>
+    <div id="msSunPanel">
+     <label>Elevation<input id="msSun" type="range" min="1" max="85"></label>
+     <label>Roughness<input id="msRough" type="range" min="5" max="100"></label>
+     <label>Exposure<input id="msEv" type="range" min="-3" max="3" step=".1"></label>
+     <label>Haze<input id="msHaze" type="range" min="0" max="100"></label>
+     <div class="msChecks"><label><input id="msShadows" type="checkbox">Soft shadows</label><label><input id="msMeter" type="checkbox">Auto exposure</label><label><input id="msBloom" type="checkbox">Bloom</label><label><input id="msFloor" type="checkbox">Floor</label></div>
+     <div class="msGroup"><button id="msBake">Bake ambient light</button><button id="msUnbake">Clear</button></div>
+     <p id="msBakeNote"></p>
+    </div>
+    <h3>Section plane</h3>
+    <label>Section<select id="msSection"><option value="0">Off</option><option value="1">Fixed cut</option><option value="2">Sweep &amp; return</option></select></label>
+    <div id="msPlane">
+     <div class="msGroup" id="msAxes"><button>X</button><button>Y</button><button>Z</button><button>Flip</button></div>
+     <label>Offset<input id="msCut" type="range" min="-100" max="100"></label>
+     <label>Azimuth<input id="msAzimuth" type="range" min="-180" max="180"></label>
+     <label>Tilt<input id="msTilt" type="range" min="-90" max="90"></label>
+     <div class="msChecks"><label><input id="msCaps" type="checkbox">Hatch closed cuts</label></div>
+     <p id="msCutNote"></p>
+    </div>
+   </section>
+   <h3>Caption</h3>
+   <label>Title<input id="msTitle" type="text" maxlength="70"></label>
+   <div class="msChecks"><label><input id="msLabels" type="checkbox">Title, scale &amp; sample</label></div>
+  </div>
+  <div id="msMotion" hidden>
+   <section data-geo>
+    <h3>Camera</h3>
+    <label>Path<select id="msCamera"><option value="0">Fixed</option><option value="1">Arc &amp; dolly</option><option value="2">Turntable</option><option value="3">Pose A → B</option></select></label>
+    <div class="msGroup" id="msPoses"><button data-key="a">Edit A</button><button data-key="b">Edit B</button></div>
+    <label>Orbit<input id="msYaw" type="range" min="-180" max="180"></label>
+    <label>Elevation<input id="msPitch" type="range" min="-90" max="90"></label>
+    <label>Roll<input id="msRoll" type="range" min="-180" max="180"></label>
+    <label>Zoom<input id="msZoom" type="range" min="0.2" max="4" step=".01"></label>
+    <p>Drag to orbit. Shift-drag to pan. Scroll to zoom. Fit restores framing.</p>
+   </section>
+   <section data-load>
+    <h3>Linear static response</h3>
+    <div class="msChecks"><label><input id="msInfluence" type="checkbox">Scale applied loads</label></div>
+    <label>Load<input id="msLoadFactor" type="range" min="0" max="200"></label>
+    <div class="msChecks"><label><input id="msRampLoad" type="checkbox">Cycle from zero</label></div>
+    <p>Uses linear superposition. Colors span 0 to twice the original maximum. The engineering model stays unchanged.</p>
+   </section>
+   <h3>Animation</h3>
+   <label>Duration · s<select id="msSeconds"><option>2</option><option>4</option><option>6</option><option>8</option><option>12</option><option>20</option></select></label>
+   <label>Frame rate<select id="msFps"><option>12</option><option>24</option><option>30</option><option>60</option></select></label>
+   <label data-shape>Shape<input id="msShape" type="range" min="0" max="100"></label>
+   <div class="msChecks">
+    <label data-shape><input id="msPulse" type="checkbox">Cycle shape</label>
+    <label data-field><input id="msReveal" type="checkbox">Reveal field</label>
+   </div>
+   <div class="msChecks" data-geo><label><input id="msBlur" type="checkbox">Short shutter · export</label></div>
+   <p id="msTimeNote"></p>
+   <h3>Shot settings</h3>
+   <div class="msGroup"><button id="msRecipe">Save JSON</button><button id="msLoad">Load JSON</button><input id="msFile" type="file" accept=".json" hidden></div>
+   <p>Reuse camera, lighting and motion on the current source. Save simulation data separately.</p>
+  </div>
+  <div id="msPhoto" hidden>
+   <h3>Path-traced still</h3>
+   <p id="msPhotoNote"></p>
+   <label>Samples<select id="msSamples"><option>8</option><option>24</option><option>64</option><option>128</option></select></label>
+   <label>Perspective<input id="msLens" type="range" min="0" max="100"></label>
+   <label>Aperture<input id="msAperture" type="range" min="0" max="100"></label>
+   <label>Focus depth<input id="msFocus" type="range" min="-100" max="100"></label>
+   <label>Edge rounding<input id="msBevel" type="range" min="0" max="16"></label>
+   <div class="msChecks"><label><input id="msGround" type="checkbox">Ground plane</label><label><input type="checkbox" id="msDenoise">Denoise</label></div>
+   <div class="msGroup"><button id="msTraceRender">Preview</button><button class="msPrimary" id="msTraceExport">Trace PNG</button></div>
+   <h3>Product photography</h3>
+   <p>Use Workshop HDR reflections, lower the field mix and set a perspective lens. Preview before exporting.</p>
+   <div class="msGroup"><button id="msProduct">Polished metal</button><button id="msCoat">Field enamel</button></div>
+   <p>Preview traces at up to 800 px. Trace PNG uses the output size above. Orbit, scrub or play to return to the live renderer.</p>
+  </div>
+  <div id="msShader" hidden>
+   <h3>Photo textures</h3>
+   <div class="msGroup"><button id="msRock">Rock boulder</button><button id="msResetTex">Clear</button></div>
+   <div class="msGroup"><button id="msPaint">Albedo…</button><button id="msBump">Normal…</button>
+    <input hidden type="file" accept="image/png,image/jpeg,image/webp" id="msMap"></div>
+   <label>Tiling<input id="msTile" type="range" min=".1" max="12" step=".1"></label>
+   <p id="msMaps"></p>
+   <p>Triplanar mapping in the reference shape. OpenGL normals (+Y). Rock Boulder Dry by Poly Haven (CC0).</p>
+   <h3>Color expression</h3>
+   <label>Style<select id="msEffect"></select></label>
+   <textarea id="msExpression" aria-label="GLSL color expression" rows="8" spellcheck="false" maxlength="1400"></textarea>
+   <div class="msGroup"><button id="msCompile" class="msPrimary">Apply GLSL</button></div>
+   <p id="msCompiler" role="status"></p>
+   <p>Return a vec3 color. Use v for the normalized field, P for reference position, D for scaled displacement, N for the view normal and t for clip phase. Try ramp(v), bands(v) or spectrum(v). Artistic color hides the numerical legend.</p>
+  </div>
+  <div id="msStudy" hidden>
+   <h3>Active simulation</h3>
+   <p id="msCurrent"></p><div class="msGroup"><button id="msReturn">Use active view</button></div>
+   <h3>Topology study</h3>
+   <p>Optimize a plane stress cantilever with a fixed left edge and a tip load. Rotate the load from down toward +X. Replay 48 iterations.</p>
+   <label>Material · %<input id="msBudget" type="number" min="25" max="70" value="42"></label>
+   <label>Load angle · °<input id="msAngle" type="number" min="-60" max="60" value="0"></label>
+   <div class="msGroup"><button class="msPrimary" id="msTopology">Optimize plate</button></div>
+   <p>The extruded surface illustrates density. It is not a verified solid design.</p>
+   <h3>Source details</h3><p id="msNote"></p>
+   <p>Media uses a copy of the current view. Back returns to the engineering data and controls.</p>
+  </div>
+ </div>
+ <div class="mediaPlayer">
+  <div id="msStageBox"><canvas id="msPreview" aria-label="Media preview"></canvas></div>
+  <div class="msPlayerBar"><button id="msPlay">▶ Play</button><output id="msClock"></output><output id="msRate" title="Displayed preview frames per second"></output><select id="msDetail" aria-label="Preview quality" title="Preview quality. Solver steps and exported resolution are independent."><option>Adaptive</option><option>Economy</option><option>Fine</option></select><input id="msSeek" aria-label="Shot time" type="range" min="0" max="10000" step="1"><button data-geo id="msFit">Fit</button></div>
+ </div>
+</div>
+<footer><span id="msStatus" role="status"></span><button id="msStop" hidden>Cancel</button><span id="msOutput"></span></footer>

@@ -1,0 +1,124 @@
+{
+  "durationSeconds": 0.000216,
+  "rows": [
+    {
+      "N": 4,
+      "layers": 1,
+      "cells": 288,
+      "steps": 360,
+      "dtSeconds": 6e-7,
+      "limitSeconds": 0.000003126943839882287,
+      "peakAbsCellMPa": 0.060024958200944944,
+      "meanPressureMPa": 0.0162466009169209,
+      "finalMeanPressureMPa": 0.007886048737078048,
+      "peakMotionMm": 0.13617018962842142,
+      "meanMotionMm": 0.07568463560350569,
+      "peakSolidNmm": 0.037291374515598885,
+      "meanSolidNmm": 0.025144695504655618,
+      "maxEnergyError": 0.00003473731617345611,
+      "maxWorkDefect": 0.00003990406221826176,
+      "minJ": 0.9826572728463129,
+      "zPlanesMm": [
+        0,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "N": 8,
+      "layers": 2,
+      "cells": 2304,
+      "steps": 360,
+      "dtSeconds": 6e-7,
+      "limitSeconds": 0.0000015634719199411434,
+      "peakAbsCellMPa": 0.09422125211872158,
+      "meanPressureMPa": 0.008384357417170469,
+      "finalMeanPressureMPa": 0.0029591306437386105,
+      "peakMotionMm": 0.1827244033940969,
+      "meanMotionMm": 0.08898408305978135,
+      "peakSolidNmm": 0.03568760077978398,
+      "meanSolidNmm": 0.026346418636738284,
+      "maxEnergyError": 0.00008361852965901063,
+      "maxWorkDefect": 0.00013244107257492213,
+      "minJ": 0.9641324460076821,
+      "zPlanesMm": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        4.5,
+        5
+      ]
+    },
+    {
+      "N": 12,
+      "layers": 3,
+      "cells": 7776,
+      "steps": 360,
+      "dtSeconds": 6e-7,
+      "limitSeconds": 0.0000010423146132940944,
+      "peakAbsCellMPa": 0.0862004853028889,
+      "meanPressureMPa": 0.005970055772818297,
+      "finalMeanPressureMPa": -0.000868011930417572,
+      "peakMotionMm": 0.208479898292473,
+      "meanMotionMm": 0.09247529694154166,
+      "peakSolidNmm": 0.03671570898312591,
+      "meanSolidNmm": 0.026802252426245895,
+      "maxEnergyError": 0.0001293676667108072,
+      "maxWorkDefect": 0.00018994430815549734,
+      "minJ": 0.9533748884958435,
+      "zPlanesMm": [
+        0,
+        0.6666666666666666,
+        1.3333333333333333,
+        2,
+        2.6666666666666665,
+        3.3333333333333335,
+        4,
+        4.333333333333333,
+        4.666666666666667,
+        5
+      ]
+    }
+  ],
+  "space": [
+    {
+      "from": [
+        4,
+        1
+      ],
+      "to": [
+        8,
+        2
+      ],
+      "percent": {
+        "peakAbsCellMPa": 56.970125332362656,
+        "meanPressureMPa": -48.393159528907205,
+        "peakMotionMm": 34.1882565433093,
+        "meanMotionMm": 17.57218932247806,
+        "peakSolidNmm": -4.300656000609604,
+        "meanSolidNmm": 4.779231197530964
+      }
+    },
+    {
+      "from": [
+        8,
+        2
+      ],
+      "to": [
+        12,
+        3
+      ],
+      "percent": {
+        "peakAbsCellMPa": -8.512693936317328,
+        "meanPressureMPa": -28.795309219617494,
+        "peakMotionMm": 14.095268294748276,
+        "meanMotionMm": 3.923413897983119,
+        "peakSolidNmm": 2.8808554816728504,
+        "meanSolidNmm": 1.73015465894093
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+namespace gfem
+
+fn ml_apply(n:u64,h:[u32],d:[f64],r:[f64],mut z:[f64],mut work:[f64]){
+    if h[0]==1 { ml_mg(n,h,d,r,mut z,mut work) }
+    else { ml_dd(n,h,d,r,mut z,mut work) }
+}
+
+/// Multilevel PCG with a packed symmetric V-cycle or two-level Schwarz.
+/// Assembly, search and true residual use the original lower CSC operator.
+@export("gfem_pcgm")
+pub fn pcgm(ptr:[u32], col:[u32], a:[f64], b:[f64], h:[u32], d:[f64], mut out:[f64], mut r:[f64], mut p:[f64], mut y:[f64], mut work:[f64]) -> i32 {
+    if !valid_sparse(ptr,col,a) { return 0 }
+    let n=ptr.len()-1
+    if b.len()!=n || out.len()!=n+2 || r.len()!=n || p.len()!=n || y.len()!=n { return 0 }
+    if h.len()<1 || n>160000 || a.len()>8000000 { return 0 }
+    if h[0]==1 {
+        if !ml_mg_valid(n,h,d,work.len()) { return 0 }
+    } else if h[0]==2 {
+        if !ml_dd_valid(n,h,d,work.len()) { return 0 }
+    } else { return 0 }
+    let scale=0.0
+    for i in 0..n {
+        if !std.f64.is_finite(b[i]) { return 0 }
+        if a[ptr[i].to_u64()]<=0.0 { return -4 }
+        let v=std.f64.abs(b[i])
+        if v>scale { scale=v }
+        out[i]=0.0
+    }
+    out[n]=0.0
+    out[n+1]=0.0
+    if scale==0.0 { return 1 }
+    let norm=0.0
+    let rz=0.0
+    for i in 0..n {
+        r[i]=b[i]/scale
+        norm+=r[i]*r[i]
+    }
+    ml_apply(n,h,d,r,mut p,mut work)
+    for i in 0..n {
+        rz+=r[i]*p[i]
+    }
+    for step in 0..5000 {
+        if step>4*n+100 || step*a.len()>250000000 { return -6 }
+        pcg_mul(ptr,col,a,p,mut y)
+        let curvature=0.0
+        for i in 0..n { curvature+=p[i]*y[i] }
+        if curvature<=0.0 || rz<=0.0 || !std.f64.is_finite(curvature) || !std.f64.is_finite(rz) { return -4 }
+        let alpha=rz/curvature
+        let rr=0.0
+        for i in 0..n {
+            out[i]+=alpha*p[i]
+            r[i]-=alpha*y[i]
+            rr+=r[i]*r[i]
+        }
+        if !std.f64.is_finite(rr) { return -4 }
+        let restart=rr<=1.0e-20*norm
+        if restart {
+            // A recursive residual may be artificially small from roundoff.
+            pcg_mul(ptr,col,a,out,mut y)
+            rr=0.0
+            for i in 0..n {
+                r[i]=b[i]/scale-y[i]
+                rr+=r[i]*r[i]
+            }
+            if rr<=1.0e-20*norm {
+                for i in 0..n {
+                    out[i]*=scale
+                    if !std.f64.is_finite(out[i]) { return -4 }
+                }
+                out[n]=(step+1).to_f64()
+                out[n+1]=std.f64.sqrt(rr/norm)
+                return 1
+            }
+        }
+        ml_apply(n,h,d,r,mut y,mut work)
+        let next=0.0
+        for i in 0..n {
+            next+=r[i]*y[i]
+        }
+        let beta=if restart { 0.0 } else { next/rz }
+        for i in 0..n { p[i]=y[i]+beta*p[i] }
+        rz=next
+    }
+    -6
+}

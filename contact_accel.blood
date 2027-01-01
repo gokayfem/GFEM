@@ -1,0 +1,64 @@
+namespace gfem
+
+// Truncated diagonally preconditioned conjugate gradients on the positive
+// face of the frictionless force orthant. Stop at the first bound and let
+// coordinate descent update membership. Singular compliance is possible.
+fn contact_correction(w:[f64], mut g:[f64], mut f:[f64], tol:f64) -> u64 {
+    let n=f.len()
+    let p:[f64;2048]=[0.0;2048]
+    let v:[f64;2048]=[0.0;2048]
+    let old=0.0
+    let work:u64=0
+    for step in 0..32 {
+        let rho=0.0
+        let err=0.0
+        for i in 0..n {
+            if f[i]>0.0 {
+                rho+=g[i]*g[i]/w[n*i+i]
+                let e=std.f64.abs(g[i])
+                if e>err { err=e }
+            }
+        }
+        if err<=tol || rho<=0.0 { return work }
+        let beta=if step==0 {0.0} else {rho/old}
+        let bound=1.0e100
+        let hit=n
+        for i in 0..n {
+            v[i]=0.0
+            if f[i]<=0.0 { continue }
+            p[i]=beta*p[i]-g[i]/w[n*i+i]
+            if p[i]<0.0 && -f[i]/p[i]<bound {
+                bound= -f[i]/p[i]
+                hit=i
+            }
+        }
+        for i in 0..n {
+            if p[i]==0.0 {continue}
+            for j in 0..n { v[j]+=p[i]*w[n*i+j] }
+            work+=n
+        }
+        let curvature=0.0
+        let descent=0.0
+        for i in 0..n {
+            curvature+=p[i]*v[i]
+            descent-=p[i]*g[i]
+        }
+        if !std.f64.is_finite(curvature) || !std.f64.is_finite(descent) || curvature<=0.0 || descent<=0.0 {return work}
+        let fraction=descent/curvature
+        let alpha=if bound<fraction {bound} else {fraction}
+        if alpha>=1.0e100 {return work}
+        let clipped=false
+        for i in 0..n {
+            g[i]+=alpha*v[i]
+            if f[i]<=0.0 {continue}
+            f[i]+=alpha*p[i]
+            if f[i]<=0.0 || (i==hit && alpha==bound) {
+                f[i]=0.0
+                clipped=true
+            }
+        }
+        if clipped { return work }
+        old=rho
+    }
+    work
+}

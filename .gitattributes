@@ -1,0 +1,8 @@
+# Preserve source bytes so the bundled page rebuilds identically across platforms.
+* -text
+GFEM.html -diff linguist-generated=true
+gfem.h linguist-generated=true
+*.wasm binary
+*.hdr binary
+*.jpg binary
+materials/freecad-source/** linguist-vendored

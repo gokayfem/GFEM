@@ -1,0 +1,642 @@
+[
+  {
+    "name": "T300/5208 carbon epoxy (UD ply)",
+    "source": "https://www.mdpi.com/2073-4360/18/11/1290",
+    "note": "Gök (2026), Table 2. Axis 1 follows fibers, 2 is transverse in-plane, 3 is through thickness. Study assumes ν23 = 0.40 and tabulates G23 from transverse isotropy.",
+    "group": "Carbon composites",
+    "props": {
+      "ortho": [
+        181000,
+        10300,
+        10300,
+        0.28,
+        0.4,
+        0.28,
+        7170,
+        3678,
+        7170
+      ],
+      "rho": 1.54e-9
+    }
+  },
+  {
+    "name": "Carbon epoxy UD prepreg (turboexpander)",
+    "source": "https://www.mdpi.com/2313-7673/4/1/27",
+    "note": "Gad-el-Hak (2019), Table 2. Local x/y/z = 1/2/3. Align 1 with fibers, 2 across fibers in the ply and 3 normal to it. Rotate each ply to its assigned blade angle.",
+    "group": "Carbon composites",
+    "props": {
+      "ortho": [
+        121000,
+        8600,
+        8600,
+        0.27,
+        0.4,
+        0.27,
+        4700,
+        3100,
+        4700
+      ],
+      "rho": 1.49e-9
+    }
+  },
+  {
+    "name": "CFRP (unidirectional lap joint)",
+    "source": "https://www.mdpi.com/1996-1944/18/11/2423",
+    "note": "Takamura et al. (2025), Table 1, UD row. Axis 1 follows fiber and loading direction. Axes 2 and 3 are equivalent transverse directions. Homogenized laminate constants.",
+    "group": "Carbon composites",
+    "props": {
+      "ortho": [
+        152000,
+        8210,
+        8210,
+        0.25,
+        0.35,
+        0.25,
+        4360,
+        3000,
+        4360
+      ],
+      "rho": 1.24e-9
+    }
+  },
+  {
+    "name": "Apuleia leiocarpa (P26N)",
+    "source": "https://www.mdpi.com/1996-1944/16/13/4870",
+    "note": "Bertoldo et al. (2023), Tables 1 and 7. Axes 1/2/3 = longitudinal (grain), radial, tangential. Ultrasound means for P26N. Shared species mean density and 10.6% mean moisture. Geometry comparison only.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        16136,
+        2574,
+        1904,
+        0.62,
+        0.55,
+        0.58,
+        1514,
+        673,
+        1193
+      ],
+      "rho": 8.02e-10
+    }
+  },
+  {
+    "name": "Apuleia leiocarpa (P26A)",
+    "source": "https://www.mdpi.com/1996-1944/16/13/4870",
+    "note": "Bertoldo et al. (2023), Tables 1 and 7. Axes 1/2/3 = longitudinal (grain), radial, tangential. Ultrasound means for P26A. Shared species mean density and 10.6% mean moisture. Geometry comparison only.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        16252,
+        2583,
+        1886,
+        0.51,
+        0.6,
+        0.49,
+        1541,
+        704,
+        1191
+      ],
+      "rho": 8.02e-10
+    }
+  },
+  {
+    "name": "Apuleia leiocarpa (P18)",
+    "source": "https://www.mdpi.com/1996-1944/16/13/4870",
+    "note": "Bertoldo et al. (2023), Tables 1 and 7. Axes 1/2/3 = longitudinal (grain), radial, tangential. Ultrasound means for P18. Shared species mean density and 10.6% mean moisture. Geometry comparison only.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        15749,
+        2599,
+        1808,
+        0.62,
+        0.54,
+        0.71,
+        1479,
+        662,
+        1130
+      ],
+      "rho": 8.02e-10
+    }
+  },
+  {
+    "name": "Dinizia excelsa (P26N)",
+    "source": "https://www.mdpi.com/1996-1944/16/13/4870",
+    "note": "Bertoldo et al. (2023), Tables 1 and 8. Axes 1/2/3 = longitudinal (grain), radial, tangential. Ultrasound means for P26N. Shared species mean density and 11.6% mean moisture. Geometry comparison only.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        21767,
+        3346,
+        2446,
+        0.76,
+        0.55,
+        0.63,
+        2111,
+        918,
+        1496
+      ],
+      "rho": 1.083e-9
+    }
+  },
+  {
+    "name": "Dinizia excelsa (P26A)",
+    "source": "https://www.mdpi.com/1996-1944/16/13/4870",
+    "note": "Bertoldo et al. (2023), Tables 1 and 8. Axes 1/2/3 = longitudinal (grain), radial, tangential. Ultrasound means for P26A. Shared species mean density and 11.6% mean moisture. Geometry comparison only.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        22303,
+        3155,
+        2450,
+        0.77,
+        0.55,
+        0.74,
+        1758,
+        849,
+        1422
+      ],
+      "rho": 1.083e-9
+    }
+  },
+  {
+    "name": "Dinizia excelsa (P18)",
+    "source": "https://www.mdpi.com/1996-1944/16/13/4870",
+    "note": "Bertoldo et al. (2023), Tables 1 and 8. Axes 1/2/3 = longitudinal (grain), radial, tangential. Ultrasound means for P18. Shared species mean density and 11.6% mean moisture. Geometry comparison only.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        22107,
+        3293,
+        2519,
+        0.71,
+        0.53,
+        0.71,
+        2132,
+        864,
+        1430
+      ],
+      "rho": 1.083e-9
+    }
+  },
+  {
+    "name": "Cedrelinga catenaeformis (P26N)",
+    "source": "https://www.mdpi.com/1996-1944/16/13/4870",
+    "note": "Bertoldo et al. (2023), Tables 1 and 9. Axes 1/2/3 = longitudinal (grain), radial, tangential. Ultrasound means for P26N. Shared species mean density and 12.6% mean moisture. Geometry comparison only.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        11723,
+        1250,
+        624,
+        0.5,
+        0.79,
+        0.85,
+        921,
+        183,
+        602
+      ],
+      "rho": 5.01e-10
+    }
+  },
+  {
+    "name": "Cedrelinga catenaeformis (P26A)",
+    "source": "https://www.mdpi.com/1996-1944/16/13/4870",
+    "note": "Bertoldo et al. (2023), Tables 1 and 9. Axes 1/2/3 = longitudinal (grain), radial, tangential. Ultrasound means for P26A. Shared species mean density and 12.6% mean moisture. Geometry comparison only.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        8323,
+        1163,
+        604,
+        0.55,
+        0.84,
+        0.59,
+        967,
+        239,
+        618
+      ],
+      "rho": 5.01e-10
+    }
+  },
+  {
+    "name": "Cedrelinga catenaeformis (P18)",
+    "source": "https://www.mdpi.com/1996-1944/16/13/4870",
+    "note": "Bertoldo et al. (2023), Tables 1 and 9. Axes 1/2/3 = longitudinal (grain), radial, tangential. Ultrasound means for P18. Shared species mean density and 12.6% mean moisture. Geometry comparison only.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        10182,
+        1126,
+        620,
+        0.66,
+        0.84,
+        0.69,
+        884,
+        229,
+        643
+      ],
+      "rho": 5.01e-10
+    }
+  },
+  {
+    "name": "Resonant spruce (acoustic grade A)",
+    "source": "https://www.mdpi.com/1999-4907/12/8/1122",
+    "note": "Dinulică et al. (2021), Table 5. Axes 1/2/3 = longitudinal (grain), radial, tangential. Grade means from ultrasound. Negative νRT retained as published. Acoustic grading only.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        10250.58,
+        1193.65,
+        797.77,
+        0.43,
+        -0.38,
+        0.46,
+        1007.5,
+        781.05,
+        937.12
+      ],
+      "rho": 4.38e-10
+    }
+  },
+  {
+    "name": "Sycamore maple (acoustic grade A)",
+    "source": "https://www.mdpi.com/1999-4907/14/2/197",
+    "note": "Dinulica et al. (2023), Table 3. Axes 1/2/3 = longitudinal (grain), radial, tangential. Ultrasound means. Published G values repeat across grades and disagree with some specific moduli. Check before reuse.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        10968,
+        1920,
+        1074,
+        0.394,
+        0.14,
+        0.445,
+        1648,
+        1259,
+        1560
+      ],
+      "rho": 6.1e-10
+    }
+  },
+  {
+    "name": "Resonant spruce (acoustic grade B)",
+    "source": "https://www.mdpi.com/1999-4907/12/8/1122",
+    "note": "Dinulică et al. (2021), Table 5. Axes 1/2/3 = longitudinal (grain), radial, tangential. Grade means from ultrasound. Negative νRT retained as published. Acoustic grading only.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        9421.53,
+        993.4,
+        564.87,
+        0.44,
+        -0.29,
+        0.47,
+        759.28,
+        599.95,
+        735.15
+      ],
+      "rho": 3.81e-10
+    }
+  },
+  {
+    "name": "Sycamore maple (acoustic grade B)",
+    "source": "https://www.mdpi.com/1999-4907/14/2/197",
+    "note": "Dinulica et al. (2023), Table 3. Axes 1/2/3 = longitudinal (grain), radial, tangential. Ultrasound means. Published G values repeat across grades and disagree with some specific moduli. Check before reuse.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        8775,
+        2030,
+        1164,
+        0.335,
+        0.085,
+        0.423,
+        1648,
+        1259,
+        1560
+      ],
+      "rho": 6.01e-10
+    }
+  },
+  {
+    "name": "Resonant spruce (acoustic grade C)",
+    "source": "https://www.mdpi.com/1999-4907/12/8/1122",
+    "note": "Dinulică et al. (2021), Table 5. Axes 1/2/3 = longitudinal (grain), radial, tangential. Grade means from ultrasound. Negative νRT retained as published. Acoustic grading only.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        9595.21,
+        1153.88,
+        707.97,
+        0.43,
+        -0.33,
+        0.46,
+        899.97,
+        711.8,
+        898.57
+      ],
+      "rho": 4.46e-10
+    }
+  },
+  {
+    "name": "Sycamore maple (acoustic grade C)",
+    "source": "https://www.mdpi.com/1999-4907/14/2/197",
+    "note": "Dinulica et al. (2023), Table 3. Axes 1/2/3 = longitudinal (grain), radial, tangential. Ultrasound means. Published G values repeat across grades and disagree with some specific moduli. Check before reuse.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        8359,
+        2044,
+        1096,
+        0.331,
+        0.072,
+        0.422,
+        1648,
+        1259,
+        1560
+      ],
+      "rho": 5.92e-10
+    }
+  },
+  {
+    "name": "Resonant spruce (acoustic grade D)",
+    "source": "https://www.mdpi.com/1999-4907/12/8/1122",
+    "note": "Dinulică et al. (2021), Table 5. Axes 1/2/3 = longitudinal (grain), radial, tangential. Grade means from ultrasound. Negative νRT retained as published. Acoustic grading only.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        7011,
+        1221.37,
+        839,
+        0.4,
+        -0.59,
+        0.44,
+        1030.85,
+        670.03,
+        845.08
+      ],
+      "rho": 3.94e-10
+    }
+  },
+  {
+    "name": "Sycamore maple (acoustic grade D)",
+    "source": "https://www.mdpi.com/1999-4907/14/2/197",
+    "note": "Dinulica et al. (2023), Table 3. Axes 1/2/3 = longitudinal (grain), radial, tangential. Ultrasound means. Published G values repeat across grades and disagree with some specific moduli. Check before reuse.",
+    "group": "Wood",
+    "props": {
+      "ortho": [
+        9626,
+        2044,
+        1157,
+        0.365,
+        0.168,
+        0.431,
+        1648,
+        1259,
+        1560
+      ],
+      "rho": 6.24e-10
+    }
+  },
+  {
+    "name": "IM7/8552 (guided-wave benchmark)",
+    "group": "Carbon composites",
+    "source": "https://ntrs.nasa.gov/api/citations/20190025948/downloads/20190025948.pdf?attachment=true#page=5",
+    "note": "Leckey et al. (NASA NTRS 20190025948), Table 1. Single ply. Axis 1 follows the fiber, 2 is transverse in-plane and 3 is through thickness. The reported ν23 of 0.5 is admissible in this orthotropic set.",
+    "props": {
+      "ortho": [
+        171400,
+        9080,
+        9080,
+        0.32,
+        0.5,
+        0.32,
+        5290,
+        2800,
+        5290
+      ],
+      "rho": 1.57e-9
+    }
+  },
+  {
+    "name": "T700/2500 CFRP (hole drilling)",
+    "group": "Carbon composites",
+    "source": "https://doi.org/10.3390/s21227447",
+    "note": "Ammar et al. (2021), Table 2. Axes 1/2/3 are longitudinal, transverse and normal to the ply. Thermal anisotropy is outside this elastic card.",
+    "props": {
+      "ortho": [
+        130100,
+        8030,
+        9100,
+        0.31,
+        0.49,
+        0.31,
+        5220,
+        3100,
+        5220
+      ],
+      "rho": 1.525e-9
+    }
+  },
+  {
+    "name": "Kevlar epoxy (vibration study)",
+    "group": "Fiber composites",
+    "source": "https://doi.nrct.go.th/ListDoi/Download/596112?Resolve_DOI=10.14456%2Fitjemast.2021.169#page=4",
+    "note": "Mat Norman and Mahmud (2021), Table 1. Axis 1 follows the primary ply direction. Axes 2 and 3 have equivalent transverse properties. Use individual laminae for the hybrid layup.",
+    "props": {
+      "ortho": [
+        80000,
+        5500,
+        5500,
+        0.34,
+        0.33,
+        0.34,
+        2200,
+        1800,
+        2200
+      ],
+      "rho": 1.381e-9
+    }
+  },
+  {
+    "name": "Glass epoxy (vibration study)",
+    "group": "Fiber composites",
+    "source": "https://doi.nrct.go.th/ListDoi/Download/596112?Resolve_DOI=10.14456%2Fitjemast.2021.169#page=4",
+    "note": "Mat Norman and Mahmud (2021), Table 1. Axis 1 follows the primary ply direction. Axes 2 and 3 have equivalent transverse properties. Use individual laminae for the hybrid layup.",
+    "props": {
+      "ortho": [
+        44930,
+        14040,
+        14040,
+        0.2481,
+        0.3775,
+        0.2481,
+        5263,
+        5101,
+        5263
+      ],
+      "rho": 2.081e-9
+    }
+  },
+  {
+    "name": "E-glass epoxy woven (plate model)",
+    "group": "Woven composites",
+    "source": "https://res.mdpi.com/d_attachment/jcs/jcs-04-00148/article_deploy/jcs-04-00148.pdf#page=12",
+    "note": "AlOmari et al. (2020), Table 7. Axis 1 is the stiff local direction. Axes 2 and 3 have equivalent transverse properties. The paper labels these plies woven but assigns unequal in-plane moduli. Verify orientation and stiffness before reuse.",
+    "props": {
+      "ortho": [
+        50000,
+        8000,
+        8000,
+        0.3,
+        0.4,
+        0.3,
+        5000,
+        1000,
+        5000
+      ],
+      "rho": 2e-9
+    }
+  },
+  {
+    "name": "Carbon epoxy woven (plate model)",
+    "group": "Woven composites",
+    "source": "https://res.mdpi.com/d_attachment/jcs/jcs-04-00148/article_deploy/jcs-04-00148.pdf#page=12",
+    "note": "AlOmari et al. (2020), Table 7. Axis 1 is the stiff local direction. Axes 2 and 3 have equivalent transverse properties. The paper labels these plies woven but assigns unequal in-plane moduli. Verify orientation and stiffness before reuse.",
+    "props": {
+      "ortho": [
+        400000,
+        30000,
+        30000,
+        0.3,
+        0.4,
+        0.3,
+        6000,
+        4000,
+        6000
+      ],
+      "rho": 1.54e-9
+    }
+  },
+  {
+    "name": "Nomex ECA-R 4.8-29 (minimum)",
+    "group": "Honeycomb cores",
+    "source": "https://cdn.techscience.cn/files/cmc/2006/v4n2/cmc.2006.004.063.pdf#page=5",
+    "note": "Gornet et al. (2006), Table 1. Homogenized ECA-R 4.8 core, 51 µm walls. Axes 1/2/3 follow W, L and thickness per G13 and G23 labels. Each density shares a Poisson triplet across the minimum and typical columns.",
+    "props": {
+      "ortho": [
+        44.5,
+        4.4,
+        79.4,
+        0.2606,
+        0.0219,
+        0.224,
+        0.5,
+        8.6,
+        14.6
+      ],
+      "rho": 2.9e-11
+    }
+  },
+  {
+    "name": "Nomex ECA-R 4.8-29 (typical)",
+    "group": "Honeycomb cores",
+    "source": "https://cdn.techscience.cn/files/cmc/2006/v4n2/cmc.2006.004.063.pdf#page=5",
+    "note": "Gornet et al. (2006), Table 1. Homogenized ECA-R 4.8 core, 51 µm walls. Axes 1/2/3 follow W, L and thickness per G13 and G23 labels. Each density shares a Poisson triplet across the minimum and typical columns.",
+    "props": {
+      "ortho": [
+        72.5,
+        7.1,
+        129.5,
+        0.2606,
+        0.0219,
+        0.224,
+        0.9,
+        14.1,
+        23.9
+      ],
+      "rho": 2.9e-11
+    }
+  },
+  {
+    "name": "Nomex ECA-R 4.8-48 (minimum)",
+    "group": "Honeycomb cores",
+    "source": "https://cdn.techscience.cn/files/cmc/2006/v4n2/cmc.2006.004.063.pdf#page=5",
+    "note": "Gornet et al. (2006), Table 1. Homogenized ECA-R 4.8 core, 51 µm walls. Axes 1/2/3 follow W, L and thickness per G13 and G23 labels. Each density shares a Poisson triplet across the minimum and typical columns.",
+    "props": {
+      "ortho": [
+        101.1,
+        9.9,
+        180.5,
+        0.2606,
+        0.0219,
+        0.224,
+        1.2,
+        19.6,
+        33.3
+      ],
+      "rho": 4.8e-11
+    }
+  },
+  {
+    "name": "Nomex ECA-R 4.8-48 (typical)",
+    "group": "Honeycomb cores",
+    "source": "https://cdn.techscience.cn/files/cmc/2006/v4n2/cmc.2006.004.063.pdf#page=5",
+    "note": "Gornet et al. (2006), Table 1. Homogenized ECA-R 4.8 core, 51 µm walls. Axes 1/2/3 follow W, L and thickness per G13 and G23 labels. Each density shares a Poisson triplet across the minimum and typical columns.",
+    "props": {
+      "ortho": [
+        128.7,
+        12.6,
+        229.8,
+        0.2606,
+        0.0219,
+        0.224,
+        1.6,
+        25,
+        42.4
+      ],
+      "rho": 4.8e-11
+    }
+  },
+  {
+    "name": "Nomex ECA-R 4.8-64 (minimum)",
+    "group": "Honeycomb cores",
+    "source": "https://cdn.techscience.cn/files/cmc/2006/v4n2/cmc.2006.004.063.pdf#page=5",
+    "note": "Gornet et al. (2006), Table 1. Homogenized ECA-R 4.8 core, 51 µm walls. Axes 1/2/3 follow W, L and thickness per G13 and G23 labels. Each density shares a Poisson triplet across the minimum and typical columns.",
+    "props": {
+      "ortho": [
+        129.6,
+        12.7,
+        231.4,
+        0.2606,
+        0.0219,
+        0.224,
+        1.6,
+        25.1,
+        42.7
+      ],
+      "rho": 6.4e-11
+    }
+  },
+  {
+    "name": "Nomex ECA-R 4.8-64 (typical)",
+    "group": "Honeycomb cores",
+    "source": "https://cdn.techscience.cn/files/cmc/2006/v4n2/cmc.2006.004.063.pdf#page=5",
+    "note": "Gornet et al. (2006), Table 1. Homogenized ECA-R 4.8 core, 51 µm walls. Axes 1/2/3 follow W, L and thickness per G13 and G23 labels. Each density shares a Poisson triplet across the minimum and typical columns.",
+    "props": {
+      "ortho": [
+        152,
+        14.9,
+        271.5,
+        0.2606,
+        0.0219,
+        0.224,
+        1.9,
+        29.5,
+        50.1
+      ],
+      "rho": 6.4e-11
+    }
+  }
+]

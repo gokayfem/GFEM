@@ -1,0 +1,88 @@
+#gfemSubpages[hidden],#gfemSubpages dialog[hidden],main[hidden]{display:none!important}
+#gfemSubpages{display:flex;flex-direction:column;min-height:0;background:white;color:#243749;font:13px/1.4 "Segoe UI",sans-serif}
+#gfemSubpages .subTrail{display:flex;gap:14px;align-items:center;background:#f2f5f8;border-bottom:1px solid #bcc8d2;padding:6px 12px;white-space:nowrap}
+#gfemSubpages .subTrail span{overflow:hidden;text-overflow:ellipsis}
+#gfemBack{background:white;color:#1763a3;font:600 13px "Segoe UI",sans-serif;padding:4px 9px;border:1px solid #bcc8d2;border-radius:2px;width:auto}
+#gfemBack:hover{background:#e0edfa;border-color:#1763a3}
+#gfemSubpages dialog[open]{position:static;inset:auto;flex:1;box-sizing:border-box;margin:0;min-height:0;width:100%;height:auto;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none;overflow:auto;background:white;color:#243749;font:inherit}
+#gfemSubpages #gfemCommands[open]{display:flex;flex-direction:column}
+#gfemSubpages #fcList{flex:1;max-height:none;min-height:0}
+#gfemSubpages #fcList [role=option]{border-bottom:1px solid #edf1f5;padding-inline:18px}
+#gfemSubpages #mcCreate form{width:100%;padding:0 16px 14px}
+#gfemSubpages #mcCreate header{margin:0 -16px 10px}
+#gfemSubpages #mcCreate :is(label,.mcFiles,#mcInputs){max-width:840px}
+#gfemSubpages #mcInputs{align-items:end;column-gap:16px}
+#gfemSubpages #mcCreate label{margin:6px 0}
+#gfemSubpages #mcCreate #mcError{color:#983422}
+#gfemSubpages #mcCreate #mcError:empty{display:none}
+#gfemSubpages #mcCredits pre{height:auto;overflow-wrap:anywhere}
+#gfemSubpages :is(header,.gdHeading,.ck-bar){position:static;background:#e6edf4;color:#243749;padding:6px 14px;border-bottom:1px solid #bcc8d2}
+#gfemSubpages :is(#mcTotal,#mcClose,.gdHeading span){color:#243749}
+#gfemSubpages #modelCheck .ck-actions button{background:#1763a3}
+#gfemSubpages #modelCheck :is(h2,h3){font-size:15px;margin:6px 0}
+#gfemSubpages :is(#about,#mcCredits) pre{background:#f1f5f8;color:#243749;border:1px solid #bcc8d2;padding:12px}
+#gfemSubpages :is(input,select,button,summary):focus-visible{outline:2px solid #1763a3;outline-offset:-2px}
+#gfemSubpages :is(#materialCatalog,#mcCreate) label{text-transform:none;letter-spacing:normal}
+#gfemSubpages :is(#studyGuide,#materialCatalog,#modelCheck) th{background:#e6edf4;color:#243749;font-weight:600}
+#gfemSubpages :is(#studyGuide,#materialCatalog,#modelCheck) tr:nth-child(even):not(.chosen,:hover){background:#f5f8fa}
+#gfemSubpages #studyGuide :is(th,td){padding:8px 14px}
+#gfemSubpages #studyGuide td button,#gfemSubpages #modelCheck summary{color:#1763a3}
+#gfemSubpages #modelCheck :is(.ck-actions,.ck-status:not(.ck-clear,.ck-warning,.ck-error)){background:#f3f6f8}
+#gfemSubpages #modelCheck :is(.ck-note,dt,table){font:inherit}
+#gfemSubpages #modelCheck .ck-body{flex:1}
+#gfemSubpages #modelCheck .ck-issues li{max-width:none}
+#gfemSubpages #modelCheck button:hover{box-shadow:none;border-color:#1763a3}
+#gfemSubpages #about{padding:0 18px 20px;line-height:1.55}
+#gfemSubpages #about>form{float:right;padding-top:5px}
+#gfemSubpages #about>b{display:block;background:#e6edf4;margin:0 -18px;padding:7px 18px;border-bottom:1px solid #bcc8d2;font-size:15px}
+#gfemSubpages #about p{max-width:118ch}
+#gfemSubpages #about details{border-top:1px solid #bcc8d2;padding-top:10px}
+#gfemSubpages #about summary{color:#1763a3;cursor:pointer}
+#gfemSubpages :is(#about,#mcCredits) button{padding:4px 9px;font:inherit;background:white;border:1px solid #bcc8d2;color:#243749;border-radius:2px}
+#gfemSubpages #mcCredits pre{line-height:1.5;white-space:pre-wrap}
+#gfemSubpages #fcList small{min-width:145px;text-align:left}
+#mcDeleteRow:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;background:#fff4e4;border:1px solid #e2c18c;overflow-wrap:anywhere}
+#materialCatalog #mcConfirmDelete{background:#973e31;border-color:#973e31;color:white}
+@media(max-width:770px){
+ #gfemSubpages .subTrail{gap:8px;padding:5px 8px}
+ #gfemSubpages .subTrail span{white-space:normal;line-height:1.25;font-size:12px}
+ #gfemSubpages :is(.gdFilters,.gdHelp,.mcTools,.mcAction){padding:6px 8px;gap:6px}
+ #gfemSubpages .mcTools{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end}
+ #gfemSubpages .mcAction{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+ #gfemSubpages :is(#materialCatalog,#mcCreate) label{font-size:12px}
+ #gfemSubpages #materialCatalog :is(select,input){font-size:13px}
+ #gfemSubpages #materialCatalog #mcList :is(th,td){min-width:0;font-size:12px}
+ #gfemSubpages #materialCatalog #mcList th:first-child{width:43%}
+ #gfemSubpages #materialCatalog #mcList th:last-child{width:28%}
+ #gfemSubpages #mcLocal{padding:6px 8px}
+ #gfemSubpages #mcLocal[open]{max-height:26vh;overflow:auto}
+ #gfemSubpages #mcDetail{padding:8px}
+ #gfemSubpages #mcDetail h3{margin:2px 0;font-size:15px}
+ #gfemSubpages #mcDetail p{margin:3px 0 6px}
+ #gfemSubpages #mcCreate form{padding-inline:10px}
+ #gfemSubpages #mcCreate header{margin-inline:-10px}
+ #gfemSubpages #mcInputs{column-gap:10px}
+ #gfemSubpages #modelCheck :is(.ck-status,.ck-body,.ck-actions){padding:8px 10px}
+ #gfemSubpages #fcList small{min-width:0;max-width:33%;text-align:right}
+ #gfemSubpages #fcList [role=option]{padding-inline:10px}
+ #gfemSubpages #gfemCommands input{font-size:13px}
+ #gfemSubpages #gfemCommands .fcSearch{padding:7px 8px;gap:6px}
+ #gfemSubpages #gfemCommands .fcFooter{padding:6px 8px}
+ #gfemSubpages #gfemCommands .fcFooter span:last-child{white-space:nowrap}
+ #gfemSubpages #about{padding-inline:12px}
+ #gfemSubpages #about>b{margin-inline:-12px;padding-inline:12px}
+ #gfemSubpages #mcCredits{padding:8px}
+}
+@media(max-width:560px){
+ #gfemSubpages #studyGuide table{display:block;min-width:0}
+ #gfemSubpages #studyGuide thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #gfemSubpages #studyGuide tbody{display:block}
+ #gfemSubpages #studyGuide tr{display:block;border-bottom:1px solid #bcc8d2;padding:8px 10px}
+ #gfemSubpages #studyGuide td{display:block;min-width:0;padding:2px 0;border:0;overflow-wrap:anywhere}
+ #gfemSubpages #studyGuide td:first-child{display:grid;grid-template-columns:1fr auto;column-gap:8px}
+ #gfemSubpages #studyGuide td:first-child div{grid-column:1;font-size:12px}
+ #gfemSubpages #studyGuide td:first-child button{grid-column:2;grid-row:1/3;max-width:150px;text-align:right}
+ #gfemSubpages #studyGuide td:nth-child(n+2)::before{font-weight:600;color:#375c78;padding-right:6px;margin-right:6px;border-right:1px solid #bcc8d2}
+ #gfemSubpages #studyGuide td:nth-child(2)::before{content:"Available today"}
+ #gfemSubpages #studyGuide td:nth-child(3)::before{content:"Still missing"}
+}

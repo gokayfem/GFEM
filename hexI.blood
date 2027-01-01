@@ -1,0 +1,221 @@
+namespace gfem
+
+// Nine internal amplitudes, one XYZ vector per natural coordinate. At each
+// Gauss point their gradients use J(center)^-T and det J(center)/det J(q).
+// Store cofactor rows for the [0,1]^3 map divided by eight. Multiplication
+// by the sign of the corresponding coordinate and division by the Gauss
+// volume gives the gradient, up to a constant rescaling of the amplitude.
+// Thus the volume-weighted mean enhanced gradient vanishes on warped cells.
+priv fn hi_center(x:[f64],mut c:[f64]) {
+    let j:[f64;9]=[0.0;9]
+    for m in 0..3 {
+        for a in 0..8 {
+            let s=if (a>>m)%2==0 {-0.25} else {0.25}
+            for d in 0..3 {j[3*m+d]+=s*(x[3*a+d]-x[d])}
+        }
+    }
+    for m in 0..3 {
+        let i=3*((m+1)%3)
+        let k=3*((m+2)%3)
+        for d in 0..3 {
+            let l=(d+1)%3
+            let r=(d+2)%3
+            c[3*m+d]=0.125*(j[i+l]*j[k+r]-j[i+r]*j[k+l])
+        }
+    }
+}
+
+priv fn hi_grad(c:[f64],q:u64,dv:f64,mut d:[f64]) {
+    for m in 0..3 {
+        let s=if (q>>(2-m))%2==0 {-1.0} else {1.0}
+        for i in 0..3 {d[3*m+i]=s*c[3*m+i]/dv}
+    }
+}
+
+// Form the small blocks A = Kaa and B = Kau in the local stiffness.
+// The thermal projection onto all nine modes vanishes for constant
+// per-element properties and eigenstrain. The ordinary RHS stays intact.
+priv fn hi_blocks(g:[f64],e:f64,nu:f64,mut a:[f64],mut t:[f64]) {
+    let mu=e/(2.0*(1.0+nu))
+    let la=2.0*mu*nu/(1.0-2.0*nu)
+    let grad:[f64;33]=[0.0;33]
+    for i in 9..225 {t[i]=0.0}
+    for q in 0..8 {
+        let dv=g[25*q+24]
+        hi_grad(t,q,dv,mut grad[24..33])
+        for i in 0..24 {grad[i]=g[25*q+i]}
+        for m in 0..3 {
+            let x=24+3*m
+            for n in 0..9+m {
+                let y=3*n
+                let dot=grad[x]*grad[y]+grad[x+1]*grad[y+1]+grad[x+2]*grad[y+2]
+                for d in 0..3 {
+                    let i=3*m+d
+                    for h in 0..3 {
+                        let j=y+h
+                        let v=la*grad[x+d]*grad[y+h]+mu*grad[x+h]*grad[y+d]
+                        if d==h {v+=mu*dot}
+                        if j<24 {t[9+24*i+j]+=dv*v}
+                        else if j<=24+i {a[9*i+(24+i-j)]+=dv*v}
+                    }
+                }
+            }
+        }
+    }
+}
+
+// A = LL^T, Y = L^-1 B. Assemble the symmetric Schur correction
+// -Y^T Y. Retain L^-T Y for mode recovery without another factorization.
+priv fn hi_condense(l:[f64],ids:[u64],w:u64,mut k:[f64],mut y:[f64]) {
+    for i in 0..9 {
+        for j in 0..i {
+            let v=l[9*i+i-j]
+            for d in 0..24 {y[24*i+d]-=v*y[24*j+d]}
+        }
+        for d in 0..24 {y[24*i+d]/=l[9*i]}
+    }
+    for i in 0..24 {
+        let r=ids[i]
+        for j in 0..24 {
+            let c=ids[j]
+            if r<c {continue}
+            let s:f64=0.0
+            for m in 0..9 {s+=y[24*m+i]*y[24*m+j]}
+            k[r*w+(r-c)]-=s
+        }
+    }
+    for a in 0..9 {
+        let i=8-a
+        for d in 0..24 {y[24*i+d]/=l[9*i]}
+        for j in 0..i {
+            let v=l[9*i+i-j]
+            for d in 0..24 {y[24*j+d]-=v*y[24*i+d]}
+        }
+    }
+}
+
+/// Linear static Hex8 with three incompatible quadratic modes per component.
+/// The first 200*ne values of g are ordinary gradients and volumes.
+/// The following 225*ne store the cofactor and recovery maps cell by cell.
+/// If requested, mass is the ordinary consistent matrix on vertex DOFs.
+@export("gfem_build_i")
+pub fn assemble_i(x:[f64],h:[u32],p:[f64],mut k:[f64],mut mass:[f64],mut b:[f64],mut g:[f64])->i32 {
+    let ne=h.len()/8
+    if g.len()!=425*ne {return 0}
+    let code=assemble(x,h,p,mut k,mut mass,mut b,mut g[0..200*ne])
+    if code!=1 {return code}
+    let w=k.len()/x.len()
+    let ids:[u64;24]=[0;24]
+    let points:[f64;24]=[0.0;24]
+    let t:[f64;225]=[0.0;225]
+    for e in 0..ne {
+        for i in 0..24 {
+            ids[i]=3*h[8*e+i/3].to_u64()+i%3
+            points[i]=x[ids[i]]
+        }
+        let a:[f64;81]=[0.0;81]
+        hi_center(points,mut t)
+        hi_blocks(g[200*e..200*(e+1)],p[4*e],p[4*e+1],mut a,mut t)
+        if !factor(mut a,9) {return -4}
+        hi_condense(a,ids,w,mut k,mut t[9..225])
+        for i in 0..225 {
+            if !std.f64.is_finite(t[i]) {return 0}
+            g[200*ne+225*e+i]=t[i]
+        }
+    }
+    for v in k {if !std.f64.is_finite(v) {return 0}}
+    1
+}
+
+// Integrate internal forces with the compatible gradients alone. The
+// stationary enhanced stresses do zero work on every internal mode.
+priv fn hi_sample(g:[f64],t:[f64],u:[f64],p:[f64],mut force:[f64],mut s:[f64])->f64 {
+    let mu=p[0]/(2.0*(1.0+p[1]))
+    let la=2.0*mu*p[1]/(1.0-2.0*p[1])
+    let mode:[f64;9]=[0.0;9]
+    for i in 0..9 {
+        for j in 0..24 {mode[i]-=t[9+24*i+j]*(u[j]-u[j%3])}
+    }
+    let energy:f64=0.0
+    for i in 0..24 {force[i]=0.0}
+    for q in 0..8 {
+        let b=25*q
+        let dv=g[b+24]
+        let d:[f64;9]=[0.0;9]
+        hi_grad(t,q,dv,mut d)
+        let h:[f64;9]=[0.0;9]
+        for i in 0..3 {
+            for j in 0..3 {
+                let z:f64=0.0
+                for a in 0..8 {z+=(u[3*a+i]-u[i])*g[b+3*a+j]}
+                for m in 0..3 {z+=mode[3*m+i]*d[3*m+j]}
+                h[3*i+j]=z
+            }
+        }
+        let norm2:f64=0.0
+        for v in h {norm2+=v*v}
+        for i in 0..3 {h[4*i]-=p[2]}
+        let vol=la*(h[0]+h[4]+h[8])
+        let stress:[f64;9]=[0.0;9]
+        for i in 0..3 {
+            for j in 0..3 {
+                let k=3*i+j
+                let v=mu*(h[k]+h[3*j+i])
+                if i==j {v+=vol}
+                stress[k]=v
+                energy+=0.5*dv*v*h[k]
+            }
+        }
+        for a in 0..8 {
+            let j=b+3*a
+            for i in 0..3 {
+                let k=3*i
+                force[3*a+i]+=dv*(stress[k]*g[j]+stress[k+1]*g[j+1]+stress[k+2]*g[j+2])
+            }
+        }
+        let vm2:f64=0.0
+        for i in 0..3 {
+            let j=(i+1)%3
+            let normal=stress[4*i]-stress[4*j]
+            let shear=stress[3*i+j]
+            s[8*q+i]=stress[4*i]
+            s[8*q+3+i]=shear
+            vm2+=0.5*normal*normal+3.0*shear*shear
+        }
+        s[8*q+6]=std.f64.sqrt(vm2)
+        s[8*q+7]=std.f64.sqrt(norm2)
+    }
+    energy
+}
+
+/// Recover the enhanced stresses, internal force and elastic strain energy.
+/// Sample order matches gfem_sample. Slot 7 includes the enhanced gradient.
+@export("gfem_sample_i")
+pub fn recover_i(h:[u32],p:[f64],g:[f64],u:[f64],mut internal:[f64],mut samples:[f64])->i32 {
+    let ne=h.len()/8
+    if ne==0 || h.len()%8!=0 || p.len()!=4*ne || g.len()!=425*ne ||
+        u.len()%3!=0 || internal.len()!=u.len() || samples.len()!=64*ne+1 {return 0}
+    for i in h {if i.to_u64()>=u.len()/3 {return 0}}
+    for v in p {if !std.f64.is_finite(v) {return 0}}
+    for i in 0..u.len() {internal[i]=0.0}
+    let ids:[u64;24]=[0;24]
+    let local:[f64;24]=[0.0;24]
+    let force:[f64;24]=[0.0;24]
+    let energy:f64=0.0
+    for e in 0..ne {
+        if p[4*e]<=0.0 || p[4*e+1]<= -1.0 || p[4*e+1]>=0.5 || p[4*e+3]<0.0 {return 0}
+        for q in 0..8 {if !(g[200*e+25*q+24]>0.0) {return 0}}
+        for i in 0..24 {
+            ids[i]=3*h[8*e+i/3].to_u64()+i%3
+            local[i]=u[ids[i]]
+        }
+        let b=200*ne+225*e
+        energy+=hi_sample(g[200*e..200*(e+1)],g[b..b+225],local,p[4*e..4*e+4],
+            mut force,mut samples[64*e..64*(e+1)])
+        for i in 0..24 {internal[ids[i]]+=force[i]}
+    }
+    samples[64*ne]=energy
+    for v in samples {if !std.f64.is_finite(v) {return 0}}
+    for v in internal {if !std.f64.is_finite(v) {return 0}}
+    1
+}

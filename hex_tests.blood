@@ -1,0 +1,27 @@
+test "Hex8 warped cell integrates uniform expansion and rigid translation" {
+    let x: [f64; 24] = [
+        0.0,0.0,0.0, 1.0,0.0,0.0, 0.0,1.0,0.0, 1.0,1.0,0.0,
+        0.0,0.0,1.0, 1.0,0.0,1.0, 0.0,1.0,1.0, 1.0,1.0,1.4
+    ]
+    let k: [f64; 576] = [1.0; 576]
+    let b: [f64; 24] = [1.0; 24]
+    let g: [f64; 200] = [0.0; 200]
+    assert hex(x, 100.0, 0.25, 0.01, mut k, mut b, mut g)
+    let volume: f64 = 0.0
+    for q in 0..8 { volume += g[q*25+24] }
+    assert volume > 1.099999999 && volume < 1.100000001
+    for i in 0..24 {
+        let f: f64 = -b[i]
+        for j in 0..24 {
+            assert k[i*24+j] == k[j*24+i]
+            f += k[i*24+j] * (x[j]*0.01+1.0)
+        }
+        assert f > -1e-10 && f < 1e-10
+    }
+    x[23] = 1.0
+    assert hex(x, 100.0, 0.25, 0.01, mut k, mut b, mut g)
+    assert k[0] > 22.2222222 && k[0] < 22.2222223
+    assert b[0] > -0.50000001 && b[0] < -0.49999999
+    for i in 0..8 { x[3*i] = -x[3*i] }
+    assert !hex(x, 100.0, 0.25, 0.01, mut k, mut b, mut g)
+}

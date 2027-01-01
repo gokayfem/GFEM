@@ -1,0 +1,186 @@
+[
+  {
+    "name": "Aluminum 6061-T6 (cylindrical panel)",
+    "group": "Aluminum alloys",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-exploadcylpanel.htm",
+    "props": {
+      "E": 72400,
+      "nu": 0.33,
+      "rho": 2.672e-9
+    },
+    "note": "Shell benchmark, T6 temper. Elastic inputs only. The example also models plastic flow."
+  },
+  {
+    "name": "EN AW-7108 T6 extruded aluminum",
+    "group": "Aluminum alloys",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEEXARefMap/simaexa-c-failurealuminumextrusion.htm"
+  },
+  {
+    "name": "Astroloy (inertia welding)",
+    "group": "Nickel alloys",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEEXARefMap/simaexa-c-inertiaweld.htm",
+    "props": {
+      "E": 180000,
+      "nu": 0.3,
+      "rho": 7.8e-9
+    },
+    "note": "Constant elastic and density inputs for the example pipes. Flow stress and thermal properties omitted."
+  },
+  {
+    "name": "IN625 (powder bed fusion, 21 °C)",
+    "group": "Nickel alloys",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEEXARefMap/simaexa-c-amlaserpowderbedfusion.htm",
+    "props": {
+      "E": 207500,
+      "nu": 0.278,
+      "rho": 8.44e-9
+    },
+    "note": "Solid build and plate, Table 1 at 21 °C with the example's constant density. No temperature interpolation or plastic anisotropy."
+  },
+  {
+    "name": "Copper (Taylor rod)",
+    "group": "Copper",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEBMKRefMap/simabmk-c-rodimpact.htm",
+    "props": {
+      "E": 110000,
+      "nu": 0.3,
+      "rho": 8.97e-9
+    },
+    "note": "Rod impact benchmark. Grade and temper unspecified. Elastic inputs only."
+  },
+  {
+    "name": "Type 304 stainless steel",
+    "group": "Steel",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAECAERefMap/simacae-t-prpmechanicalplasticplasticornl.htm"
+  },
+  {
+    "name": "Type 316 stainless steel",
+    "group": "Steel",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAECAERefMap/simacae-t-prpmechanicalplasticplasticornl.htm"
+  },
+  {
+    "name": "Aluminum-killed steel (cup drawing)",
+    "group": "Steel",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEEXARefMap/simaexa-c-deepdrawcup.htm"
+  },
+  {
+    "name": "T300/976 graphite-epoxy",
+    "group": "Composites",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEEXARefMap/simaexa-c-damagefailcomplate.htm"
+  },
+  {
+    "name": "Unidirectional graphite-epoxy (cylindrical panel)",
+    "group": "Composites",
+    "source": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEEXARefMap/simaexa-c-laminpanel.htm"
+  },
+  {
+    "name": "Glass (DEM 1)",
+    "group": "Discrete particle benchmarks",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEVERRefMap/simaver-c-demanalysis.htm",
+    "props": {
+      "E": 48000,
+      "nu": 0.2,
+      "rho": 2.8e-9
+    },
+    "note": "Table 2, DEM 1. Idealized particle inputs. Grade and thermal condition unspecified."
+  },
+  {
+    "name": "Limestone (DEM 1)",
+    "group": "Discrete particle benchmarks",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEVERRefMap/simaver-c-demanalysis.htm",
+    "props": {
+      "E": 20000,
+      "nu": 0.25,
+      "rho": 2.5e-9
+    },
+    "note": "Table 2, DEM 1. Idealized particle inputs. Grade and thermal condition unspecified."
+  },
+  {
+    "name": "Aluminum alloy (DEM 2)",
+    "group": "Discrete particle benchmarks",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEVERRefMap/simaver-c-demanalysis.htm",
+    "props": {
+      "E": 70000,
+      "nu": 0.3,
+      "rho": 2.699e-9
+    },
+    "note": "Table 2, DEM 2. Idealized particle inputs. Grade and thermal condition unspecified."
+  },
+  {
+    "name": "Magnesium alloy (DEM 2)",
+    "group": "Discrete particle benchmarks",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEVERRefMap/simaver-c-demanalysis.htm",
+    "props": {
+      "E": 40000,
+      "nu": 0.35,
+      "rho": 1.8e-9
+    },
+    "note": "Table 2, DEM 2. Idealized particle inputs. Grade and thermal condition unspecified."
+  },
+  {
+    "name": "Steel (DEM 3)",
+    "group": "Discrete particle benchmarks",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEVERRefMap/simaver-c-demanalysis.htm",
+    "props": {
+      "E": 208000,
+      "nu": 0.3,
+      "rho": 7.85e-9
+    },
+    "note": "Table 2, DEM 3. Idealized particle inputs. Grade and thermal condition unspecified."
+  },
+  {
+    "name": "Polyethylene (DEM 3)",
+    "group": "Discrete particle benchmarks",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEVERRefMap/simaver-c-demanalysis.htm",
+    "props": {
+      "E": 1000,
+      "nu": 0.4,
+      "rho": 1.4e-9
+    },
+    "note": "Table 2, DEM 3. Idealized particle inputs. Grade and thermal condition unspecified."
+  },
+  {
+    "name": "Aluminum alloy (DEM 4)",
+    "group": "Discrete particle benchmarks",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEVERRefMap/simaver-c-demanalysis.htm",
+    "props": {
+      "E": 70000,
+      "nu": 0.33,
+      "rho": 2.7e-9
+    },
+    "note": "Table 2, DEM 4. Idealized particle inputs. Grade and thermal condition unspecified."
+  },
+  {
+    "name": "Copper (DEM 4)",
+    "group": "Discrete particle benchmarks",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEVERRefMap/simaver-c-demanalysis.htm",
+    "props": {
+      "E": 120000,
+      "nu": 0.35,
+      "rho": 8.9e-9
+    },
+    "note": "Table 2, DEM 4. Idealized particle inputs. Grade and thermal condition unspecified."
+  },
+  {
+    "name": "Nylon (DEM 5, small sphere)",
+    "group": "Discrete particle benchmarks",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEVERRefMap/simaver-c-demanalysis.htm",
+    "props": {
+      "E": 2500,
+      "nu": 0.4,
+      "rho": 1e-9
+    },
+    "note": "Table 2, DEM 5. Small sphere only. Idealized particle inputs. Grade and thermal condition unspecified."
+  },
+  {
+    "name": "Polyethylene (DEM 6–7)",
+    "group": "Discrete particle benchmarks",
+    "source": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEVERRefMap/simaver-c-demanalysis.htm",
+    "props": {
+      "E": 1000,
+      "nu": 0.42,
+      "rho": 1.4e-9
+    },
+    "note": "Table 2, DEM 6–7. Idealized particle inputs. Grade and thermal condition unspecified."
+  }
+]

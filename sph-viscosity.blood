@@ -1,0 +1,60 @@
+namespace gfem
+
+// SPlisHSPlasH Viscosity_Standard, 3D radial velocity projection.
+// Average the two directed fluid volumes m/rho instead of using only m/rho_j.
+// On reciprocal rows the equal-mass pair then gets opposite central forces
+// and its power is proportional to sph_grad * (dv dot dx)^2 <= 0.
+// Tail samples use the same nu and prescribed velocities, with wall volume
+// m/rho0 (Akinci weight m/rho_i). Wall reactions are external to this pass.
+@export("gfem_sph_viscosity")
+pub fn sph_viscosity(x:[f64], v:[f64], csr:[u32], ids:[u32], params:[f64], rho:[f64], mut acc:[f64]) -> i32 {
+    let n=rho.len()
+    if params.len()<6 || v.len()!=x.len() || acc.len()!=x.len() { return 0 }
+    if !sph_valid_core(x,csr,ids,params[0..4],n) { return 0 }
+    sph_viscosity_rows(x,v,csr,ids,params,rho,mut acc)
+}
+fn sph_viscosity_rows(x:[f64], v:[f64], csr:[u32], ids:[u32], params:[f64], rho:[f64], mut acc:[f64]) -> i32 {
+    let n=rho.len()
+    let count=params[4]
+    let nu=params[5]
+    if !std.f64.is_finite(count) || count<1.0 || count>n.to_f64() { return 0 }
+    let nf=count.to_u64()
+    if nf.to_f64()!=count || !std.f64.is_finite(nu) || nu<0.0 { return 0 }
+    for r in rho { if !std.f64.is_finite(r) || r<=0.0 { return 0 } }
+    for k in 0..v.len() {
+        if !std.f64.is_finite(v[k]) || !std.f64.is_finite(acc[k]) { return 0 }
+    }
+    if nu==0.0 { return 1 }
+    let h=params[0]
+    let mass=params[1]
+    for i in 0..nf {
+        let a=3*i
+        let vi=mass/rho[i]
+        let ax=0.0
+        let ay=0.0
+        let az=0.0
+        for k in csr[i].to_u64()..csr[i+1].to_u64() {
+            let j=ids[k].to_u64()
+            let b=3*j
+            let dx=x[a]-x[b]
+            let dy=x[a+1]-x[b+1]
+            let dz=x[a+2]-x[b+2]
+            let r2=dx*dx+dy*dy+dz*dz
+            let dot=(v[a]-v[b])*dx+(v[a+1]-v[b+1])*dy+(v[a+2]-v[b+2])*dz
+            let volume=vi
+            if j<nf { volume=0.5*(vi+mass/rho[j]) }
+            let scale=10.0*nu*volume*sph_grad(std.f64.sqrt(r2),h)*dot/(r2+0.01*h*h)
+            ax+=scale*dx
+            ay+=scale*dy
+            az+=scale*dz
+        }
+        ax+=acc[a]
+        ay+=acc[a+1]
+        az+=acc[a+2]
+        if !std.f64.is_finite(ax) || !std.f64.is_finite(ay) || !std.f64.is_finite(az) { return 0 }
+        acc[a]=ax
+        acc[a+1]=ay
+        acc[a+2]=az
+    }
+    1
+}

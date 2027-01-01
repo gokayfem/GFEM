@@ -1,0 +1,48 @@
+<section id=motion hidden>
+<div class=kicker>T01 &nbsp; / &nbsp; Transient dynamics &nbsp; / &nbsp; Blood WebAssembly</div>
+<h1>Transient response</h1>
+<p>A lateral force and a twisting moment drive the free end. Both pulses end at 1 ms. Watch the next 3 ms with or without a spring stop.</p>
+<div class=layout>
+<div class=stage>
+<div class=row><span>96 Hex8 cells · Δt 10 µs</span><label><input id=motWire type=checkbox checked>Edges</label><button id=motReset>Reset view</button></div>
+<canvas id=motCanvas tabindex=0 aria-label="Deformed cantilever. Drag or use the arrow keys to rotate."></canvas><div id=motFail></div>
+<div class=rbar><span>0</span><span id=motRamp></span><span id=motHi></span></div>
+<div class=row><button id=motPlay disabled>Play</button><input id=motTime type=range min=0 max=100 value=20 aria-label="Playback frame"><span id=motWhere></span></div>
+<div class=row><select id=motField aria-label="Tip history"><option value=3>Tip z · µm</option><option value=4>Tip spin x · mrad</option><option id=motReactionField value=10 disabled>Stop reaction · N</option></select><span id=motNow style="color:#1265ad"></span><span id=motScale></span></div>
+<svg viewBox="0 0 600 100" preserveAspectRatio="none" role=img aria-label="Tip response from zero to four milliseconds"><path stroke="#687f90" d="M0 50H600"/><path id=motPath stroke="#1265ad"/><path id=motMarker stroke="#ca5117"/></svg>
+<div class=row><span>0 ms</span><span>2 ms</span><span>4 ms</span></div>
+<div class=row><span id=motLoads></span><small>Drag to orbit · arrows to rotate</small></div>
+</div>
+<div class="panel edit">
+<label>Pulse amplitudes and stiffness</label>
+<div class=inline>
+<label>Force z · N<input id=motForce type=number step=any min=-10000 max=10000 value=300></label>
+<label>Torque x · N·m<input id=motTorque type=number step=any min=-500 max=500 value=8></label>
+<label>E · GPa<input id=motE type=number step=any min=1 max=1000 value=70></label>
+</div>
+<label><input id=motStop type=checkbox> Spring stop on +z</label>
+<div id=motParams hidden>
+<div class=inline>
+<label>Gap · µm<input id=motGap type=number step=any min=0 max=10000 value=30></label>
+<label>Spring · MN/m<input id=motSpring type=number step=any min=0.001 max=1000 value=20></label>
+</div>
+<small>The spring pushes back when the area-averaged tip displacement exceeds the gap. This idealization ignores local collisions. Engagement and release between time steps can introduce energy error.</small>
+</div>
+<div><button id=motSolve>Run simulation</button></div>
+<small id=motStatus role=status></small>
+<div class=nums>
+<div><label>Peak |tip z|</label><span id=motZ>—</span></div>
+<div><label>Peak |spin|</label><span id=motSpin>—</span></div>
+<div><label>Energy defect</label><span id=motDefect>—</span></div>
+<div id=motPeakRow hidden><label>Peak stop reaction</label><span id=motPeak></span></div>
+<div id=motFirstRow hidden><label>First active step</label><span id=motFirst></span></div>
+</div>
+<div class=stamp><strong>Coarse mesh.</strong> A small energy defect checks the time integration. Mesh refinement can still change the response and stress substantially.</div>
+<label>Surface color · fixed playback range<select id=motMode><option value=0>Displacement magnitude · µm</option><option value=1>Von Mises of mean stress · MPa</option></select></label>
+<div class=row><label for=motZoom>Deformation</label><input id=motZoom type=range min=0 max=300 value=160><strong id=motMag></strong></div>
+<small>Magnification changes the displayed geometry only. The wider end is fixed. Playback samples every fourth step.</small>
+<hr>
+<small>The force follows a sine-squared pulse from 0 to 1 ms and the torque from 0.4 to 1 ms. This independent model uses linear elasticity, ν = 0.33, density 2,700 kg/m³ and zero damping.</small>
+<details><summary>Energy balance</summary><p>Mechanical energy includes kinetic energy, elastic strain energy and energy stored in the stop. Over 400 steps, divide the largest absolute difference between mechanical energy and accumulated external work by the peak mechanical energy. With no excitation both are zero and the relative defect is undefined.</p></details>
+</div></div>
+</section>

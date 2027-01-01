@@ -1,0 +1,159 @@
+namespace gfem
+
+// Instant Meshes, src/field.cpp. Work in edge-length units relative to
+// the vertex being relaxed. Each cell is a square or a 60-degree rhombus.
+priv fn position_cell(normals:[f64], field:[f64], p:u64, triangular:bool, origin:[f64], target:[f64], mut cell:[f64]) {
+    let u=0.0
+    let v=0.0
+    for k in 0..3 {
+        let a=p+(k+1)%3
+        let b=p+(k+2)%3
+        let t=normals[a]*field[b]-normals[b]*field[a]
+        if triangular {t=0.5*field[p+k]+0.8660254037844386*t}
+        cell[6+k]=t
+        let d=target[k]-origin[k]
+        u+=field[p+k]*d
+        v+=t*d
+    }
+    if triangular {
+        let du=(4.0*u-2.0*v)/3.0
+        v=(4.0*v-2.0*u)/3.0
+        u=du
+    }
+    u=std.f64.floor(u)
+    v=std.f64.floor(v)
+    for k in 0..3 {
+        let t=cell[6+k]
+        let q=field[p+k]
+        let base=origin[k]+u*q+v*t
+        cell[k]=base
+        cell[3+k]=base+q
+        cell[6+k]=base+t
+        cell[9+k]=base+q+t
+    }
+}
+
+priv fn position_distance(a:[f64], i:u64, b:[f64], j:u64) -> f64 {
+    let dx=a[i]-b[j]
+    let dy=a[i+1]-b[j+1]
+    let dz=a[i+2]-b[j+2]
+    dx*dx+dy*dy+dz*dz
+}
+
+/// Uniform CSR weights, params = [4 or 6, sweeps, spacing].
+/// pos contains initial origins (normally x), and can be reused across calls.
+@export("gfem_position")
+pub fn position(x:[f64], normals:[f64], field:[f64], csr:[u32], ids:[u32], flags:[u32], params:[f64], mut pos:[f64]) -> i32 {
+    let n=flags.len()
+    if n==0 || x.len()!=3*n || normals.len()!=3*n || field.len()!=3*n || pos.len()!=3*n {return 0}
+    if params.len()<3 || csr.len()!=n+1 {return 0}
+    if csr[0]!=0 || csr[n].to_u64()!=ids.len() {return 0}
+    if params[0]!=4.0 && params[0]!=6.0 {return 0}
+    let triangular=params[0]==6.0
+    let limit=params[1]
+    let h=params[2]
+    if !std.f64.is_finite(limit) || limit<0.0 || limit>1000000.0 || std.f64.floor(limit)!=limit {return 0}
+    if !std.f64.is_finite(h) || h<=0.0 {return 0}
+    for id in ids {if id.to_u64()>=n {return 0}}
+    for i in 0..n {
+        if flags[i]>2 || csr[i]>csr[i+1] {return 0}
+        let nn=0.0
+        let qq=0.0
+        let nq=0.0
+        for k in 0..3 {
+            let p=3*i+k
+            if !std.f64.is_finite(x[p]) || !std.f64.is_finite(pos[p]) {return 0}
+            if !std.f64.is_finite(normals[p]) || !std.f64.is_finite(field[p]) {return 0}
+            nn+=normals[p]*normals[p]
+            qq+=field[p]*field[p]
+            nq+=normals[p]*field[p]
+        }
+        if std.f64.abs(nn-1.0)>1.0e-6 || std.f64.abs(qq-1.0)>1.0e-6 || std.f64.abs(nq)>1.0e-6 {return 0}
+    }
+    let a:[f64;12]=[0.0;12]
+    let b:[f64;12]=[0.0;12]
+    let zero:[f64;3]=[0.0;3]
+    let avg:[f64;3]=[0.0;3]
+    let other:[f64;3]=[0.0;3]
+    let mid:[f64;3]=[0.0;3]
+    for i in 0..n {
+        if flags[i]==2 {
+            for k in 0..3 {pos[3*i+k]=x[3*i+k]}
+        }
+    }
+    for step in 0..1000000 {
+        if step.to_f64()>=limit {break}
+        for i in 0..n {
+            if flags[i]==2 {continue}
+            let p=3*i
+            for k in 0..3 {avg[k]=(pos[p+k]-x[p+k])/h}
+            let weight:f64=0.0
+            for edge in csr[i].to_u64()..csr[i+1].to_u64() {
+                let j=3*ids[edge].to_u64()
+                // Regularized closest point to the midpoint on both planes.
+                let c=0.0
+                let r=0.0
+                let s=0.0
+                for k in 0..3 {
+                    mid[k]=0.5*((x[j+k]-x[p+k])/h)
+                    other[k]=(pos[j+k]-x[p+k])/h
+                    c+=normals[p+k]*normals[j+k]
+                    r+=mid[k]*normals[p+k]
+                    s-=mid[k]*normals[j+k]
+                }
+                let den=1.0001-c*c
+                let u=(r-c*s)/den
+                let v=(s-c*r)/den
+                for k in 0..3 {mid[k]-=u*normals[p+k]+v*normals[j+k]}
+                position_cell(normals,field,p,triangular,avg,mid,mut a)
+                position_cell(normals,field,j,triangular,other,mid,mut b)
+                let best=position_distance(a,0,b,0)
+                let left:u64=0
+                let right:u64=0
+                for row in 0..4 {
+                    for col in 0..4 {
+                        let cost=position_distance(a,3*row,b,3*col)
+                        if cost<best {
+                            best=cost
+                            left=3*row
+                            right=3*col
+                        }
+                    }
+                }
+                weight+=1.0
+                let height=0.0
+                for k in 0..3 {
+                    avg[k]=a[left+k]+(b[right+k]-a[left+k])/weight
+                    height+=avg[k]*normals[p+k]
+                }
+                for k in 0..3 {avg[k]-=height*normals[p+k]}
+            }
+            if flags[i]==1 {
+                // Keep the representative on the line even for a triangular grid.
+                let t=0.0
+                for k in 0..3 {t+=avg[k]*field[p+k]}
+                t-=std.f64.floor(t+0.5)
+                for k in 0..3 {avg[k]=t*field[p+k]}
+            } else {
+                position_cell(normals,field,p,triangular,avg,zero,mut a)
+                let nearest:u64=0
+                let best=position_distance(a,0,zero,0)
+                for row in 1..4 {
+                    let cost=position_distance(a,3*row,zero,0)
+                    if cost<best {
+                        best=cost
+                        nearest=3*row
+                    }
+                }
+                for k in 0..3 {avg[k]=a[nearest+k]}
+            }
+            for k in 0..3 {
+                let value=x[p+k]+h*avg[k]
+                if !std.f64.is_finite(value) {return 0}
+                pos[p+k]=value
+            }
+        }
+    }
+    return 1
+}
+

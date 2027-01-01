@@ -1,0 +1,46 @@
+<section hidden id=fluids class=spatial>
+<div class=sp-bar>
+<strong>Particle Fluids</strong><select id=flPreset aria-label="Fluid case"><option value=dam>Dam break</option><option value=collision>Colliding sheets</option><option value=drop>Drop impact</option><option value=file disabled>Imported case</option></select>
+<button id=flOpen>Open case</button><input hidden type=file id=flFile accept=".json,application/json">
+<button id=flSave disabled>Save case</button>
+<button id=flCSV disabled>Export CSV</button>
+<button id=flVTU disabled>Export VTU</button>
+<button id=flReset>Reset</button>
+<button id=flStep disabled>Step</button>
+<button id=flRun class=primary disabled>Run</button>
+<button id=flPause disabled>Pause</button>
+</div>
+<div class=sp-main>
+<aside>
+<h3>Simulation</h3>
+<label><span>Method</span><select id=flScheme><option>WCSPH</option><option>PBF</option><option value=DFSPH>DFSPH · simplified</option></select></label>
+<label><span>Resolution</span><input type=number id=flRes min=8 max=20 step=1 value=12></label>
+<label><span>End time · s</span><input type=number id=flEnd min=0 step=any value=0.5></label>
+<label><span>Max step · s</span><input type=number id=flDt min=0 max=1 step=any></label>
+<label><span>Iterations</span><input type=number id=flIterations min=1 max=20 step=1></label>
+<h3>Fluid properties</h3>
+<button data-catalog="fluids">Material library…</button><small id=flCard></small>
+<label><span>Density · kg/m³</span><input type=number id=flRho min=0 step=any></label>
+<label><span>Viscosity · m²/s</span><input type=number id=flNu min=0 step=any></label>
+<label><span>Sound speed · m/s</span><input type=number id=flSound min=0 step=any></label>
+<label><span>Gravity Z · m/s²</span><input type=number id=flG step=any></label>
+<small>Changing the method, resolution or fluid properties restarts the case.</small>
+<h3>Fluid state</h3>
+<label><span>Particles</span><span id=flCount>—</span></label>
+<label><span>Total mass</span><span id=flMass>—</span></label>
+<label><span>Peak compression</span><span id=flCompression>—</span></label>
+<label><span>Last step</span><span id=flLast>—</span></label>
+<small id=flNote></small>
+</aside>
+<article>
+<div class=sp-tools>
+<select id=flField aria-label="Particle field"><option value=speed>Speed · m/s</option><option value=density>Density · kg/m³</option><option value=pressure>Pressure · Pa</option></select>
+<select id=flStyle aria-label="Particle shading"><option value=lit>Shaded spheres</option><option value=flat>Flat field colors</option></select>
+<button id=flFit>Fit</button><button id=flViewReset>Reset view</button>
+<span id=flTime></span>
+</div>
+<div class=sp-view><canvas id=flCanvas aria-label="Fluid particles"></canvas><canvas id=flOverlay></canvas></div>
+</article>
+</div>
+<footer><span id=flStatus role=status></span></footer>
+</section>

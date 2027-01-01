@@ -1,0 +1,34 @@
+<dialog id="materialCatalog" aria-labelledby="mcTitle">
+<header><b id="mcTitle">Material library</b><span id="mcTotal"></span><button id="mcClose" aria-label="Close material library">✕</button></header>
+<div class="mcTools">
+<label>Search grade, formula, or keyword<input id="mcFind" type="search" autofocus placeholder="e.g. 6061-T6, Inconel, silicon"></label>
+<label>Collection<select id="mcOrigin"></select></label>
+<label>Properties<select id="mcKind"></select></label>
+<label>Group<select id="mcGroup"></select></label>
+</div>
+<div class="mcBody">
+<div class="mcLeft"><div id="mcList"><table><thead><tr><th>Material or behavior</th><th>Collection</th><th>Properties</th></tr></thead><tbody id="mcRows"></tbody></table></div>
+<div class="mcPages"><span id="mcCount" role="status"></span><button id="mcPrev">Previous</button><button id="mcNext">Next</button></div></div>
+<article id="mcDetail"></article>
+</div>
+<div class="mcAction"><label>Apply to<select id="mcTarget"></select></label>
+<div id="mcReason" role="status"></div><button id="mcApply">Apply material</button></div>
+<details id="mcLocal"><summary>Personal library &amp; data notices</summary>
+<div class="mcFiles">
+<button id="mcNew">New elastic card</button><select id="mcFormat" aria-label="Import format"><option value="json">GFEM card JSON</option><option value="csv">CSV · MPa, kg/m³</option><option value="ansys">Ansys XML · elasticity &amp; density</option><option value="mm">Abaqus INP · mm, tonne, s</option><option value="si">Abaqus INP · m, kg, s</option></select>
+<button id="mcBrowse">Import…</button><input hidden type="file" id="mcFile">
+<button id="mcTemplate">CSV template</button><button id="mcExport">Export personal library</button><button id="mcRemove">Delete selected</button><button id="mcNotices">Data notices</button>
+</div>
+<div id="mcDeleteRow" hidden><span role="status"></span><button id="mcKeep">Keep material</button><button id="mcConfirmDelete">Delete material</button></div>
+<div id="mcInfo" role="status">Personal cards are stored in this browser when available. Export a copy to keep or share them.</div></details>
+</dialog>
+<dialog id="mcCreate" aria-labelledby="mcCreateTitle"><form id="mcForm">
+<header><b id="mcCreateTitle">New isotropic material</b></header>
+<p>Enter values for one grade and condition. Only the name is copied from the selection.</p>
+<label>Name<input name="name" maxlength="200" required></label>
+<label>Source or citation<input name="source" maxlength="500" required></label>
+<label>Condition or note<input name="note" maxlength="500"></label>
+<div id="mcInputs"></div><p role="alert" id="mcError"></p>
+<div class="mcFiles"><button type="button" id="mcCancel">Cancel</button><button type="submit">Add to personal library</button></div>
+</form></dialog>
+<dialog id="mcCredits"><form method="dialog"><button>Close notices</button></form><pre></pre></dialog>

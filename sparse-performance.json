@@ -1,0 +1,126 @@
+{
+  "node": "v24.15.0",
+  "platform": "win32",
+  "arch": "x64",
+  "cpu": "AMD Ryzen 7 5800X 8-Core Processor             ",
+  "warmups": 2,
+  "runs": 7,
+  "timing": "Independent medians in ms. Each solve starts from a parsed model and a warm runtime, rebuilds the system and recovers stresses. Blood call times include bridge overhead and transfers. Band assembly runs in JS so its scatter time is null. RHS measures only the Blood solve call.",
+  "storage": "One numeric factor plus its CSC row indices and column pointers where applicable. Excludes the assembled matrix, permutation, graph, element data, runtime copies and work buffers. These counts do not measure peak memory.",
+  "cases": [
+    {
+      "backend": "wasm",
+      "mesh": "lug.json",
+      "solver": "band",
+      "elements": 289,
+      "dofs": 1875,
+      "free": 1758,
+      "factor_entries": 900000,
+      "factor_values_bytes": 7200000,
+      "factor_structure_bytes": 0,
+      "median_ms": {
+        "whole": 153.2822,
+        "scatter": null,
+        "factor": 124.1687,
+        "rhs": 2.0077
+      }
+    },
+    {
+      "backend": "wasm",
+      "mesh": "lug.json",
+      "solver": "sparse",
+      "elements": 289,
+      "dofs": 1875,
+      "free": 1758,
+      "factor_entries": 153402,
+      "factor_values_bytes": 1227216,
+      "factor_structure_bytes": 620644,
+      "median_ms": {
+        "whole": 50.007,
+        "scatter": 2.2696,
+        "factor": 15.3076,
+        "rhs": 0.4496
+      }
+    },
+    {
+      "backend": "wasm",
+      "mesh": "lug-fine.json",
+      "solver": "band",
+      "status": "exceeds band capacity"
+    },
+    {
+      "backend": "wasm",
+      "mesh": "lug-fine.json",
+      "solver": "sparse",
+      "elements": 496,
+      "dofs": 3174,
+      "free": 2817,
+      "factor_entries": 268992,
+      "factor_values_bytes": 2151936,
+      "factor_structure_bytes": 1087240,
+      "median_ms": {
+        "whole": 83.9295,
+        "scatter": 3.7403,
+        "factor": 31.0511,
+        "rhs": 0.7949
+      }
+    },
+    {
+      "backend": "dll",
+      "mesh": "lug.json",
+      "solver": "band",
+      "elements": 289,
+      "dofs": 1875,
+      "free": 1758,
+      "factor_entries": 900000,
+      "factor_values_bytes": 7200000,
+      "factor_structure_bytes": 0,
+      "median_ms": {
+        "whole": 143.3571,
+        "scatter": null,
+        "factor": 121.4272,
+        "rhs": 0.8504
+      }
+    },
+    {
+      "backend": "dll",
+      "mesh": "lug.json",
+      "solver": "sparse",
+      "elements": 289,
+      "dofs": 1875,
+      "free": 1758,
+      "factor_entries": 153402,
+      "factor_values_bytes": 1227216,
+      "factor_structure_bytes": 620644,
+      "median_ms": {
+        "whole": 39.0484,
+        "scatter": 1.7852,
+        "factor": 10.5585,
+        "rhs": 0.3102
+      }
+    },
+    {
+      "backend": "dll",
+      "mesh": "lug-fine.json",
+      "solver": "band",
+      "status": "exceeds band capacity"
+    },
+    {
+      "backend": "dll",
+      "mesh": "lug-fine.json",
+      "solver": "sparse",
+      "elements": 496,
+      "dofs": 3174,
+      "free": 2817,
+      "factor_entries": 268992,
+      "factor_values_bytes": 2151936,
+      "factor_structure_bytes": 1087240,
+      "median_ms": {
+        "whole": 69.8398,
+        "scatter": 2.9371,
+        "factor": 21.742,
+        "rhs": 0.5403
+      }
+    }
+  ]
+}

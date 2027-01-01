@@ -1,0 +1,107 @@
+// Find the rising vertical edge regardless of which corner starts the Q4.
+// In bore-outward winding, the next edge advances counterclockwise.
+priv fn bearing_quad(x: [f64], face: [u32], mut ids: [u64]) -> bool {
+    for i in 0..4 {
+        if face[i].to_u64() >= x.len()/3 { return false }
+    }
+    for k in 0..4 {
+        for i in 0..4 { ids[i] = 3*face[(i+k)%4].to_u64() }
+        let a = ids[0]
+        let b = ids[1]
+        let c = ids[2]
+        let d = ids[3]
+        if x[b+2] <= x[a+2] { continue }
+        if x[c+2] != x[b+2] || x[d+2] != x[a+2] { return false }
+        for j in 0..2 {
+            if x[a+j] != x[b+j] || x[c+j] != x[d+j] { return false }
+        }
+        return true
+    }
+    false
+}
+
+/// Prescribed half-cosine pressure on a complete regular faceted Z bore.
+/// All Q4 normals point into the hole. Input data is [Fx, Fy]. Output is
+/// [activeArea, peakPressure, boreArea, 0, nodal xyz forces..., Q4 pressures...].
+/// The caller supplies a connected bore with an even number of angular facets.
+/// Returns 1 on success. Discard output on failure.
+@export("gfem_bearing")
+pub fn gfem_bearing(x: [f64], faces: [u32], data: [f64], mut out: [f64]) -> i32 {
+    let count = faces.len()/4
+    let first = 4+x.len()
+    if x.len()%3 != 0 || faces.len()%4 != 0 || count < 4 || count%2 != 0 ||
+        data.len() != 2 || out.len() != first+count { return 0 }
+    for v in x { if !std.f64.is_finite(v) { return 0 } }
+    for v in data { if !std.f64.is_finite(v) { return 0 } }
+    for j in 0..out.len() { out[j] = 0.0 }
+
+    // Use the force buffer to pair every rising edge with a falling edge.
+    // This rejects open strips, repeated faces and mismatched axial layers.
+    let ids: [u64;4] = [0;4]
+    let chord: f64 = 0.0
+    let center: [f64;2] = [0.0;2]
+    for q in 0..count {
+        if !bearing_quad(x,faces[4*q..4*q+4],mut ids) { return 0 }
+        let a = ids[0]
+        let d = ids[3]
+        if out[4+a] != 0.0 || out[5+d] != 0.0 { return 0 }
+        out[4+a] = (ids[1]+1).to_f64()
+        out[5+d] = (ids[2]+1).to_f64()
+        let dx = x[d]-x[a]
+        let dy = x[d+1]-x[a+1]
+        let length = std.f64.sqrt(dx*dx+dy*dy)
+        if q == 0 { chord = length }
+        if !(length > 0.0) || std.f64.abs(length-chord) > 1e-10*chord { return 0 }
+        out[2] += length*(x[ids[1]+2]-x[a+2])
+        for j in 0..2 { center[j] += x[a+j]/count.to_f64() }
+    }
+    if !(out[2] > 0.0) || !std.f64.is_finite(out[2]) { return 0 }
+    for i in 0..x.len()/3 {
+        let j = 4+3*i
+        if out[j] != out[j+1] { return 0 }
+        out[j] = 0.0
+        out[j+1] = 0.0
+    }
+
+    // For each diametrically opposite pair only one normal contributes.
+    // Uniform angular spacing gives sum(A_i n_i n_i^T) = A/4 I in XY
+    // over the loaded half. Hence p_i = max(0, 4 F dot n_i / A), where
+    // n points into the solid. Constant pressure gives A_i/4 per Q4 node.
+    let radius2: f64 = 0.0
+    let scale = std.f64.abs(data[0])+std.f64.abs(data[1])
+    if !std.f64.is_finite(scale) { return 0 }
+    let total: [f64;2] = [0.0;2]
+    for q in 0..count {
+        if !bearing_quad(x,faces[4*q..4*q+4],mut ids) { return 0 }
+        let a = ids[0]
+        let d = ids[3]
+        let dx = x[d]-x[a]
+        let dy = x[d+1]-x[a+1]
+        let length = std.f64.sqrt(dx*dx+dy*dy)
+        let n = [dy/length,-dx/length]
+        let rx = x[a]-center[0]
+        let ry = x[a+1]-center[1]
+        let r2 = rx*rx+ry*ry
+        if q == 0 { radius2 = r2 }
+        if !std.f64.is_finite(r2) || std.f64.abs(r2-radius2) > 1e-10*radius2 ||
+            !(n[0]*rx+n[1]*ry > 0.0) { return 0 }
+        let projection = data[0]*n[0]+data[1]*n[1]
+        // A tangential facet can have either sign from roundoff.
+        if projection <= 1e-13*scale { continue }
+        let p = 4.0*(projection/out[2])
+        let area = length*(x[ids[1]+2]-x[a+2])
+        out[first+q] = p
+        out[0] += area
+        if p > out[1] { out[1] = p }
+        for j in 0..2 {
+            let f = 0.25*area*p*n[j]
+            for i in ids { out[4+i+j] += f }
+            total[j] += 4.0*f
+        }
+    }
+    for j in 0..2 {
+        if !(std.f64.abs(total[j]-data[j]) <= 1e-10*scale) { return 0 }
+    }
+    for v in out { if !std.f64.is_finite(v) { return 0 } }
+    1
+}

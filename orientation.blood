@@ -1,0 +1,103 @@
+namespace gfem
+
+// Instant Meshes extrinsic compatibility. Enumerate unoriented axes in
+// each tangent plane. The sign is chosen after testing all pairs in 3D.
+priv fn rosy_axes(normals:[f64], q:[f64], p:u64, count:u64, mut axes:[f64]) {
+    for k in 0..3 {
+        let a=p+(k+1)%3
+        let b=p+(k+2)%3
+        let t=normals[a]*q[b]-normals[b]*q[a]
+        let v=q[p+k]
+        if count==2 {
+            axes[k]=v
+            axes[k+3]=t
+        } else {
+            let s=0.8660254037844386*t
+            axes[k]=0.5*v-s
+            axes[k+3]=v
+            axes[k+6]=0.5*v+s
+        }
+    }
+}
+
+/// CSR with uniform link weights. params = [symmetry, sweeps, ...].
+/// Supply packed unit normals and unit tangent vectors. Nonzero flags
+/// pin directions. Validate the complete input before changing any value.
+@export("gfem_orient")
+pub fn orient(normals:[f64], csr:[u32], ids:[u32], locked:[u32], params:[f64], mut field:[f64]) -> i32 {
+    let n=locked.len()
+    if n==0 || csr.len()!=n+1 || normals.len()!=3*n || field.len()!=3*n || params.len()<2 {return 0}
+    if csr[0]!=0 || csr[n].to_u64()!=ids.len() {return 0}
+    if params[0]!=4.0 && params[0]!=6.0 {return 0}
+    let limit=params[1]
+    if !std.f64.is_finite(limit) || limit<0.0 || limit>1000000.0 || std.f64.floor(limit)!=limit {return 0}
+    for id in ids {if id.to_u64()>=n {return 0}}
+    for i in 0..n {
+        if csr[i]>csr[i+1] {return 0}
+        let nn=0.0
+        let qq=0.0
+        let nq=0.0
+        for k in 0..3 {
+            let h=normals[3*i+k]
+            let v=field[3*i+k]
+            if !std.f64.is_finite(h) || !std.f64.is_finite(v) {return 0}
+            nn+=h*h
+            qq+=v*v
+            nq+=h*v
+        }
+        if std.f64.abs(nn-1.0)>1.0e-6 || std.f64.abs(qq-1.0)>1.0e-6 || std.f64.abs(nq)>1.0e-6 {return 0}
+    }
+    let count:u64=if params[0]==4.0 {2} else {3}
+    let a:[f64;9]=[0.0;9]
+    let b:[f64;9]=[0.0;9]
+    let v:[f64;3]=[0.0;3]
+    for step in 0..1000000 {
+        if step.to_f64()>=limit {break}
+        for i in 0..n {
+            if locked[i]!=0 {continue}
+            let p=3*i
+            let weight=0.0
+            for edge in csr[i].to_u64()..csr[i+1].to_u64() {
+                let j=3*ids[edge].to_u64()
+                rosy_axes(normals,field,p,count,mut a)
+                rosy_axes(normals,field,j,count,mut b)
+                let best= -1.0
+                let left:u64=0
+                let right:u64=0
+                let sign:f64=1.0
+                for r in 0..count {
+                    for s in 0..count {
+                        let x=3*r
+                        let y=3*s
+                        let d=a[x]*b[y]+a[x+1]*b[y+1]+a[x+2]*b[y+2]
+                        if std.f64.abs(d)>best {
+                            best=std.f64.abs(d)
+                            left=x
+                            right=y
+                            sign=if d<0.0 {-1.0} else {1.0}
+                        }
+                    }
+                }
+                // Project each incremental mean onto the local plane.
+                // This needs no rotation around a shared normal, even
+                // when adjacent normals are exactly antiparallel.
+                let normal_part=0.0
+                for k in 0..3 {
+                    v[k]=weight*a[left+k]+sign*b[right+k]
+                    normal_part+=normals[p+k]*v[k]
+                }
+                let length2=0.0
+                for k in 0..3 {
+                    v[k]-=normal_part*normals[p+k]
+                    length2+=v[k]*v[k]
+                }
+                if length2>1.0e-24 {
+                    let inv=1.0/std.f64.sqrt(length2)
+                    for k in 0..3 {field[p+k]=v[k]*inv}
+                    weight+=1.0
+                }
+            }
+        }
+    }
+    return 1
+}

@@ -1,0 +1,2387 @@
+[
+  {
+    "name": "Aluminum",
+    "group": "AC/DC",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.71.html"
+  },
+  {
+    "name": "Copper",
+    "group": "AC/DC",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.71.html"
+  },
+  {
+    "name": "FR4 (Circuit Board)",
+    "group": "AC/DC",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.71.html"
+  },
+  {
+    "name": "Graphite",
+    "group": "AC/DC",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.71.html"
+  },
+  {
+    "name": "Graphite Felt",
+    "group": "AC/DC",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.71.html"
+  },
+  {
+    "name": "Jiles–Atherton Isotropic Hysteretic Material",
+    "group": "AC/DC",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.71.html"
+  },
+  {
+    "name": "MuMETAL®",
+    "group": "AC/DC",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.71.html"
+  },
+  {
+    "name": "Nonlinear Permanent Magnet",
+    "group": "AC/DC",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.71.html"
+  },
+  {
+    "name": "Quartz",
+    "group": "AC/DC",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.71.html"
+  },
+  {
+    "name": "Silicon Carbide",
+    "group": "AC/DC",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.71.html"
+  },
+  {
+    "name": "Soft Iron (with losses)",
+    "group": "AC/DC",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.71.html"
+  },
+  {
+    "name": "Soft Iron (without losses)",
+    "group": "AC/DC",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.71.html"
+  },
+  {
+    "name": "Graphite Electrode, LixC6 MCMB (Negative, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "Hard Carbon (Negative, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "HxLiN5 Electrode (Negative, NiMH Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "KOH (Liquid binary electrolyte)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "LCO Electrode, LiCoO2 (Positive, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "LFP Electrode, LiFePO4 (Positive, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "LiNiO2 Electrode (Positive, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "LiPF6 in 1:1 EC:DEC (Liquid electrolyte, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "LiPF6 in 1:2 EC:DMC and p (VdF-HFP) (Polymer electrolyte, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "LiPF6 in 2:1 EC:DMC and p (VdF-HFP) (Polymer electrolyte, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "LiPF6 in 3:7 EC:EMC (Liquid electrolyte, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "LiPF6 in PC:EC:EMC (Liquid electrolyte, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "LMO Electrode, LiMn2O4 Spinel (Positive, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "LTO Electrode, Li4Ti5O12 (Negative, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "NCA Electrode (Positive, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "NiOHO-Hx Electrode (Positive charge, NiMH Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "NiOHO-Hx Electrode (Positive discharge, NiMH Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "NMC 111 Electrode, LiNi0.33Mn0.33Co0.33O2 (Positive, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "NMC 811 Electrode, LiNi0.8Mn0.1Co0.1O2 (Positive, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "Pb Electrode (Negative, Lead–Acid Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "PbO2 Electrode (Positive, Lead–Acid Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "Silicon electrode, LixSi (Negative, Li-ion Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "Sulfuric Acid (Electrolyte, Lead-Acid Battery)",
+    "group": "Battery",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.72.html"
+  },
+  {
+    "name": "Bone",
+    "group": "Bioheat",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.73.html"
+  },
+  {
+    "name": "Fat",
+    "group": "Bioheat",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.73.html"
+  },
+  {
+    "name": "Liver (human)",
+    "group": "Bioheat",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.73.html"
+  },
+  {
+    "name": "Liver (porcine)",
+    "group": "Bioheat",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.73.html"
+  },
+  {
+    "name": "Lung",
+    "group": "Bioheat",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.73.html"
+  },
+  {
+    "name": "Muscle",
+    "group": "Bioheat",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.73.html"
+  },
+  {
+    "name": "Myocardium (human)",
+    "group": "Bioheat",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.73.html"
+  },
+  {
+    "name": "Myocardium (porcine)",
+    "group": "Bioheat",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.73.html"
+  },
+  {
+    "name": "Prostate",
+    "group": "Bioheat",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.73.html"
+  },
+  {
+    "name": "Renal cortex",
+    "group": "Bioheat",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.73.html"
+  },
+  {
+    "name": "Renal medulla",
+    "group": "Bioheat",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.73.html"
+  },
+  {
+    "name": "Skin",
+    "group": "Bioheat",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.73.html"
+  },
+  {
+    "name": "Spleen",
+    "group": "Bioheat",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.73.html"
+  },
+  {
+    "name": "Cellulose (loose)",
+    "group": "Building",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.74.html"
+  },
+  {
+    "name": "Cellulose batt",
+    "group": "Building",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.74.html"
+  },
+  {
+    "name": "Cellulose board",
+    "group": "Building",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.74.html"
+  },
+  {
+    "name": "Concrete",
+    "group": "Building",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.74.html"
+  },
+  {
+    "name": "Expanded polystyrene board (EPS)",
+    "group": "Building",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.74.html"
+  },
+  {
+    "name": "Extruded polystyrene board (XPS)",
+    "group": "Building",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.74.html"
+  },
+  {
+    "name": "Glass wool batt",
+    "group": "Building",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.74.html"
+  },
+  {
+    "name": "Glass wool board",
+    "group": "Building",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.74.html"
+  },
+  {
+    "name": "Gypsum board",
+    "group": "Building",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.74.html"
+  },
+  {
+    "name": "Lime silica brick",
+    "group": "Building",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.74.html"
+  },
+  {
+    "name": "Plastic coated paper",
+    "group": "Building",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.74.html"
+  },
+  {
+    "name": "Wood, pine",
+    "group": "Building",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.74.html"
+  },
+  {
+    "name": "Acrylic plastic",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.motherboard_shock_response/motherboard_shock_response.html"
+  },
+  {
+    "name": "Air",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.rf.circuit_emiemc/circuit_emiemc.html"
+  },
+  {
+    "name": "Alumina",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.heat.surface_resistor/surface_resistor.html"
+  },
+  {
+    "name": "Aluminum",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.vibrating_beam/vibrating_beam.html"
+  },
+  {
+    "name": "Aluminum 3003-H18",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.heat.heat_sink/heat_sink.html"
+  },
+  {
+    "name": "Aluminum 6063-T83",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.rf.rat_race_coupler/rat_race_coupler.html"
+  },
+  {
+    "name": "Concrete",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.geomech.concrete_damage_plasticity/concrete_damage_plasticity.html"
+  },
+  {
+    "name": "Copper",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.rf.circuit_emiemc/circuit_emiemc.html"
+  },
+  {
+    "name": "FR4 (Circuit Board)",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.rf.circuit_emiemc/circuit_emiemc.html"
+  },
+  {
+    "name": "Glass (quartz)",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.acdc.capacitor_dc/capacitor_dc.html"
+  },
+  {
+    "name": "High-strength alloy steel",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.corr.stress_corrosion/stress_corrosion.html"
+  },
+  {
+    "name": "Iron",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.acdc.hall_effect_sensor/hall_effect_sensor.html"
+  },
+  {
+    "name": "Lead Zirconate Titanate (PZT-5H)",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.piezoacoustic_transducer/piezoacoustic_transducer.html"
+  },
+  {
+    "name": "Molybdenum",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.mems.solidly_mounted_resonator_3d/solidly_mounted_resonator_3d.html"
+  },
+  {
+    "name": "Nylon",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.bolt_pretension_tutorial/bolt_pretension_tutorial.html"
+  },
+  {
+    "name": "Polysilicon",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.mph.thermal_actuator_simplified/thermal_actuator_simplified.html"
+  },
+  {
+    "name": "Rubber",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.nsm.rubber_boot_seal/rubber_boot_seal.html"
+  },
+  {
+    "name": "Silica glass",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.heat.copper_layer/copper_layer.html"
+  },
+  {
+    "name": "Silicon",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.heat.thermal_annealing/thermal_annealing.html"
+  },
+  {
+    "name": "Solder, 60Sn-40Pb",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.heat.surface_resistor/surface_resistor.html"
+  },
+  {
+    "name": "Steel AISI 4340",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.rf.cavity_filter_thermal_expansion/cavity_filter_thermal_expansion.html"
+  },
+  {
+    "name": "Structural steel",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.beam_solid_connection/beam_solid_connection.html"
+  },
+  {
+    "name": "Thermal grease",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.heat.chip_cooling/chip_cooling.html"
+  },
+  {
+    "name": "Titanium beta-21S",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.llinventor.busbar_llinventor/busbar_llinventor.html"
+  },
+  {
+    "name": "Tungsten",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.edis.free_burning_argon_arc/free_burning_argon_arc.html"
+  },
+  {
+    "name": "Water, liquid",
+    "group": "Built-in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.acdc.inductive_heating/inductive_heating.html"
+  },
+  {
+    "name": "AS-4 carbon fiber",
+    "group": "Composites / Fiber Constituents",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.aco.composite_dome_tweeter_eigen/composite_dome_tweeter_eigen.html"
+  },
+  {
+    "name": "T-300 carbon fiber",
+    "group": "Composites / Fiber Constituents",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.compmat.composite_multiscale/composite_multiscale.html"
+  },
+  {
+    "name": "Unidirectional fiber lamina: AS4/APC2 carbon/PEEK thermoplastic [fiber volume fraction 50%]",
+    "group": "Composites / Laminae",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.cohesive_zone_debonding/cohesive_zone_debonding.html"
+  },
+  {
+    "name": "Unidirectional fiber lamina: AS4/APC2 carbon/PEEK thermoplastic [fiber volume fraction 58%]",
+    "group": "Composites / Laminae",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.compmat.composite_wheel_rim/composite_wheel_rim.html"
+  },
+  {
+    "name": "Unidirectional fiber lamina: E-glass/epoxy [fiber volume fraction 60%]",
+    "group": "Composites / Laminae",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.compmat.variable_angle_tow_laminate/variable_angle_tow_laminate.html"
+  },
+  {
+    "name": "Epoxy polymer",
+    "group": "Composites / Matrix Constituents",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.aco.composite_dome_tweeter_eigen/composite_dome_tweeter_eigen.html"
+  },
+  {
+    "name": "AA5083-H131 in 0.6 M NaCl",
+    "group": "Corrosion / Aluminum Alloys",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.corr.atmospheric_corrosion/atmospheric_corrosion.html"
+  },
+  {
+    "name": "AA6063 in 1.6 wt% NaCl",
+    "group": "Corrosion / Aluminum Alloys",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.corr.isolator_thickness/isolator_thickness.html"
+  },
+  {
+    "name": "NAB in seawater at 30 C",
+    "group": "Corrosion / Copper Alloys (Bronzes)",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.corr.ship_hull/ship_hull.html"
+  },
+  {
+    "name": "Seawater",
+    "group": "Corrosion / Electrolytes",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.corr.anode_film_resistance/anode_film_resistance.html"
+  },
+  {
+    "name": "Fe in 3% NaCl",
+    "group": "Corrosion / Elements",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.corr.act_scratched_galvanized_steel/act_scratched_galvanized_steel.html"
+  },
+  {
+    "name": "Fe in acetic acid/sodium acetate (Anodic)",
+    "group": "Corrosion / Elements",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.corr.crevice_corrosion_fe/crevice_corrosion_fe.html"
+  },
+  {
+    "name": "Ni in 1M H2SO4 (Anodic)",
+    "group": "Corrosion / Elements",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.corr.crevice_corrosion_with_deformation/crevice_corrosion_with_deformation.html"
+  },
+  {
+    "name": "Zn in aerated 3.5 wt% NaCl",
+    "group": "Corrosion / Elements",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.corr.act_scratched_galvanized_steel/act_scratched_galvanized_steel.html"
+  },
+  {
+    "name": "AISI 4340 steel in 0.6M NaCl at pH = 8.3",
+    "group": "Corrosion / Iron Alloys (Steels)",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.corr.atmospheric_corrosion/atmospheric_corrosion.html"
+  },
+  {
+    "name": "Mild steel in 1.6 wt% NaCl",
+    "group": "Corrosion / Iron Alloys (Steels)",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.corr.galvanic_corrosion_with_deformation/galvanic_corrosion_with_deformation.html"
+  },
+  {
+    "name": "UNS S31254 (stainless steel) in chlorinated seawater solution (Cathodic)",
+    "group": "Corrosion / Iron Alloys (Steels)",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.corr.resistor_modulated_pipeline_cathodic_protection/resistor_modulated_pipeline_cathodic_protection.html"
+  },
+  {
+    "name": "AE44 in 1.6 wt% NaCl",
+    "group": "Corrosion / Magnesium Alloys",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.corr.galvanic_corrosion_with_deformation/galvanic_corrosion_with_deformation.html"
+  },
+  {
+    "name": "Alloy 625 in seawater at 30 C",
+    "group": "Corrosion / Nickel Alloys",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.corr.ship_hull/ship_hull.html"
+  },
+  {
+    "name": "Air",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "Br2 - Bromine",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "C2F6 - Hexafluoroethane",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "C3F8 - Octafluoropropane",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "C4F10 - Perfluorobutane",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "CCl2F2 - Dichlorodifluoromethane",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "CF4 - Tetrafluoromethane",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "Cl2 - Chlorine",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "CO2 - Carbon Dioxide",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "H2O - Water Vapor",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "HCl - Hydrogen Chloride",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "N2 - Nitrogen",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "N2O - Nitrous Oxide",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "NH3 - Ammonia",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "NO - Nitric Oxide",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "O2 - Oxygen",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "Polyethylene",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "SF6 - Sulfurhexafluoride",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "Transformer Oil",
+    "group": "Electric Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.77.html"
+  },
+  {
+    "name": "Air (1[atm])",
+    "group": "Equilibrium Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.78.html"
+  },
+  {
+    "name": "Argon (1[atm])",
+    "group": "Equilibrium Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.78.html"
+  },
+  {
+    "name": "Helium (1[atm])",
+    "group": "Equilibrium Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.78.html"
+  },
+  {
+    "name": "Hydrogen (1[atm])",
+    "group": "Equilibrium Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.78.html"
+  },
+  {
+    "name": "Nitrogen (1[atm])",
+    "group": "Equilibrium Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.78.html"
+  },
+  {
+    "name": "Oxygen (1[atm])",
+    "group": "Equilibrium Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.78.html"
+  },
+  {
+    "name": "SF6 (1-16[atm])",
+    "group": "Equilibrium Discharge",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.78.html"
+  },
+  {
+    "name": "Potassium Hydroxide, KOH",
+    "group": "Fuel Cell and Electrolyzer / Aqueous Alkali",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.fce.zero_gap_aec/zero_gap_aec.html"
+  },
+  {
+    "name": "Nafion®, EW 1100, Vapor Equilibrated, Protonated",
+    "group": "Fuel Cell and Electrolyzer / Polymer Electrolytes",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.fce.stack_cooling/stack_cooling.html"
+  },
+  {
+    "name": "Yttria-Stabilized Zirconia, 8YSZ, (ZrO2)0.92-(Y2O3)0.08",
+    "group": "Fuel Cell and Electrolyzer / Solid Oxides",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.fce.sofc_unit_cell/sofc_unit_cell.html"
+  },
+  {
+    "name": "Air",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Carbon dioxide",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Diethyl ether",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Diethyl ether vapor",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Engine oil",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Ethanol",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Ethanol vapor",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Ethylene glycol",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Freon12 vapor",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Gasoline",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Glycerol",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Helium",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Heptane",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Hydrogen",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Mercury",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Nitrogen",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Oxygen",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Propane",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "R-134A (C2H2F4)",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "R-22 (CHClF2)",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "SiF4",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Steam",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Toluene",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Transformer oil",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Water",
+    "group": "Liquids and Gases",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.80.html"
+  },
+  {
+    "name": "Ag - Silver",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Al - Aluminum/Aluminium",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Al2O3 - Aluminum oxide/Aluminium oxide",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Au - Gold",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Borosilicate",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Cr - Chrome",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Cu - Copper",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Diamond (100)",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Fe - Iron",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "GaAs - Gallium arsenide",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Ge - Germanium",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "In - Indium",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "InSb - Indium antimonide",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Ni - Nickel",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Nylon",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Pb - Lead",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Pd - Palladium",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "PDMS - Polydimethylsiloxane",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "PMMA - Polymethylmethacrylate",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Polyethylene",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Polyimide",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Pt - Platinum",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "PTFE - Polytetrafluoroethylene",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "PVC - Polyvinyl chloride",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Sb - Antimony",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Si - Polycrystalline silicon",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Si - Silicon (single-crystal, anisotropic)",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Si - Silicon (single-crystal, isotropic)",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Si3N4 - Silicon nitride",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "SiC (6H) - Silicon carbide",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "SiO2 - Silicon oxide",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "Ti - Titanium",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "W - Tungsten",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "ZnO - Zinc oxide",
+    "group": "MEMS",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.81.html"
+  },
+  {
+    "name": "UNS C17500 [solid]",
+    "group": "Material Library / Copper Alloys / UNS C17500",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.mems.thermal_expansion/thermal_expansion.html"
+  },
+  {
+    "name": "Silver [solid,annealed]",
+    "group": "Material Library / Elements / Silver / Silver [solid]",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.heat.surface_resistor/surface_resistor.html"
+  },
+  {
+    "name": "Filled epoxy resin (X238) [solid]",
+    "group": "Material Library / Epoxies, Adhesives, and Underfills / Filled epoxy resin (X238)",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.heat.led_bulb/led_bulb.html"
+  },
+  {
+    "name": "Monel 400 [solid,annealed]",
+    "group": "Material Library / Nickel Alloys / Monel 400 / Monel 400 [solid]",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.fatigue.eyeglass_frame_fatigue/eyeglass_frame_fatigue.html"
+  },
+  {
+    "name": "Ti - 6 Al - 4 V (Grade 5) [solid,annealed]",
+    "group": "Material Library / Titanium Alloys / Ti - 6 Al - 4 V (Grade 5) / Ti - 6 Al - 4 V (Grade 5) [solid]",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.rf.mri_implant_heating/mri_implant_heating.html"
+  },
+  {
+    "name": "Ferrite",
+    "group": "Nonlinear Magnetic",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Ferrite F3000 mu",
+    "group": "Nonlinear Magnetic",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Ferrite H150000 mu",
+    "group": "Nonlinear Magnetic",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Ferrite J5000 mu",
+    "group": "Nonlinear Magnetic",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Ferrite K Material",
+    "group": "Nonlinear Magnetic",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Ferrite R 2300 mu",
+    "group": "Nonlinear Magnetic",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Ferrite R 2500 mu",
+    "group": "Nonlinear Magnetic",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Amoflux",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Hiflux 125 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Hiflux 14 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Hiflux 147 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Hiflux 160 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Hiflux 26 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Hiflux 60 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Koolmu 125 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Koolmu 26 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Koolmu 40 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Koolmu 60 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Koolmu 75 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Koolmu 90 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "MPP 125 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "MPP 14 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "MPP 147 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "MPP 160 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "MPP 173 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "MPP 200mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "MPP 26 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "MPP 300 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "MPP 550 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "MPP 60 mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Sendust SuperMSS",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Sendust SuperMSS 26",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Sendust SuperMSS 60mu",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Xflux",
+    "group": "Nonlinear Magnetic / Alloy Powder Core",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Cast Iron",
+    "group": "Nonlinear Magnetic / Casting",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Cast Iron, Nodular",
+    "group": "Nonlinear Magnetic / Casting",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Cast Steel",
+    "group": "Nonlinear Magnetic / Casting",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Ductile Iron",
+    "group": "Nonlinear Magnetic / Casting",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Ductile Iron 3% Si",
+    "group": "Nonlinear Magnetic / Casting",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Gray Iron, As Cast",
+    "group": "Nonlinear Magnetic / Casting",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Ingot Iron",
+    "group": "Nonlinear Magnetic / Casting",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Ingot Iron Annealed",
+    "group": "Nonlinear Magnetic / Casting",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Malleable Iron, As Cast",
+    "group": "Nonlinear Magnetic / Casting",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Steel Casting, As Cast",
+    "group": "Nonlinear Magnetic / Casting",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "2VPermendur",
+    "group": "Nonlinear Magnetic / Cobalt Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Cast Cobalt",
+    "group": "Nonlinear Magnetic / Cobalt Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Cobalt",
+    "group": "Nonlinear Magnetic / Cobalt Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Supermendur",
+    "group": "Nonlinear Magnetic / Cobalt Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Vacoflux 17",
+    "group": "Nonlinear Magnetic / Cobalt Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Vacoflux 50",
+    "group": "Nonlinear Magnetic / Cobalt Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Vanadium Permendur",
+    "group": "Nonlinear Magnetic / Cobalt Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "2 Material",
+    "group": "Nonlinear Magnetic / Iron Powder",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "8 Material",
+    "group": "Nonlinear Magnetic / Iron Powder",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "SMP 1171",
+    "group": "Nonlinear Magnetic / Iron Powder",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "SMP 1172",
+    "group": "Nonlinear Magnetic / Iron Powder",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "SMP 1182",
+    "group": "Nonlinear Magnetic / Iron Powder",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "SMP 1192",
+    "group": "Nonlinear Magnetic / Iron Powder",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "SMP 1220",
+    "group": "Nonlinear Magnetic / Iron Powder",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "SMP 1230",
+    "group": "Nonlinear Magnetic / Iron Powder",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "SMP 1321",
+    "group": "Nonlinear Magnetic / Iron Powder",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Vetroferrit",
+    "group": "Nonlinear Magnetic / Iron Powder",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Pure Iron",
+    "group": "Nonlinear Magnetic / Low Carbon Iron",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "1002",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "1006",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "1008",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "1010",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "1018",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "1020",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "1030",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "1117",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "12L14",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "50H470",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Cold Rolled Annealed Steel",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Cold Rolled Low Carbon Strip Steel",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "D6ac",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Hot Rolled Steel Strip",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "M-50",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Magnet Steel",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Magnetite",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Pure Iron (Annealed)",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Soft Iron",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Steel Forging Annealed",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Tungsten Steel",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Vacofer S1 Pure Iron",
+    "group": "Nonlinear Magnetic / Low Carbon Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Nano Finemet 50 Hz NoFieldAnnealed",
+    "group": "Nonlinear Magnetic / Metglas",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Nano Finemet 50 Hz TFA",
+    "group": "Nonlinear Magnetic / Metglas",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Nano FT3M",
+    "group": "Nonlinear Magnetic / Metglas",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Nano Nanocrystalline",
+    "group": "Nonlinear Magnetic / Metglas",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Nanocrystalline Vitroperm 50 Hz NFA",
+    "group": "Nonlinear Magnetic / Metglas",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Nanocrystalline Vitroperm 50 Hz TFA",
+    "group": "Nonlinear Magnetic / Metglas",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Vitroperm 400",
+    "group": "Nonlinear Magnetic / Nanocrystalline",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Vitroperm 50 Hz LFA",
+    "group": "Nonlinear Magnetic / Nanocrystalline",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "4750",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "4750 Cross",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Deltamax Oriented",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Molypermalloy",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Monel Annealed",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Monimax, Nonoriented",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Monimax, Oriented",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Ni 30% Temperature Compensated Alloy",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Nickel Annealed",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Permalloy 65% Oriented",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Permalloy NGO",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Permalloy Oriented",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Perminvar",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Shielding Alloy",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Shielding Alloy 77% Ni",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Shielding Alloy 80% Ni",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Sinimax",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Square 50",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Square 80",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Supermalloy",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Superperm 49",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Superperm 80",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Supersquare 80",
+    "group": "Nonlinear Magnetic / Nickel Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "3408",
+    "group": "Nonlinear Magnetic / Silicon Steel GO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "3411",
+    "group": "Nonlinear Magnetic / Silicon Steel GO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "3413",
+    "group": "Nonlinear Magnetic / Silicon Steel GO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "3423",
+    "group": "Nonlinear Magnetic / Silicon Steel GO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "M-6 Cross",
+    "group": "Nonlinear Magnetic / Silicon Steel GO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "M-6 Rolling",
+    "group": "Nonlinear Magnetic / Silicon Steel GO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Microsil 4 mil",
+    "group": "Nonlinear Magnetic / Silicon Steel GO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Silectron 12 mil",
+    "group": "Nonlinear Magnetic / Silicon Steel GO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Silectron 2 mil",
+    "group": "Nonlinear Magnetic / Silicon Steel GO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Silectron 4 mil cross",
+    "group": "Nonlinear Magnetic / Silicon Steel GO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Silectron 4 mil rolling",
+    "group": "Nonlinear Magnetic / Silicon Steel GO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Silectron 6 mil",
+    "group": "Nonlinear Magnetic / Silicon Steel GO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Silicon Steel GO 3%",
+    "group": "Nonlinear Magnetic / Silicon Steel GO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Trafoperm N3",
+    "group": "Nonlinear Magnetic / Silicon Steel GO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "35JN200",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "35PN210",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "35PN230",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "35PN250",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "35PN270",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "35PN300",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "35PN360",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "35PN440",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "50PN1300",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "50PN250",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "50PN270",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "50PN290",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "50PN310",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "50PN350",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "50PN400",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "50PN470",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "50PN600",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "50PN700",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "50PN800",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Arnon 5",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Arnon 7",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "M-14",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "M-22",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "M-36",
+    "group": "Nonlinear Magnetic / Silicon Steel NGO",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "405 Annealed",
+    "group": "Nonlinear Magnetic / Stainless Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "410 Annealed",
+    "group": "Nonlinear Magnetic / Stainless Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "416 Annealed",
+    "group": "Nonlinear Magnetic / Stainless Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "430 Annealed",
+    "group": "Nonlinear Magnetic / Stainless Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "430F Annealed",
+    "group": "Nonlinear Magnetic / Stainless Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "455 Annealed",
+    "group": "Nonlinear Magnetic / Stainless Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Annealed SUS 403",
+    "group": "Nonlinear Magnetic / Stainless Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Annealed TAF",
+    "group": "Nonlinear Magnetic / Stainless Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Chrome 35% Steel",
+    "group": "Nonlinear Magnetic / Stainless Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Chromium Stell",
+    "group": "Nonlinear Magnetic / Stainless Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "SUS405 Annealed",
+    "group": "Nonlinear Magnetic / Stainless Steel",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.82.html"
+  },
+  {
+    "name": "Ag (Silver) (Johnson and Christy 1972: n,k 0.188-1.94 um)",
+    "group": "Optical / Inorganic Materials / Ag - Silver / Experimental data: bulk, thick film",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.woptics.spp_otto_kretschmann/spp_otto_kretschmann.html"
+  },
+  {
+    "name": "Ag (Silver) (Ciesielski et al. 2017: Ag/SiO2; n,k 0.191-20.9 um)",
+    "group": "Optical / Inorganic Materials / Ag - Silver / Experimental data: thin film",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.woptics.dipole_near_hyperbolic_metamaterial/dipole_near_hyperbolic_metamaterial.html"
+  },
+  {
+    "name": "GaAs (Gallium arsenide) (Skauli et al. 2003: n 0.97-17 um)",
+    "group": "Optical / Inorganic Materials / As - Arsenides / Experimental data",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.woptics.photonic_crystal/photonic_crystal.html"
+  },
+  {
+    "name": "Au (Gold) (Rakic et al. 1998: Brendel-Bormann model; n,k 0.248-6.20 um)",
+    "group": "Optical / Inorganic Materials / Au - Gold / Models and simulations",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.woptics.scattering_nanosphere/scattering_nanosphere.html"
+  },
+  {
+    "name": "SiO2 (Silicon dioxide, Silica, Quartz) (Malitson 1965: Fused silica; n 0.21-6.7 um)",
+    "group": "Optical / Inorganic Materials / O - Oxygen and oxides / Fused silica",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.woptics.metasurface_beam_deflector/metasurface_beam_deflector.html"
+  },
+  {
+    "name": "SiO2 (Silicon dioxide, Silica, Quartz) (Gao et al. 2013: Thin film; n,k 0.252-1.25 um)",
+    "group": "Optical / Inorganic Materials / O - Oxygen and oxides / Thin film",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.woptics.dipole_near_hyperbolic_metamaterial/dipole_near_hyperbolic_metamaterial.html"
+  },
+  {
+    "name": "Si (Silicon) (Pierce and Spicer 1972: a-Si; n,k 0.0103-2.07 um)",
+    "group": "Optical / Inorganic Materials / Si - Silicon, silicides and silicates / Amorphous silicon (α-Si)",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.woptics.metasurface_beam_deflector/metasurface_beam_deflector.html"
+  },
+  {
+    "name": "Schott N-BK7 Glass",
+    "group": "Optical / Schott Glass",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.roptics.petzval_lens_optimization/petzval_lens_optimization.html"
+  },
+  {
+    "name": "Schott N-KZFS5 Glass",
+    "group": "Optical / Schott Glass",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.roptics.petzval_lens_optimization/petzval_lens_optimization.html"
+  },
+  {
+    "name": "Schott N-SF5 Glass",
+    "group": "Optical / Schott Glass",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.roptics.petzval_lens_optimization/petzval_lens_optimization.html"
+  },
+  {
+    "name": "Schott N-SK2 Glass",
+    "group": "Optical / Schott Glass",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.models.roptics.petzval_lens_optimization/petzval_lens_optimization.html"
+  },
+  {
+    "name": "Aluminum nitride",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Ammonium dihydrogen phosphate",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Barium sodium niobate",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Barium titanate",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Barium titanate (poled)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Bismuth germanate",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Cadmium sulfide",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Ferroperm Piezoceramics (Pz21)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Ferroperm Piezoceramics (Pz23)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Ferroperm Piezoceramics (Pz24)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Ferroperm Piezoceramics (Pz26)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Ferroperm Piezoceramics (Pz27)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Ferroperm Piezoceramics (Pz29)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Ferroperm Piezoceramics (Pz34)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Ferroperm Piezoceramics (Pz37HD)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Ferroperm Piezoceramics (Pz54)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Ferroperm Piezoceramics (Pz89)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Gallium arsenide",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Lead zirconate titanate (PZT-2)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Lead zirconate titanate (PZT-4)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Lead zirconate titanate (PZT-4D)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Lead zirconate titanate (PZT-5A)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Lead zirconate titanate (PZT-5H)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Lead zirconate titanate (PZT-5J)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Lead zirconate titanate (PZT-7A)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Lead zirconate titanate (PZT-8)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Lithium niobate",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Lithium tantalate",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "PI Ceramic (PIC144)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "PI Ceramic (PIC151)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "PI Ceramic (PIC153)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "PI Ceramic (PIC181)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "PI Ceramic (PIC255)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "PI Ceramic (PIC300)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "PI Ceramic (PIC700)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Quartz LH (1949 IRE)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Quartz LH (1978 IEEE)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Quartz RH (1949 IRE)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Quartz RH (1978 IEEE)",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Rochelle salt",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Tellurium dioxide",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Zinc oxide",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "Zinc sulfide",
+    "group": "Piezoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.83.html"
+  },
+  {
+    "name": "n-Silicon (polycrystalline, lightly doped)",
+    "group": "Piezoresistivity",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.84.html"
+  },
+  {
+    "name": "n-Silicon (single-crystal, lightly doped)",
+    "group": "Piezoresistivity",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.84.html"
+  },
+  {
+    "name": "p-Silicon (polycrystalline, lightly doped)",
+    "group": "Piezoresistivity",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.84.html"
+  },
+  {
+    "name": "p-Silicon (single-crystal, lightly doped)",
+    "group": "Piezoresistivity",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.84.html"
+  },
+  {
+    "name": "Alumina Ribbon Ceramic",
+    "group": "RF / Corning",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "WavePro® WP025",
+    "group": "RF / Garlock",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "WavePro® WP025LDf",
+    "group": "RF / Garlock",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "WavePro® WP030",
+    "group": "RF / Garlock",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "WavePro® WP050",
+    "group": "RF / Garlock",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "WavePro® WP108",
+    "group": "RF / Garlock",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "WavePro® WP120",
+    "group": "RF / Garlock",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "WavePro® WP156",
+    "group": "RF / Garlock",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "WavePro® WP204",
+    "group": "RF / Garlock",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "FILAMAG™-F",
+    "group": "RF / Hymag’in",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "Cyclic Olefin Thermoset (COT)",
+    "group": "RF / Inkbit",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "185HR",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "370HR",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "Astra® MT77",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "DE104",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "FR406",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "FR406N",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "FR408HR",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "I-Speed®",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "I-Tera® MT40",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "I-Tera® MT40 (RF/MW)",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "IS400",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "IS410",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "IS420",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "IS550H",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "IS580G",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "P25N",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "P95/P25",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "P96/P26",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "Tachyon® 100G",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "TerraGreen® 400G",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "TerraGreen® 400G (RF/MW)",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "TerraGreen® 400G2",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "TerraGreen® 400GE",
+    "group": "RF / Isola",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "Anteo™ Laminates",
+    "group": "RF / Rogers",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "Kappa® 438 Laminates",
+    "group": "RF / Rogers",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "MAGTREX® 555 High Impedance Laminates",
+    "group": "RF / Rogers",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "Radix™ Printable Dielectric",
+    "group": "RF / Rogers",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "Alumina Zetamix Filament",
+    "group": "RF / Zetamix",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "White Zirconia Zetamix Filament",
+    "group": "RF / Zetamix",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.rf/rf_ug_modeling.05.52.html"
+  },
+  {
+    "name": "Al(x)Ga(1-x)As - Aluminum gallium arsenide",
+    "group": "Semiconductor",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.87.html"
+  },
+  {
+    "name": "C - Diamond",
+    "group": "Semiconductor",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.87.html"
+  },
+  {
+    "name": "GaAs - Gallium arsenide",
+    "group": "Semiconductor",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.87.html"
+  },
+  {
+    "name": "GaN (Wurtzite) - Gallium nitride",
+    "group": "Semiconductor",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.87.html"
+  },
+  {
+    "name": "GaN (Zinc Blende) - Gallium nitride",
+    "group": "Semiconductor",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.87.html"
+  },
+  {
+    "name": "GaP - Gallium phosphide",
+    "group": "Semiconductor",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.87.html"
+  },
+  {
+    "name": "GaSb - Gallium antimonide",
+    "group": "Semiconductor",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.87.html"
+  },
+  {
+    "name": "Ge - Germanium",
+    "group": "Semiconductor",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.87.html"
+  },
+  {
+    "name": "InAs - Indium arsenide",
+    "group": "Semiconductor",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.87.html"
+  },
+  {
+    "name": "InP - Indium phosphide",
+    "group": "Semiconductor",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.87.html"
+  },
+  {
+    "name": "InSb - Indium antimonide",
+    "group": "Semiconductor",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.87.html"
+  },
+  {
+    "name": "Si - Silicon",
+    "group": "Semiconductor",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.87.html"
+  },
+  {
+    "name": "SiC - Silicon Carbide [3C]",
+    "group": "Semiconductor",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.87.html"
+  },
+  {
+    "name": "SiC - Silicon Carbide [4H]",
+    "group": "Semiconductor",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.87.html"
+  },
+  {
+    "name": "SiC - Silicon Carbide [6H]",
+    "group": "Semiconductor",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.87.html"
+  },
+  {
+    "name": "Bismuth telluride (Bi2Te3)",
+    "group": "Thermoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.88.html"
+  },
+  {
+    "name": "Lead telluride (PbTe)",
+    "group": "Thermoelectric",
+    "source": "https://doc.comsol.com/6.4/doc/com.comsol.help.comsol/comsol_ref_materials.25.88.html"
+  }
+]

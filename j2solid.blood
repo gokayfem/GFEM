@@ -1,0 +1,80 @@
+namespace gfem
+
+/// Assemble a small-strain J2 residual contribution and symmetric tangent.
+/// The quadrature cache g is produced by gfem_build on the same mesh.
+/// p holds E, nu, initial yield stress and hardening modulus per element.
+/// History has 7 entries per Gauss point. Keep old fixed throughout Newton.
+/// Commit candidate only upon convergence. Outputs must be disjoint.
+@export("gfem_j2solid")
+pub fn j2solid(h:[u32], g:[f64], p:[f64], u:[f64], old:[f64],
+    mut tangent:[f64], mut internal:[f64], mut candidate:[f64], mut stress_out:[f64]) -> i32 {
+    let n = u.len()
+    let ne = h.len()/8
+    if n == 0 || n%3 != 0 || ne == 0 || h.len()%8 != 0 { return 0 }
+    if g.len() != 200*ne || p.len() != 4*ne || old.len() != 56*ne { return 0 }
+    if internal.len() != n || candidate.len() != old.len() || stress_out.len() != 48*ne { return 0 }
+    if tangent.len() == 0 || tangent.len()%n != 0 { return 0 }
+    let w = tangent.len()/n
+    for v in u { if !std.f64.is_finite(v) { return 0 } }
+    for i in 0..n { internal[i] = 0.0 }
+    for i in 0..tangent.len() { tangent[i] = 0.0 }
+
+    // For each displacement direction, the three nonzero rows of its
+    // engineering-strain B column correspond to derivatives in x, y, z.
+    let voigt:[u64;9] = [0,3,5, 3,1,4, 5,4,2]
+    let map:[u64;24] = [0;24]
+    let x:[f64;17] = [0.0;17]
+    let y:[f64;49] = [0.0;49]
+    let cb:[f64;6] = [0.0;6]
+    for e in 0..ne {
+        for i in 0..4 { x[i] = p[4*e+i] }
+        for a in 0..8 {
+            let node = h[8*e+a].to_u64()
+            if node >= n/3 { return 0 }
+            for b in 0..a { if h[8*e+b].to_u64() == node { return 0 } }
+            for d in 0..3 { map[3*a+d] = 3*node+d }
+        }
+        for q in 8*e..8*e+8 {
+            let base = 25*q
+            let dv = g[base+24]
+            if !(dv > 0.0) || !std.f64.is_finite(dv) { return 0 }
+            for d in 0..6 { x[4+d] = 0.0 }
+            for i in 0..24 {
+                let v = u[map[i]]
+                for d in 0..3 {
+                    x[4+voigt[3*(i%3)+d]] += v*g[base+3*(i/3)+d]
+                }
+            }
+            for d in 0..7 { x[10+d] = old[7*q+d] }
+            if j2(x,mut y) != 1 { return 0 }
+            for d in 0..7 { candidate[7*q+d] = y[42+d] }
+            for d in 0..6 { stress_out[6*q+d] = y[d] }
+
+            for i in 0..24 {
+                let row = map[i]
+                let k = base+3*(i/3)
+                let a = 3*(i%3)
+                let r = voigt[a]
+                let s = voigt[a+1]
+                let t = voigt[a+2]
+                internal[row] += dv*(g[k]*y[r]+g[k+1]*y[s]+g[k+2]*y[t])
+                for d in 0..6 {
+                    let m = 6+6*d
+                    cb[d] = dv*(g[k]*y[m+r]+g[k+1]*y[m+s]+g[k+2]*y[m+t])
+                }
+                for j in 0..=i {
+                    let col = map[j]
+                    let hi = if row >= col { row } else { col }
+                    let lo = if row >= col { col } else { row }
+                    if hi-lo >= w { return -3 }
+                    let l = base+3*(j/3)
+                    let b = 3*(j%3)
+                    tangent[hi*w+(hi-lo)] += g[l]*cb[voigt[b]] + g[l+1]*cb[voigt[b+1]] + g[l+2]*cb[voigt[b+2]]
+                }
+            }
+        }
+    }
+    for v in tangent { if !std.f64.is_finite(v) { return 0 } }
+    for v in internal { if !std.f64.is_finite(v) { return 0 } }
+    1
+}

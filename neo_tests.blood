@@ -1,0 +1,47 @@
+namespace gfem
+
+test "neo rigid rotation has zero energy and stress" {
+    let p: [f64; 11] = [100.0,0.25, 0.6,-0.8,0.0, 0.8,0.6,0.0, 0.0,0.0,1.0]
+    let y: [f64; 91] = [1.0; 91]
+    assert neo(p, mut y) == 1
+    for i in 0..10 { assert std.f64.abs(y[i]) < 1.0e-13 }
+}
+
+test "neo energy gradient and complete tangent by central differences" {
+    let p: [f64; 11] = [100.0,0.25, 1.2,0.33,-0.1, 0.01,0.93,0.1, -0.15,0.12,1.1]
+    let y: [f64; 91] = [0.0; 91]
+    let plus: [f64; 91] = [0.0; 91]
+    let minus: [f64; 91] = [0.0; 91]
+    assert neo(p, mut y) == 1
+    let h = 1.0e-5
+    for b in 0..9 {
+        let x = p[2+b]
+        p[2+b] = x+h
+        assert neo(p, mut plus) == 1
+        p[2+b] = x-h
+        assert neo(p, mut minus) == 1
+        p[2+b] = x
+        assert std.f64.abs((plus[0]-minus[0])/(2.0*h)-y[1+b]) < 1.0e-7
+        for a in 0..9 {
+            let fd = (plus[1+a]-minus[1+a])/(2.0*h)
+            assert std.f64.abs(fd-y[10+9*a+b]) < 1.0e-7
+            assert std.f64.abs(y[10+9*a+b]-y[10+9*b+a]) < 1.0e-12
+        }
+    }
+}
+
+test "neo rejects invalid sizes, parameters, volume and overflow" {
+    let p: [f64; 11] = [100.0,0.25, 1.0,0.0,0.0, 0.0,1.0,0.0, 0.0,0.0,1.0]
+    let y: [f64; 91] = [0.0; 91]
+    assert neo(p[0..10], mut y) == 0
+    assert neo(p, mut y[0..90]) == 0
+    p[1] = 0.5
+    assert neo(p, mut y) == 0
+    p[1] = 0.25
+    p[2] = 0.0
+    assert neo(p, mut y) == 0
+    p[2] = -1.0
+    assert neo(p, mut y) == 0
+    p[2] = 1.0e200
+    assert neo(p, mut y) == 0
+}

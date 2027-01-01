@@ -1,0 +1,1 @@
+Package { name: "gfem", toolchain: "0.0.28", ffi: Ffi { symbols: ["gfem_*"] } }

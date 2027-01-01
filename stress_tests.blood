@@ -1,0 +1,51 @@
+namespace gfem
+
+// Synthetic unit-volume patch. Nodes 1..3 encode the columns of grad u,
+// with the origin at node 0. All eight points integrate the same field.
+priv fn stress_patch() -> [f64; 200] {
+    let g: [f64; 200] = [0.0; 200]
+    for q in 0..8 {
+        for j in 0..3 {
+            g[25*q+j] = -1.0
+            g[25*q+3+4*j] = 1.0
+        }
+        g[25*q+24] = 0.125
+    }
+    g
+}
+
+test "stress shear and rotation" {
+    let g = stress_patch()
+    let u: [f64; 24] = [0.0; 24]
+    let f: [f64; 24] = [9.0; 24]
+    let s: [f64; 64] = [9.0; 64]
+    u[6] = 0.25
+    assert stress(g, u, 80.0, 0.25, 0.0, mut f, mut s) == 1.0
+    assert f[6] == 8.0
+    assert f[4] == 8.0
+    assert f[0] == -8.0
+    assert f[1] == -8.0
+    assert s[59] == 8.0
+    assert s[62] == std.f64.sqrt(192.0)
+    assert s[63] == 0.25
+    u[4] = -0.25
+    assert stress(g, u, 80.0, 0.25, 0.0, mut f, mut s) == 0.0
+    for i in 0..24 { assert f[i] == 0.0 }
+    assert s[7] == std.f64.sqrt(0.125)
+}
+
+test "stress constrained and free expansion" {
+    let g = stress_patch()
+    let u: [f64; 24] = [0.0; 24]
+    let f: [f64; 24] = [0.0; 24]
+    let s: [f64; 64] = [0.0; 64]
+    assert stress(g, u, 80.0, 0.25, 0.125, mut f, mut s) == 3.75
+    assert f[3] == -20.0
+    assert s[6] == 0.0
+    for j in 0..3 { u[3+4*j] = 0.125 }
+    assert stress(g, u, 80.0, 0.25, 0.125, mut f, mut s) == 0.0
+    for i in 0..24 { assert f[i] == 0.0 }
+    for q in 0..8 {
+        for j in 0..7 { assert s[8*q+j] == 0.0 }
+    }
+}

@@ -1,0 +1,56 @@
+namespace gfem
+
+/// General row-major system, single RHS. Overwrites a with a scaled
+/// triangular system and b with x. Discard both buffers on failure.
+@export("gfem_pivot")
+pub fn pivot(mut a:[f64], mut b:[f64]) -> i32 {
+    let n=b.len()
+    if n==0 || n>512 || a.len()!=n*n { return 0 }
+    for v in a { if !std.f64.is_finite(v) { return 0 } }
+    for v in b { if !std.f64.is_finite(v) { return 0 } }
+    // Normalize each original row before comparing pivot candidates.
+    for i in 0..n {
+        let scale:f64=0.0
+        for j in 0..n {
+            let v=std.f64.abs(a[i*n+j])
+            if v>scale { scale=v }
+        }
+        if scale==0.0 { return -4 }
+        for j in 0..n { a[i*n+j]/=scale }
+        b[i]/=scale
+        if !std.f64.is_finite(b[i]) { return -4 }
+    }
+    for k in 0..n {
+        let p=k
+        for i in (k+1)..n {
+            if std.f64.abs(a[i*n+k])>std.f64.abs(a[p*n+k]) { p=i }
+        }
+        if std.f64.abs(a[p*n+k])<=1.0e-14 { return -4 }
+        if p!=k {
+            for j in k..n {
+                let t=a[k*n+j]
+                a[k*n+j]=a[p*n+j]
+                a[p*n+j]=t
+            }
+            let t=b[k]
+            b[k]=b[p]
+            b[p]=t
+        }
+        for i in (k+1)..n {
+            let f=a[i*n+k]/a[k*n+k]
+            a[i*n+k]=0.0
+            if f==0.0 { continue }
+            for j in (k+1)..n { a[i*n+j]-=f*a[k*n+j] }
+            b[i]-=f*b[k]
+            if !std.f64.is_finite(b[i]) { return -4 }
+        }
+    }
+    for step in 0..n {
+        let i=n-1-step
+        let v=b[i]
+        for j in (i+1)..n { v-=a[i*n+j]*b[j] }
+        b[i]=v/a[i*n+i]
+        if !std.f64.is_finite(b[i]) { return -4 }
+    }
+    1
+}

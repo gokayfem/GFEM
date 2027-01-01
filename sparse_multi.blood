@@ -1,0 +1,38 @@
+namespace gfem
+
+/// Pivot-major block of homogeneous right-hand sides. Read and validate
+/// the common CSC factor once. Preserve the scalar elimination order.
+@export("gfem_sparse_multi")
+pub fn sparse_multi(ptr:[u32], col:[u32], l:[f64], mut y:[f64]) -> i32 {
+    if !valid_sparse(ptr,col,l) { return 0 }
+    let n=ptr.len()-1
+    let r=y.len()/n
+    if r==0 || r>32 || y.len()%n!=0 { return 0 }
+    for v in y { if !std.f64.is_finite(v) { return 0 } }
+    for j in 0..n {
+        let a=ptr[j].to_u64()
+        let base=j*r
+        if l[a]<=0.0 { return -4 }
+        for h in 0..r { y[base+h]/=l[a] }
+        for p in (a+1)..ptr[j+1].to_u64() {
+            let b=col[p].to_u64()*r
+            let s=l[p]
+            for h in 0..r { y[b+h]-=s*y[base+h] }
+        }
+    }
+    for step in 0..n {
+        let j=n-1-step
+        let a=ptr[j].to_u64()
+        let base=j*r
+        for p in (a+1)..ptr[j+1].to_u64() {
+            let b=col[p].to_u64()*r
+            let s=l[p]
+            for h in 0..r { y[base+h]-=s*y[b+h] }
+        }
+        for h in 0..r {
+            y[base+h]/=l[a]
+            if !std.f64.is_finite(y[base+h]) { return 0 }
+        }
+    }
+    1
+}

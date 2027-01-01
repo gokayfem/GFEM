@@ -1,0 +1,141 @@
+/* GFEM desktop chrome. Views and tools share a compact grid. */
+:root{--ui:#243749;--focus:#1763a3;--rule:#bcc8d2;--line:#dae2e8;--wash:#f3f6f8;--sel:#dbedfc;--brand:#1a2d42}
+body #titlebar{background:var(--brand);gap:12px;font:13px "Segoe UI",sans-serif}
+#titlebar b{font-weight:650;letter-spacing:0}
+#titlebar #titleContext{text-align:left;color:#cbdcea;font-size:12px;padding-left:14px;border-left:1px solid #576a7b}
+#titlebar button:not(#help){background:transparent;color:white;border:0;padding:3px 7px;font:12px "Segoe UI";border-radius:2px;display:flex;align-items:center;gap:6px}
+#titlebar #gfemFind{background:#33495f;min-width:196px;color:#ecf3f8}
+#titlebar kbd{margin-left:auto;font:11px "Segoe UI";color:#c4d7e5}
+#titlebar button:hover{background:#495f75!important}
+#pageScroll:not([hidden]){display:flex;position:absolute;top:32px;right:0;z-index:1}
+#pageScroll button{width:25px;height:32px;border:1px solid #c4d1dc;border-right:0;background:#e5ecf2;color:#1763a3;font:20px/1 Segoe UI}
+#pjDialogBody h3{margin:12px 0 0}
+#pages{background:#e0e6ec;gap:0}
+#pages [data-page]{font:500 13px "Segoe UI";padding:0 12px;color:#2c4258;border:1px solid transparent;border-bottom:0;box-shadow:none}
+#pages button.on{background:#f7f9fb;box-shadow:inset 0 3px #146cb2;color:#10578b;border-color:var(--rule)}
+#pages button:hover:not(.on){background:#f3f6f9}
+#project :is(button,select,input,textarea):focus-visible,body :is(button,select,summary):focus-visible{outline:2px solid #2278c3;outline-offset:-2px}
+#project .pjbar{background:var(--wash);padding:5px 8px;border-color:var(--rule)}
+#project #pjCommands{background:#f7f9fb;padding:6px 10px;gap:0;flex-wrap:nowrap;align-items:stretch}
+.pjGroup,.pjRun{display:flex;align-items:stretch;gap:2px}
+.pjGroup{border-right:1px solid var(--line);padding-right:12px;margin-right:12px}
+#project .pjTools button{flex-direction:column;font-size:12px;white-space:nowrap;gap:3px;padding:3px 8px;min-width:50px;height:54px;border-color:transparent;background:transparent}
+#project .pjTools button .ico{width:26px;height:26px}
+#project button:hover:not(:disabled){background-color:var(--sel);border-color:#93b8d3}
+#project .combo{display:grid;align-content:center;align-items:center;gap:3px 4px;grid-template-columns:minmax(85px,222px) max-content;min-width:0}
+#project .combo label{color:#566a7b;font:600 11px "Segoe UI";grid-column:span 2}
+#project .combo :is(select,button){font-size:12px;padding:3px 7px;height:28px;white-space:nowrap}
+#project .combo select{width:100%}
+.pjRun{margin-left:auto;align-items:center}
+#project .pjRun button{white-space:nowrap;height:37px}
+#project #pjrun:enabled,#project #pjconfirm{background:#1763a3;color:white;border-color:#0d4e85;font-weight:600}
+#project :is(#pjrun,#pjconfirm):enabled:hover{background:#134c7c}
+#project #pjrun .ico{filter:brightness(0) invert(1)}
+#pjCommands:has(#pjcancel:not([hidden])) #pjrun{display:none}
+#project .dock-head{display:flex;align-items:center;gap:3px;height:28px;flex:none;padding:0 6px 0 11px;color:#244462;background:#e5ecf2;border-bottom:1px solid var(--rule)}
+.dock-head strong{flex:1;font-weight:600}
+#project .dock-head button,#project #pjfocus{padding:3px 5px;border-color:transparent;background:transparent}
+#project .pjname{display:flex;align-items:center;background:#fff;padding:2px 8px;border-bottom:1px solid var(--line)}
+#project #pjname{padding:3px 7px;color:var(--ui)}
+#project #pjname:hover{background:var(--wash)}
+#project #pjfilter{flex:none;border-inline:0}
+#project #pjtasks{padding:4px 5px;scrollbar-width:thin}
+#project .olBranch{display:flex;align-items:center}
+#project .olChildren{margin-left:12px;border-left:1px dotted #c4d2de;padding-left:4px}
+#project #pjtasks button{background:none;color:var(--ui);font:13px/1.2 "Segoe UI";box-shadow:none;justify-content:start;gap:6px;white-space:nowrap;min-height:23px;padding:3px 6px}
+#project #pjtasks .olArrow{width:17px;flex:none;justify-content:center;padding:0}
+.olArrow::before{content:"";width:5px;height:5px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(-45deg)}
+.olArrow[aria-expanded=true]::before{transform:translateY(-2px) rotate(45deg)}
+#project #pjtasks .olChildren>button{padding-left:23px}
+#pjtasks button span,.dock-path span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pjtasks button small{margin-left:auto;flex:none;color:#516578}
+#project #pjtasks [aria-current=true] span{font-weight:600}
+#pjtasks [data-state="Computed"] small{color:#137254}
+#pjtasks [data-state="Computed"] small::before{content:"✓ ";font-weight:bold}
+#pjtasks [data-state="Review"] small{color:#9d5412;font-weight:bold}
+#project #pjtasks button:hover{background:#edf4fa}
+#project #pjtasks .chosenObject{background:#d4e9f9;color:#0d456b;box-shadow:inset 2px 0 var(--focus)}
+#project #pjtabs,.econtrol{gap:0;padding:0}
+#project #pjtabs button{border:none;border-radius:0;box-shadow:none;background:transparent;padding:6px}
+#project #pjtabs .active{background:white;box-shadow:inset 0 -2px var(--focus);font-weight:600}
+#projedit,#pjpanel,.viewOptions{scrollbar-width:thin}
+#pjpanel h3,#pjdialog h3{font-size:12px;background:#e8eef3;border-color:#c7d4df;padding:5px 10px}
+:is(#project,#pjdialog) .pjrow{padding:0;font-size:12.5px;border-color:var(--line);grid-template-columns:46% 54%}
+:is(#project,#pjdialog) .pjrow>span{padding:5px 9px}
+.pjrow>span+span{border-left:1px solid var(--line);background:#f7f9fa;color:#243e55;min-height:100%;align-content:center}
+#project .pjbuttons{padding:6px 9px;gap:4px}
+#project .pjbuttons button{font:12px "Segoe UI";padding:4px 7px}
+#pjPerformance{margin:0;padding:6px 0;font-size:12px;border-top:0}
+#pjview,#elview{background:linear-gradient(#dae4ed,#fcfdfe)}
+#pjprobe{right:auto;top:auto;bottom:32px;left:12px;pointer-events:none;max-width:65%;border-left:3px solid var(--focus)}
+#project #pjscene>.pjbar:first-child,#elements #eltools{background:#fff;gap:4px}
+:is(#pjscene,#eltools) button[aria-pressed=true],:is(#pjscene,#eltools) button[aria-expanded=true]{background:var(--sel)}
+#project #pjscene>.pjbar:first-child :is(select,button){font:12px "Segoe UI";padding:4px 7px;height:28px}
+#project #pjscene>.pjbar:first-child label{font:12px "Segoe UI";margin-left:5px}
+#project #pjscene>.pjbar:first-child button:not([aria-expanded=true]):not([aria-pressed=true]){border-color:transparent}
+#project #pjscene>.pjbar:first-child input{accent-color:#1763a3}
+#pjfoot{align-items:center;background:#234661}
+#pjstatus{flex:1;min-width:0}
+#pjmeshStats{border-inline:1px solid #688297;padding:0 10px;font-variant-numeric:tabular-nums}
+#pjmeshStats:empty{display:none}
+#pjwork:has(> #pjdialog) aside{display:none}
+#project #pjdialog{position:static;inset:auto;margin:0;width:auto;max-width:none;max-height:100%;min-height:0;min-width:0;border:0;border-right:1px solid var(--rule);box-shadow:none}
+#pjDialogBody{flex:1;overflow:auto}
+.dock-path{background:#e8eef4;margin:0;padding:6px 9px;display:flex;gap:10px;align-items:center;font-size:12px}
+#pjdialog .dock-path button{flex:none;padding:2px 8px}
+#pjdialog h2{background:white;color:var(--ui);font-weight:600;border-block:1px solid var(--line);padding:9px 13px}
+.viewOptions{flex:1;overflow:auto;min-height:0;background:white}
+.viewOptions[hidden]{display:none!important}
+.viewOptions:not([hidden]) ~ :is(#pjpanel,#elbody),#pjdialog:has(.viewOptions:not([hidden]))>:not(.viewOptions){display:none!important}
+:is(#project,#elements) .viewOptions>:is(label,div,p,output,header,footer){margin:0!important;padding:7px 10px;border-bottom:1px solid var(--line);font:13px "Segoe UI";color:var(--ui);text-transform:none;letter-spacing:0}
+:is(#project,#elements) .viewOptions>:is(header,footer,label){display:flex;align-items:center;justify-content:space-between;gap:6px}
+.viewOptions>:first-child{background:#e8eef4}
+.viewOptions input{width:auto;accent-color:#1763a3}
+.viewOptions input[type=range]{max-width:93%!important;margin-inline:3%!important}
+.viewOptions select{max-width:68%!important}
+#project.expanded #pjwork{grid-template-columns:minmax(0,1fr)}
+#project.expanded :is(aside,#pjwidth,#pjCommands){display:none}
+#project .ico,#pages .ico{flex-shrink:0}
+#titlebar button#gfemFind:not(#help){background:#32475b;border:1px solid #496077}
+#project #pjCommands[inert]>*{opacity:.52}
+#project #pjCommands[inert] #pjrun{background:#8293a0;border-color:#768795}
+#project .pjObjectActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#project .pjObjectActions button{justify-content:flex-start;text-align:left;min-height:26px}
+#project #pjdialog .pjrow>input[type=number]{font-variant-numeric:tabular-nums;font-size:13px;color:#10578b;background:#f3f8fc}
+#project #pjdialog .pjrow>input[disabled]{background:#f0f2f4;color:#71859a}
+#pjDialogBody{height:auto;flex:0 1 auto}
+#project #pjconfirm{padding:6px 14px}
+#pjwork aside:has(.viewOptions:not([hidden])) #pjtabs button,#elsettings:has(.viewOptions:not([hidden])) [data-model]{background:transparent;color:var(--ui);box-shadow:none;font-weight:400}
+@media(max-width:1100px){
+ #project #pjCommands{padding:4px}
+ .pjGroup{padding-right:4px;margin-right:4px}
+ #project .pjTools button{min-width:34px;padding-inline:4px}
+ #project .combo{display:flex;flex-direction:column;justify-content:center;gap:1px}
+ #project .combo label{display:none}
+ #titlebar .version,#titlebar #titleContext{display:none}
+ #titlebar #gfemFind{margin-left:auto}
+ #pjmeshStats{display:none}
+}
+@media(max-width:760px){
+ #project #pjCommands{flex-wrap:wrap;gap:4px}
+ #project .combo{flex-direction:row;flex:1 1 210px}
+ #project #pjdialog{height:75dvh}
+ .viewOptions{min-height:260px}
+ #titlebar button#gfemFind:not(#help){min-width:0;font-size:0;gap:0}
+ #project #pjscene>.pjbar:first-child{gap:3px}
+ #project #pjscene>.pjbar:first-child :is(select,button){padding-inline:4px}
+ #project #pjscene>.pjbar:first-child label{margin-left:0}
+ #pjscene{order:-1}
+ #pjwork:has(> #pjdialog) #pjscene{order:1}
+ #project #pjscene{height:max(52dvh,390px)}
+ #pjwork #pjpanel{min-height:190px}
+ #project .pjTools{flex-wrap:wrap}
+ #titlebar #gfemFind kbd{display:none}
+ #titlebar button:not(#help){padding:4px;font-size:11px}
+ body #titlebar{gap:4px;padding-inline:6px}
+ #titlebar b{display:block;font-size:0}
+ #titlebar b::before{content:'GFEM';font-size:13px}
+ #project #pjprobe{font-size:12px;max-height:60px;overflow:auto}
+ #pjstorage{display:none}
+ #project.expanded #pjscene{height:calc(100dvh - 106px)}
+}

@@ -1,0 +1,31 @@
+<section hidden id=elements>
+<div id=elbar>
+ <strong>Element library</strong><select id=eltype aria-label="Example by element type"></select>
+ <select id=elmode aria-label="2D formulation"><option value=stress>Plane stress</option><option value=strain>Plane strain</option><option value=axisym>Axisymmetric</option></select>
+ <button id=elopen>Open mesh / case</button><input hidden id=elfile type=file accept=".msh,.json">
+ <button id=elremesh title="Transfer settings onto a replacement mesh">Remesh</button><button id=elskin title="Open a copy of the exterior geometry in Surface Meshing">Surface</button><button id=elsave>Save case</button><button id=elresults>Results JSON</button><button id=elmeshOut>Gmsh</button>
+ <button id=elproject title="Add this mesh or apply changes to its linked project part">To Project</button><button id=elcheck>Check model</button><button id=elcancel hidden>Cancel solve</button><button id=elsolve>Solve</button>
+</div>
+<div id=elwork>
+ <div id=elsettings><div class=ecap id=eltitle></div>
+ <div class=econtrol><button data-model=props>Properties</button><button data-model=regions>Regions</button><button data-model=bc>Conditions</button><button data-model=json>JSON</button></div>
+ <div id=elbody>
+ <div id=elprops><div id=elnote></div><div id=elpropslist></div></div>
+ <div hidden id=elregions></div>
+ <div hidden id=elbc></div>
+ <div hidden id=eljson><small>Node indices start at zero in JSON. Apply changes with Solve.</small><textarea id=elsource spellcheck=false aria-label="Model JSON"></textarea></div>
+ <div id=eldata></div>
+ </div></div>
+ <div id=elgrip role=separator tabindex=0 aria-label="Resize editor"></div>
+ <div id=elscene>
+ <div class=econtrol id=eltools>
+ <button id=elfit>Fit</button><button id=elreset>Reset</button><label><input type=checkbox id=elwire checked> Mesh</label><label><input type=checkbox id=eldots> Nodes</label>
+ <select id=elmag aria-label="Shape"><option value=0>Undeformed</option><option value=1>True scale</option><option selected value=auto>Auto scale</option></select>
+ <select id=elquantity aria-label="Result"><option value=u>Displacement</option><option value=vm>Peak von Mises</option><option value=axial>Axial force (members)</option><option value=pressure>Peak contact pressure</option><option value=meanP>Mean face pressure</option><option value=bc>Assignments</option></select>
+ </div>
+ <div id=elview><canvas id=elgpu></canvas><canvas id=elink aria-label="Interactive mesh"></canvas></div>
+ <div id=elprobe hidden></div>
+ </div></div>
+<div id=elfoot><span role=status id=elstatus></span><span>mm, N, rad, MPa</span></div>
+</section>
+

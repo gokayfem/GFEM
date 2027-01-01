@@ -1,0 +1,242 @@
+[
+  {
+    "name": "C12/15 · Concrete",
+    "group": "Concrete",
+    "note": "EN 1992-1-1:2004. Uncracked quartzite concrete. Secant Ecm at 28 days, 22[(fck + 8)/10]^0.3 GPa. Nominal reinforced density. No cracking, creep or reinforcement stiffness.",
+    "source": "https://eurocodeapplied.com/design/en1992/concrete-design-properties",
+    "props": {
+      "E": 27085,
+      "nu": 0.2,
+      "rho": 2.5e-9,
+      "alpha": 10
+    }
+  },
+  {
+    "name": "C16/20 · Concrete",
+    "group": "Concrete",
+    "note": "EN 1992-1-1:2004. Uncracked quartzite concrete. Secant Ecm at 28 days, 22[(fck + 8)/10]^0.3 GPa. Nominal reinforced density. No cracking, creep or reinforcement stiffness.",
+    "source": "https://eurocodeapplied.com/design/en1992/concrete-design-properties",
+    "props": {
+      "E": 28608,
+      "nu": 0.2,
+      "rho": 2.5e-9,
+      "alpha": 10
+    }
+  },
+  {
+    "name": "C20/25 · Concrete",
+    "group": "Concrete",
+    "note": "EN 1992-1-1:2004. Uncracked quartzite concrete. Secant Ecm at 28 days, 22[(fck + 8)/10]^0.3 GPa. Nominal reinforced density. No cracking, creep or reinforcement stiffness.",
+    "source": "https://eurocodeapplied.com/design/en1992/concrete-design-properties",
+    "props": {
+      "E": 29962,
+      "nu": 0.2,
+      "rho": 2.5e-9,
+      "alpha": 10
+    }
+  },
+  {
+    "name": "C25/30 · Concrete",
+    "group": "Concrete",
+    "note": "EN 1992-1-1:2004. Uncracked quartzite concrete. Secant Ecm at 28 days, 22[(fck + 8)/10]^0.3 GPa. Nominal reinforced density. No cracking, creep or reinforcement stiffness.",
+    "source": "https://eurocodeapplied.com/design/en1992/concrete-design-properties",
+    "props": {
+      "E": 31476,
+      "nu": 0.2,
+      "rho": 2.5e-9,
+      "alpha": 10
+    }
+  },
+  {
+    "name": "C30/37 · Concrete",
+    "group": "Concrete",
+    "note": "EN 1992-1-1:2004. Uncracked quartzite concrete. Secant Ecm at 28 days, 22[(fck + 8)/10]^0.3 GPa. Nominal reinforced density. No cracking, creep or reinforcement stiffness.",
+    "source": "https://eurocodeapplied.com/design/en1992/concrete-design-properties",
+    "props": {
+      "E": 32837,
+      "nu": 0.2,
+      "rho": 2.5e-9,
+      "alpha": 10
+    }
+  },
+  {
+    "name": "C35/45 · Concrete",
+    "group": "Concrete",
+    "note": "EN 1992-1-1:2004. Uncracked quartzite concrete. Secant Ecm at 28 days, 22[(fck + 8)/10]^0.3 GPa. Nominal reinforced density. No cracking, creep or reinforcement stiffness.",
+    "source": "https://eurocodeapplied.com/design/en1992/concrete-design-properties",
+    "props": {
+      "E": 34077,
+      "nu": 0.2,
+      "rho": 2.5e-9,
+      "alpha": 10
+    }
+  },
+  {
+    "name": "C40/50 · Concrete",
+    "group": "Concrete",
+    "note": "EN 1992-1-1:2004. Uncracked quartzite concrete. Secant Ecm at 28 days, 22[(fck + 8)/10]^0.3 GPa. Nominal reinforced density. No cracking, creep or reinforcement stiffness.",
+    "source": "https://eurocodeapplied.com/design/en1992/concrete-design-properties",
+    "props": {
+      "E": 35220,
+      "nu": 0.2,
+      "rho": 2.5e-9,
+      "alpha": 10
+    }
+  },
+  {
+    "name": "C45/55 · Concrete",
+    "group": "Concrete",
+    "note": "EN 1992-1-1:2004. Uncracked quartzite concrete. Secant Ecm at 28 days, 22[(fck + 8)/10]^0.3 GPa. Nominal reinforced density. No cracking, creep or reinforcement stiffness.",
+    "source": "https://eurocodeapplied.com/design/en1992/concrete-design-properties",
+    "props": {
+      "E": 36283,
+      "nu": 0.2,
+      "rho": 2.5e-9,
+      "alpha": 10
+    }
+  },
+  {
+    "name": "C50/60 · Concrete",
+    "group": "Concrete",
+    "note": "EN 1992-1-1:2004. Uncracked quartzite concrete. Secant Ecm at 28 days, 22[(fck + 8)/10]^0.3 GPa. Nominal reinforced density. No cracking, creep or reinforcement stiffness.",
+    "source": "https://eurocodeapplied.com/design/en1992/concrete-design-properties",
+    "props": {
+      "E": 37278,
+      "nu": 0.2,
+      "rho": 2.5e-9,
+      "alpha": 10
+    }
+  },
+  {
+    "name": "C55/67 · Concrete",
+    "group": "Concrete",
+    "note": "EN 1992-1-1:2004. Uncracked quartzite concrete. Secant Ecm at 28 days, 22[(fck + 8)/10]^0.3 GPa. Nominal reinforced density. No cracking, creep or reinforcement stiffness.",
+    "source": "https://eurocodeapplied.com/design/en1992/concrete-design-properties",
+    "props": {
+      "E": 38214,
+      "nu": 0.2,
+      "rho": 2.5e-9,
+      "alpha": 10
+    }
+  },
+  {
+    "name": "C60/75 · Concrete",
+    "group": "Concrete",
+    "note": "EN 1992-1-1:2004. Uncracked quartzite concrete. Secant Ecm at 28 days, 22[(fck + 8)/10]^0.3 GPa. Nominal reinforced density. No cracking, creep or reinforcement stiffness.",
+    "source": "https://eurocodeapplied.com/design/en1992/concrete-design-properties",
+    "props": {
+      "E": 39100,
+      "nu": 0.2,
+      "rho": 2.5e-9,
+      "alpha": 10
+    }
+  },
+  {
+    "name": "C70/85 · Concrete",
+    "group": "Concrete",
+    "note": "EN 1992-1-1:2004. Uncracked quartzite concrete. Secant Ecm at 28 days, 22[(fck + 8)/10]^0.3 GPa. Nominal reinforced density. No cracking, creep or reinforcement stiffness.",
+    "source": "https://eurocodeapplied.com/design/en1992/concrete-design-properties",
+    "props": {
+      "E": 40743,
+      "nu": 0.2,
+      "rho": 2.5e-9,
+      "alpha": 10
+    }
+  },
+  {
+    "name": "C80/95 · Concrete",
+    "group": "Concrete",
+    "note": "EN 1992-1-1:2004. Uncracked quartzite concrete. Secant Ecm at 28 days, 22[(fck + 8)/10]^0.3 GPa. Nominal reinforced density. No cracking, creep or reinforcement stiffness.",
+    "source": "https://eurocodeapplied.com/design/en1992/concrete-design-properties",
+    "props": {
+      "E": 42244,
+      "nu": 0.2,
+      "rho": 2.5e-9,
+      "alpha": 10
+    }
+  },
+  {
+    "name": "C90/105 · Concrete",
+    "group": "Concrete",
+    "note": "EN 1992-1-1:2004. Uncracked quartzite concrete. Secant Ecm at 28 days, 22[(fck + 8)/10]^0.3 GPa. Nominal reinforced density. No cracking, creep or reinforcement stiffness.",
+    "source": "https://eurocodeapplied.com/design/en1992/concrete-design-properties",
+    "props": {
+      "E": 43631,
+      "nu": 0.2,
+      "rho": 2.5e-9,
+      "alpha": 10
+    }
+  },
+  {
+    "name": "S235 · Structural steel",
+    "group": "Steel",
+    "source": "https://eurocodeapplied.com/design/en1993/steel-design-properties",
+    "props": {
+      "E": 210000,
+      "nu": 0.3,
+      "rho": 7.85e-9,
+      "alpha": 12
+    },
+    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form."
+  },
+  {
+    "name": "S275 · Structural steel",
+    "group": "Steel",
+    "source": "https://eurocodeapplied.com/design/en1993/steel-design-properties",
+    "props": {
+      "E": 210000,
+      "nu": 0.3,
+      "rho": 7.85e-9,
+      "alpha": 12
+    },
+    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form."
+  },
+  {
+    "name": "S355 · Structural steel",
+    "group": "Steel",
+    "source": "https://eurocodeapplied.com/design/en1993/steel-design-properties",
+    "props": {
+      "E": 210000,
+      "nu": 0.3,
+      "rho": 7.85e-9,
+      "alpha": 12
+    },
+    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form."
+  },
+  {
+    "name": "S420 · Structural steel",
+    "group": "Steel",
+    "source": "https://eurocodeapplied.com/design/en1993/steel-design-properties",
+    "props": {
+      "E": 210000,
+      "nu": 0.3,
+      "rho": 7.85e-9,
+      "alpha": 12
+    },
+    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form."
+  },
+  {
+    "name": "S450 · Structural steel",
+    "group": "Steel",
+    "source": "https://eurocodeapplied.com/design/en1993/steel-design-properties",
+    "props": {
+      "E": 210000,
+      "nu": 0.3,
+      "rho": 7.85e-9,
+      "alpha": 12
+    },
+    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form."
+  },
+  {
+    "name": "S460 · Structural steel",
+    "group": "Steel",
+    "source": "https://eurocodeapplied.com/design/en1993/steel-design-properties",
+    "props": {
+      "E": 210000,
+      "nu": 0.3,
+      "rho": 7.85e-9,
+      "alpha": 12
+    },
+    "note": "EN 1993-1-1:2005. Common elastic constants across structural grades. Yield and ultimate strengths depend on grade, thickness and product form."
+  }
+]

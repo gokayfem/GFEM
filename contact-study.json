@@ -1,0 +1,56 @@
+[
+  {
+    "cells": 289,
+    "penalty_N_per_mm3": 10000,
+    "force_z_N": 12217.742555707346,
+    "min_gap_mm": -0.012990698583791961,
+    "peak_sample_MPa": 129.90698583791962,
+    "active_area_mm2": 214.53923758794684,
+    "imbalance_N": 1.788066583685577e-9
+  },
+  {
+    "cells": 289,
+    "penalty_N_per_mm3": 20000,
+    "force_z_N": 14842.155107622093,
+    "min_gap_mm": -0.009985285744578687,
+    "peak_sample_MPa": 199.70571489157373,
+    "active_area_mm2": 149.44695455577056,
+    "imbalance_N": -1.2987584341317415e-9
+  },
+  {
+    "cells": 289,
+    "penalty_N_per_mm3": 40000,
+    "force_z_N": 16984.52592295322,
+    "min_gap_mm": -0.007352400296595004,
+    "peak_sample_MPa": 294.0960118638002,
+    "active_area_mm2": 144.03169577571066,
+    "imbalance_N": -1.255102688446641e-9
+  },
+  {
+    "cells": 496,
+    "penalty_N_per_mm3": 10000,
+    "force_z_N": 11835.309752920102,
+    "min_gap_mm": -0.012764759966405609,
+    "peak_sample_MPa": 127.64759966405609,
+    "active_area_mm2": 207.99169454474594,
+    "imbalance_N": -2.0190782379359007e-10
+  },
+  {
+    "cells": 496,
+    "penalty_N_per_mm3": 20000,
+    "force_z_N": 14305.661775977702,
+    "min_gap_mm": -0.009906298465377297,
+    "peak_sample_MPa": 198.12596930754594,
+    "active_area_mm2": 161.52958818956577,
+    "imbalance_N": 1.6370904631912708e-11
+  },
+  {
+    "cells": 496,
+    "penalty_N_per_mm3": 40000,
+    "force_z_N": 16268.269195431456,
+    "min_gap_mm": -0.007422659020319244,
+    "peak_sample_MPa": 296.9063608127698,
+    "active_area_mm2": 149.9716099615742,
+    "imbalance_N": 2.4920154828578234e-10
+  }
+]

@@ -1,0 +1,46 @@
+<section id=heat hidden>
+<div class=kicker>Transient conduction &nbsp; / &nbsp; One-way thermoelasticity &nbsp; / &nbsp; Blood WebAssembly</div>
+<h1>Transient conduction</h1>
+<p>Heat the left end while the right end stays at 20 °C. Follow the temperature through the bar and compare free expansion with the force required to hold its length fixed.</p>
+<div class=layout>
+<div class=stage>
+<div id=htRange role=status hidden style="background:#fff4cd;color:#684509;padding:8px 12px;margin:0 0 8px;border-left:4px solid #d39c00"></div>
+<div class=row><span>Section mean temperature · °C</span><span style="color:#516579">┄ Steady state</span></div>
+<canvas id=htPlot role=img aria-label="Cross-section mean temperature along the bar"></canvas>
+<div class=row><button id=htPlay>Play</button><input id=htTime type=range min=0 max=180 value=12 aria-label="Elapsed seconds"><output id=htClock for=htTime></output></div>
+</div>
+<div class="panel edit">
+<label for=htHot>Hot end <output id=htTemp for=htHot></output></label>
+<input id=htHot type=range min=30 max=180 step=5 value=120>
+<label for=htMethod>Heat capacity</label>
+<select id=htMethod><option value=consistent>Consistent · 3D Hex8</option><option value=lumped>Lumped · bounded bar</option></select>
+<div class=actions><button type=button data-catalog="heat">Material library…</button><button type=button id=htReset>Reset material</button></div>
+<div id=htSource style="overflow-wrap:anywhere;margin:6px 0" aria-live=polite>Illustrative bar</div>
+<label>Conductivity · W/(m·K)<input id=htK type=number step=any required value=170></label>
+<label>Specific heat · J/(kg·K)<input id=htCp type=number step=any required value=900></label>
+<label>Density · t/mm³<input id=htRho type=number step=any required value=2.7e-9></label>
+<label>Expansion · ppm/K<input id=htAlpha type=number step=any required value=23></label>
+<label>Young’s modulus · MPa<input id=htE type=number step=any required value=70000></label>
+<label>Poisson’s ratio<input id=htNu type=number step=any required value=0.30></label>
+<div id=htError role=alert></div>
+<div id=htResults>
+<div class=nums><label>Range over 180 s</label><span id=htEnvelope></span></div>
+<div class=nums><label>At 20 mm</label><span id=htNear></span></div>
+<div class=nums><label>Midpoint temperature</label><span id=htMid></span></div>
+<hr>
+<div class=kicker>Free ends</div>
+<div class=nums><label>Mean length change</label><span id=htLength></span></div>
+<small>Only rigid motion is removed. Neither end carries an applied force.</small>
+<hr>
+<div class=kicker>Both ends locked in X</div>
+<div class=nums><label>Right support force on bar</label><span id=htForce></span></div>
+<div class=nums><label>Mean axial stress</label><span id=htStress></span></div>
+<small>Negative stress indicates compression. The left support supplies the opposite force. Both faces can expand laterally.</small>
+</div></div></div>
+<p class=caption>Coarse 12 × 2 × 2 Hex8 mesh · 120 × 40 × 24 mm · insulated sides · backward Euler, 1 s steps. At 0 s only the left face nodes are hot. Linear interpolation spreads that initial rise across the first 10 mm cell.</p>
+<details><summary>How the two solves connect</summary>
+<p>Consistent capacity uses the full 3D Hex8 heat equation. A sudden temperature change on this coarse mesh can give temperatures below 20 °C. Choose lumped capacity to keep the solution within the end temperatures. Both methods use the same constant properties, fixed end temperatures and 1 s time step. Dots show the nine-node mean at each section. The dashed line gives the exact steady profile.</p>
+<p>With uniform ends and insulated sides, each section stays uniform. The lumped method assigns the cell heat capacity to its nodes and solves the resulting 13-section system with the Blood band solver. Nonnegative neighbor weights preserve the temperature bounds without clipping. This reduction applies to this uniform bar only. Neither method guarantees accurate early-time gradients on a 10 mm mesh.</p>
+<p>Each cell’s thermal strain equals the expansion coefficient times its eight-node mean temperature rise above 20 °C. Both static solves assume isotropic linear elasticity. All properties stay constant with temperature. Check their applicability across the selected temperature range. Changes in shape and stress do not feed back into the heat solve.</p>
+<p>Free expansion uses the difference between mean axial displacements of the two faces. For locked ends, dividing the axial reaction on the right by 960 mm² gives the mean stress. Local stresses can differ, particularly near the ends.</p></details>
+</section>

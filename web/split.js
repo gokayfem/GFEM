@@ -1,0 +1,91 @@
+;(()=>{
+'use strict'
+const work=document.getElementById('pjwork'),aside=work.querySelector('aside')
+const outline=document.getElementById('pjtasks')
+if(!aside.id)aside.id='pjsidebar'
+
+function splitter(panel,vertical,label,min){
+ const handle=document.createElement('div')
+ const axis=vertical?'width':'height',pointer=vertical?'clientX':'clientY'
+ const previous=vertical?'ArrowLeft':'ArrowUp',next=vertical?'ArrowRight':'ArrowDown'
+ const prop=vertical?'--pj-width':'--pj-height'
+ const key='gfem-project-split-'+axis
+ handle.id=vertical?'pjwidth':'pjheight'
+ handle.className='pjsplit'
+ handle.tabIndex=0
+ handle.title=label+' · Drag or use arrow keys. Double-click or press Enter to reset.'
+ handle.setAttribute('role','separator')
+ handle.setAttribute('aria-label',label)
+ handle.setAttribute('aria-controls',panel.id)
+ handle.setAttribute('aria-orientation',vertical?'vertical':'horizontal')
+ handle.setAttribute('aria-valuemin',min)
+ panel.after(handle)
+ let drag,max
+ const size=()=>Math.round(panel.getBoundingClientRect()[axis])
+ function sync(){
+  if(!handle.getClientRects().length)return
+  // Leave room for the scene when the window narrows. The stacked outline
+  // uses its sidebar as the available height, excluding the scene below it.
+  const w=work.clientWidth
+  const setup=document.getElementById('pjpanel')
+  const room=vertical?w-366:panel.offsetHeight+setup.offsetHeight-parseFloat(getComputedStyle(setup).minHeight)
+  max=Math.max(min,Math.round(Math.min((vertical?w:aside.clientHeight)*.6,room)))
+  const actual=size()
+  handle.setAttribute('aria-valuemax',max)
+  handle.setAttribute('aria-valuenow',actual)
+  handle.setAttribute('aria-valuetext',actual+' pixels')
+ }
+ function resize(value){
+  const amount=Math.max(min,Math.min(max,value))
+  work.style.setProperty(prop,vertical?amount+'px':100*amount/aside.clientHeight+'%')
+ }
+ function save(){
+  const value=work.style.getPropertyValue(prop)
+  try{
+   // An empty current value records a reset and hides any older divider.
+   localStorage.setItem(key,value)
+  }catch{} // A local HTML file can have storage disabled.
+ }
+ try{
+  const value=GFEMProject.storedValue(localStorage,key)
+  if(value && (vertical?/^\d+(\.\d+)?px$/:/^\d+(\.\d+)?%$/).test(value))work.style.setProperty(prop,value)
+ }catch{}
+ function reset(){work.style.removeProperty(prop);save()}
+ handle.ondblclick=reset
+ handle.onkeydown=e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return
+  if(e.key==='Enter')reset()
+  else if([previous,next,'Home','End'].includes(e.key)){
+   sync()
+   const step=e.shiftKey?1:10
+   resize(e.key==='Home'?min:e.key==='End'?max:size()+(e.key===previous?-step:step))
+   save()
+  }else return
+  e.preventDefault()
+  e.stopPropagation()
+ }
+ handle.onpointerdown=e=>{
+  if(e.button!==0||!e.isPrimary||drag)return
+  sync()
+  drag={id:e.pointerId,start:e[pointer],size:size()}
+  handle.setPointerCapture(e.pointerId)
+  handle.focus({preventScroll:true})
+  handle.classList.add('dragging')
+ }
+ handle.onpointermove=e=>{
+  if(drag?.id===e.pointerId)resize(drag.size+e[pointer]-drag.start)
+ }
+ handle.onlostpointercapture=e=>{
+  if(drag?.id!==e.pointerId)return
+  drag=null
+  handle.classList.remove('dragging')
+  save()
+ }
+ const observer=new ResizeObserver(sync)
+ observer.observe(work)
+ observer.observe(panel)
+ if(!vertical)observer.observe(document.getElementById('pjpanel'))
+}
+splitter(aside,true,'Sidebar width',295)
+splitter(outline,false,'Outline height',90)
+})()

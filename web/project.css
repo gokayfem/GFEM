@@ -1,0 +1,62 @@
+#project,#pjdialog{font:13px/1.45 "Segoe UI",sans-serif;color:#1c3950;background:white}
+#project:not([hidden]){height:calc(100dvh - 64px);min-height:470px;display:flex;flex-direction:column}
+:is(#project,#pjdialog) [hidden]{display:none!important}
+:is(#project,#pjdialog) :is(button,input,select,textarea,label){font:inherit;border-radius:2px;min-width:0;max-width:100%;margin:0;color:inherit;text-transform:none;letter-spacing:0}
+:is(#project,#pjdialog) :is(button,input,select,textarea){border:1px solid #adc0cf;background:white;padding:5px 8px}
+:is(#project,#pjdialog) button{width:auto;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+:is(#project,#pjdialog) button:hover{background:#e4f3ff}
+:is(#project,#pjdialog) :is(button,select):disabled{color:#738394;background:#eff3f8;cursor:default}
+:is(#project,#pjdialog) select{width:auto}
+:is(#project,#pjdialog) input[type=checkbox]{vertical-align:middle;width:auto}
+#project .pjbar,#pjdialog .pjbar{display:flex;align-items:center;gap:6px;flex:none;flex-wrap:wrap;background:#edf3f8;border-bottom:1px solid #c6d5e1;padding:7px 10px}
+.pjbar i{height:20px;border-left:1px solid #b2c4d5;margin:0 3px}
+#project .pjbar label{display:block}
+#pjrun,#pjmag{margin-left:auto!important}
+#project #pjrun:enabled,#pjdialog .pjprimary{background:#12588a;color:white;padding-inline:14px}
+#pjwork{display:grid;grid-template-columns:clamp(320px,27vw,430px) 1fr;min-height:0;flex:1}
+#pjwork aside{min-height:0;display:flex;flex-direction:column;border-right:1px solid #b5c6d3}
+#pjscene{display:flex;flex-direction:column;min-height:0;min-width:0}
+#pjview{position:relative;background:linear-gradient(#d1e0f0,#fbfdff);min-height:160px;flex:1}
+#pjview canvas{position:absolute;width:100%;height:100%;cursor:grab;touch-action:none}
+#pjprobe{position:absolute;right:12px;top:6px;padding:3px 7px;background:#ffffffda;max-width:48%;overflow-wrap:anywhere}
+#pjprobe:empty{display:none}
+#pjtasks{max-height:29%;min-height:65px;overflow:auto;flex-shrink:1}
+#pjtasks b{display:block;font-weight:600;color:#2f5270;padding:5px 10px;overflow-wrap:anywhere}
+#pjtasks button{font:inherit;border:0;border-radius:0;padding:5px 10px 5px 23px;display:flex;text-align:left;justify-content:space-between;width:100%;overflow-wrap:anywhere}
+#pjtasks button small{font-size:11px;color:#435c70;white-space:nowrap}
+#pjtasks button[aria-current=true],#pjtabs button.active{background:#d2e9f9;box-shadow:inset 3px 0 #146593}
+#pjpanel{flex:1;min-height:0;overflow:auto}
+#pjpanel h3,#pjdialog h3{margin:0;padding:6px 12px;font:600 13px "Segoe UI",sans-serif;color:#224464;background:#e4edf5;border-bottom:1px solid #c1d4e5}
+#pjtype,#pjtabs>button{flex:1}
+#project .pjname{padding:5px 9px;background:#dae6f0}
+#project #pjname{width:100%;border:0;background:transparent;font-weight:600}
+#pjname:focus{background:#fff}
+:is(#project,#pjdialog) .pjrow{display:grid;grid-template-columns:45% 55%;align-items:center;border-bottom:1px solid #dbe5ee;padding:0 10px;overflow-wrap:anywhere}
+.pjrow span{padding:6px 2px}
+.pjrow span+span{text-align:right;font-variant-numeric:tabular-nums}
+:is(#project,#pjdialog) .pjrow :is(select,input){border:0;border-left:1px solid #dbe5ee;width:100%;padding:6px}
+:is(#project,#pjdialog) .pjrow select{padding-right:2px}
+.pjbuttons{display:flex;flex-wrap:wrap;gap:5px;padding:8px 10px}
+.pjinfo{font-size:12px;padding:9px 12px;color:#435d75;line-height:1.55;overflow-wrap:anywhere}
+#pjfoot{display:flex;justify-content:space-between;gap:10px;background:#165c91;color:white;padding:6px 11px;font:12px "Segoe UI",sans-serif;overflow-wrap:anywhere}
+#pjfoot.error{background:#8c3425}
+#pjstorage{white-space:nowrap}
+#pjhistory:not([hidden]){height:31%;min-height:155px;display:flex;flex-direction:column;border-top:1px solid #c0cfdf}
+#pjcurve{max-width:53%!important}
+#pjplot{width:100%;flex:1;min-height:0;cursor:crosshair}
+#pjreadout{font-variant-numeric:tabular-nums}
+#pjdialog{padding:0;position:static;border:0;margin:0}
+#pjdialog[open]{display:flex;flex-direction:column}
+#pjdialog h2{font-size:15px;margin:0;padding:10px 14px;background:#224664;color:white}
+#pjDialogBody{overflow:auto;padding:12px;min-height:60px}
+#pjdialog .pjbar{justify-content:flex-end;border-top:1px solid #bccdda}
+#pjdialog textarea{display:block;font:12px/1.5 Consolas,monospace;min-height:180px;height:48vh;width:100%;white-space:pre}
+#pjPerformance{border-block:1px solid #c0ccd6;margin:10px 0;padding:7px 0;font-variant-numeric:tabular-nums}
+#pjPerformance summary{padding-inline:11px;cursor:pointer;color:#284b66;font-weight:600}
+#pjPerformance[open] summary{margin-bottom:7px}
+#pjDialogError{color:#912f24;flex:1;min-width:180px;overflow-wrap:anywhere}
+#pjdialog details{padding:5px 2px}
+#pjdialog table{font:inherit;min-width:0;width:100%;table-layout:fixed}
+#pjdialog :is(td,th){padding:4px;text-align:left;overflow-wrap:anywhere;font:inherit}
+#pjdialog table input{width:100%;padding:3px}
+@media(max-width:760px){#pjwork{display:flex;flex-direction:column}#pjwork aside,#pjscene{height:550px}#project:not([hidden]){height:auto}#pjfoot{position:sticky;bottom:0}#pjstorage{white-space:normal}}

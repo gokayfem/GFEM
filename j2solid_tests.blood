@@ -1,0 +1,54 @@
+namespace gfem
+
+test "J2 solid with permuted global nodes matches Hex8 and plastic force derivatives" {
+    let x:[f64;24] = [
+        0.0,0.0,0.0, 1.0,0.0,0.0, 0.0,1.0,0.0, 1.0,1.0,0.0,
+        0.0,0.0,1.0, 1.0,0.0,1.0, 0.0,1.0,1.0, 1.0,1.0,1.4
+    ]
+    let h:[u32;8] = [2,0,5,4,7,1,6,3]
+    let p:[f64;4] = [200000.0,0.28,230.0,1100.0]
+    let g:[f64;200] = [0.0;200]
+    let k:[f64;576] = [0.0;576]
+    let f:[f64;24] = [0.0;24]
+    let u:[f64;24] = [0.0;24]
+    let old:[f64;56] = [0.0;56]
+    let cand:[f64;56] = [0.0;56]
+    let stress_gp:[f64;48] = [0.0;48]
+    let reference:[f64;576] = [0.0;576]
+    assert hex(x,p[0],p[1],0.0,mut reference,mut f,mut g)
+    assert j2solid(h,g,p,u,old,mut k,mut f,mut cand,mut stress_gp)==1
+    for i in 0..24 {
+        let a = 3*h[i/3].to_u64()+i%3
+        for j in 0..24 {
+            let b = 3*h[j/3].to_u64()+j%3
+            if a>=b { assert std.f64.abs(k[24*a+(a-b)]-reference[24*i+j]) < 1.0e-9 }
+        }
+    }
+    // Apply uniform simple shear on the warped brick.
+    for i in 0..8 { u[3*h[i].to_u64()] = 0.01*x[3*i+1] }
+    assert j2solid(h,g,p,u,old,mut k,mut f,mut cand,mut stress_gp)==1
+    for q in 0..8 {
+        assert cand[q*7+6] > 0.0
+        assert std.f64.abs(std.f64.sqrt(3.0)*stress_gp[q*6+3]-p[2]-p[3]*cand[q*7+6]) < 1.0e-9
+    }
+    for v in old { assert v==0.0 }
+    let plus:[f64;24] = [0.0;24]
+    let minus:[f64;24] = [0.0;24]
+    let step = 1.0e-8
+    for j in 0..24 {
+        let v = u[j]
+        u[j] = v+step
+        assert j2solid(h,g,p,u,old,mut reference,mut plus,mut cand,mut stress_gp)==1
+        u[j] = v-step
+        assert j2solid(h,g,p,u,old,mut reference,mut minus,mut cand,mut stress_gp)==1
+        u[j] = v
+        for i in 0..24 {
+            let idx = if i>=j { 24*i+(i-j) } else { 24*j+(j-i) }
+            assert std.f64.abs(k[idx]-(plus[i]-minus[i])/(2.0*step)) < 1.0e-4
+        }
+    }
+    assert j2solid(h,g,p,u,old,mut reference[0..552],mut f,mut cand,mut stress_gp)==-3
+    assert j2solid(h,g,p,u,old[0..55],mut k,mut f,mut cand,mut stress_gp)==0
+    h[0]=8
+    assert j2solid(h,g,p,u,old,mut k,mut f,mut cand,mut stress_gp)==0
+}

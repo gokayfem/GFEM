@@ -1,0 +1,123 @@
+namespace gfem
+
+/// Per node: mode, ex, ey, kr, kt, kz, offset. The local r direction
+/// is (ex,ey,0), t=(-ey,ex,0). Stiffnesses already include tributary area.
+/// 0 = absent, 1 = bonded mount, 2 = unilateral radial spring.
+/// All grounded Cartesian constraints in this operation are homogeneous.
+priv fn joint_pos(v:f64)->f64 { if v>0.0 {v} else {0.0} }
+
+@export("gfem_joint")
+pub fn joint_solve(k:[f64],fix:[u32],b:[f64],f:[f64],a:[f64],mut fac:[f64],mut step:[f64],mut u:[f64],mut out:[f64])->i32 {
+    let n=fix.len()
+    if n==0 || n%3!=0 || k.len()%n!=0 || fac.len()!=k.len() {return 0}
+    let w=k.len()/n
+    if w<3 || b.len()!=n || f.len()!=n || a.len()!=7*(n/3) || u.len()!=n || step.len()!=n || out.len()!=n+3 {return 0}
+    for x in a {if !std.f64.is_finite(x) {return 0}}
+    for i in 0..n {
+        if fix[i]>1 || !std.f64.is_finite(f[i]) || !std.f64.is_finite(b[i]) {return 0}
+        u[i]=0.0
+    }
+    for node in 0..n/3 {
+        let j=node*7
+        let mode=a[j]
+        if mode==0.0 {continue}
+        if mode!=1.0 && mode!=2.0 {return 0}
+        if fix[3*node]+fix[3*node+1]+fix[3*node+2]!=0 {return 0}
+        if std.f64.abs(a[j+1]*a[j+1]+a[j+2]*a[j+2]-1.0)>1.0e-9 || a[j+3]<=0.0 {return 0}
+        if mode==1.0 && (a[j+4]<=0.0 || a[j+5]<=0.0 || a[j+6]!=0.0) {return 0}
+        if mode==2.0 && (a[j+4]!=0.0 || a[j+5]!=0.0) {return 0}
+    }
+    // Piecewise quadratic potential. Each Newton direction uses a symmetric
+    // active-set tangent. A clipped exact line search prevents cycling.
+    for iteration in 0..33 {
+        for i in 0..n {
+            step[i]=b[i]+f[i]
+            out[i]=0.0
+        }
+        for i in 0..n {
+            for d in 0..w {
+                let h=i*w+d
+                if d>i || fix[i]!=0 || fix[i-d]!=0 {
+                    fac[h]=if d==0 {1.0} else {0.0}
+                } else {
+                    fac[h]=k[h]
+                    step[i]-=k[h]*u[i-d]
+                    if d!=0 {step[i-d]-=k[h]*u[i]}
+                }
+            }
+        }
+        let energy:f64=0.0
+        let active:f64=0.0
+        for node in 0..n/3 {
+            let j=7*node
+            if a[j]==0.0 {continue}
+            let i=3*node
+            let c=a[j+1]
+            let s=a[j+2]
+            let r=c*u[i]+s*u[i+1]-a[j+6]
+            if a[j]==2.0 && r>=0.0 {continue}
+            active+=1.0
+            let t=c*u[i+1]-s*u[i]
+            let kr=a[j+3]
+            let kt=a[j+4]
+            let kz=a[j+5]
+            out[i]= -kr*r*c+kt*t*s
+            out[i+1]= -kr*r*s-kt*t*c
+            out[i+2]= -kz*u[i+2]
+            energy+=0.5*(kr*r*r+kt*t*t+kz*u[i+2]*u[i+2])
+            fac[i*w]+=kr*c*c+kt*s*s
+            fac[(i+1)*w]+=kr*s*s+kt*c*c
+            fac[(i+1)*w+1]+=(kr-kt)*s*c
+            fac[(i+2)*w]+=kz
+        }
+        let residual:f64=0.0
+        let scale:f64=1.0
+        for i in 0..n {
+            step[i]+=out[i]
+            if fix[i]!=0 {step[i]=0.0}
+            if !std.f64.is_finite(step[i]) {return -5}
+            let v=std.f64.abs(step[i])
+            if v>residual {residual=v}
+            let h=std.f64.abs(b[i])+std.f64.abs(f[i])+std.f64.abs(out[i])
+            if h>scale {scale=h}
+        }
+        if !std.f64.is_finite(energy) || !std.f64.is_finite(scale) {return -5}
+        if residual<=2.0e-10*scale {
+            out[n]=energy
+            out[n+1]=iteration.to_f64()
+            out[n+2]=active
+            return 1
+        }
+        if iteration==32 {return -6}
+        if !factor(mut fac,w) {return -4}
+        for i in 0..n {out[i]=step[i]}
+        backsolve(fac,w,mut step)
+        let slope:f64=0.0
+        for i in 0..n {slope+=out[i]*step[i]}
+        if slope<=0.0 || !std.f64.is_finite(slope) {return -5}
+        let low:f64=0.0
+        let high:f64=1.0
+        let alpha:f64=1.0
+        for trial in 0..38 {
+            let deriv=(alpha-1.0)*slope
+            // Correct the tangent prediction only when a contact changes state.
+            for node in 0..n/3 {
+                let j=node*7
+                if a[j]!=2.0 {continue}
+                let i=node*3
+                let g=a[j+6]-a[j+1]*u[i]-a[j+2]*u[i+1]
+                let v=a[j+1]*step[i]+a[j+2]*step[i+1]
+                let end=g-alpha*v
+                let pred=if g>0.0 {end} else {0.0}
+                deriv+=a[j+3]*v*(pred-joint_pos(end))
+            }
+            if deriv<=0.0 && trial==0 {break}
+            if std.f64.abs(deriv)<1.0e-12*slope {break}
+            if deriv>0.0 {high=alpha} else {low=alpha}
+            alpha=(low+high)*0.5
+        }
+        for i in 0..n {u[i]+=alpha*step[i]}
+    }
+    -6
+}
+

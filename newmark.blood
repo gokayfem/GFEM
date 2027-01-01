@@ -1,0 +1,112 @@
+namespace gfem
+
+/// Undamped Newmark integration from rest, beta=1/4 and gamma=1/2.
+/// Each force sample has n entries, each output sample has [u, v, a].
+/// Both histories include time zero. A nonzero fix entry clamps that DOF.
+/// Returns 0 on invalid inputs, failed factorization or nonfinite response.
+@export("gfem_dynamic")
+pub fn dynamic(k: [f64], m: [f64], fix: [u32], forces: [f64], dt: f64, mut states: [f64]) -> i32 {
+    integrate(k, m, fix, forces, dt, k[0..0], mut states)
+}
+
+/// Append gap >= 0 and stiffness > 0 to the n coefficients of the stop.
+/// Its internal force is a * stiffness * max(0, aᵀu - gap).
+@export("gfem_stop")
+pub fn dynamic_stop(k: [f64], m: [f64], fix: [u32], forces: [f64], dt: f64, stop: [f64], mut states: [f64]) -> i32 {
+    if stop.len() != fix.len() + 2 { return 0 }
+    integrate(k, m, fix, forces, dt, stop, mut states)
+}
+
+fn integrate(k: [f64], m: [f64], fix: [u32], forces: [f64], dt: f64, stop: [f64], mut states: [f64]) -> i32 {
+    let n = fix.len()
+    if n == 0 || k.len() == 0 || k.len() % n != 0 || k.len() != m.len() { return 0 }
+    if forces.len() == 0 || forces.len() % n != 0 || states.len() / 3 != forces.len() || states.len() % 3 != 0 { return 0 }
+    let half = dt * 0.5
+    let beta_dt2 = half * half
+    if dt <= 0.0 || beta_dt2 == 0.0 || !std.f64.is_finite(beta_dt2) { return 0 }
+    for i in 0..n { if forces[i] != 0.0 { return 0 } }
+    let width = k.len() / n
+    // Solve for acceleration to avoid dividing displacement differences by dt².
+    let h = k.to_vec()
+    for i in 0..n {
+        let base = i * width
+        let reach = if i < width { i } else { width - 1 }
+        for d in 0..=reach {
+            let p = base + d
+            if !std.f64.is_finite(k[p]) || !std.f64.is_finite(m[p]) { return 0 }
+            if fix[i] != 0 || fix[i-d] != 0 {
+                h[p] = if d == 0 { 1.0 } else { 0.0 }
+            } else {
+                h[p] = m[p] + beta_dt2 * k[p]
+            }
+        }
+    }
+    if !factor(mut h, width) { return 0 }
+    // Precompute H⁻¹a on the free DOFs. The single rank-one correction
+    // needs no band widening or refactorization when the stop engages.
+    let response = stop.to_vec()
+    let gain = 0.0
+    if stop.len() != 0 {
+        for i in 0..stop.len() { if !std.f64.is_finite(stop[i]) { return 0 } }
+        let stiffness = stop[n+1]
+        if stop[n] < 0.0 || stiffness <= 0.0 { return 0 }
+        for i in 0..n { if fix[i] != 0 { response[i] = 0.0 } }
+        backsolve(h, width, mut response[0..n])
+        let compliance = 0.0
+        for i in 0..n { compliance += stop[i] * response[i] }
+        let denom = 1.0 + beta_dt2 * compliance * stiffness
+        if !std.f64.is_finite(denom) || denom < 1.0 { return 0 }
+        gain = stiffness / denom
+    }
+    let rhs = forces[0..n].to_vec()
+    let stride = 3 * n
+    for i in 0..stride { states[i] = 0.0 }
+    for t in 1..(forces.len() / n) {
+        let cur = t * stride
+        let prev = cur - stride
+        for i in 0..n {
+            let p = prev + i
+            states[cur+i] = states[p] + dt * states[p+n] + beta_dt2 * states[p+2*n]
+            let f = forces[t*n+i]
+            if !std.f64.is_finite(f) { return 0 }
+            rhs[i] = f
+        }
+        // Subtract K times the predictor using both halves of the symmetric band.
+        for i in 0..n {
+            let base = i * width
+            let reach = if i < width { i } else { width - 1 }
+            let u = states[cur+i]
+            let v = rhs[i] - k[base] * u
+            for d in 1..=reach {
+                let a = k[base+d]
+                v -= a * states[cur+i-d]
+                rhs[i-d] -= a * u
+            }
+            rhs[i] = v
+        }
+        for i in 0..n { if fix[i] != 0 { rhs[i] = 0.0 } }
+        backsolve(h, width, mut rhs)
+        if stop.len() != 0 {
+            // The corrected overlap equals the free overlap divided by
+            // the positive denominator above, so its sign is unchanged.
+            let trial = 0.0
+            for i in 0..n { trial += stop[i] * (states[cur+i] + beta_dt2 * rhs[i]) }
+            if !std.f64.is_finite(trial) { return 0 }
+            if trial > stop[n] {
+                let reaction = gain * (trial - stop[n])
+                for i in 0..n { rhs[i] -= reaction * response[i] }
+            }
+        }
+        for i in 0..n {
+            let p = prev + i
+            let a = rhs[i]
+            let u = states[cur+i] + beta_dt2 * a
+            let v = states[p+n] + half * (states[p+2*n] + a)
+            if !std.f64.is_finite(u) || !std.f64.is_finite(v) || !std.f64.is_finite(a) { return 0 }
+            states[cur+i] = u
+            states[cur+n+i] = v
+            states[cur+2*n+i] = a
+        }
+    }
+    1
+}

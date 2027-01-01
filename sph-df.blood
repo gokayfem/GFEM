@@ -1,0 +1,80 @@
+namespace gfem
+
+// Velocity projection on the validated, frozen rows from sph_refresh.
+// dt=0 removes compression rates. Positive dt limits predicted rho to rest.
+fn sph_df(x:[f64], mut v:[f64], row:[u32], col:[u32], cfg:[f64], rho:[f64], mut lambda:[f64], dt:f64, iterations:u64) -> i32 {
+    let nf=cfg[4].to_u64()
+    let h=cfg[0]
+    let rest=cfg[2]
+    let volume=cfg[1]/rest
+    if !std.f64.is_finite(volume) || !std.f64.is_finite(dt) || dt<0.0 { return 0 }
+    for i in 0..rho.len() { lambda[i]=0.0 }
+    for iter in 0..iterations {
+        let active=false
+        for i in 0..nf {
+            lambda[i]=0.0
+            let begin=row[i].to_u64()
+            let end=row[i+1].to_u64()
+            // Skip deficient divergence constraints near free surfaces.
+            if dt>0.0 || end-begin>=20 {
+                let a=3*i
+                let gx=0.0
+                let gy=0.0
+                let gz=0.0
+                let denom=0.0
+                let rate=0.0
+                for k in begin..end {
+                    let j=col[k].to_u64()
+                    let b=3*j
+                    let dx=x[a]-x[b]
+                    let dy=x[a+1]-x[b+1]
+                    let dz=x[a+2]-x[b+2]
+                    let g=volume*sph_grad(std.f64.sqrt(dx*dx+dy*dy+dz*dz),h)
+                    let ux=g*dx
+                    let uy=g*dy
+                    let uz=g*dz
+                    gx+=ux
+                    gy+=uy
+                    gz+=uz
+                    rate+=ux*(v[a]-v[b])+uy*(v[a+1]-v[b+1])+uz*(v[a+2]-v[b+2])
+                    if j<nf { denom+=ux*ux+uy*uy+uz*uz }
+                }
+                denom+=gx*gx+gy*gy+gz*gz
+                if dt>0.0 { rate+=(rho[i]/rest-1.0)/dt }
+                if !std.f64.is_finite(rate) || !std.f64.is_finite(denom) { return 0 }
+                if rate>0.0 && denom>1.0e-5 {
+                    lambda[i]=-0.5*rate/denom
+                    if !std.f64.is_finite(lambda[i]) { return 0 }
+                    active=true
+                }
+            }
+        }
+        if !active { return 1 }
+        // Scatter each frozen Jacobi multiplier to its gradient stencil.
+        // Reciprocal fluid rows sum to (lambda_i + lambda_j) grad W_ij.
+        for i in 0..nf {
+            if lambda[i]!=0.0 {
+                let a=3*i
+                for k in row[i].to_u64()..row[i+1].to_u64() {
+                    let j=col[k].to_u64()
+                    let b=3*j
+                    let dx=x[a]-x[b]
+                    let dy=x[a+1]-x[b+1]
+                    let dz=x[a+2]-x[b+2]
+                    let g=volume*sph_grad(std.f64.sqrt(dx*dx+dy*dy+dz*dz),h)
+                    let scale=lambda[i]*g
+                    v[a]+=scale*dx
+                    v[a+1]+=scale*dy
+                    v[a+2]+=scale*dz
+                    if j<nf {
+                        v[b]-=scale*dx
+                        v[b+1]-=scale*dy
+                        v[b+2]-=scale*dz
+                    }
+                }
+            }
+        }
+        for k in 0..(3*nf) { if !std.f64.is_finite(v[k]) { return 0 } }
+    }
+    1
+}

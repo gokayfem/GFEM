@@ -1,0 +1,75 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1">
+<title>GFEM Mechanical 0.18</title>
+<style>BASE
+body{background:#f1f4f3}button{cursor:pointer;font-size:14px;font-weight:600}button:disabled{cursor:default;opacity:.55}input[type=number],select{width:100%;border:1px solid #b4c7cc;border-radius:6px;padding:7px;font-size:14px;color:#163341;min-width:0;background:white}
+label{display:block;letter-spacing:.04em}.edit label,.options label,#cycle label{font:500 13px "Segoe UI";text-transform:none;letter-spacing:0}
+.edit label select,.edit label input,#cycle input{margin:4px 0 10px}select:focus,input:focus,button:focus-visible{outline:2px solid #3da99d}
+.subnav,.options,.actions,.inline{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.options{margin:15px 0}.options select{width:auto}.actions{margin-left:auto}.subnav{border-bottom:1px solid #cedfdd;padding-bottom:12px;margin-bottom:14px}.subnav button{flex:1;border:0;background:#edf4f4}.subnav .active,#add{background:#006c67;color:white}
+.panel{padding:16px}.edit .inline{align-items:flex-end;flex-wrap:nowrap}.edit .inline label,.edit .inline select{min-width:0;flex:1}
+.edit .inline label select{margin-bottom:10px}
+.edit small{display:block}.edit p{font-size:14px}.edit .actions{margin-top:8px}.edit input[type=checkbox]{margin:0 4px 0 0}
+.layout{grid-template-columns:minmax(0,1.6fr) minmax(335px,1fr);align-items:start}.panel{min-width:0}.stage{background:radial-gradient(ellipse at center,#233f52,#102332)}.stage select{width:auto;background:#233d51;color:white;border:1px solid #587180}.stage small{color:#cee5ed}
+#view{position:relative;height:300px}#view canvas{position:absolute;width:100%;height:100%;touch-action:none}#ink{cursor:grab}#hint{margin:0 20px 13px;color:#c2dbe7;font-size:14px}.key{font:14px Consolas}.key span{margin-right:13px}
+#status,.note{margin-top:12px;padding:11px 15px;font-size:14px;border-radius:7px;background:#dcf4ec;color:#075344}#status.warn{background:#fff0cf;color:#713c00}#status.err,#err{background:#fbe1df;color:#902921}
+#stats{display:flex;justify-content:space-between;gap:6px;padding:12px 16px;background:#20394b}#stats label{color:#a5c5d2}#stats strong{font:600 18px Consolas}
+#ledger{margin-top:16px;padding:18px;background:white;border-radius:9px}#ledger h3{margin:0}#ledger td,#ledger th{text-align:right;font:14px Consolas;padding:8px}#ledger td:first-child,#ledger th:first-child{text-align:left;font:600 14px "Segoe UI"}
+#field{max-width:180px}#toc{width:auto}#cycle canvas{height:380px}
+@media(max-width:870px){.layout{grid-template-columns:1fr}.options{gap:5px}.actions{margin:0}#view{height:234px}#stats strong{font-size:14px}.key{font-size:12px}#stats label{font-size:10px}.panel .subnav button{padding:5px}#toc{min-width:0}.options select{max-width:100%}}
+nav{overflow-x:auto;white-space:nowrap}nav button{flex:none}header strong{white-space:nowrap}@media(max-width:680px){header strong{display:none}nav{width:100%}}#refinement:empty{display:none}#refinement{margin-top:10px;background:white}
+SHELL
+</style>
+<div id=titlebar><svg class=ico width=22 height=24 viewBox="0 0 22 24" aria-hidden="true"><path fill="#fff" d="M11 0 21 6 17 8.4 11 4.8 5 8.4 5 15.6 11 19.2 11 24 1 18 1 6Z"/><path fill="#65c8ff" d="M11 12 21 9 21 18 11 24 11 19.2 17 15.6 17 14.4 11 16.2Z"/></svg>
+<b>GFEM Mechanical</b><span id=titleContext></span><button id="gfemFind" title="Find commands, modules and examples (Ctrl+K)">Find command <kbd>Ctrl K</kbd></button><span class=version>Blood Engine &ensp; / &ensp; 0.18</span><button data-catalog="active">Material library</button><button id=mediaOpen title="Render and animate simulation data">Media</button><button id=unitConvert title="Convert engineering units">Units</button><button id=studyHelp title="Available workflows and missing capabilities">Study guide</button><button id=help title="Controls, solver limits and licenses">?</button></div>
+<nav id=pages aria-label=Module><button data-page=lab class=on>Static Structural</button><button data-page=project>Project</button><button data-page=elements>Elements</button><button data-page=fluids>Particle Fluids</button><button data-page=remesh>Surface Meshing</button><button data-page=import>Imported Mesh</button><button data-page=motion>Dynamics</button><button data-page=heat>Thermal</button><button data-page=coupon>Plasticity</button><button data-page=points>Materials</button><button data-page=cycle>Cyclic Loading</button></nav>
+<dialog id=about><form method=dialog><button style="float:right">Close</button></form><b>GFEM Mechanical 0.18</b><p>Drag to orbit. Shift-drag or middle-drag to pan. Scroll to zoom. F fits the part, I restores the default view and M toggles the mesh. Click a cube face to look normal to it. Ctrl+Z undoes a static case edit. Ctrl+S downloads the static case.</p>
+<p>Static Structural solves automatically on each committed edit. In Supports or Loads click the part to assign an entire named region. The arrows represent the active load and may show through hidden faces. Check the balance table for all loads and reactions. In a result, click the part to probe an element and its nearest face node. IDs start at 1.</p>
+<p>In Elements, choose an example or open a Gmsh 4.1 mesh or JSON case. Edit Properties and Conditions, then select Solve. Blank restraint fields leave motion free. Select Assignments to inspect loaded and restrained regions. Click the mesh for nodal displacements and element stress samples. Select True scale to remove magnification. Save the case before switching examples.</p>
+<p>Static Structural uses small displacements, linear isotropic elasticity, Hex8 or Hex8I elements and reference-area loads. Material defaults are illustrative. On the link, Bearing force prescribes compressive pressure on half the bore. Driven pin uses frictionless radial penalty springs on one bore with a clamp on the other. It linearizes contact about the reference normals. Review penetration, contact pressure and mesh sensitivity. An elastic mount transmits tension and compression. Check sensitivity to mesh and boundary conditions. Equilibrium alone cannot establish accuracy.</p>
+<p>For averaged stress, GFEM extrapolates integration-point tensors to element corners and averages them equally by node within a material before evaluating von Mises stress. The plot interpolates these values. Extrapolation can overshoot. Element peaks and VTU stress arrays use the original samples. Markers may identify points beneath the surface. Auto deformation scales the largest nodal motion to 6 mm, capped at ×500.</p>
+<p>The GLSL camera comes from <a href="https://github.com/gokayfem/shader-skills" target="_blank" rel=noopener>Shader Skills</a>.</p><details><summary>Software licenses</summary><pre>SPHNOTICE</pre><pre>IMNOTICE</pre><pre>MITTEXT</pre><pre>BLOODLICENSE</pre></details></dialog>
+<main><section id=lab>
+<div id=ribbon aria-label="Static structural tools"></div><input id=file type=file hidden accept=".json">
+<div id=workspace>
+<aside id=outline>
+<div class=bar>Model Builder <button id=expandTree title="Expand or collapse branches">−</button></div>
+<div id=filter><input type=search id=findTree placeholder="Filter model tree" aria-label="Filter model tree"></div>
+<div id=tree></div>
+<div id=vsplit class=split role=separator tabindex=0 aria-label="Resize details panel"></div>
+<div class=bar id=detailsTitle>Details</div>
+<div id=detailsBody>
+<div id=modelBox><div class=captionRow>Definition</div>
+<label>Geometry<select id=arch><option value=2>Connecting link</option><option value=3>Stepped shaft</option><option value=4>Hub flange</option><option value=0>Straight bar</option><option value=1>Arched bar</option></select></label>
+<label>Formulation<select id=enhanced><option value=0>Hex8 · standard</option><option value=1>Hex8I · enhanced</option></select></label><label>Resolution<select id=n></select></label><div id=dimensions></div><button id=gmsh style="margin:6px" title="Surface and volume groups only">Export mesh (.msh)</button><div id=measure></div></div>
+<div id=editor></div>
+<div id=resultBox><div class=captionRow>Definition</div><div id=scope></div>
+<label id=stressRow>Stress (MPa)<select id=stressOutput><option value=vm>von Mises</option><option value=s1>Principal σ₁</option><option value=s2>Principal σ₂</option><option value=s3>Principal σ₃</option><option value=tau>Maximum shear</option><option value=xx>Normal σxx</option><option value=yy>Normal σyy</option><option value=zz>Normal σzz</option><option value=xy>Shear τxy</option><option value=yz>Shear τyz</option><option value=xz>Shear τxz</option></select></label>
+<label id=recoveryRow>Display<select id=recovery><option value=avg>Nodal average</option><option value=raw>Element peak</option></select></label>
+<label>Deformation<select id=magnify><option value=1>True scale</option><option value=0>Undeformed</option><option value=auto>Automatic</option></select></label>
+<label>Contours<select id=bands><option value=0>Continuous</option><option value=9>9 bands</option></select></label>
+<div class=captionRow>Results</div><div id=extents></div></div>
+<div id=jointReadout></div><div id=stats></div>
+</div>
+</aside><div id=hsplit class=split role=separator tabindex=0 aria-label="Resize model builder" aria-orientation=vertical></div>
+<div id=graphics>
+<div id=viewTools><div id=tools></div>
+<select id=field aria-label="Display field"><option value=0>Model</option><option value=1>Total deformation</option><option selected value=2>Equivalent stress</option><option value=3 id=boreField>Bore pressure</option></select>
+<select id=orient aria-label="View direction"><option value=user disabled>User view</option><option value=iso>Axonometric</option><option value=top>Top</option><option value=front>Front</option><option value=right>Right</option><option value=bottom>Bottom</option><option value=back>Back</option><option value=left>Left</option></select>
+</div>
+<div id=view><canvas id=gpu></canvas><canvas id=ink aria-label="Interactive model"></canvas><div id=sceneCaption></div></div>
+<div id=deck hidden><div id=bore></div><div id=ledger></div><div id=refinement class=scroll></div><div id=probed></div><div id=status role=status></div></div>
+<div id=docks><button data-dock=status>Messages</button><button data-dock=ledger>Force balance</button><button data-dock=refinement>Refinement</button><button data-dock=bore>Bore map</button><button data-dock=probed>Probe</button><span id=hint></span></div>
+</div></div>
+<div id=foot><button id=progress></button><span id=summaryLine></span><span id=counts></span><span>mm, N, s, MPa</span></div>
+</section>
+
+<section id=cycle hidden><div class=kicker>Material point &nbsp; / &nbsp; Cyclic loading &nbsp; / &nbsp; 1D Blood material point</div><h1>Cyclic plasticity</h1>
+<p>Both hardening laws predict the same first pull. Watch what happens when the strain reverses. Change the strain amplitude to stay elastic or drive the material past yield.</p>
+<div class=layout><div class=stage><div class=row><span style="color:#60e1d1">━ Isotropic</span><span style="color:#ffbc68">┄ Kinematic</span></div><canvas id=curve></canvas></div><div class=panel>
+<label>Young’s modulus · GPa<input type=number id=cyE value=200 step=any></label>
+<label>Initial yield stress · MPa<input type=number id=cyY value=250 step=any></label>
+<label>Hardening modulus H · GPa<input type=number id=cyH value=15 step=any></label>
+<label>Strain amplitude · %<input type=number id=cyA value=1 step=any></label>
+<div class=note id=cyResult></div></div></div><p class=caption>Applied strain follows 0 → +amplitude → −amplitude → +amplitude → 0. The post-yield tangent is EH/(E + H). These are synthetic, rate-independent laws. Calibration requires independent reverse-loading data.</p></section>
+CONTENT
+</main>CATALOG<script type=text/plain id=cam>CAMERA</script><script>DEMODATA</script><script id="elengine">ENGINE</script><script>CONTROLLER</script><script>RENDERER</script></html>
+

@@ -1,0 +1,90 @@
+GFEM 0.17 performance trial, Windows Edge
+node ui-perf-fields.cjs GFEM.html
+{
+  frames: 61,
+  vertices: 108,
+  renders: 7,
+  scalarBytes: 9072,
+  originalBytes: 26784,
+  samplingMsPer1000: [ 3.400000000372529, 16.199999999254942 ]
+}
+node ui-perf-fields.cjs GFEM.html --large
+{
+  frames: 15,
+  vertices: 13008,
+  renders: 7,
+  scalarBytes: 1092672,
+  originalBytes: 3225984,
+  samplingMsPer1000: [ 51.5, 1091.2000000011176 ]
+}
+node ui-perf-shadow.cjs GFEM.html ../../outputs/GFEM-0.17/web/media-render.js
+{
+  "device": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "triangles": 86400,
+  "exactImageComparisons": 22,
+  "order": [
+    "reference",
+    "trial"
+  ],
+  "shadowPasses": {
+    "fixed": [
+      60,
+      1
+    ],
+    "rotation": [
+      60,
+      60
+    ]
+  },
+  "medianMsPerDraw": {
+    "fixed": [
+      0.3,
+      0.271
+    ],
+    "rotation": [
+      0.296,
+      0.287
+    ]
+  }
+}
+node ui-perf-trace.cjs GFEM.html ../../outputs/GFEM-0.17/GFEM.html
+Cache hits 3 of 11 captures, original PNG identical 597217 bytes
+┌─────────┬────────────────────┬───────┬───────────┬───────┬────────────┐
+│ (index) │ label              │ hit   │ normalsMs │ bvhMs │ totalCpuMs │
+├─────────┼────────────────────┼───────┼───────────┼───────┼────────────┤
+│ 0       │ 'original preview' │ false │ 44.1      │ 117.2 │ 161.3      │
+│ 1       │ 'original export'  │ false │ 47.5      │ 120.8 │ 168.3      │
+│ 2       │ 'cold preview'     │ false │ 44.5      │ 121.1 │ 165.6      │
+│ 3       │ 'repeat preview'   │ true  │ 0         │ 0     │ 0          │
+│ 4       │ 'same PNG'         │ true  │ 0         │ 0     │ 0          │
+│ 5       │ 'load 160%'        │ false │ 47.5      │ 121   │ 168.5      │
+│ 6       │ 'shape 50%'        │ false │ 44.4      │ 110.6 │ 155        │
+│ 7       │ 'evicted load'     │ false │ 44.2      │ 112.9 │ 157.1      │
+│ 8       │ 'light change'     │ true  │ 0         │ 0     │ 0          │
+│ 9       │ 'flat normals'     │ false │ 0         │ 109.3 │ 109.3      │
+│ 10      │ 'reopen'           │ false │ 47.4      │ 117.2 │ 164.6      │
+│ 11      │ 'new source'       │ false │ 4.8       │ 27.3  │ 32.1       │
+│ 12      │ 'first iteration'  │ false │ 5.1       │ 10.8  │ 15.9       │
+└─────────┴────────────────────┴───────┴───────────┴───────┴────────────┘
+node ui-perf-adapt.cjs
+{
+  initial: 1100,
+  slow: 1180,
+  spike: 1200,
+  cpuPressure: 880,
+  cpuRecovered: 1200,
+  ignored: 1180,
+  clean: 1200,
+  gpuPressure: 880,
+  gpuRecovered: 1200,
+  stalled: 1200,
+  economy: 800,
+  created: 30,
+  deleted: 30,
+  reads: 26,
+  invalid: 0,
+  polls: 53,
+  overlap: 0,
+  sameSettings: true
+}
+Adaptive passed slow producer, transient spike, CPU and GPU pressure, recovery and disjoint query cleanup

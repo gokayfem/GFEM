@@ -1,0 +1,41 @@
+namespace gfem
+
+test "spatial cubic spline has normalized center and radial derivative" {
+    let pi=3.141592653589793
+    assert std.f64.abs(pi*sph_w(0.0,2.0)-1.0)<1.0e-12
+    assert std.f64.abs(pi*sph_w(1.0,2.0)-0.25)<1.0e-12
+    assert sph_grad(0.0,2.0)==0.0
+    assert sph_w(2.0,2.0)==0.0 && sph_grad(2.0,2.0)==0.0
+    let radii:[f64;3]=[0.5,1.0,1.5]
+    let d=1.0e-5
+    for r in radii {
+        let slope=(sph_w(r+d,2.0)-sph_w(r-d,2.0))/(2.0*d)
+        assert std.f64.abs(r*sph_grad(r,2.0)-slope)<1.0e-9
+    }
+}
+
+test "spatial neighbors cross zero and exclude the support boundary" {
+    let x:[f64;9]=[-0.25,0.0,0.0, 0.25,0.0,0.0, 1.25,0.0,0.0]
+    let params:[f64;1]=[1.0]
+    let scratch:[u32;18]=[0;18]
+    let csr:[u32;4]=[0;4]
+    let ids:[u32;2]=[0;2]
+    let short:[u32;1]=[0]
+    assert sph_neighbors(x,params,mut scratch,mut csr,mut short)== -10
+    assert sph_neighbors(x,params,mut scratch,mut csr,mut ids)==1
+    assert csr[0]==0 && csr[1]==1 && csr[2]==2 && csr[3]==2
+    assert ids[0]==1 && ids[1]==0
+}
+
+test "spatial planar square recovers a constant orientation from pinned corners" {
+    let normals:[f64;12]=[0.0,0.0,1.0, 0.0,0.0,1.0, 0.0,0.0,1.0, 0.0,0.0,1.0]
+    let field:[f64;12]=[1.0,0.0,0.0, 0.8,0.6,0.0, 1.0,0.0,0.0, 0.8,-0.6,0.0]
+    let csr:[u32;5]=[0,2,4,6,8]
+    let ids:[u32;8]=[1,3,0,2,1,3,0,2]
+    let locked:[u32;4]=[1,0,1,0]
+    let params:[f64;2]=[4.0,2.0]
+    assert orient(normals,csr,ids,locked,params,mut field)==1
+    for i in 0..4 {
+        assert field[3*i]==1.0 && field[3*i+1]==0.0 && field[3*i+2]==0.0
+    }
+}

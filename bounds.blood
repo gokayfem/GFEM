@@ -1,0 +1,64 @@
+namespace gfem
+
+// Node number = u + 2*v + 4*w. Each map tangent interpolates the four
+// parallel edge vectors bilinearly in the other two coordinates.
+priv fn bounds_det(j: [f64]) -> f64 {
+    j[0]*(j[4]*j[8]-j[5]*j[7]) + j[1]*(j[5]*j[6]-j[3]*j[8]) + j[2]*(j[3]*j[7]-j[4]*j[6])
+}
+
+fn bounds(x: [f64]) -> bool {
+    if x.len() != 24 { return false }
+    let start: [u64; 12] = [0,2,4,6, 0,4,1,5, 0,1,2,3]
+    let step: [u64; 3] = [1,2,4]
+    let edges: [f64; 36] = [0.0; 36]
+    let j: [f64; 9] = [0.0; 9]
+    let affine = true
+    for a in 0..3 {
+        let scale: f64 = 0.0
+        let p = 12*a
+        for i in 0..4 {
+            let n = start[4*a+i]
+            for d in 0..3 {
+                let e = x[3*(n+step[a])+d] - x[3*n+d]
+                edges[p+3*i+d] = e
+                if e != edges[p+d] { affine = false }
+                if e > scale { scale = e }
+                if -e > scale { scale = -e }
+            }
+        }
+        if !(scale > 0.0) { return false }
+        for i in 0..12 { edges[p+i] = edges[p+i] / scale }
+        for d in 0..3 { j[3*a+d] = edges[p+d] }
+    }
+    // Relative to the product of the largest edge components per axis.
+    let margin: f64 = 1e-12
+    if affine { return bounds_det(j) > margin }
+    let coeff: [f64; 27] = [0.0; 27]
+    let grid: [f64; 3] = [0.0,0.5,1.0]
+    for i in 0..27 {
+        let q = [grid[i%3],grid[(i/3)%3],grid[i/9]]
+        for a in 0..3 {
+            let s = q[(a+1)%3]
+            let t = q[(a+2)%3]
+            for d in 0..3 {
+                let p = 12*a+d
+                let lo = (1.0-s)*edges[p] + s*edges[p+3]
+                let hi = (1.0-s)*edges[p+6] + s*edges[p+9]
+                j[3*a+d] = (1.0-t)*lo + t*hi
+            }
+        }
+        coeff[i] = bounds_det(j)
+    }
+    // det J has degree at most two per axis. Convert each line to
+    // Bernstein form. A nonpositive lower bound leaves the cell uncertified.
+    let strides: [u64; 3] = [1,3,9]
+    for h in strides {
+        for i in 0..27 {
+            if (i/h)%3 == 1 {
+                coeff[i] = 2.0*coeff[i] - 0.5*(coeff[i-h]+coeff[i+h])
+            }
+        }
+    }
+    for c in coeff { if !(c > margin) { return false } }
+    true
+}

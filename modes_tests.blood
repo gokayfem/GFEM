@@ -1,0 +1,28 @@
+namespace gfem
+
+test "modal repeated eigenvalues preserve mass orthogonality" {
+    let k:[f64;4]=[8.0,4.0,4.0,8.0]
+    let m:[f64;4]=[2.0,1.0,1.0,2.0]
+    let v:[f64;4]=[0.0,0.0,0.0,0.0]
+    let d:[f64;2]=[0.0,0.0]
+    assert modes(mut k,mut m,mut v,mut d)==1
+    for i in 0..2 {
+        assert std.f64.abs(d[i]-4.0)<1.0e-12
+        for j in 0..2 {
+            let x=v[2*i]*(2.0*v[2*j]+v[2*j+1])+v[2*i+1]*(v[2*j]+2.0*v[2*j+1])
+            let target=if i==j { 1.0 } else { 0.0 }
+            assert std.f64.abs(x-target)<1.0e-12
+        }
+    }
+}
+
+test "modal rejects size mismatch, free motion and massless coordinates" {
+    let k:[f64;4]=[1.0,-1.0,-1.0,1.0]
+    let m:[f64;4]=[1.0,0.0,0.0,0.0]
+    let v:[f64;4]=[0.0,0.0,0.0,0.0]
+    let d:[f64;2]=[0.0,0.0]
+    assert modes(mut k,mut m,mut v[0..3],mut d)==0
+    assert modes(mut k,mut m,mut v,mut d)== -4
+    k[0]=2.0
+    assert modes(mut k,mut m,mut v,mut d)== -5
+}

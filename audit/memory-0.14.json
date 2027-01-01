@@ -1,0 +1,90 @@
+{
+  "node": "v24.15.0",
+  "platform": "win32",
+  "arch": "x64",
+  "units": "bytes",
+  "changesPerBlock": 40,
+  "warmupChanges": 10,
+  "cold": {
+    "heapUsed": 6696992,
+    "arrayBuffers": 43791,
+    "external": 2941583,
+    "rss": 44699648
+  },
+  "session": {
+    "baseline": {
+      "heapUsed": 7748496,
+      "arrayBuffers": 52455,
+      "external": 23767302,
+      "rss": 144941056
+    },
+    "first": {
+      "heapUsed": 13586832,
+      "arrayBuffers": 27635951,
+      "external": 51350798,
+      "rss": 174227456
+    },
+    "block1": {
+      "heapUsed": 13450384,
+      "arrayBuffers": 27723551,
+      "external": 51438398,
+      "rss": 240951296
+    },
+    "block2": {
+      "heapUsed": 13492392,
+      "arrayBuffers": 27723551,
+      "external": 51438398,
+      "rss": 241053696
+    },
+    "cleared": {
+      "heapUsed": 7753176,
+      "arrayBuffers": 52455,
+      "external": 23767302,
+      "rss": 212291584
+    },
+    "droppedWithoutClear": {
+      "heapUsed": 6907752,
+      "arrayBuffers": 52455,
+      "external": 23764687,
+      "rss": 216973312
+    }
+  },
+  "runner": {
+    "baseline": {
+      "heapUsed": 7136168,
+      "arrayBuffers": 52455,
+      "external": 23764687,
+      "rss": 220368896
+    },
+    "first": {
+      "heapUsed": 12742536,
+      "arrayBuffers": 27635951,
+      "external": 51348183,
+      "rss": 249012224
+    },
+    "block1": {
+      "heapUsed": 12783168,
+      "arrayBuffers": 27723551,
+      "external": 51435783,
+      "rss": 250818560
+    },
+    "block2": {
+      "heapUsed": 12844264,
+      "arrayBuffers": 27723551,
+      "external": 51435783,
+      "rss": 251256832
+    },
+    "cleared": {
+      "heapUsed": 7103936,
+      "arrayBuffers": 52455,
+      "external": 23764687,
+      "rss": 221044736
+    },
+    "droppedWithoutClear": {
+      "heapUsed": 7077272,
+      "arrayBuffers": 52455,
+      "external": 23764687,
+      "rss": 221675520
+    }
+  }
+}

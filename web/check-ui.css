@@ -1,0 +1,32 @@
+#modelCheck{color:#173648;background:#fff;padding:0;font:15px/1.45 "Segoe UI",sans-serif}
+#modelCheck[open]{display:flex;flex-direction:column}
+#modelCheck .ck-bar,#modelCheck .ck-actions{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:#102434;color:white}
+#modelCheck .ck-actions{justify-content:flex-end;background:#edf4f5;border-top:1px solid #cedde1}
+#modelCheck h2{font-size:20px;color:inherit;border:0;padding:0;margin:0}
+#modelCheck button{font-size:14px;font-weight:600;cursor:pointer;color:#144b5b;background:white;border:1px solid #a5bfc9;padding:5px 10px}
+#modelCheck .ck-actions button{background:#006960;color:white;border-color:transparent}
+#modelCheck button:hover{box-shadow:0 0 0 2px #46b8ac}
+#modelCheck .ck-status{padding:9px 20px;background:#edf4f5;font-weight:600}
+#modelCheck .ck-clear{color:#006155;background:#def5ed}
+#modelCheck .ck-error{color:#952735;background:#ffebec}
+#modelCheck .ck-warning{color:#754307;background:#fff1cf}
+#modelCheck .ck-body{padding:16px 20px 20px;overflow:auto;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#modelCheck .ck-body:empty{display:none}
+#modelCheck h3{margin:20px 0 6px;font-size:16px}
+#modelCheck h3:first-child{margin-top:0;font-size:19px}
+#modelCheck .ck-note,#modelCheck dt{color:#475e6a;font-size:14px}
+#modelCheck ul{padding-left:18px;margin:5px 0}
+#modelCheck .ck-issues{list-style:none;padding:0;margin-top:12px}
+#modelCheck .ck-issues li{margin-top:3px;padding:7px 10px}
+#modelCheck .ck-grid{overflow:auto;max-height:220px;margin-bottom:5px}
+#modelCheck .ck-loads summary{margin:6px 0;padding:4px 0;font-weight:600;color:#006960}
+#modelCheck .ck-loads :is(th,td){white-space:normal;overflow-wrap:normal;padding:5px 7px}
+#modelCheck .ck-loads td:nth-child(2){text-align:left;overflow-wrap:anywhere;min-width:65px}
+#modelCheck .ck-loads th:nth-child(2){text-align:left}
+#modelCheck table{min-width:0;font-size:14px}
+#modelCheck th,#modelCheck td{min-width:0;text-align:right;padding:6px 9px;white-space:nowrap}
+#modelCheck th{background:#e8f0f2;color:#264658;position:sticky;top:0}
+#modelCheck :is(th,td):first-child{text-align:left}
+#modelCheck dl{display:flex;flex-wrap:wrap;gap:10px 26px;margin:6px 0 10px}
+#modelCheck dd{margin:0;font-weight:650}
+@media(max-width:500px){#modelCheck .ck-body{padding:12px}#modelCheck :is(th,td){white-space:normal;padding:5px;font-size:13px}}

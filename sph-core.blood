@@ -1,0 +1,108 @@
+namespace gfem
+
+// Normalized 3D cubic spline in units of the full support radius.
+fn sph_w(r:f64, h:f64) -> f64 {
+    if r>=h { return 0.0 }
+    let t=r/h
+    let scale=8.0/(3.141592653589793*h*h*h)
+    if t<=0.5 { return scale*(1.0-6.0*t*t*(1.0-t)) }
+    let u=1.0-t
+    2.0*scale*u*u*u
+}
+
+// Multiply by the displacement vector to recover grad W. Match the
+// SPlisHSPlasH CubicKernel small-distance cutoff in world coordinates.
+fn sph_grad(r:f64, h:f64) -> f64 {
+    if r<=1.0e-6 || r>=h { return 0.0 }
+    let t=r/h
+    let scale=48.0/(3.141592653589793*h*h*h*h*h)
+    if t<=0.5 { return scale*(3.0*t-2.0) }
+    let u=1.0-t
+    -scale*u*u/t
+}
+
+// The caller supplies reciprocal neighbor rows, each neighbor once.
+fn sph_valid_core(x:[f64], csr:[u32], ids:[u32], params:[f64], n:u64) -> bool {
+    if n==0 || x.len()!=3*n || csr.len()!=n+1 || params.len()!=4 { return false }
+    if csr[0]!=0 || csr[n].to_u64()!=ids.len() { return false }
+    for v in params { if !std.f64.is_finite(v) || v<=0.0 { return false } }
+    for v in x { if !std.f64.is_finite(v) { return false } }
+    for i in 0..n {
+        let a=csr[i].to_u64()
+        let b=csr[i+1].to_u64()
+        if a>b || b>ids.len() || b-a>=n { return false }
+        for k in a..b {
+            let j=ids[k].to_u64()
+            if j>=n || j==i { return false }
+        }
+    }
+    true
+}
+
+@export("gfem_sph_density")
+pub fn sph_density(x:[f64], csr:[u32], ids:[u32], params:[f64], mut rho:[f64]) -> i32 {
+    if !sph_valid_core(x,csr,ids,params,rho.len()) { return 0 }
+    sph_rows_density(x,csr,ids,params,mut rho)
+}
+fn sph_rows_density(x:[f64], csr:[u32], ids:[u32], params:[f64], mut rho:[f64]) -> i32 {
+    let h=params[0]
+    let center=sph_w(0.0,h)
+    for i in 0..rho.len() {
+        let sum=center
+        for k in csr[i].to_u64()..csr[i+1].to_u64() {
+            let j=ids[k].to_u64()
+            let dx=x[3*i]-x[3*j]
+            let dy=x[3*i+1]-x[3*j+1]
+            let dz=x[3*i+2]-x[3*j+2]
+            sum+=sph_w(std.f64.sqrt(dx*dx+dy*dy+dz*dz),h)
+        }
+        rho[i]=params[1]*sum
+        if !std.f64.is_finite(rho[i]) || rho[i]<=0.0 { return 0 }
+    }
+    1
+}
+
+@export("gfem_sph_pressure")
+pub fn sph_pressure(x:[f64], csr:[u32], ids:[u32], params:[f64], rho:[f64], mut p:[f64], mut acc:[f64]) -> i32 {
+    let n=rho.len()
+    if !sph_valid_core(x,csr,ids,params,n) || p.len()!=n || acc.len()!=x.len() { return 0 }
+    sph_pressure_rows(x,csr,ids,params,rho,mut p,mut acc,n)
+}
+fn sph_pressure_rows(x:[f64], csr:[u32], ids:[u32], params:[f64], rho:[f64], mut p:[f64], mut acc:[f64], nf:u64) -> i32 {
+    let n=rho.len()
+    let rest=params[2]
+    let stiffness=rest*params[3]*params[3]/7.0
+    for i in 0..n {
+        if !std.f64.is_finite(rho[i]) || rho[i]<=0.0 { return 0 }
+        p[i]=0.0
+        if rho[i]>rest {
+            let q=rho[i]/rest
+            let q3=q*q*q
+            p[i]=stiffness*(q3*q3*q-1.0)
+        }
+        if !std.f64.is_finite(p[i]) { return 0 }
+    }
+    for i in 0..n {
+        let di=p[i]/rho[i]/rho[i]
+        let ax=0.0
+        let ay=0.0
+        let az=0.0
+        for k in csr[i].to_u64()..csr[i+1].to_u64() {
+            let j=ids[k].to_u64()
+            let dx=x[3*i]-x[3*j]
+            let dy=x[3*i+1]-x[3*j+1]
+            let dz=x[3*i+2]-x[3*j+2]
+            let r=std.f64.sqrt(dx*dx+dy*dy+dz*dz)
+            let dj=if j<nf {p[j]/rho[j]/rho[j]} else {p[i]/rest/rest}
+            let force=params[1]*(di+dj)*sph_grad(r,params[0])
+            ax-=force*dx
+            ay-=force*dy
+            az-=force*dz
+        }
+        if !std.f64.is_finite(ax) || !std.f64.is_finite(ay) || !std.f64.is_finite(az) { return 0 }
+        acc[3*i]=ax
+        acc[3*i+1]=ay
+        acc[3*i+2]=az
+    }
+    1
+}

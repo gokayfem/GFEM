@@ -1,0 +1,106 @@
+namespace gfem
+
+fn modal_cholesky(mut a:[f64], n:u64) -> bool {
+    for i in 0..n {
+        for j in 0..=i {
+            let x=a[i*n+j]
+            for k in 0..j { x-=a[i*n+k]*a[j*n+k] }
+            if !std.f64.is_finite(x) { return false }
+            if i==j {
+                if x<=0.0 || x<=a[i*n+i]*1.0e-13 { return false }
+                a[i*n+i]=std.f64.sqrt(x)
+            } else { a[i*n+j]=x/a[j*n+j] }
+        }
+    }
+    true
+}
+
+/// Symmetric positive definite K, M. Lower triangles authoritative.
+/// K and M are scratch. Each row of v is an M-normalized mode,
+/// with the corresponding squared angular frequency in lambda.
+@export("gfem_modes")
+pub fn modes(mut a:[f64], mut m:[f64], mut v:[f64], mut lambda:[f64]) -> i32 {
+    let n=lambda.len()
+    if n==0 || n>256 || a.len()!=n*n || m.len()!=n*n || v.len()!=n*n { return 0 }
+    for i in 0..n {
+        for j in 0..=i {
+            v[i*n+j]=a[i*n+j]
+            a[j*n+i]=a[i*n+j]
+        }
+    }
+    if !modal_cholesky(mut v,n) { return -4 }
+    if !modal_cholesky(mut m,n) { return -5 }
+    // M = L L', A = L^-1 K L^-T by two triangular solves.
+    for i in 0..n {
+        for j in 0..n {
+            let x=a[i*n+j]
+            for k in 0..i { x-=m[i*n+k]*a[k*n+j] }
+            a[i*n+j]=x/m[i*n+i]
+        }
+    }
+    for i in 0..n {
+        for j in 0..=i {
+            let x=a[i*n+j]
+            for k in 0..j { x-=m[j*n+k]*a[i*n+k] }
+            x/=m[j*n+j]
+            if !std.f64.is_finite(x) { return -6 }
+            a[i*n+j]=x
+            a[j*n+i]=x
+        }
+        for j in 0..n { v[i*n+j]=0.0 }
+        v[i*n+i]=1.0
+    }
+    // Cyclic Jacobi with a local, scale-relative stopping criterion.
+    let done=false
+    for sweep in 0..64 {
+        done=true
+        for i in 0..n {
+            for j in (i+1)..n {
+                let b=a[i*n+j]
+                let p=a[i*n+i]
+                let q=a[j*n+j]
+                if std.f64.abs(b)<=2.0e-16*std.f64.sqrt(p)*std.f64.sqrt(q) { continue }
+                done=false
+                let z=(q-p)*0.5/b
+                let t=0.5/z
+                if std.f64.abs(z)<1.0e100 {
+                    t=1.0/(std.f64.abs(z)+std.f64.sqrt(1.0+z*z))
+                    if z<0.0 { t= -t }
+                }
+                let c=1.0/std.f64.sqrt(1.0+t*t)
+                let s=t*c
+                a[i*n+i]=p-t*b
+                a[j*n+j]=q+t*b
+                a[i*n+j]=0.0
+                a[j*n+i]=0.0
+                for k in 0..n {
+                    let x=v[i*n+k]
+                    let y=v[j*n+k]
+                    v[i*n+k]=c*x-s*y
+                    v[j*n+k]=s*x+c*y
+                    if k==i || k==j { continue }
+                    let r=a[i*n+k]
+                    let w=a[j*n+k]
+                    a[i*n+k]=c*r-s*w
+                    a[j*n+k]=s*r+c*w
+                    a[k*n+i]=a[i*n+k]
+                    a[k*n+j]=a[j*n+k]
+                }
+            }
+        }
+        if done { break }
+    }
+    if !done { return -6 }
+    for i in 0..n {
+        lambda[i]=a[i*n+i]
+        if !std.f64.is_finite(lambda[i]) || lambda[i]<=0.0 { return -6 }
+        for step in 0..n {
+            let j=n-1-step
+            let x=v[i*n+j]
+            for k in (j+1)..n { x-=m[k*n+j]*v[i*n+k] }
+            v[i*n+j]=x/m[j*n+j]
+            if !std.f64.is_finite(v[i*n+j]) { return -6 }
+        }
+    }
+    1
+}

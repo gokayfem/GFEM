@@ -1,0 +1,39 @@
+namespace gfem
+
+test "orthotropy recovers uniaxial stress with reciprocal transverse contractions" {
+    let p: [f64; 18] = [100.0,50.0,20.0,0.2,0.3,0.1,15.0,12.0,11.0,1.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,1.0]
+    let x: [f64; 6] = [-0.002,0.02,-0.006,0.1,0.2,0.3]
+    let y: [f64; 42] = [0.0; 42]
+    let expected: [f64; 6] = [0.0,1.0,0.0,1.5,2.4,3.3]
+    assert ortho(p,x,mut y) == 1
+    for i in 0..6 {
+        assert std.f64.abs(y[i]-expected[i]) < 1.0e-12
+        for j in 0..6 { assert y[6+6*i+j] == y[6+6*j+i] }
+    }
+}
+
+test "orthotropy rotates axes and rejects invalid frame, stiffness and sizes" {
+    let p: [f64; 18] = [100.0,50.0,20.0,0.0,0.0,0.0,15.0,12.0,11.0,0.0,-1.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0]
+    let x: [f64; 6] = [0.01,0.01,0.01,0.1,0.1,0.1]
+    let y: [f64; 42] = [0.0; 42]
+    let expected: [f64; 6] = [0.5,1.0,0.2,1.5,1.1,1.2]
+    assert ortho(p,x,mut y) == 1
+    for i in 0..6 { assert std.f64.abs(y[i]-expected[i]) < 1.0e-12 }
+    assert ortho(p[0..17],x,mut y) == 0
+    assert ortho(p,x[0..5],mut y) == 0
+    assert ortho(p,x,mut y[0..41]) == 0
+    p[17] = -1.0
+    assert ortho(p,x,mut y) == 0
+    p[17] = 0.999
+    assert ortho(p,x,mut y) == 0
+    p[17] = 1.0
+    p[6] = 0.0
+    assert ortho(p,x,mut y) == 0
+    p[6] = 15.0
+    p[3] = 2.0
+    assert ortho(p,x,mut y) == 0
+    p[3] = 1.0
+    p[4] = 1.0
+    p[5] = 1.0
+    assert ortho(p,x,mut y) == 0
+}

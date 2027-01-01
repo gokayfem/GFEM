@@ -1,0 +1,379 @@
+GFEM 0.18 final Edge checks
+The adaptive timing harness was rerun after allowing an outstanding frame to finish. A playback timing assertion prompted a fix to latch the paused timeline. The affected suites use their final reruns.
+
+ui-refinement
+Adaptive Tet4 passed Multigrid, Schwarz, invalid and stale previews, narrow controls, refined copy, preserved source result and cancellable 1,536-cell worker preview.
+
+ui-motion-stream
+┌─────────┬──────────┬──────────┬─────────┬──────────┬──────────┐
+│ (index) │ qty      │ vertices │ renders │ streamed │ original │
+├─────────┼──────────┼──────────┼─────────┼──────────┼──────────┤
+│ 0       │ 'u'      │ 1728     │ 7       │ 393984   │ 594432   │
+│ 1       │ 'fluidP' │ 1728     │ 7       │ 393984   │ 594432   │
+│ 2       │ 'meanP'  │ 1728     │ 7       │ 393984   │ 594432   │
+└─────────┴──────────┴──────────┴─────────┴──────────┴──────────┘
+
+ui-media-context
+Media context recovery passed for textured playback and live fluids
+
+ui-media-aa
+{"slopes":[{"m":0.147,"off":{"error":61.61587109374991,"partial":0,"drift":0.5},"on":{"error":9.186097273284298,"partial":216,"drift":0.5}},{"m":0.39,"off":{"error":64.16429687499996,"partial":0,"drift":0.5},"on":{"error":21.6682621017157,"partial":190,"drift":0.5}},{"m":-0.72,"off":{"error":71.68765625,"partial":0,"drift":0.5},"on":{"error":40.93829044117663,"partial":350,"drift":0.5}},{"m":0.95,"off":{"error":79.78750000000022,"partial":0,"drift":0.5},"on":{"error":57.87692248774528,"partial":462,"drift":0.5}}],"changed":[5511,3452,0,0,0],"wire":0.9820405450315758,"sphere":0.9978175698046581}
+
+ui-media-live
+Blocked preview presented [ 0, 48 ] retained all 49 identical iterations
+Topology 51 distinct central crops in 1027 ms, 48.7 observed updates/s including readback
+Particle Fluids 23 distinct central crops in 470 ms, 46.8 observed updates/s including readback
+Live load, topology, fluid preview and source isolation passed
+
+ui-media-fe
+Media finite element captures passed
+
+ui-converter
+Unit converter checks passed
+
+ui-material-units
+Personal material and Elements quantity inputs passed.
+
+ui-static-units
+Static structural unit checks passed
+
+ui-commands
+PASS command search, navigation, context, cancellation and project example selection
+
+ui-split
+Project splitters passed — dragging, persistence, keyboard, reset and stacked layout
+
+ui-extrema
+elements extrema and PNG passed
+project extrema and PNG passed
+
+ui-field-basis
+WebGL2 field pixels, two instances, nodal / constant / tag / nodal {"Tri3":{"checked":2600,"maxError":1},"Quad4":{"checked":5408,"maxError":1},"Tri6":{"checked":2600,"maxError":1},"Quad8":{"checked":5408,"maxError":1},"Quad9":{"checked":5408,"maxError":1}}
+
+ui-field-display
+elements Fast [ 1197, 836 ] Fine [ 2480, 1732 ] PNG, palette and pick passed, restoration passed
+project Fast [ 1195, 834 ] Fine [ 2390, 1668 ] PNG, palette and pick passed, restoration passed
+
+ui-pairs
+Impact contact pairs passed conversion, undo, validation, solve and restart checks.
+
+ui-actuator
+Actuator group, node, target, validation, undo and solid solve checks passed.
+
+ui-regions
+Regions passed viewport toggling, grow, planes, draft checks, undo, force, pressure, restraint and case round trip.
+
+ui-model-check
+Model check UI passed · export parity, individual loads, gravity, axisymmetry, cancel, replacement, focus, invalid and pending JSON, narrow layout
+
+ui-catalog
+Thermal bar at x=20 mm, t=55 s · consistent 18.15 °C · lumped 20.46 °C · bounded range 20.00–120.00 °C
+Catalog passed search, reference limits, static units, undo, missing expansion, Hex8 solves, thermal, liquid and material rotation checks.
+
+ui-personal
+Personal library creation, reload, apply, undo, Abaqus, Ansys, CSV, JSON, rejection, literal markup, source, export and deletion passed.
+
+test-ansys-reader
+Ansys XML extraction, unit conversion and rejection checks passed.
+
+ui-camera
+lab scale X (start, orbit, pan, wheel, fit) 0.0141414 0.0141414 0.0141414 0.0165288 0.00948199
+elements scale X (start, orbit, pan, wheel, fit) 0.00934623 0.00934623 0.00934623 0.0109241 0.00863895
+fluids scale X (start, orbit, pan, wheel, fit) 0.883059 0.883059 0.883059 1.03214 0.843972
+remesh scale X (start, orbit, pan, wheel, fit) 0.0108127 0.0108127 0.0108127 0.0126381 0.00679742
+
+ui-other-camera
+Imported Mesh orbit and Dynamics orbit, deformation, time and resize passed.
+
+ui-smoke
+Driven pin, bearing, bushing, pressure map, part edits and Gmsh meshes passed
+Static cases, load edit, undo, repair, JSON round trip and refinement passed
+Native loads, VTU stress samples and reactions passed
+All seven modules passed
+
+ui-elements
+Elements: 42 base and 3 mean-dilatation formulations, mixed frame, pressure cylinder and lifting lug solved; 144 underconstrained cases rejected
+Elements: formulation change, probe, failure handling and case JSON passed
+Elements: Gmsh import, assignments, resultant balance and export passed
+
+ui-temporal
+{"cold":{"used":false,"active":true,"unavailable":false,"changed":0,"coverage":0,"ghosts":0},"pan":{"used":true,"active":true,"unavailable":false,"changed":5209,"coverage":4911,"ghosts":0},"continued":{"used":true,"active":true,"unavailable":false,"changed":5344,"coverage":5246,"ghosts":0},"sample":{"used":false,"active":true,"unavailable":false,"changed":0,"coverage":0,"ghosts":0},"load":{"used":false,"active":true,"unavailable":false,"changed":0,"coverage":0,"ghosts":0},"clip":{"used":false,"active":false,"unavailable":false,"changed":0,"coverage":0,"ghosts":0},"jump":{"used":false,"active":true,"unavailable":false,"changed":0,"coverage":0,"ghosts":0},"turn":{"used":false,"active":true,"unavailable":false,"changed":0,"coverage":0,"ghosts":0},"shape":{"used":false,"active":true,"unavailable":false,"changed":0,"coverage":0,"ghosts":0},"resize":{"used":false,"active":true,"unavailable":false,"changed":0,"coverage":0,"ghosts":0},"replacement":{"used":false,"active":true,"unavailable":false,"changed":0,"coverage":0,"ghosts":0},"source":{"used":false,"active":true,"unavailable":false,"changed":0,"coverage":0,"ghosts":0},"finish":{"used":false,"active":true,"unavailable":false,"changed":0,"coverage":0,"ghosts":0},"debug":{"used":false,"active":false,"unavailable":false,"changed":0,"coverage":0,"ghosts":0},"still":{"used":false,"active":false,"unavailable":false,"changed":0,"coverage":0,"ghosts":0},"restart":{"used":false,"active":true,"unavailable":false,"changed":0,"coverage":0,"ghosts":0}}
+
+ui-visibility
+{
+  triangles: 17220,
+  baselineVertices: 51660,
+  cases: {
+    full: { color: 51660, draws: 1, shadow: 51660, stencil: 0 },
+    partial: { color: 23040, draws: 2, shadow: 0, stencil: 0 },
+    reverse: { color: 31488, draws: 2, shadow: 51660, stencil: 0 },
+    caps: { color: 31488, draws: 2, shadow: 51660, stencil: 51660 },
+    offscreen: { color: 0, draws: 0, shadow: 0, stencil: 51660 },
+    section: { color: 39168, draws: 1, shadow: 51660, stencil: 51660 },
+    scalar: { color: 25344, draws: 2, shadow: 51660, stencil: 0 },
+    updated: { color: 25344, draws: 2, shadow: 0, stencil: 0 }
+  }
+}
+
+ui-media-queue
+Preview coalescing, zero-timeout polls, exact pending PNG, play/pause, WAIT_FAILED and cleanup passed
+
+ui-media-load
+┌─────────┬───────┬──────────────┬─────────────────────┬───────────────────────┬──────────────────────┐
+│ (index) │ scale │ surfaceNodes │ nodalError          │ displayError          │ rangeError           │
+├─────────┼───────┼──────────────┼─────────────────────┼───────────────────────┼──────────────────────┤
+│ 0       │ 0     │ 2676         │ 0                   │ 0                     │ 0                    │
+│ 1       │ 0.37  │ 2676         │ 9.8879238130678e-17 │ 6.877246896963563e-10 │ 7.28583859910259e-17 │
+│ 2       │ 2     │ 2676         │ 0                   │ 3.717430419047929e-9  │ 0                    │
+└─────────┴───────┴──────────────┴─────────────────────┴───────────────────────┴──────────────────────┘
+
+ui-media-env
+{
+  rgb: [ 191, 178, 162 ],
+  gradients: [ 4.105741500854492, 1.133981704711914, 0.1433429718017578, 0 ],
+  elapsed: 36.69999999925494
+}
+
+ui-media-studio
+Rotor Media passed: live preview, section caps, poses, playback, recipes, PNG, GLB, cancellation, responsive layout, project state
+
+ui-media-trace
+Traced preview · 8 samples · 540 × 540 86400 triangles, 3 progressive samples, 597217 PNG bytes
+
+ui-element-units
+Elements unit selectors passed for supports, nodal and remote loads, total force, traction and pressure.
+
+ui-mesh-units
+Mesh and transform unit checks passed
+
+ui-study-units
+Study suffixes passed for heat, FSI, harmonic, impact, moment origin, invalid edits and saved canonical values.
+
+ui-outline
+Model outline, assignment scope, field switching, nonmodal edit, filter, graphics expansion and responsive layout passed.
+
+ui-messages
+Project messages passed — solve, failed open, focus, layout and clear
+
+ui-orientation
+project orientation passed
+elements orientation passed
+
+ui-structural-render
+Static Structural uploads [
+  [ 'bufferData', 25344 ],
+  [ 'bufferData', 25344 ],
+  [ 'bufferData', 67584 ],
+  [ 'bufferSubData', 67584 ]
+] context restoration passed
+
+ui-fluid-gpu
+Particle field colors, shading, coverage and buffer reuse passed. {
+  lit: { blue: 0, partial: 10137 },
+  flat: { blue: 90580, partial: 10137 },
+  alloc: 0,
+  upload: 0,
+  error: 0
+} { alloc: 0, upload: 2, error: 0 }
+
+ui-bore-edit
+Loaded bore preview, approval, solved force and moment balance, undo and partial boundary rejection passed.
+
+ui-pressure-map
+Pressure template, CSV, node and face validation, solve, removal and undo passed.
+
+ui-advanced
+Solved 12 advanced cases and checked frame playback and exports
+Pin pressure, cancellation and fine mesh worker passed
+Named remesh transfer and rejection passed
+Local axes, remote moment and unsupported JSON field passed
+Face selection and pressure assignment passed
+Transient, gravity, material law and beam section controls passed
+
+ui-modes
+Modal preset, count, row and menu selection, animation, JSON, Gmsh and load restoration passed.
+
+ui-local
+Local lug remeshing, benchmark forces, study table and map probe passed
+
+ui-contact
+Slider passed 9 frames
+Hard passed 12 frames
+HardFine passed 12 frames
+HardDense passed 12 frames
+Hertz passed 1 frames
+Pulses passed 161 frames
+
+ui-bushing
+Bushing property edits, validation, local frame and resolved loads passed
+
+ui-conditions
+Conditions UI passed coupling, overlap, plane, pin, stepped solve and removal checks.
+
+ui-remesh
+Surface Meshing passed torus, saddle, direction field, quality, shell transfer both ways, triangles, OBJ round trip and all quads.
+
+ui-fluids
+Fluids passed WCSPH dam, PBF drop, DFSPH collision, pause, parameter changes, CSV, VTU and JSON restart.
+
+ui-perf-adapt
+{
+  initial: 1100,
+  slow: 1180,
+  spike: 1200,
+  cpuPressure: 880,
+  cpuRecovered: 1200,
+  ignored: 1180,
+  clean: 1200,
+  gpuPressure: 880,
+  gpuRecovered: 1200,
+  stalled: 1200,
+  economy: 800,
+  created: 30,
+  deleted: 30,
+  reads: 26,
+  invalid: 0,
+  polls: 53,
+  overlap: 0,
+  sameSettings: true
+}
+Adaptive passed slow producer, transient spike, CPU and GPU pressure, recovery and disjoint query cleanup
+
+ui-media-light
+studio 10985 pixels, RGB 101 129 152 delta 0.00
+titanium 10989 pixels, RGB 100 114 134 delta 35.05
+rough 10989 pixels, RGB 149 143 143 delta 40.59
+polished 10989 pixels, RGB 119 126 141 delta 26.85
+copper 10989 pixels, RGB 161 116 92 delta 33.76
+snow 10989 pixels, RGB 188 187 190 delta 74.04
+without-shadow 10989 pixels, RGB 196 192 194 delta 5.76
+with-shadow 10989 pixels, RGB 188 187 190 delta 5.76
+baked 10989 pixels, RGB 184 182 184 delta 5.02
+unbaked 10989 pixels, RGB 188 187 190 delta 5.02
+exposure 10988 pixels, RGB 132 126 127 delta 59.95
+stone 10990 pixels, RGB 159 145 134 delta 25.25
+field 10987 pixels, RGB 74 111 150 delta 59.20
+sky 57600 pixels, RGB 124 131 144 delta 59.20
+haze 57600 pixels, RGB 127 136 150 delta 9.58
+bare 10989 pixels, RGB 161 146 134 delta 7.61
+rock 10990 pixels, RGB 171 153 136 delta 20.92
+tiling 10991 pixels, RGB 170 152 134 delta 13.84
+Thin film 10989 pixels, RGB 147 184 92 delta 49.26
+Luminous contours 10983 pixels, RGB 93 95 95 delta 73.14
+Layered alloy 10990 pixels, RGB 164 143 122 delta 68.31
+red 10987 pixels, RGB 231 16 16 delta 99.99
+green 10989 pixels, RGB 10 208 74 delta 157.23
+beads 5980 pixels, RGB 37 49 101 delta 71.42
+water 6912 pixels, RGB 41 129 155 delta 48.07
+water-sky 57600 pixels, RGB 127 149 167 delta 1.67
+Studio lighting and GLSL tests passed { errors: [], draws: 114, uploads: [ [ 1024, 1024 ], [ 1024, 1024 ] ] }
+
+ui-media-fluid
+Engineering Run {
+  steps: 206,
+  time: 0.25,
+  previews: 1,
+  blockedMs: 650,
+  solvedAtMs: 127
+}
+WCSPH pressure {
+  blockedMs: 400,
+  firstTickAfterBlock: 23,
+  solverSteps: 359,
+  confirmedWhileBlockedMs: 385,
+  skippedPreviews: 22
+}
+PBF density {
+  blockedMs: 400,
+  firstTickAfterBlock: 18,
+  solverSteps: 86,
+  confirmedWhileBlockedMs: 384,
+  skippedPreviews: 17
+}
+DFSPH speed {
+  blockedMs: 400,
+  firstTickAfterBlock: 24,
+  solverSteps: 118,
+  confirmedWhileBlockedMs: 400,
+  skippedPreviews: 23
+}
+Live fluid restart, independent solver agreement, bounds, throttling, stop and source isolation passed
+
+ui-media-sources
+Media sources passed: static, dynamics, imported mesh, surface, fluid history
+
+ui-media-export
+ffprobe vp8 73 frames 2.435766 s
+Media export, seek, abort and ZIP checks passed
+
+ui-project-units
+Rotor presets, cache retention, force scaling, dimensional errors, support displacement and blank vs zero passed.
+
+ui-thermal-units
+Thermal histories, absolute zero, pressure units and numeric project data passed.
+
+ui-field-units
+Project field units passed for peel, scale, displacement, stress, PNG, temperature, modes and Elements isolation.
+
+ui-worker-reuse
+Project worker reuse, cancellation, late events, failure recovery and idle expiry passed
+
+ui-support-edit
+Support editing passed · free/fixed, undo, shared cases, cancel, conflicts and local axes
+
+ui-load-kinds
+Nodal forces, moments, active DOFs, group targets, traction, pressure and remote edits passed.
+
+ui-rotor
+Auto-running rotor, independent recovery storage, nodal, per-cell and mesh displays passed.
+
+ui-quick-load
+Rotor load validation, invalidation, displacement scaling, system reuse, case isolation and undo passed.
+
+ui-project
+Passed thermal
+Passed rotor
+Passed bracket
+Passed bore
+Passed mapped
+Passed structural
+Passed column
+Passed buckling
+Passed quadratic
+Passed arc
+Passed solidPath
+Passed stability
+Passed modes
+Passed enhanced
+Passed harmonic
+Passed impact
+Passed multi
+Passed mixedImpact
+Passed seam
+Passed moving
+Passed fsi
+Passed calibration
+Passed tabulated
+Passed softening
+Passed cyclic
+Passed creep
+Passed visco
+Passed adaptive
+Passed convergence
+Passed spatial
+Impact paused, saved and resumed with matching displacement, velocity and histories.
+Project passed worker parity, linked results, setup, cancel, undo, recovery, load cases and Elements transfer.
+
+ui-project-mesh
+Project geometry UI checks passed
+
+ui-project-data
+Project data UI passed thermal conditions, 5 W interface and 50 K jump, undo, sample CSV and TSV, row editing, table calibration, validation, cancellation and worker solves.
+
+ui-peel
+Peel UI passed in Elements and Project · internal probes, assignment blocking, axis, position, side and restoration.
+
+ui-region-material
+Material region UI checks passed
+Load combinations passed mixed loads, gravity, moments, displacements, reactions, snapshot isolation, support matching, rejection and round trip.
+Combination UI passed input validation, worker solve, snapshot export, Node agreement and undo.

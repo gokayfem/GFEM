@@ -1,0 +1,39 @@
+namespace gfem
+
+test "Newmark unit oscillator follows the quarter-period discrete orbit" {
+    let k: [f64; 1] = [1.0]
+    let m: [f64; 1] = [1.0]
+    let fix: [u32; 1] = [0]
+    let f: [f64; 5] = [0.0, 2.0, 0.0, 0.0, 0.0]
+    let y: [f64; 15] = [9.0; 15]
+    assert dynamic(k, m, fix, f, 2.0, mut y) == 1
+    let expected: [f64; 15] = [0.0,0.0,0.0, 1.0,1.0,1.0, 2.0,0.0,-2.0, 0.0,-2.0,0.0, -2.0,0.0,2.0]
+    for i in 0..15 { assert std.f64.abs(y[i] - expected[i]) < 1.0e-12 }
+}
+
+test "Newmark coupled consistent mass and a loaded clamp" {
+    let k: [f64; 6] = [9.0,0.0, 4.0,-1.0, 3.0,-2.0]
+    let m: [f64; 6] = [5.0,0.0, 2.0,1.0, 2.0,0.5]
+    let fix: [u32; 3] = [1,0,0]
+    // Prescribe a1=(1,2), a2=(0,-1) and compute f = M a + K u.
+    let f: [f64; 9] = [0.0,0.0,0.0, 4.0,3.0,8.5, -5.0,1.5,11.0]
+    let y: [f64; 27] = [9.0; 27]
+    assert dynamic(k, m, fix, f, 2.0, mut y) == 1
+    let expected: [f64; 27] = [
+        0.0,0.0,0.0, 0.0,0.0,0.0, 0.0,0.0,0.0,
+        0.0,1.0,2.0, 0.0,1.0,2.0, 0.0,1.0,2.0,
+        0.0,4.0,7.0, 0.0,2.0,3.0, 0.0,0.0,-1.0,
+    ]
+    for i in 0..27 { assert std.f64.abs(y[i] - expected[i]) < 1.0e-12 }
+}
+
+test "Newmark rejects nonzero initial load, bad time step, invalid shape and singular system" {
+    let k: [f64; 1] = [1.0]
+    let zero: [f64; 1] = [0.0]
+    let fix: [u32; 1] = [0]
+    let y: [f64; 3] = [9.0; 3]
+    assert dynamic(k, k, fix, k, 1.0, mut y) == 0
+    assert dynamic(k, k, fix, zero, 0.0, mut y) == 0
+    assert dynamic(k, k, fix, zero, 1.0, mut y[0..2]) == 0
+    assert dynamic(zero, zero, fix, zero, 1.0, mut y) == 0
+}

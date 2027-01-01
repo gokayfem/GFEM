@@ -1,0 +1,2212 @@
+[
+ {
+  "name": "Concrete-EN-C35/45",
+  "group": "Aggregate",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Aggregate/Concrete-EN-C35_45.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Bernd Hahnebach",
+  "license": "CC-BY-3.0",
+  "props": {
+   "E": 32000.0,
+   "nu": 0.17,
+   "rho": 2.5e-09
+  }
+ },
+ {
+  "name": "Concrete",
+  "group": "Aggregate",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Aggregate/Concrete-Generic.FCMat",
+  "note": "Masterformat 03 33 13 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Yorik van Havre",
+  "license": "CC-BY-3.0",
+  "props": {
+   "E": 32000.0,
+   "nu": 0.17,
+   "rho": 2.4e-09
+  }
+ },
+ {
+  "name": "Reinforcement-Harry",
+  "group": "Aggregate",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Aggregate/Reinforcement-FIB-B500.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Bernd Hahnebach",
+  "license": "CC-BY-3.0",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.85e-09,
+   "yield": 315.0
+  }
+ },
+ {
+  "name": "Graphite",
+  "group": "Carbon",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Carbon/Graphite.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Modulus withheld pending unit or material direction verification.",
+  "author": "Uwe Stöhr",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "nu": 0.2,
+   "rho": 1.75e-09,
+   "alpha": 8.0,
+   "cp": 720.0,
+   "k": 96.0,
+   "uts": 34.0
+  }
+ },
+ {
+  "name": "Glass",
+  "group": "Glass",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Glass/Glass-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Przemo Firszt",
+  "license": "CC-BY-3.0",
+  "props": {
+   "E": 72000.0,
+   "nu": 0.22,
+   "rho": 2.52e-09,
+   "alpha": 9.0
+  }
+ },
+ {
+  "name": "Invar Generic",
+  "group": "Alloys",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Alloys/Invar-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Uwe Stöhr",
+  "license": "LGPL-2.1-or-later",
+  "props": {
+   "E": 140000.0,
+   "nu": 0.29,
+   "rho": 8.15e-09,
+   "alpha": 1.25,
+   "cp": 515.0,
+   "k": 13.5,
+   "uts": 600.0
+  }
+ },
+ {
+  "name": "AlMg3F24",
+  "group": "Aluminum",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Aluminum/AlMg3F24.FCMat",
+  "note": "DIN 1725 3.3535.26 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 70000.0,
+   "nu": 0.3,
+   "rho": 2.7e-09,
+   "alpha": 23.0,
+   "cp": 900.0,
+   "k": 150.0,
+   "yield": 180.0,
+   "uts": 250.0
+  }
+ },
+ {
+  "name": "AlMgSi1F31",
+  "group": "Aluminum",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Aluminum/AlMgSi1F31.FCMat",
+  "note": "DIN 1725 3.2315.72 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 70000.0,
+   "nu": 0.3,
+   "rho": 2.7e-09,
+   "alpha": 23.0,
+   "cp": 896.0,
+   "k": 160.0,
+   "yield": 260.0,
+   "uts": 310.0
+  }
+ },
+ {
+  "name": "AlZn4,5Mg1F35",
+  "group": "Aluminum",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Aluminum/AlZn4-5Mg1F35.FCMat",
+  "note": "DIN 1725 3.4335.71 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "FreeCAD",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 70000.0,
+   "nu": 0.3,
+   "rho": 2.7e-09,
+   "alpha": 23.0,
+   "yield": 290.0,
+   "uts": 350.0
+  }
+ },
+ {
+  "name": "Aluminum 6061-T6",
+  "group": "Aluminum",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Aluminum/Aluminum-6061-T6.FCMat",
+  "note": "UNS A96061 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "FreeCAD",
+  "license": "CC-BY-4.0",
+  "props": {
+   "E": 68900.0,
+   "nu": 0.33,
+   "rho": 2.7e-09,
+   "alpha": 23.6,
+   "cp": 896.0,
+   "k": 167.0,
+   "yield": 276.0,
+   "uts": 310.0
+  }
+ },
+ {
+  "name": "Aluminum 7075-T6",
+  "group": "Aluminum",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Aluminum/Aluminum-7075-T6.FCMat",
+  "note": "UNS A97075 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "FreeCAD",
+  "license": "CC-BY-4.0",
+  "props": {
+   "E": 71700.0,
+   "nu": 0.33,
+   "rho": 2.81e-09,
+   "alpha": 23.6,
+   "cp": 960.0,
+   "k": 130.0,
+   "yield": 503.0,
+   "uts": 572.0
+  }
+ },
+ {
+  "name": "Aluminum Generic",
+  "group": "Aluminum",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Aluminum/Aluminum-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Uwe Stöhr",
+  "license": "LGPL-2.1-or-later",
+  "props": {
+   "E": 70000.0,
+   "nu": 0.35,
+   "rho": 2.7e-09,
+   "alpha": 23.1,
+   "cp": 897.0,
+   "k": 237.0,
+   "uts": 310.0
+  }
+ },
+ {
+  "name": "Copper-102",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-102.FCMat",
+  "note": "Copper-102 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Joe Da Silva",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 119000.0,
+   "nu": 0.344,
+   "rho": 8.94e-09,
+   "alpha": 16.9,
+   "cp": 385.0,
+   "k": 391.0,
+   "yield": 323.0,
+   "uts": 334.0
+  }
+ },
+ {
+  "name": "Copper-122a",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-122a.FCMat",
+  "note": "Copper-122 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Poisson ratio derived from E and G assuming isotropy.",
+  "author": "Joe Da Silva",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 104000.0,
+   "rho": 8.94e-09,
+   "alpha": 16.9,
+   "cp": 385.0,
+   "k": 339.0,
+   "yield": 46.2,
+   "uts": 216.0,
+   "nu": 0.1685393258
+  }
+ },
+ {
+  "name": "Copper-122b",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-122b.FCMat",
+  "note": "Copper-122 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Joe Da Silva",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 130000.0,
+   "rho": 8.94e-09,
+   "alpha": 16.9,
+   "cp": 385.0,
+   "k": 339.0,
+   "yield": 341.0,
+   "uts": 357.0
+  }
+ },
+ {
+  "name": "Copper-150",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-150.FCMat",
+  "note": "Copper-150 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Joe Da Silva",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 109000.0,
+   "rho": 8.89e-09,
+   "alpha": 16.9,
+   "cp": 385.0,
+   "k": 367.0,
+   "yield": 411.0,
+   "uts": 444.0
+  }
+ },
+ {
+  "name": "Copper-220",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-220.FCMat",
+  "note": "Copper-220 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Poisson ratio derived from E and G assuming isotropy.",
+  "author": "Joe Da Silva",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 104000.0,
+   "rho": 8.8e-09,
+   "alpha": 18.4,
+   "cp": 377.0,
+   "k": 189.0,
+   "yield": 66.2,
+   "uts": 265.0,
+   "nu": 0.1453744493
+  }
+ },
+ {
+  "name": "Copper-230",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-230.FCMat",
+  "note": "Copper-230 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Poisson ratio derived from E and G assuming isotropy.",
+  "author": "Joe Da Silva",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 103000.0,
+   "rho": 8.75e-09,
+   "alpha": 18.7,
+   "cp": 377.0,
+   "k": 159.0,
+   "yield": 89.6,
+   "uts": 279.0,
+   "nu": 0.139380531
+  }
+ },
+ {
+  "name": "Copper-443",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-443.FCMat",
+  "note": "Copper-443 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Poisson ratio derived from E and G assuming isotropy.",
+  "author": "Joe Da Silva",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 101000.0,
+   "rho": 8.53e-09,
+   "alpha": 20.2,
+   "cp": 377.0,
+   "k": 111.0,
+   "yield": 73.1,
+   "uts": 309.0,
+   "nu": 0.2317073171
+  }
+ },
+ {
+  "name": "Copper-464",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-464.FCMat",
+  "note": "Copper-464 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Poisson ratio derived from E and G assuming isotropy.",
+  "author": "Joe Da Silva",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 96500.0,
+   "rho": 8.41e-09,
+   "alpha": 21.2,
+   "cp": 377.0,
+   "k": 116.0,
+   "yield": 214.0,
+   "uts": 436.0,
+   "nu": 0.2153652393
+  }
+ },
+ {
+  "name": "Copper-510",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-510.FCMat",
+  "note": "Copper-510 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Joe Da Silva",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 108000.0,
+   "rho": 8.86e-09,
+   "alpha": 17.8,
+   "cp": 377.0,
+   "k": 69.2,
+   "yield": 496.0,
+   "uts": 534.0
+  }
+ },
+ {
+  "name": "Copper-614",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-614.FCMat",
+  "note": "Copper-614 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Joe Da Silva",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 109000.0,
+   "rho": 7.89e-09,
+   "alpha": 17.3,
+   "cp": 377.0,
+   "k": 67.5,
+   "yield": 410.0,
+   "uts": 574.0
+  }
+ },
+ {
+  "name": "Copper-647",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-647.FCMat",
+  "note": "Copper-647 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Joe Da Silva",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 148000.0,
+   "rho": 8.91e-09,
+   "yield": 724.0,
+   "uts": 775.0
+  }
+ },
+ {
+  "name": "Copper-655",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-655.FCMat",
+  "note": "Copper-655 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Joe Da Silva",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 108000.0,
+   "rho": 8.53e-09,
+   "alpha": 18.0,
+   "cp": 377.0,
+   "k": 36.3,
+   "yield": 167.0,
+   "uts": 423.0
+  }
+ },
+ {
+  "name": "Copper-706",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-706.FCMat",
+  "note": "Copper-706 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Joe Da Silva",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 122000.0,
+   "rho": 8.94e-09,
+   "alpha": 17.1,
+   "cp": 377.0,
+   "k": 45.0,
+   "yield": 148.0,
+   "uts": 342.0
+  }
+ },
+ {
+  "name": "Copper-715",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-715.FCMat",
+  "note": "Copper-715 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Joe Da Silva",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 152000.0,
+   "rho": 8.94e-09,
+   "alpha": 16.2,
+   "cp": 377.0,
+   "k": 29.4,
+   "yield": 129.0,
+   "uts": 399.0
+  }
+ },
+ {
+  "name": "Copper-955",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-955.FCMat",
+  "note": "Copper-955 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Joe Da Silva",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 116000.0,
+   "nu": 0.32,
+   "rho": 7.53e-09,
+   "alpha": 16.2,
+   "cp": 419.0,
+   "k": 41.9,
+   "yield": 303.0,
+   "uts": 697.7
+  }
+ },
+ {
+  "name": "Copper Generic",
+  "group": "Copper",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Copper/Copper-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Uwe Stöhr",
+  "license": "LGPL-2.1-or-later",
+  "props": {
+   "E": 119000.0,
+   "nu": 0.343,
+   "rho": 8.96e-09,
+   "alpha": 16.5,
+   "cp": 385.0,
+   "k": 398.0,
+   "yield": 33.3,
+   "uts": 210.0
+  }
+ },
+ {
+  "name": "Iron Generic",
+  "group": "Iron",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Iron/Iron-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Uwe Stöhr",
+  "license": "LGPL-2.1-or-later",
+  "props": {
+   "E": 211000.0,
+   "nu": 0.29,
+   "rho": 7.874e-09,
+   "alpha": 11.8,
+   "cp": 460.5,
+   "k": 80.4,
+   "yield": 428.0,
+   "uts": 497.0
+  }
+ },
+ {
+  "name": "CalculiX-Steel",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/CalculiX-Steel.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Juergen Riegel",
+  "license": "CC-BY-3.0",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.9e-09,
+   "alpha": 12.0,
+   "cp": 590.0,
+   "k": 43.0
+  }
+ },
+ {
+  "name": "15CrNi6",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-15CrNi6.FCMat",
+  "note": "EN 10084 1.5919 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 680.0,
+   "uts": 1000.0
+  }
+ },
+ {
+  "name": "17CrNiMo6",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-17CrNiMo6.FCMat",
+  "note": "EN 10084 1.6587 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 830.0,
+   "uts": 1150.0
+  }
+ },
+ {
+  "name": "1C22",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-1C22.FCMat",
+  "note": "EN 10083-1 1.0402 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 230.0,
+   "uts": 400.0
+  }
+ },
+ {
+  "name": "1C35",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-1C35.FCMat",
+  "note": "EN 10083-1 1.0501 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 300.0,
+   "uts": 480.0
+  }
+ },
+ {
+  "name": "1C45",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-1C45.FCMat",
+  "note": "EN 10083-1 1.0503 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 340.0,
+   "uts": 580.0
+  }
+ },
+ {
+  "name": "1C60",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-1C60.FCMat",
+  "note": "EN 10083-1 1.0601 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 380.0,
+   "uts": 650.0
+  }
+ },
+ {
+  "name": "20NiCrMo2",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-20NiCrMo2.FCMat",
+  "note": "EN 10084 1.6523 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 630.0,
+   "uts": 900.0
+  }
+ },
+ {
+  "name": "28Mn6",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-28Mn6.FCMat",
+  "note": "EN 10083-1 1.117 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 590.0,
+   "uts": 800.0
+  }
+ },
+ {
+  "name": "2C10",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-2C10.FCMat",
+  "note": "EN 10084 1.1121 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 390.0,
+   "uts": 640.0
+  }
+ },
+ {
+  "name": "30CrNiMo8",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-30CrNiMo8.FCMat",
+  "note": "EN 10083-1 1.658 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 1050.0,
+   "uts": 1250.0
+  }
+ },
+ {
+  "name": "34CrNiMo6",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-34CrNiMo6.FCMat",
+  "note": "EN 10083-1 1.6582 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 1000.0,
+   "uts": 1200.0
+  }
+ },
+ {
+  "name": "36CrNiMo4",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-36CrNiMo4.FCMat",
+  "note": "EN 10083-1 1.6511 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 900.0,
+   "uts": 1100.0
+  }
+ },
+ {
+  "name": "36NiCrMo16",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-36NiCrMo16.FCMat",
+  "note": "EN 10083-1 1.6773 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 1050.0,
+   "uts": 1250.0
+  }
+ },
+ {
+  "name": "3C15",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-3C15.FCMat",
+  "note": "EN 10084 1.114 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 440.0,
+   "uts": 740.0
+  }
+ },
+ {
+  "name": "3C22",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-3C22.FCMat",
+  "note": "EN 10083-1 1.1149 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 350.0,
+   "uts": 550.0
+  }
+ },
+ {
+  "name": "3C35",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-3C35.FCMat",
+  "note": "EN 10083-1 1.118 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 430.0,
+   "uts": 630.0
+  }
+ },
+ {
+  "name": "3V45",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-3V45.FCMat",
+  "note": "EN 10083-1 1.1201 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 500.0,
+   "uts": 700.0
+  }
+ },
+ {
+  "name": "C10",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-C10.FCMat",
+  "note": "DIN 17210 1.0301 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 380.0,
+   "uts": 650.0
+  }
+ },
+ {
+  "name": "C15",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-C15.FCMat",
+  "note": "DIN 17210 1.0401 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 430.0,
+   "uts": 750.0
+  }
+ },
+ {
+  "name": "C22E",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-C22E.FCMat",
+  "note": "EN 10083-1 1.1151 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 340.0,
+   "uts": 500.0
+  }
+ },
+ {
+  "name": "C25E",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-C25E.FCMat",
+  "note": "EN 10083-1 1.1158 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 370.0,
+   "uts": 550.0
+  }
+ },
+ {
+  "name": "C30E",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-C30E.FCMat",
+  "note": "EN 10083-1 1.1178 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 400.0,
+   "uts": 600.0
+  }
+ },
+ {
+  "name": "C40E",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-C40E.FCMat",
+  "note": "EN 10083-1 1.1186 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 460.0,
+   "uts": 650.0
+  }
+ },
+ {
+  "name": "C50E",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-C50E.FCMat",
+  "note": "EN 10083-1 1.1206 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 520.0,
+   "uts": 750.0
+  }
+ },
+ {
+  "name": "C55E",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-C55E.FCMat",
+  "note": "EN 10083-1 1.1203 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 550.0,
+   "uts": 800.0
+  }
+ },
+ {
+  "name": "C60E",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-C60E.FCMat",
+  "note": "EN 10083-1 1.1221 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 580.0,
+   "uts": 850.0
+  }
+ },
+ {
+  "name": "E295 GC",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-E295-GC.FCMat",
+  "note": "EN 10025 1.0533 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 420.0,
+   "uts": 590.0
+  }
+ },
+ {
+  "name": "E295",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-E295.FCMat",
+  "note": "EN 10025 1.005 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 295.0,
+   "uts": 490.0
+  }
+ },
+ {
+  "name": "E335 GC",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-E335-GC.FCMat",
+  "note": "EN 10025 1.0543 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 490.0,
+   "uts": 690.0
+  }
+ },
+ {
+  "name": "E335",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-E335.FCMat",
+  "note": "EN 10025 1.006 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 335.0,
+   "uts": 590.0
+  }
+ },
+ {
+  "name": "E360 GC",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-E360-GC.FCMat",
+  "note": "EN 10025 1.0633 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 560.0,
+   "uts": 780.0
+  }
+ },
+ {
+  "name": "E360",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-E360.FCMat",
+  "note": "EN 10025 1.007 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 360.0,
+   "uts": 690.0
+  }
+ },
+ {
+  "name": "EN-GJL-100",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJL-100.FCMat",
+  "note": "EN 1561 0.601 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 88000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 10.0,
+   "uts": 100.0
+  }
+ },
+ {
+  "name": "EN-GJL-150",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJL-150.FCMat",
+  "note": "EN 1561 0.6015 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 95000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 10.0,
+   "yield": 98.0,
+   "uts": 150.0
+  }
+ },
+ {
+  "name": "EN-GJL-200",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJL-200.FCMat",
+  "note": "EN 1561 0.602 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 105000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 10.0,
+   "yield": 130.0,
+   "uts": 200.0
+  }
+ },
+ {
+  "name": "EN-GJL-250",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJL-250.FCMat",
+  "note": "EN 1561 0.6025 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 115000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 10.0,
+   "yield": 165.0,
+   "uts": 250.0
+  }
+ },
+ {
+  "name": "EN-GJL-300",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJL-300.FCMat",
+  "note": "EN 1561 0.603 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 125000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 10.0,
+   "yield": 195.0,
+   "uts": 300.0
+  }
+ },
+ {
+  "name": "EN-GJL-350",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJL-350.FCMat",
+  "note": "EN 1561 0.6035 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 135000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 10.0,
+   "yield": 228.0,
+   "uts": 350.0
+  }
+ },
+ {
+  "name": "EN-GJMB-350-10",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJMB-350-10.FCMat",
+  "note": "EN 1562 0.8135 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 175000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 10.0,
+   "yield": 200.0,
+   "uts": 350.0
+  }
+ },
+ {
+  "name": "EN-GJMB-550-4",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJMB-550-4.FCMat",
+  "note": "EN 1562 0.8155 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 175000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 10.0,
+   "yield": 340.0,
+   "uts": 550.0
+  }
+ },
+ {
+  "name": "EN-GJMB-650-2",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJMB-650-2.FCMat",
+  "note": "EN 1562 0.8165 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 175000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 10.0,
+   "yield": 430.0,
+   "uts": 650.0
+  }
+ },
+ {
+  "name": "EN-GJMW-350-4",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJMW-350-4.FCMat",
+  "note": "EN 1562 0.8035 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 175000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 10.0,
+   "uts": 350.0
+  }
+ },
+ {
+  "name": "EN-GJMW-360-12",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJMW-360-12.FCMat",
+  "note": "EN 1562 0.8038 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 175000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 10.0,
+   "yield": 200.0,
+   "uts": 380.0
+  }
+ },
+ {
+  "name": "EN-GJMW-400-5",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJMW-400-5.FCMat",
+  "note": "EN 1562 0.804 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 175000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 10.0,
+   "yield": 220.0,
+   "uts": 400.0
+  }
+ },
+ {
+  "name": "EN-GJMW-450-7",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJMW-450-7.FCMat",
+  "note": "EN 1562 0.8045 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 175000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 10.0,
+   "yield": 260.0,
+   "uts": 450.0
+  }
+ },
+ {
+  "name": "EN-GJS-400-15",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJS-400-15.FCMat",
+  "note": "EN 1563 0.704 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 167000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 11.0,
+   "yield": 250.0,
+   "uts": 400.0
+  }
+ },
+ {
+  "name": "EN-GJS-500-7",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJS-500-7.FCMat",
+  "note": "EN 1563 0.705 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 170000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 11.0,
+   "yield": 320.0,
+   "uts": 500.0
+  }
+ },
+ {
+  "name": "EN-GJS-600-3",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJS-600-3.FCMat",
+  "note": "EN 1563 0.706 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 177000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 11.0,
+   "yield": 370.0,
+   "uts": 600.0
+  }
+ },
+ {
+  "name": "EN-GJS-700-2",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJS-700-2.FCMat",
+  "note": "EN 1563 0.707 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 180000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 11.0,
+   "yield": 420.0,
+   "uts": 700.0
+  }
+ },
+ {
+  "name": "EN-GJS-800-1",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-EN-GJS-800-1.FCMat",
+  "note": "EN 1563 0.708 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 180000.0,
+   "nu": 0.3,
+   "rho": 7.2e-09,
+   "alpha": 11.0,
+   "yield": 480.0,
+   "uts": 800.0
+  }
+ },
+ {
+  "name": "G16Mn5",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-G16Mn5.FCMat",
+  "note": "DIN 1681 1.1131 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 260.0,
+   "uts": 430.0
+  }
+ },
+ {
+  "name": "G200",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-G200.FCMat",
+  "note": "DIN 1681 1.042 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 200.0,
+   "uts": 380.0
+  }
+ },
+ {
+  "name": "G20Mn5",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-G20Mn5.FCMat",
+  "note": "DIN 1681 1.112 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 360.0,
+   "uts": 500.0
+  }
+ },
+ {
+  "name": "G230",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-G230.FCMat",
+  "note": "DIN 1681 1.0446 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 230.0,
+   "uts": 450.0
+  }
+ },
+ {
+  "name": "G260",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-G260.FCMat",
+  "note": "DIN 1681 1.0552 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 260.0,
+   "uts": 520.0
+  }
+ },
+ {
+  "name": "G300",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-G300.FCMat",
+  "note": "DIN 1681 1.0558 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 300.0,
+   "uts": 600.0
+  }
+ },
+ {
+  "name": "G30Mn5",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-G30Mn5.FCMat",
+  "note": "DIN 17205 1.1165 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 400.0,
+   "uts": 520.0
+  }
+ },
+ {
+  "name": "Steel-Generic",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Juergen Riegel",
+  "license": "CC-BY-3.0",
+  "props": {
+   "E": 200000.0,
+   "nu": 0.3,
+   "rho": 7.9e-09,
+   "alpha": 12.0,
+   "cp": 500.0,
+   "k": 50.0
+  }
+ },
+ {
+  "name": "S185",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S185.FCMat",
+  "note": "EN 10025 1.0035 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 190.0,
+   "uts": 310.0
+  }
+ },
+ {
+  "name": "S235JO",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S235JO.FCMat",
+  "note": "EN 10025 1.0114 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Verify designation. The source spelling conflicts with the material number. Common elastic constants only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0
+  }
+ },
+ {
+  "name": "S235JR",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S235JR.FCMat",
+  "note": "EN 10025 1.0037 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 235.0,
+   "uts": 360.0
+  }
+ },
+ {
+  "name": "S235JRG1",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S235JRG1.FCMat",
+  "note": "EN 10025 1.0036 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 235.0,
+   "uts": 360.0
+  }
+ },
+ {
+  "name": "S260NC",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S260NC.FCMat",
+  "note": "SEW 092 1.0971 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 280.0,
+   "uts": 350.0
+  }
+ },
+ {
+  "name": "S275JO",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S275JO.FCMat",
+  "note": "EN 10025 1.0143 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Verify designation. The source spelling conflicts with the material number. Common elastic constants only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0
+  }
+ },
+ {
+  "name": "S275JR",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S275JR.FCMat",
+  "note": "EN 10025 1.0044 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 275.0,
+   "uts": 430.0
+  }
+ },
+ {
+  "name": "S275N",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S275N.FCMat",
+  "note": "EN 10113-2 1.049 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 275.0,
+   "uts": 370.0
+  }
+ },
+ {
+  "name": "S335JO",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S335JO.FCMat",
+  "note": "EN 10025 1.0553 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Verify designation. The source spelling conflicts with the material number. Common elastic constants only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0
+  }
+ },
+ {
+  "name": "S335JR",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S335JR.FCMat",
+  "note": "EN 10025 1.0045 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Verify designation. The source spelling conflicts with the material number. Common elastic constants only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0
+  }
+ },
+ {
+  "name": "S335N",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S335N.FCMat",
+  "note": "EN 10113-2 1.0545 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Verify designation. The source spelling conflicts with the material number. Common elastic constants only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0
+  }
+ },
+ {
+  "name": "S340MC",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S340MC.FCMat",
+  "note": "SEW 092 1.0974 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 340.0,
+   "uts": 480.0
+  }
+ },
+ {
+  "name": "S355J2G3",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S355J2G3.FCMat",
+  "note": "EN 10025 1.057 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 355.0,
+   "uts": 510.0
+  }
+ },
+ {
+  "name": "S380MC",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S380MC.FCMat",
+  "note": "SEW 092 1.0978 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 380.0,
+   "uts": 520.0
+  }
+ },
+ {
+  "name": "S420MC",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S420MC.FCMat",
+  "note": "EN 10149 1.098 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 420.0,
+   "uts": 550.0
+  }
+ },
+ {
+  "name": "S420N",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S420N.FCMat",
+  "note": "EN 10113-2 1.8902 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 420.0,
+   "uts": 520.0
+  }
+ },
+ {
+  "name": "S460MC",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S460MC.FCMat",
+  "note": "SEW 092 1.0982 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 460.0,
+   "uts": 590.0
+  }
+ },
+ {
+  "name": "S460N",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S460N.FCMat",
+  "note": "EN 10113-2 1.8901 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 460.0,
+   "uts": 550.0
+  }
+ },
+ {
+  "name": "S500MC",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S500MC.FCMat",
+  "note": "EN 10149 1.0984 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 500.0,
+   "uts": 620.0
+  }
+ },
+ {
+  "name": "S550MC",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S550MC.FCMat",
+  "note": "SEW 092 1.0986 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 550.0,
+   "uts": 680.0
+  }
+ },
+ {
+  "name": "S690MC",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-S690MC.FCMat",
+  "note": "SEW 092 1.0966 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 690.0,
+   "uts": 790.0
+  }
+ },
+ {
+  "name": "St 37-2K",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-St-37-2K.FCMat",
+  "note": "EN 10025 1.0161 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 320.0,
+   "uts": 460.0
+  }
+ },
+ {
+  "name": "St E 255",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-St-E-255.FCMat",
+  "note": "DIN 17102 1.0461 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 260.0,
+   "uts": 360.0
+  }
+ },
+ {
+  "name": "St E 315",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-St-E-315.FCMat",
+  "note": "DIN 17102 1.0505 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 320.0,
+   "uts": 440.0
+  }
+ },
+ {
+  "name": "St E 380",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-St-E-380.FCMat",
+  "note": "DIN 17102 1.89 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 380.0,
+   "uts": 500.0
+  }
+ },
+ {
+  "name": "St E 460",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-St-E-460.FCMat",
+  "note": "DIN 17102 1.8905 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 460.0,
+   "uts": 560.0
+  }
+ },
+ {
+  "name": "St E 500",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-St-E-500.FCMat",
+  "note": "DIN 17102 1.8907 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 210000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 500.0,
+   "uts": 610.0
+  }
+ },
+ {
+  "name": "X2CrNiMoN17-13-3",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-X2CrNiMoN17-13-3.FCMat",
+  "note": "EN 10088 1.4429 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 200000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 295.0,
+   "uts": 580.0
+  }
+ },
+ {
+  "name": "X2CrNiN24-4",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-X2CrNiN24-4.FCMat",
+  "note": "EN 10088 1.4362 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 200000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 400.0,
+   "uts": 600.0
+  }
+ },
+ {
+  "name": "X39CrMo17-1",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-X39CrMo17-1.FCMat",
+  "note": "EN 10088 1.4122 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 213000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 500.0,
+   "uts": 750.0
+  }
+ },
+ {
+  "name": "X3CrNiMo13-14",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-X3CrNiMo13-14.FCMat",
+  "note": "EN 10088 1.4313 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 216000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 800.0,
+   "uts": 900.0
+  }
+ },
+ {
+  "name": "X5CrNi18-10",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-X5CrNi18-10.FCMat",
+  "note": "EN 10088 1.4301 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 200000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 210.0,
+   "uts": 520.0
+  }
+ },
+ {
+  "name": "X5CrNiMo17-12-2",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-X5CrNiMo17-12-2.FCMat",
+  "note": "EN 10088 1.4401 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 180000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 220.0,
+   "uts": 520.0
+  }
+ },
+ {
+  "name": "X6CrNiTi18-10",
+  "group": "Steel",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Steel/Steel-X6CrNiTi18-10.FCMat",
+  "note": "EN 10088 1.4541 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "M. Münch",
+  "license": "LGPL-2.0-or-later",
+  "props": {
+   "E": 200000.0,
+   "nu": 0.3,
+   "rho": 7.8e-09,
+   "alpha": 11.0,
+   "yield": 200.0,
+   "uts": 500.0
+  }
+ },
+ {
+  "name": "Ti-6Al-4V (Grade 5)",
+  "group": "Titanium",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Metal/Titanium/Ti-6Al-4V.FCMat",
+  "note": "3.7165 · Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "vlk",
+  "license": "LGPL-2.1-or-later",
+  "props": {
+   "E": 114000.0,
+   "nu": 0.33,
+   "rho": 4.43e-09,
+   "alpha": 8.6,
+   "cp": 553.0,
+   "k": 6.7,
+   "yield": 910.0,
+   "uts": 975.5
+  }
+ },
+ {
+  "name": "ABS",
+  "group": "Thermoplast",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Thermoplast/ABS-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Both strengths withheld because the source lists yield above ultimate.",
+  "author": "Juergen Riegel",
+  "license": "CC-BY-3.0",
+  "props": {
+   "E": 2300.0,
+   "nu": 0.37,
+   "rho": 1.06e-09,
+   "alpha": 93.0,
+   "cp": 2050.0,
+   "k": 0.158
+  }
+ },
+ {
+  "name": "Acrylic Glass",
+  "group": "Thermoplast",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Thermoplast/Acrylic-Glass-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Both strengths withheld because the source lists yield above ultimate.",
+  "author": "Przemo Firszt",
+  "license": "CC-BY-3.0",
+  "props": {
+   "E": 2550.0,
+   "nu": 0.38,
+   "rho": 1.16e-09,
+   "alpha": 75.0,
+   "cp": 1480.0,
+   "k": 0.193
+  }
+ },
+ {
+  "name": "Polyamide 6",
+  "group": "Thermoplast",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Thermoplast/PA6-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Uwe Stöhr",
+  "license": "CC-BY-3.0",
+  "props": {
+   "E": 2930.0,
+   "nu": 0.39,
+   "rho": 1.15e-09,
+   "alpha": 82.0,
+   "cp": 1670.0,
+   "k": 0.262,
+   "yield": 70.5,
+   "uts": 75.5
+  }
+ },
+ {
+  "name": "PC-Molded",
+  "group": "Thermoplast",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Thermoplast/PC-Molded.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Both strengths withheld because the source lists yield above ultimate.",
+  "author": "Michael Schloh von Bennewitz",
+  "license": "CC-BY-3.0",
+  "props": {
+   "E": 2200.0,
+   "nu": 0.37,
+   "rho": 1.2e-09,
+   "alpha": 68.0,
+   "cp": 1250.0,
+   "k": 0.2
+  }
+ },
+ {
+  "name": "PEEK-Generic",
+  "group": "Thermoplast",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Thermoplast/PEEK-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "FreeCAD",
+  "license": "CC-BY-SA-4.0",
+  "props": {
+   "E": 3880.0,
+   "rho": 1.34e-09,
+   "alpha": 52.9,
+   "cp": 1410.0,
+   "k": 0.299,
+   "yield": 97.1,
+   "uts": 98.9
+  }
+ },
+ {
+  "name": "PET",
+  "group": "Thermoplast",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Thermoplast/PET-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Both strengths withheld because the source lists yield above ultimate.",
+  "author": "Uwe Stöhr",
+  "license": "CC-BY-3.0",
+  "props": {
+   "E": 3150.0,
+   "nu": 0.36,
+   "rho": 1.38e-09,
+   "alpha": 72.0,
+   "cp": 1140.0,
+   "k": 0.181
+  }
+ },
+ {
+  "name": "PLA",
+  "group": "Thermoplast",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Thermoplast/PLA-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Both strengths withheld because the source lists yield above ultimate.",
+  "author": "Uwe Stöhr",
+  "license": "CC-BY-3.0",
+  "props": {
+   "E": 3640.0,
+   "nu": 0.36,
+   "rho": 1.24e-09,
+   "alpha": 41.0,
+   "cp": 1800.0,
+   "k": 0.13
+  }
+ },
+ {
+  "name": "PMMA-Generic",
+  "group": "Thermoplast",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Thermoplast/PMMA-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "FreeCAD",
+  "license": "CC-BY-SA-4.0",
+  "props": {
+   "E": 2930.0,
+   "rho": 1.17e-09,
+   "alpha": 70.7,
+   "cp": 1490.0,
+   "k": 0.199,
+   "yield": 60.5,
+   "uts": 64.6
+  }
+ },
+ {
+  "name": "POM-Copolymer-Generic",
+  "group": "Thermoplast",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Thermoplast/POM-Copolymer-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Both strengths withheld because the source lists yield above ultimate.",
+  "author": "FreeCAD",
+  "license": "CC-BY-SA-4.0",
+  "props": {
+   "E": 2660.0,
+   "nu": 0.363,
+   "rho": 1.41e-09,
+   "alpha": 109.0,
+   "cp": 1460.0,
+   "k": 0.304
+  }
+ },
+ {
+  "name": "POM-Homopolymer-Generic",
+  "group": "Thermoplast",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Thermoplast/POM-Homopolymer-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Both strengths withheld because the source lists yield above ultimate.",
+  "author": "FreeCAD",
+  "license": "CC-BY-SA-4.0",
+  "props": {
+   "E": 3050.0,
+   "nu": 0.37,
+   "rho": 1.42e-09,
+   "alpha": 104.0,
+   "cp": 3010.0,
+   "k": 0.311
+  }
+ },
+ {
+  "name": "Polypropylene",
+  "group": "Thermoplast",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Thermoplast/PP-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Uwe Stöhr",
+  "license": "CC-BY-3.0",
+  "props": {
+   "E": 1470.0,
+   "nu": 0.44,
+   "rho": 9.16e-10,
+   "alpha": 123.0,
+   "cp": 1920.0,
+   "k": 0.249,
+   "yield": 32.8,
+   "uts": 79.7
+  }
+ },
+ {
+  "name": "PTFE",
+  "group": "Thermoplast",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Thermoplast/PTFE-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Uwe Stöhr",
+  "license": "CC-BY-3.0",
+  "props": {
+   "E": 564.0,
+   "nu": 0.46,
+   "rho": 2.07e-09,
+   "alpha": 108.0,
+   "cp": 1010.0,
+   "k": 0.263,
+   "yield": 20.5,
+   "uts": 34.6
+  }
+ },
+ {
+  "name": "PVC",
+  "group": "Thermoplast",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Thermoplast/PVC-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only.",
+  "author": "Uwe Stöhr",
+  "license": "CC-BY-3.0",
+  "props": {
+   "E": 2800.0,
+   "nu": 0.38,
+   "rho": 1.38e-09,
+   "alpha": 75.0,
+   "cp": 1000.0,
+   "k": 0.15,
+   "uts": 50.0
+  }
+ },
+ {
+  "name": "Wood",
+  "group": "Wood",
+  "source": "https://github.com/FreeCAD/FreeCAD/blob/1a873a40628015bbe432133480b8b63f060e6f46/src/Mod/Material/Resources/Materials/Standard/Wood/Wood-Generic.FCMat",
+  "note": "Single isotropic FreeCAD card. Check grade and service conditions. Strength values are for reference only. Modulus withheld pending unit or material direction verification.",
+  "author": "Bernd Hahnebach",
+  "license": "CC-BY-3.0",
+  "props": {
+   "nu": 0.05,
+   "rho": 7e-10
+  }
+ }
+]

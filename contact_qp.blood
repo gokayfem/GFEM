@@ -1,0 +1,96 @@
+namespace gfem
+
+// A positive normal force requires closure. Otherwise only penetration
+// violates the unilateral condition. Both defects have units of length.
+priv fn contact_defect(gap:[f64], force:[f64]) -> f64 {
+    let worst=0.0
+    for i in 0..force.len() {
+        let g=gap[i]
+        if !std.f64.is_finite(g) { return -1.0 }
+        let d=if force[i]>0.0 { std.f64.abs(g) } else { -g }
+        if d>worst { worst=d }
+    }
+    worst
+}
+
+/// W is symmetric PSD compliance in mm/N (PSD is a caller precondition).
+/// Projected coordinate descent, with integrated normal forces in N.
+/// settings = [absolute gap tolerance in mm, sweep cap]. stats reports
+/// completed sweeps and maximum defect in mm. Discard outputs on failure.
+@export("gfem_contact_qp")
+pub fn contact_qp(w:[f64], g0:[f64], settings:[f64], mut force:[f64], mut stats:[f64]) -> i32 {
+    let n=g0.len()
+    if n==0 || n>2048 || w.len()!=n*n || force.len()!=n || settings.len()!=2 || stats.len()!=2 { return 0 }
+    let tol=settings[0]
+    let limit=settings[1]
+    if !std.f64.is_finite(tol) || tol<=0.0 || !std.f64.is_finite(limit) || limit<1.0 || limit>1000000.0 { return 0 }
+    if std.f64.floor(limit)!=limit { return 0 }
+    for i in 0..n {
+        if !std.f64.is_finite(g0[i]) || !std.f64.is_finite(force[i]) || force[i]<0.0 { return 0 }
+        let diag=w[i*n+i]
+        if !std.f64.is_finite(diag) || diag<0.0 { return 0 }
+        for j in 0..i {
+            let v=w[i*n+j]
+            if !std.f64.is_finite(v) || v!=w[j*n+i] { return 0 }
+            if v!=0.0 && (diag==0.0 || w[j*n+j]==0.0) { return 0 }
+        }
+    }
+    for i in 0..n {
+        if w[i*n+i]==0.0 {
+            if g0[i]< -tol { return -4 }
+            force[i]=0.0
+        }
+    }
+    let gap:[f64;2048]=[0.0;2048]
+    let work:u64=0
+    let defect=0.0
+    for step in 0..1000001 {
+        // Periodically remove accumulated roundoff and always check the
+        // actual final forces before accepting convergence or exhaustion.
+        if step%32==0 || defect<=tol || step.to_f64()==limit {
+            for j in 0..n { gap[j]=g0[j] }
+            for i in 0..n {
+                if force[i]==0.0 { continue }
+                for j in 0..n { gap[j]+=w[i*n+j]*force[i] }
+                work+=n
+            }
+            defect=contact_defect(gap,force)
+            if defect<0.0 { return -4 }
+            stats[0]=step.to_f64()
+            stats[1]=defect
+            if defect<=tol { return 1 }
+            if step.to_f64()==limit { return -5 }
+        }
+        // Symmetry permits contiguous row updates of all gaps. Inactive
+        // contacts cost one test, with no dense multiply until they close.
+        work+=n
+        for i in 0..n {
+            let diag=w[i*n+i]
+            let old=force[i]
+            if !std.f64.is_finite(gap[i]) { return -4 }
+            if diag==0.0 || (old==0.0 && gap[i]>=0.0) { continue }
+            let trial=old-gap[i]/diag
+            if !std.f64.is_finite(trial) { return -4 }
+            let next=if trial>0.0 { trial } else { 0.0 }
+            let delta=next-old
+            if delta==0.0 { continue }
+            force[i]=next
+            for j in 0..n { gap[j]+=w[i*n+j]*delta }
+            work+=n
+        }
+        if n>=128 && step>=511 && step%16==15 {
+            work+=contact_correction(w,mut gap,mut force,tol)
+            // Force an exact gap reconstruction before the next test.
+            for j in 0..n { gap[j]=g0[j] }
+            for i in 0..n {
+                if force[i]==0.0 {continue}
+                for j in 0..n {gap[j]+=w[i*n+j]*force[i]}
+                work+=n
+            }
+        }
+        if work>2000000000 { return -5 }
+        defect=contact_defect(gap,force)
+        if defect<0.0 { return -4 }
+    }
+    -5
+}

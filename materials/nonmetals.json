@@ -1,0 +1,510 @@
+[
+  {
+    "name": "Alumina (Al₂O₃, graded plate)",
+    "group": "Ceramics",
+    "source": "https://www.mdpi.com/2227-7390/11/12/2660",
+    "props": {
+      "E": 380000,
+      "nu": 0.3,
+      "rho": 3.8e-9
+    },
+    "note": "Yang et al. (2023), “Isogeometric Analysis for Free Vibration of Functionally Graded Plates Using a New Quasi-3D Spectral Displacement Formulation”, Table 1. Idealized constituents for graded plates. Grading requires a separate through-thickness model."
+  },
+  {
+    "name": "Zirconia (ZrO₂, graded plate)",
+    "group": "Ceramics",
+    "source": "https://www.mdpi.com/2227-7390/11/12/2660",
+    "props": {
+      "E": 270000,
+      "nu": 0.3,
+      "rho": 5.7e-9
+    },
+    "note": "Yang et al. (2023), “Isogeometric Analysis for Free Vibration of Functionally Graded Plates Using a New Quasi-3D Spectral Displacement Formulation”, Table 1. Idealized constituents for graded plates. Grading requires a separate through-thickness model."
+  },
+  {
+    "name": "Silicon carbide (SiC, graded plate)",
+    "group": "Ceramics",
+    "source": "https://www.mdpi.com/2227-7390/11/12/2660",
+    "props": {
+      "E": 427000,
+      "nu": 0.17,
+      "rho": 3.21e-9
+    },
+    "note": "Yang et al. (2023), “Isogeometric Analysis for Free Vibration of Functionally Graded Plates Using a New Quasi-3D Spectral Displacement Formulation”, Table 1. Idealized constituents for graded plates. Grading requires a separate through-thickness model."
+  },
+  {
+    "name": "Silicon carbide (SiC, mirror)",
+    "group": "Ceramics",
+    "source": "https://www.mdpi.com/1424-8220/26/21/6698",
+    "props": {
+      "E": 420000,
+      "nu": 0.25,
+      "rho": 3.21e-9,
+      "alpha": 2.5,
+      "k": 120
+    },
+    "note": "Yu et al. (2026), “Additive Manufacturing of Lightweight Space Mirrors: A Review of Structural Design, Optical Fabrication, and Performance”, Table 2. Review values for conventional mirrors. Verify the grade and expansion interval for precision optics."
+  },
+  {
+    "name": "Zerodur (mirror)",
+    "group": "Glass and glass-ceramics",
+    "source": "https://www.mdpi.com/1424-8220/26/21/6698",
+    "props": {
+      "E": 91000,
+      "nu": 0.24,
+      "rho": 2.53e-9,
+      "alpha": 0.05,
+      "k": 1.64
+    },
+    "note": "Yu et al. (2026), “Additive Manufacturing of Lightweight Space Mirrors: A Review of Structural Design, Optical Fabrication, and Performance”, Table 2. Review values for conventional mirrors. Verify the grade and expansion interval for precision optics."
+  },
+  {
+    "name": "Fused silica (mirror)",
+    "group": "Glass and glass-ceramics",
+    "source": "https://www.mdpi.com/1424-8220/26/21/6698",
+    "props": {
+      "E": 72000,
+      "nu": 0.17,
+      "rho": 2.19e-9,
+      "alpha": 0.5,
+      "k": 1.4
+    },
+    "note": "Yu et al. (2026), “Additive Manufacturing of Lightweight Space Mirrors: A Review of Structural Design, Optical Fabrication, and Performance”, Table 2. Review values for conventional mirrors. Verify the grade and expansion interval for precision optics."
+  },
+  {
+    "name": "ABS (acrylonitrile butadiene styrene)",
+    "group": "Polymers",
+    "source": "https://www.mdpi.com/2076-0825/10/4/68",
+    "props": {
+      "E": 1807,
+      "nu": 0.38,
+      "rho": 1.05e-9
+    },
+    "note": "Ferrara-Bello et al. (2021), “XYZ Micropositioning System Based on Compliance Mechanisms Fabricated by Additive Manufacturing”, Table 6. Literature values for a micropositioner. Actual print stiffness depends on raster direction, infill and processing."
+  },
+  {
+    "name": "PETG (glycol-modified PET)",
+    "group": "Polymers",
+    "source": "https://www.mdpi.com/2076-0825/10/4/68",
+    "props": {
+      "E": 2150,
+      "nu": 0.4,
+      "rho": 1.27e-9
+    },
+    "note": "Ferrara-Bello et al. (2021), “XYZ Micropositioning System Based on Compliance Mechanisms Fabricated by Additive Manufacturing”, Table 6. Literature values for a micropositioner. Actual print stiffness depends on raster direction, infill and processing."
+  },
+  {
+    "name": "PLA (polylactic acid)",
+    "group": "Polymers",
+    "source": "https://www.mdpi.com/2076-0825/10/4/68",
+    "props": {
+      "E": 3500,
+      "nu": 0.4,
+      "rho": 1.25e-9
+    },
+    "note": "Ferrara-Bello et al. (2021), “XYZ Micropositioning System Based on Compliance Mechanisms Fabricated by Additive Manufacturing”, Table 6. Literature values for a micropositioner. Actual print stiffness depends on raster direction, infill and processing."
+  },
+  {
+    "name": "Glass (photovoltaic cover)",
+    "group": "Glass and glass-ceramics",
+    "source": "https://www.mdpi.com/1996-1944/17/6/1317",
+    "props": {
+      "E": 70000,
+      "nu": 0.23,
+      "rho": 2.49e-9
+    },
+    "note": "Bedon et al. (2024), “Mechanical Analysis of the Quasi-Static and Dynamic Composite Action in PV Modules with Viscoelastic Encapsulant”, Table 1. Photovoltaic module reference properties. EVA uses the variable modulus baseline only."
+  },
+  {
+    "name": "EVA (photovoltaic encapsulant, reference)",
+    "group": "Polymers",
+    "source": "https://www.mdpi.com/1996-1944/17/6/1317",
+    "props": {
+      "E": 5,
+      "nu": 0.49,
+      "rho": 9.5e-10
+    },
+    "note": "Bedon et al. (2024), “Mechanical Analysis of the Quasi-Static and Dynamic Composite Action in PV Modules with Viscoelastic Encapsulant”, Table 1. Variable modulus, reference point only. The nearly incompressible encapsulant relaxes over time. Check the element formulation for locking."
+  },
+  {
+    "name": "Gallium arsenide (GaAs, laser package)",
+    "group": "Semiconductors",
+    "source": "https://www.mdpi.com/2079-9292/14/16/3336",
+    "props": {
+      "E": 86000,
+      "nu": 0.3,
+      "rho": 5.31e-9,
+      "alpha": 6.4,
+      "k": 44,
+      "cp": 320
+    },
+    "note": "Cheng et al. (2025), “Optimization of Thermal Stress in High-Power Semiconductor Laser Array Packaging”, Table 1. Scalar laser package layer inputs. Crystal orientation and film processing can change the response."
+  },
+  {
+    "name": "Silica (SiO₂, laser package)",
+    "group": "Glass and glass-ceramics",
+    "source": "https://www.mdpi.com/2079-9292/14/16/3336",
+    "props": {
+      "E": 70000,
+      "nu": 0.17,
+      "rho": 2.2e-9,
+      "alpha": 0.5,
+      "k": 1.4,
+      "cp": 730
+    },
+    "note": "Cheng et al. (2025), “Optimization of Thermal Stress in High-Power Semiconductor Laser Array Packaging”, Table 1. Scalar laser package layer inputs. Crystal orientation and film processing can change the response."
+  },
+  {
+    "name": "Polyimide (laser package)",
+    "group": "Polymers",
+    "source": "https://www.mdpi.com/2079-9292/14/16/3336",
+    "props": {
+      "E": 3100,
+      "nu": 0.34,
+      "rho": 1.3e-9,
+      "alpha": 25,
+      "k": 0.15,
+      "cp": 1100
+    },
+    "note": "Cheng et al. (2025), “Optimization of Thermal Stress in High-Power Semiconductor Laser Array Packaging”, Table 1. Scalar laser package layer inputs. Crystal orientation and film processing can change the response."
+  },
+  {
+    "name": "Polyimide (detector film)",
+    "group": "Polymers",
+    "source": "https://www.mdpi.com/2304-6732/12/8/790",
+    "props": {
+      "E": 4000,
+      "nu": 0.3,
+      "rho": 1.53e-9,
+      "alpha": 20,
+      "k": 0.12,
+      "cp": 1090
+    },
+    "note": "Jian et al. (2025), “Thermal Damage Characterization of Detector Induced by Nanosecond Pulsed Laser Irradiation”, Table 1. Detector layer model constants. Verify the assumed film densities before applying them to other devices."
+  },
+  {
+    "name": "Silica (SiO₂, detector layer)",
+    "group": "Glass and glass-ceramics",
+    "source": "https://www.mdpi.com/2304-6732/12/8/790",
+    "props": {
+      "E": 77800,
+      "nu": 0.17,
+      "rho": 2.64e-9,
+      "alpha": 0.5,
+      "k": 1.3,
+      "cp": 787
+    },
+    "note": "Jian et al. (2025), “Thermal Damage Characterization of Detector Induced by Nanosecond Pulsed Laser Irradiation”, Table 1. Detector layer model constants. Verify the assumed film densities before applying them to other devices."
+  },
+  {
+    "name": "Silicon nitride (Si₃N₄, detector layer)",
+    "group": "Ceramics",
+    "source": "https://www.mdpi.com/2304-6732/12/8/790",
+    "props": {
+      "E": 306000,
+      "nu": 0.286,
+      "rho": 3.29e-9,
+      "alpha": 2.4,
+      "k": 107,
+      "cp": 666
+    },
+    "note": "Jian et al. (2025), “Thermal Damage Characterization of Detector Induced by Nanosecond Pulsed Laser Irradiation”, Table 1. Detector layer model constants. Verify the assumed film densities before applying them to other devices."
+  },
+  {
+    "name": "Reinforced concrete (wall A)",
+    "group": "Concrete",
+    "source": "https://www.mdpi.com/1996-1944/17/24/6101",
+    "props": {
+      "E": 31000,
+      "nu": 0.25,
+      "rho": 2.5e-9
+    },
+    "note": "Zajac et al. (2024), “Effect of Load-Bearing Wall Material on Building Dynamic Properties”, Table 1. Equivalent wall inputs for building dynamics. Letters A–G identify study variants. Cracking, reinforcement and mortar joints require separate modeling."
+  },
+  {
+    "name": "High-strength oil palm shell lightweight reinforced concrete (wall B)",
+    "group": "Concrete",
+    "source": "https://www.mdpi.com/1996-1944/17/24/6101",
+    "props": {
+      "E": 13400,
+      "nu": 0.2,
+      "rho": 1.9e-9
+    },
+    "note": "Zajac et al. (2024), “Effect of Load-Bearing Wall Material on Building Dynamic Properties”, Table 1. Equivalent wall inputs for building dynamics. Letters A–G identify study variants. Cracking, reinforcement and mortar joints require separate modeling."
+  },
+  {
+    "name": "Cellular concrete (wall C)",
+    "group": "Concrete",
+    "source": "https://www.mdpi.com/1996-1944/17/24/6101",
+    "props": {
+      "E": 1800,
+      "nu": 0.25,
+      "rho": 6e-10
+    },
+    "note": "Zajac et al. (2024), “Effect of Load-Bearing Wall Material on Building Dynamic Properties”, Table 1. Equivalent wall inputs for building dynamics. Letters A–G identify study variants. Cracking, reinforcement and mortar joints require separate modeling."
+  },
+  {
+    "name": "Brick (wall D)",
+    "group": "Masonry",
+    "source": "https://www.mdpi.com/1996-1944/17/24/6101",
+    "props": {
+      "E": 2850,
+      "nu": 0.25,
+      "rho": 1.8e-9
+    },
+    "note": "Zajac et al. (2024), “Effect of Load-Bearing Wall Material on Building Dynamic Properties”, Table 1. Equivalent wall inputs for building dynamics. Letters A–G identify study variants. Cracking, reinforcement and mortar joints require separate modeling."
+  },
+  {
+    "name": "Sand-lime brick 1 (class 20, wall E)",
+    "group": "Masonry",
+    "source": "https://www.mdpi.com/1996-1944/17/24/6101",
+    "props": {
+      "E": 5560,
+      "nu": 0.23,
+      "rho": 1.82e-9
+    },
+    "note": "Zajac et al. (2024), “Effect of Load-Bearing Wall Material on Building Dynamic Properties”, Table 1. Equivalent wall inputs for building dynamics. Letters A–G identify study variants. Cracking, reinforcement and mortar joints require separate modeling."
+  },
+  {
+    "name": "Sand-lime brick 2 (class 15, wall F)",
+    "group": "Masonry",
+    "source": "https://www.mdpi.com/1996-1944/17/24/6101",
+    "props": {
+      "E": 6680,
+      "nu": 0.21,
+      "rho": 1.81e-9
+    },
+    "note": "Zajac et al. (2024), “Effect of Load-Bearing Wall Material on Building Dynamic Properties”, Table 1. Equivalent wall inputs for building dynamics. Letters A–G identify study variants. Cracking, reinforcement and mortar joints require separate modeling."
+  },
+  {
+    "name": "Sand-lime brick 3 (class 15, wall G)",
+    "group": "Masonry",
+    "source": "https://www.mdpi.com/1996-1944/17/24/6101",
+    "props": {
+      "E": 6940,
+      "nu": 0.23,
+      "rho": 1.73e-9
+    },
+    "note": "Zajac et al. (2024), “Effect of Load-Bearing Wall Material on Building Dynamic Properties”, Table 1. Equivalent wall inputs for building dynamics. Letters A–G identify study variants. Cracking, reinforcement and mortar joints require separate modeling."
+  },
+  {
+    "name": "Yellow earth (slope)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/2075-163X/12/8/1054",
+    "props": {
+      "E": 15,
+      "nu": 0.42,
+      "rho": 1.96e-9
+    },
+    "note": "Ding et al. (2022), “Numerical Simulation of Slope Stability during Underground Excavation Using the Lagrange Element Strength Reduction Method”, Table 1. Site-specific slope model layers. Numbers identify strata or seams. The elastic subset excludes shear strength and failure."
+  },
+  {
+    "name": "Weathered sandstone (slope)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/2075-163X/12/8/1054",
+    "props": {
+      "E": 2000,
+      "nu": 0.36,
+      "rho": 2.3e-9
+    },
+    "note": "Ding et al. (2022), “Numerical Simulation of Slope Stability during Underground Excavation Using the Lagrange Element Strength Reduction Method”, Table 1. Site-specific slope model layers. Numbers identify strata or seams. The elastic subset excludes shear strength and failure."
+  },
+  {
+    "name": "Sandstone 1 (slope)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/2075-163X/12/8/1054",
+    "props": {
+      "E": 4200,
+      "nu": 0.32,
+      "rho": 2.38e-9
+    },
+    "note": "Ding et al. (2022), “Numerical Simulation of Slope Stability during Underground Excavation Using the Lagrange Element Strength Reduction Method”, Table 1. Site-specific slope model layers. Numbers identify strata or seams. The elastic subset excludes shear strength and failure."
+  },
+  {
+    "name": "Mudstone (slope)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/2075-163X/12/8/1054",
+    "props": {
+      "E": 2800,
+      "nu": 0.34,
+      "rho": 2.49e-9
+    },
+    "note": "Ding et al. (2022), “Numerical Simulation of Slope Stability during Underground Excavation Using the Lagrange Element Strength Reduction Method”, Table 1. Site-specific slope model layers. Numbers identify strata or seams. The elastic subset excludes shear strength and failure."
+  },
+  {
+    "name": "Silty sandstone 1 (slope)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/2075-163X/12/8/1054",
+    "props": {
+      "E": 4600,
+      "nu": 0.32,
+      "rho": 2.32e-9
+    },
+    "note": "Ding et al. (2022), “Numerical Simulation of Slope Stability during Underground Excavation Using the Lagrange Element Strength Reduction Method”, Table 1. Site-specific slope model layers. Numbers identify strata or seams. The elastic subset excludes shear strength and failure."
+  },
+  {
+    "name": "Sandstone 2 (slope)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/2075-163X/12/8/1054",
+    "props": {
+      "E": 5500,
+      "nu": 0.3,
+      "rho": 2.38e-9
+    },
+    "note": "Ding et al. (2022), “Numerical Simulation of Slope Stability during Underground Excavation Using the Lagrange Element Strength Reduction Method”, Table 1. Site-specific slope model layers. Numbers identify strata or seams. The elastic subset excludes shear strength and failure."
+  },
+  {
+    "name": "Coal seam 4 (slope)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/2075-163X/12/8/1054",
+    "props": {
+      "E": 1000,
+      "nu": 0.38,
+      "rho": 1.44e-9
+    },
+    "note": "Ding et al. (2022), “Numerical Simulation of Slope Stability during Underground Excavation Using the Lagrange Element Strength Reduction Method”, Table 1. Site-specific slope model layers. Numbers identify strata or seams. The elastic subset excludes shear strength and failure."
+  },
+  {
+    "name": "Shale 1 (slope)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/2075-163X/12/8/1054",
+    "props": {
+      "E": 2400,
+      "nu": 0.33,
+      "rho": 2.45e-9
+    },
+    "note": "Ding et al. (2022), “Numerical Simulation of Slope Stability during Underground Excavation Using the Lagrange Element Strength Reduction Method”, Table 1. Site-specific slope model layers. Numbers identify strata or seams. The elastic subset excludes shear strength and failure."
+  },
+  {
+    "name": "Silty sandstone 2 (slope)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/2075-163X/12/8/1054",
+    "props": {
+      "E": 4800,
+      "nu": 0.32,
+      "rho": 2.6e-9
+    },
+    "note": "Ding et al. (2022), “Numerical Simulation of Slope Stability during Underground Excavation Using the Lagrange Element Strength Reduction Method”, Table 1. Site-specific slope model layers. Numbers identify strata or seams. The elastic subset excludes shear strength and failure."
+  },
+  {
+    "name": "Shale 2 (slope)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/2075-163X/12/8/1054",
+    "props": {
+      "E": 3000,
+      "nu": 0.35,
+      "rho": 2.58e-9
+    },
+    "note": "Ding et al. (2022), “Numerical Simulation of Slope Stability during Underground Excavation Using the Lagrange Element Strength Reduction Method”, Table 1. Site-specific slope model layers. Numbers identify strata or seams. The elastic subset excludes shear strength and failure."
+  },
+  {
+    "name": "Coal seam 9 (slope)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/2075-163X/12/8/1054",
+    "props": {
+      "E": 1200,
+      "nu": 0.36,
+      "rho": 1.33e-9
+    },
+    "note": "Ding et al. (2022), “Numerical Simulation of Slope Stability during Underground Excavation Using the Lagrange Element Strength Reduction Method”, Table 1. Site-specific slope model layers. Numbers identify strata or seams. The elastic subset excludes shear strength and failure."
+  },
+  {
+    "name": "Sandstone 3 (slope)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/2075-163X/12/8/1054",
+    "props": {
+      "E": 6900,
+      "nu": 0.28,
+      "rho": 2.38e-9
+    },
+    "note": "Ding et al. (2022), “Numerical Simulation of Slope Stability during Underground Excavation Using the Lagrange Element Strength Reduction Method”, Table 1. Site-specific slope model layers. Numbers identify strata or seams. The elastic subset excludes shear strength and failure."
+  },
+  {
+    "name": "Coal seam 11 (slope)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/2075-163X/12/8/1054",
+    "props": {
+      "E": 1300,
+      "nu": 0.35,
+      "rho": 1.4e-9
+    },
+    "note": "Ding et al. (2022), “Numerical Simulation of Slope Stability during Underground Excavation Using the Lagrange Element Strength Reduction Method”, Table 1. Site-specific slope model layers. Numbers identify strata or seams. The elastic subset excludes shear strength and failure."
+  },
+  {
+    "name": "Sandstone 4 (slope)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/2075-163X/12/8/1054",
+    "props": {
+      "E": 12000,
+      "nu": 0.25,
+      "rho": 2.6e-9
+    },
+    "note": "Ding et al. (2022), “Numerical Simulation of Slope Stability during Underground Excavation Using the Lagrange Element Strength Reduction Method”, Table 1. Site-specific slope model layers. Numbers identify strata or seams. The elastic subset excludes shear strength and failure."
+  },
+  {
+    "name": "Coarse sandstone (Tingnan)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/1996-1073/14/21/7287",
+    "props": {
+      "E": 4090,
+      "nu": 0.21,
+      "rho": 2.53e-9
+    },
+    "note": "Zhou et al. (2021), “An Approach to Dynamic Disaster Prevention in Strong Rock Burst Coal Seam under Multi-Aquifers: A Case Study of Tingnan Coal Mine”, Table 3. Tingnan mine model parameters. Rock mass stiffness depends on site conditions. The elastic subset omits failure parameters."
+  },
+  {
+    "name": "Medium sandstone (Tingnan)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/1996-1073/14/21/7287",
+    "props": {
+      "E": 5990,
+      "nu": 0.2,
+      "rho": 2.58e-9
+    },
+    "note": "Zhou et al. (2021), “An Approach to Dynamic Disaster Prevention in Strong Rock Burst Coal Seam under Multi-Aquifers: A Case Study of Tingnan Coal Mine”, Table 3. Tingnan mine model parameters. Rock mass stiffness depends on site conditions. The elastic subset omits failure parameters."
+  },
+  {
+    "name": "Mudstone (Tingnan)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/1996-1073/14/21/7287",
+    "props": {
+      "E": 1250,
+      "nu": 0.22,
+      "rho": 2.57e-9
+    },
+    "note": "Zhou et al. (2021), “An Approach to Dynamic Disaster Prevention in Strong Rock Burst Coal Seam under Multi-Aquifers: A Case Study of Tingnan Coal Mine”, Table 3. Tingnan mine model parameters. Rock mass stiffness depends on site conditions. The elastic subset omits failure parameters."
+  },
+  {
+    "name": "Sandy mudstone (Tingnan)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/1996-1073/14/21/7287",
+    "props": {
+      "E": 5425,
+      "nu": 0.147,
+      "rho": 2.51e-9
+    },
+    "note": "Zhou et al. (2021), “An Approach to Dynamic Disaster Prevention in Strong Rock Burst Coal Seam under Multi-Aquifers: A Case Study of Tingnan Coal Mine”, Table 3. Tingnan mine model parameters. Rock mass stiffness depends on site conditions. The elastic subset omits failure parameters."
+  },
+  {
+    "name": "Sandy conglomerate (Tingnan)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/1996-1073/14/21/7287",
+    "props": {
+      "E": 5200,
+      "nu": 0.25,
+      "rho": 2.721e-9
+    },
+    "note": "Zhou et al. (2021), “An Approach to Dynamic Disaster Prevention in Strong Rock Burst Coal Seam under Multi-Aquifers: A Case Study of Tingnan Coal Mine”, Table 3. Tingnan mine model parameters. Rock mass stiffness depends on site conditions. The elastic subset omits failure parameters."
+  },
+  {
+    "name": "Coal (Tingnan)",
+    "group": "Rock and soil",
+    "source": "https://www.mdpi.com/1996-1073/14/21/7287",
+    "props": {
+      "E": 530,
+      "nu": 0.25,
+      "rho": 1.335e-9
+    },
+    "note": "Zhou et al. (2021), “An Approach to Dynamic Disaster Prevention in Strong Rock Burst Coal Seam under Multi-Aquifers: A Case Study of Tingnan Coal Mine”, Table 3. Tingnan mine model parameters. Rock mass stiffness depends on site conditions. The elastic subset omits failure parameters."
+  }
+]

@@ -1,0 +1,60 @@
+namespace gfem
+
+/// Combined linear kinematic and isotropic hardening, uniaxial stress.
+@export("gfem_cycle")
+pub fn hardening(props:[f64],strain:[f64],mut states:[f64])->i32 {
+    if props.len()!=4 || strain.len()==0 || states.len()!=3*strain.len() {return 0}
+    for v in props {if !std.f64.is_finite(v) {return 0}}
+    let e=props[0]
+    let y=props[1]
+    let h=props[2]
+    let mix=props[3]
+    if e<=0.0 || y<=0.0 || h<0.0 || mix<0.0 || mix>1.0 {return 0}
+    let ep=0.0
+    let q=0.0
+    for i in 0..strain.len(){
+        let trial=e*(strain[i]-ep)-mix*h*ep
+        let excess=std.f64.abs(trial)-y-(1.0-mix)*h*q
+        if !std.f64.is_finite(excess){return 0}
+        if excess>0.0 {
+            let dq=excess/(e+h)
+            q+=dq
+            ep+=if trial<0.0 {-dq} else {dq}
+        }
+        states[3*i]=e*(strain[i]-ep)
+        states[3*i+1]=ep
+        states[3*i+2]=q
+    }
+    for a in states {if !std.f64.is_finite(a){return 0}}
+    1
+}
+
+/// Generalized Maxwell relaxation of a scalar shear component.
+/// Inputs: G_infinity then pairs G_branch,tau_branch. Piecewise linear
+/// engineering shear history starts from an initially relaxed strain of zero.
+@export("gfem_relax")
+pub fn relax(props:[f64],time:[f64],strain:[f64],mut result:[f64])->i32 {
+    let n=time.len()
+    if n==0 || strain.len()!=n || result.len()!=n || props.len()%2!=1 || props.len()>129 {return 0}
+    if time[0]!=0.0 || strain[0]!=0.0 {return 0}
+    for v in props {if !std.f64.is_finite(v) || v<0.0 {return 0}}
+    let h:[f64;64]=[0.0;64]
+    let nb=props.len()/2
+    for b in 0..nb {if props[b*2+2]<=0.0 {return 0}}
+    result[0]=0.0
+    for i in 1..n {
+        let dt=time[i]-time[i-1]
+        if !(dt>0.0) || !std.f64.is_finite(dt) {return 0}
+        result[i]=props[0]*strain[i]
+        for b in 0..nb {
+            let r=dt/props[2*b+2]
+            let decay=std.f64.exp(-r)
+            let gain=if r<1.0e-5 { 1.0-r/2.0+r*r/6.0 } else { (1.0-decay)/r }
+            h[b]=decay*h[b]+props[2*b+1]*gain*(strain[i]-strain[i-1])
+            result[i]+=h[b]
+        }
+        if !std.f64.is_finite(result[i]) {return 0}
+    }
+    1
+}
+

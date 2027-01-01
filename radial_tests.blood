@@ -1,0 +1,29 @@
+namespace gfem
+
+test "annulus P1 and P2 match independent dense solves for four elements" {
+    let p: [f64; 2] = [0.3, 1.0]
+    let u: [f64; 9] = [7.0; 9]
+    assert radial(p, mut u[0..5]) == 1
+    assert std.f64.abs(u[0] - 1.887624311361464) < 1.0e-12
+    assert std.f64.abs(u[4] - 1.2038121556807306) < 1.0e-12
+    p[1] = 2.0
+    assert radial(p, mut u) == 1
+    assert std.f64.abs(u[0] - 1.9065465640073276) < 1.0e-12
+    assert std.f64.abs(u[1] - 1.735685657237459) < 1.0e-12
+    assert std.f64.abs(u[8] - 1.2132732820036785) < 1.0e-12
+}
+
+test "annulus rejects invalid mesh and parameters" {
+    let p: [f64; 2] = [0.3, 2.0]
+    let u: [f64; 3] = [0.0; 3]
+    assert radial(p, mut u[0..2]) == 0
+    assert radial(p, mut u[0..1]) == 0
+    assert radial(p[0..1], mut u) == 0
+    p[1] = 1.5
+    assert radial(p, mut u) == 0
+    p[1] = 1.0
+    p[0] = 0.5
+    assert radial(p, mut u) == 0
+    p[0] = -1.0
+    assert radial(p, mut u) == 0
+}

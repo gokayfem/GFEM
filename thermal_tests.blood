@@ -1,0 +1,70 @@
+namespace gfem
+
+priv fn thermal_cube(mut g:[f64]) {
+    let x:[f64;24] = [
+        0.0,0.0,0.0, 1.0,0.0,0.0, 0.0,1.0,0.0, 1.0,1.0,0.0,
+        0.0,0.0,1.0, 1.0,0.0,1.0, 0.0,1.0,1.0, 1.0,1.0,1.0
+    ]
+    let k:[f64;576] = [0.0;576]
+    let b:[f64;24] = [0.0;24]
+    assert hex(x,1.0,0.25,0.0,mut k,mut b,mut g)
+}
+
+test "Thermal insulated uniform heating integrates total power exactly" {
+    let h:[u32;8] = [0,1,2,3,4,5,6,7]
+    let g:[f64;200] = [0.0;200]
+    thermal_cube(mut g)
+    let props:[f64;2] = [3.0,4.0]
+    let fix:[u32;8] = [0;8]
+    let init:[f64;8] = [20.0;8]
+    let p:[f64;8] = [1.0;8]
+    let method:[f64;2] = [0.25,0.5]
+    let y:[f64;32] = [0.0;32]
+    assert thermal(h,g,props,fix,init,p,method,mut y)==1
+    for i in 0..32 { assert std.f64.abs(y[i]-20.0-0.5*(i/8).to_f64())<1e-12 }
+}
+
+test "Thermal free face decays at consistent capacity rate under both theta schemes" {
+    let h:[u32;8] = [0,1,2,3,4,5,6,7]
+    let g:[f64;200] = [0.0;200]
+    thermal_cube(mut g)
+    let props:[f64;2] = [2.0,3.0]
+    let fix:[u32;8] = [1,0,1,0,1,0,1,0]
+    let init:[f64;8] = [10.0,46.0,10.0,46.0,10.0,46.0,10.0,46.0]
+    let p:[f64;8] = [9.0,0.0,9.0,0.0,9.0,0.0,9.0,0.0]
+    // C_free = c/3, K_free = k, so dt*K_free/C_free = 1.
+    let method:[f64;2] = [0.5,0.5]
+    let y:[f64;24] = [0.0;24]
+    assert thermal(h,g,props,fix,init,p,method,mut y)==1
+    for i in 0..4 {
+        assert y[16+2*i]==10.0
+        assert std.f64.abs(y[17+2*i]-14.0)<1e-12
+    }
+    method[1]=1.0
+    assert thermal(h,g,props,fix,init,p,method,mut y)==1
+    for i in 0..4 { assert std.f64.abs(y[17+2*i]-19.0)<1e-12 }
+    method[1]=0.49
+    assert thermal(h,g,props,fix,init,p,method,mut y)==0
+    method[1]=1.0
+    props[1]=0.0
+    assert thermal(h,g,props,fix,init,p,method,mut y)==0
+    props[1]=1.0
+    h[0]=8
+    assert thermal(h,g,props,fix,init,p,method,mut y)==0
+}
+
+test "Thermal two layers maintain interface temperature with unequal conductivity" {
+    let h:[u32;16] = [0,1,3,4,6,7,9,10, 1,2,4,5,7,8,10,11]
+    let g:[f64;400] = [0.0;400]
+    thermal_cube(mut g[0..200])
+    thermal_cube(mut g[200..400])
+    let props:[f64;4] = [1.0,1.0,3.0,2.0]
+    let fix:[u32;12] = [1,0,1,1,0,1,1,0,1,1,0,1]
+    let init:[f64;12] = [0.0,3.0,4.0,0.0,3.0,4.0,0.0,3.0,4.0,0.0,3.0,4.0]
+    let p:[f64;12] = [0.0;12]
+    let method:[f64;2] = [2.0,0.75]
+    let y:[f64;36] = [0.0;36]
+    assert thermal(h,g,props,fix,init,p,method,mut y)==1
+    for i in 0..36 { assert std.f64.abs(y[i]-init[i%12])<1e-12 }
+}
+

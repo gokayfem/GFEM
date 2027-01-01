@@ -1,0 +1,410 @@
+GFEM 0.7 verification
+
+check-mechanics.js
+PASS 1 Pressure virtual work with independent surface integration
+PASS 2 Uniform extension and Poisson contraction
+PASS 3 Force vs traction; sign and magnitude
+PASS 4 Normal pressure across a bent surface
+PASS 5 Closed hydrostatic loading
+PASS 6 Remote force equals force plus couple under this distribution
+PASS 7 Pure couples on all six faces
+PASS 8 Gravity and mass
+PASS 9 Thermal free expansion then axial lock, then imposed stroke
+PASS 10 Change material stiffness
+PASS 11 Overlap between support and loaded face
+PASS 12 Swap anchored end and reverse pull
+PASS 13 Blocked or invalid case
+PASS 14 All 64 masks of custom end restraints and imposed translation
+PASS 15 Uniaxial cyclic consistency and distinct reversal
+
+test-advanced-examples.js
+Advanced example checks passed for 12 models.
+
+test-advanced-solids.js
+Advanced solid checks passed for 11 3D shapes.
+
+test-annulus.js
+Annulus P1 L2 rates [
+  1.949695343248047,
+  1.98690465060347,
+  1.9967018188752144,
+  1.9992204301118188
+] 64 elements { l2: 0.000020372135455540313, peak: 0.03570518853065918 }
+Annulus P2 L2 rates [
+  2.9702055164267467,
+  2.99213910768275,
+  2.9980041655255927,
+  2.9994997155223424
+] 64 elements { l2: 5.2507281692363634e-8, peak: 0.00027218004439855115 }
+
+test-bbar.js
+B-bar thermal patch, deviator, weighted trace and energy passed.
+Axisymmetric tube bore motion (mm) {
+  exact: 0.0028570952285714287,
+  full: { bore: 0.000566970829145594, error: 0.8015569017525943 },
+  coarse: { bore: 0.002854020794526221, error: 0.00107606985390718 },
+  fine: { bore: 0.002856321847171667, error: 0.0002706880025382663 }
+}
+
+test-bearing.js
+Bearing pressure, area, nodal loads, wrench and input guards passed on both link bores.
+
+test-bushing.js
+Bushing rigid motion, virtual work, equilibrium, local axes and inertia passed
+
+test-cli.js
+nodes=873 cells=384 width=42 energy=80.671222234063123 free_residual_inf=4.5915271584817674e-10 scale=2671525.603310863
+assemble_ms=0.843300 factor_ms=2.116800 repeats=200 rhs_sample_mean_ms=0.260555
+Native CLI vs WASM passed
+
+test-constrained-steps.js
+Constrained steps passed contact, affine motion, rigid arm, rotated yielding and restart.
+
+test-constrained-transient.js
+Constrained Newmark passed rotated motion, tied impact, affine acceleration, work and initial checks.
+
+test-continuum.js
+16 continuum elements, 26 stress and energy patches, pressure resultants and inverted-cell checks passed
+All quadratic continuum elements passed curved pressure patches
+
+test-contract.js
+Elements preflight passed for all presets, MSH and unsupported fields.
+
+test-element-examples.js
+43 element examples passed
+
+test-element-export.js
+Mixed Gmsh results export passed for 32 formulations
+
+test-equations.js
+PASS rigid moment transfer, rotated supports, affine equations, cycles, validation
+Pivoted constraint solve matches elimination including reaction work.
+
+test-flange.js
+4 flange level · Hex8 352 · nodes 612 · band width 306
+8 flange level · Hex8 600 · nodes 1032 · band width 384
+12 flange level · Hex8 896 · nodes 1524 · band width 402
+Four-hole flange checks passed
+
+test-gmsh-export.js
+Preset 1 mesh 4 · Gmsh round trip · DOFs 135 · width 42
+Preset 6 mesh 4 · Gmsh round trip · DOFs 1755 · width 204
+Preset 6 mesh 8 · Gmsh round trip · DOFs 4095 · width 240
+Preset 6 mesh 12 · Gmsh round trip · DOFs 7011 · width 294
+Preset 9 mesh 4 · Gmsh round trip · DOFs 1296 · width 168
+Preset 9 mesh 8 · Gmsh round trip · DOFs 3744 · width 249
+Preset 9 mesh 12 · Gmsh round trip · DOFs 7344 · width 321
+Preset 10 mesh 4 · Gmsh round trip · DOFs 1836 · width 306
+Preset 10 mesh 8 · Gmsh round trip · DOFs 3096 · width 384
+Preset 10 mesh 12 · Gmsh round trip · DOFs 4572 · width 402
+Gmsh export checks passed
+
+test-hard-contact.js
+Hard contact patch, lift-off, solver parity, bore clearance, friction and failure checks passed.
+
+test-heat.js
+Backward Euler steps {
+  levels: [ 4, 8, 16, 32 ],
+  errors: [
+    0.01971278865262573,
+    0.010318223678907787,
+    0.005285115202097694,
+    0.002675535401685716
+  ],
+  rates: [ 0.9339372536777895, 0.9651878025952736, 0.982107300773182 ]
+}
+Crank-Nicolson steps {
+  levels: [ 4, 8, 16, 32 ],
+  errors: [
+    0.0010966069323472786,
+    0.00027210078572510943,
+    0.00006789868700523255,
+    0.000016966790646515974
+  ],
+  rates: [ 2.010833471296761, 2.0026855409022835, 2.00066997885191 ]
+}
+Exact semidiscrete spatial error 4 0.18257281472464632
+Exact semidiscrete spatial error 6 0.09162842858943011
+Exact semidiscrete spatial error 8 0.05409172562852497
+Cells per axis, Crank-Nicolson 64 steps {
+  levels: [ 4, 6, 8 ],
+  errors: [ 0.18257445107810724, 0.0916308590826293, 0.054094396672265725 ],
+  rates: [ 1.7002447871993662, 1.8320136984535074 ]
+}
+
+test-hertz.js
+{
+  method: 'penalty',
+  level: 0,
+  cells: 924,
+  points: 80,
+  lineLoad: 74.51647287136355,
+  hertzHalfWidth: 0.9291843799512807,
+  momentHalfWidth: 0.9305279038320783,
+  edge: 0.8969059892324149,
+  hertzPeak: 51.054086810509915,
+  centralRatio: 0.9978901655637993,
+  maxCumulativeError: 0.0027307892807932254,
+  minGap: -0.00005093477505454033
+}
+{
+  method: 'penalty',
+  level: 1,
+  cells: 1625,
+  points: 160,
+  lineLoad: 74.49126249097046,
+  hertzHalfWidth: 0.9290271860289298,
+  momentHalfWidth: 0.9325388992580714,
+  edge: 0.9284529946162076,
+  hertzPeak: 51.04544978180933,
+  centralRatio: 0.9969821871066717,
+  maxCumulativeError: 0.002433193683490352,
+  minGap: -0.00005088838387829064
+}
+{
+  method: 'hard',
+  level: 0,
+  cells: 924,
+  points: 80,
+  lineLoad: 74.64942242689588,
+  hertzHalfWidth: 0.9300129188848024,
+  momentHalfWidth: 0.9262565805498488,
+  edge: 0.8630940107675851,
+  hertzPeak: 51.0996109277364,
+  centralRatio: 1.0163806680781169,
+  maxCumulativeError: 0.014848723268122985,
+  minGap: -2.0988766748913923e-9
+}
+{
+  method: 'hard',
+  level: 1,
+  cells: 1625,
+  points: 160,
+  lineLoad: 74.62961318618802,
+  hertzHalfWidth: 0.9298895149017352,
+  momentHalfWidth: 0.9290127948149,
+  edge: 0.9115470053837925,
+  hertzPeak: 51.092830489106326,
+  centralRatio: 1.0080867848139945,
+  maxCumulativeError: 0.0058559151067886,
+  minGap: -4.924297246334218e-9
+}
+
+test-hexi.js
+Hex8I warped patch, thermal strain, energy, bending and static examples passed.
+
+test-imported.js
+Imported Hex8 tests passed
+
+test-interfaces.js
+Interfaces passed: gap, cable, cohesive work, reversals, reclosure, tangent and validation.
+Interface continuation and restart passed.
+
+test-joint.js
+Joint ABI, rotated stiffness and active set transitions passed
+Pin clearance, contact pressures, force and moment balance, and bushing energy passed
+
+test-laminate.js
+Shell3/4 laminate equivalence, off-axis stress, coupling and validation passed
+
+test-link.js
+4 link divisions · peak sampled stress (MPa) 86.12346871371389 · energy (N mm) 299.7789550984358
+8 link divisions · peak sampled stress (MPa) 88.13336144963542 · energy (N mm) 298.37976333312076
+12 link divisions · peak sampled stress (MPa) 90.7443692376148 · energy (N mm) 301.0832329329055
+Double eye link checks passed
+
+test-load-path.js
+Independent load histories passed gravity, overlap, validation, forced oscillator, reversal, cutback and restart checks.
+
+test-mass.js
+Consistent mass, axisymmetric weighting, kinetic energy and density checks passed.
+
+test-member-mass.js
+Member mass symmetry, Hermite coefficients, rigid motion and drilling checks passed.
+
+test-mixed.js
+nu 0.25 mixed energy 108.08888888888899 full energy 136.5333333333334
+nu 0.49 mixed energy 90.67859806114843 full energy 801.7897091722592
+nu 0.4999 mixed energy 90.08007941270166 full energy 71201.19119053167
+nu 0.4999999 mixed energy 90.07408007901282 full energy 71111201.18314637
+Mixed Hex27 pressure, stress, thermal, distortion and locking-mode checks passed.
+
+test-modes.js
+Modal frequencies, orthogonality, effective mass, equations, inertia and limits passed.
+
+test-msh.js
+MSH 4.1 arch, labels, winding, sparse tags and invalid input checks passed
+
+test-neo.js
+Neo-Hookean checks passed. Maximum absolute tangent error 1.505158309100807e-8
+
+test-newton.js
+J2 coupon passed: displacement control, force control, reversals, failure cases
+
+test-nonlinear.js
+Nonlinear continuation, line search, rollback, mixed assembly, restart and guards passed.
+
+test-obstacles.js
+Rigid obstacle tests passed.
+
+test-ortho.js
+Orthotropy checks passed. Maximum rotated unit stress error 4.440892098500626e-16
+
+test-pin-plastic.js
+J2 contact tests passed.
+
+test-read-elements.js
+Mixed Gmsh import, 16 cell types, oriented traces and rejection checks passed
+
+test-recovery.js
+Recovered stress checks passed
+
+test-regions.js
+Named lug remesh round trip, invalid selections and oriented higher-order traces passed
+Rotated and mirrored lug transfers preserve stress, energy, loads, reactions and displacements
+
+test-remote.js
+Remote loads passed: consistent weights, torsion, curved mixed patch, eccentricity, pure couple, invalid inputs.
+
+test-sections.js
+Circular and tube beam sections passed.
+
+test-shaft.js
+256 shaft cells · maximum relative tip rotation error 0.05391039678350351
+768 shaft cells · maximum relative tip rotation error 0.014590715702221813
+1536 shaft cells · maximum relative tip rotation error 0.00775076623399662
+Shaft checks passed
+
+test-shapes.js
+All 16 reference elements passed basis, gradient, quadrature and trace checks
+
+test-slider.js
+Coulomb slider passed diagonal stick, slip, reversal, force balance and dissipation
+
+test-sparse.js
+Sparse direct passed 46 band comparisons, refined lug, prescribed motion and rejection checks.
+
+test-stop.js
+T01 open and active stop passed {
+  n: 1,
+  frozen: false,
+  elements: 96,
+  free_dof: 576,
+  steps: 400,
+  volume_m3: 0.00022082154877031527,
+  energy_defect: 0.00032436355646162915,
+  max_free_residual_N: 1.264730571029541e-10,
+  peak_abs_tip_z_um: 43.56621894612146,
+  peak_abs_spin_mrad: 0.16316997053127205,
+  peak_stop_reaction_N: 271.3243789224292,
+  first_active_step: 41
+}
+
+test-structural.js
+Structural element checks passed
+
+test-study.js
+Dynamic study tests passed
+
+test-transient-nonlinear.js
+Nonlinear Newmark impact refinement, trial rollback, prescribed motion and dissipation passed.
+
+test-transient.js
+Transient oscillators, moving supports, Rayleigh damping, work and validation passed.
+
+test-twist.js
+T01 400-step transient passed {
+  maxAbsErrorsSI: [
+    0,
+    2.393079834230212e-18,
+    2.6437592349701222e-17,
+    9.025983085941824e-18,
+    7.711049138624249e-17,
+    0,
+    0,
+    2.9715813143482706e-15,
+    7.941564073021823e-15,
+    1.582067810090848e-15
+  ],
+  log: {
+    n: 1,
+    frozen: false,
+    elements: 96,
+    free_dof: 576,
+    steps: 400,
+    volume_m3: 0.00022082154877031527,
+    energy_defect: 3.7789231615406893e-13,
+    max_free_residual_N: 1.8879350840414e-10,
+    peak_abs_tip_z_um: 62.209379780236816,
+    peak_abs_spin_mrad: 0.1648769602727807
+  }
+}
+
+Verification passed
+ok listed=0 picked=53 executed=53 passed=53 failed=0 skipped=0 refused=0
+test_cube (__main__.Native.test_cube) ... ok
+test_cycle (__main__.Native.test_cycle) ... ok
+test_dynamic_and_stop (__main__.Native.test_dynamic_and_stop) ... ok
+test_load (__main__.Native.test_load) ... ok
+test_neo (__main__.Native.test_neo) ... ok
+test_ortho (__main__.Native.test_ortho) ... ok
+test_radial (__main__.Native.test_radial) ... ok
+test_relax (__main__.Native.test_relax) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+Native element library passed 118 cases and CLI. Max scaled difference 0.
+ nx     Hex8 error %   C3D8 error %  Hex8I error %  C3D8I error %   nodal gaps (mm)
+  4       -43.8596       -43.8597    3.25739e-11              0  2.657e-09  3.349e-14
+  8       -16.3399       -16.3399   -8.72635e-11              0  4.122e-09  8.874e-14
+ 12       -7.98722       -7.98722   -8.75966e-12              0  5.965e-09  5.556e-09
+ 24       -2.12404       -2.12404   -1.45772e-10              0  6.533e-09  5.555e-09
+ 48      -0.539607       -0.53961    8.42504e-10              0  6.067e-09  5.556e-09
+24 CalculiX modal comparisons. Max relative frequency difference 0.0650153578990349, min MAC 0.9976588269603149
+223 nodes, 536 Tet4, 7 faces, CAD volume 682.30089 mm^3, min det J 0.471473
+Face_1 Plane centroid (mm) 0 6 1.5
+Face_2 Plane centroid (mm) 10 0 1.5
+Face_3 Plane centroid (mm) 10 6 3
+Face_4 Plane centroid (mm) 10 12 1.5
+Face_5 Plane centroid (mm) 10 6 0
+Face_6 Plane centroid (mm) 20 6 1.5
+Face_7 Cylinder centroid (mm) 10 6 1.5
+Tet4 536 elements, residual 4.645173135031655e-13
+1205 nodes, 536 Tet10, 7 faces, CAD volume 682.30089 mm^3, min det J 0.00832684
+Face_1 Plane centroid (mm) 0 6 1.5
+Face_2 Plane centroid (mm) 10 0 1.5
+Face_3 Plane centroid (mm) 10 6 3
+Face_4 Plane centroid (mm) 10 12 1.5
+Face_5 Plane centroid (mm) 10 6 0
+Face_6 Plane centroid (mm) 20 6 1.5
+Face_7 Cylinder centroid (mm) 10 6 1.5
+Tet10 536 elements, residual 5.728750807065808e-13
+Driven pin, bearing, bushing, pressure map, part edits and Gmsh meshes passed
+Static cases, load edit, undo, repair, JSON round trip and refinement passed
+Native loads, VTU stress samples and reactions passed
+All seven modules passed
+Elements: 42 base and 3 mean-dilatation formulations, mixed frame, pressure cylinder and lifting lug solved; 144 underconstrained cases rejected
+Elements: formulation change, probe, failure handling and case JSON passed
+Elements: Gmsh import, assignments, resultant balance and export passed
+Solved 12 advanced cases and checked frame playback and exports
+Pin pressure, cancellation and fine mesh worker passed
+Named remesh transfer and rejection passed
+Local axes, remote moment and unsupported JSON field passed
+Face selection and pressure assignment passed
+Transient, gravity, material law and beam section controls passed
+Slider passed 9 frames
+Hard passed 12 frames
+HardFine passed 12 frames
+HardDense passed 12 frames
+Hertz passed 1 frames
+Pulses passed 161 frames
+Conditions UI passed coupling, overlap, plane, pin, stepped solve and removal checks.
+Bushing property edits, validation, local frame and resolved loads passed
+Modal preset, count, row and menu selection, animation, JSON, Gmsh and load restoration passed.
+Local lug remeshing, benchmark forces, study table and map probe passed
+Accelerated contact recovered known forces and bound release in a nearly singular system.
+24 CalculiX modal comparisons. Max relative frequency difference 0.0650153578990349, min MAC 0.9976588269603149
+Modal preset, count, row and menu selection, animation, JSON, Gmsh and load restoration passed.
+Local lug remeshing, benchmark forces, study table and map probe passed

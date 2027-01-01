@@ -1,0 +1,58 @@
+namespace gfem
+
+/// Replace the lower band of A with L for A = L Lᵀ. Diagonal comes first
+/// in each row, then columns in descending order. Failure leaves a partial L.
+pub fn factor(mut a: [f64], width: u64) -> bool {
+    if width == 0 || a.len() % width != 0 { return false }
+    let n = a.len() / width
+    for i in 0..n {
+        let base = i * width
+        let reach = if i < width { i } else { width - 1 }
+        let diag = a[base]
+        let pivot = diag
+        for step in 0..reach {
+            let d = reach - step
+            let other = (i - d) * width
+            let v = a[base + d]
+            // Both dot product operands are contiguous portions of rows.
+            for k in 1..=step {
+                v -= a[base + d + k] * a[other + k]
+            }
+            v /= a[other]
+            a[base + d] = v
+            pivot -= v * v
+        }
+        // Relative tolerance avoids a dependence on the chosen physical units.
+        if !std.f64.is_finite(pivot) || pivot <= diag * 1.0e-14 || pivot <= 0.0 {
+            return false
+        }
+        a[base] = std.f64.sqrt(pivot)
+    }
+    true
+}
+
+/// Solve L y = b and Lᵀ x = y, overwriting b and preserving the factor.
+pub fn backsolve(a: [f64], width: u64, mut rhs: [f64]) {
+    let n = rhs.len()
+    assert width > 0 && a.len() == n * width
+    for i in 0..n {
+        let base = i * width
+        let reach = if i < width { i } else { width - 1 }
+        let v = rhs[i]
+        for d in 1..=reach {
+            v -= a[base + d] * rhs[i - d]
+        }
+        rhs[i] = v / a[base]
+    }
+    // Scatter from a row of L to avoid traversing its columns by stride.
+    for step in 0..n {
+        let i = n - 1 - step
+        let base = i * width
+        let reach = if i < width { i } else { width - 1 }
+        let v = rhs[i] / a[base]
+        rhs[i] = v
+        for d in 1..=reach {
+            rhs[i - d] -= a[base + d] * v
+        }
+    }
+}

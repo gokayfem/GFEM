@@ -1,0 +1,17 @@
+/.gfem-cache/
+/.blood/
+/gfem
+*.dll
+*.exe
+*.lib
+*.so
+*.obj
+*.pdb
+*.o
+*.exp
+node_modules/
+__pycache__/
+.env
+.env.*
+*.project.json
+/.site/

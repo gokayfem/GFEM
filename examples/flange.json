@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "n": 8,
+  "arch": false,
+  "E": 210,
+  "nu": 0.3,
+  "rho": 7850,
+  "alpha": 12,
+  "temp": 0,
+  "weight": false,
+  "bc": "clamp",
+  "base": 0,
+  "stroke": 0,
+  "loads": [
+    {
+      "type": "total",
+      "side": 1,
+      "val": 15000,
+      "dir": 0,
+      "offset": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "couple",
+      "side": 1,
+      "val": 150,
+      "dir": 2,
+      "offset": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "flange": {
+    "outer": 120,
+    "bore": 40,
+    "bolt": 12,
+    "thick": 12,
+    "length": 54
+  }
+}

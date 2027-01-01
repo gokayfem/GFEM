@@ -1,0 +1,340 @@
+{
+  "channel": "msedge",
+  "version": "159.0.4402.78",
+  "count": 60,
+  "warmup": 12,
+  "runs": [
+    {
+      "root": "v13",
+      "sha256": "e681ba79af6a77ffc0f41ad7a746b5ea3cf39601a88fce71cbecfcbd10eaf513",
+      "chamber": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "isolated": true,
+        "canvas": [
+          900,
+          600
+        ],
+        "nodes": 1690,
+        "cells": 7776,
+        "facets": 1440,
+        "orbit": {
+          "submitMs": {
+            "median": 0.09,
+            "p95": 0.11
+          },
+          "rafIntervalMs": {
+            "median": 6.94,
+            "p95": 6.96
+          },
+          "callbackSpacingMs": {
+            "median": 6.945,
+            "p95": 6.965
+          },
+          "meanCallbackSpacingMs": 6.943,
+          "uploadBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "textureUploadBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "allocationOnlyBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "median": 1,
+            "p95": 1
+          },
+          "triangles": {
+            "median": 1440,
+            "p95": 1440
+          }
+        },
+        "timeline": {
+          "submitMs": {
+            "median": 0.2,
+            "p95": 0.215
+          },
+          "rafIntervalMs": {
+            "median": 6.945,
+            "p95": 6.96
+          },
+          "callbackSpacingMs": {
+            "median": 6.945,
+            "p95": 6.97
+          },
+          "meanCallbackSpacingMs": 6.944,
+          "uploadBytes": {
+            "median": 28672,
+            "p95": 28672
+          },
+          "textureUploadBytes": {
+            "median": 28672,
+            "p95": 28672
+          },
+          "allocationOnlyBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "median": 1,
+            "p95": 1
+          },
+          "triangles": {
+            "median": 1440,
+            "p95": 1440
+          }
+        }
+      },
+      "lug": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "isolated": true,
+        "canvas": [
+          900,
+          600
+        ],
+        "nodes": 3078,
+        "cells": 1543,
+        "facets": 974,
+        "orbit": {
+          "submitMs": {
+            "median": 0.09,
+            "p95": 0.105
+          },
+          "rafIntervalMs": {
+            "median": 6.945,
+            "p95": 6.965
+          },
+          "callbackSpacingMs": {
+            "median": 6.945,
+            "p95": 6.98
+          },
+          "meanCallbackSpacingMs": 6.944,
+          "uploadBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "textureUploadBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "allocationOnlyBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "median": 1,
+            "p95": 1
+          },
+          "triangles": {
+            "median": 15584,
+            "p95": 15584
+          }
+        },
+        "timeline": {
+          "submitMs": {
+            "median": 0.275,
+            "p95": 0.37
+          },
+          "rafIntervalMs": {
+            "median": 6.945,
+            "p95": 6.965
+          },
+          "callbackSpacingMs": {
+            "median": 6.945,
+            "p95": 6.975
+          },
+          "meanCallbackSpacingMs": 6.944,
+          "uploadBytes": {
+            "median": 53248,
+            "p95": 53248
+          },
+          "textureUploadBytes": {
+            "median": 53248,
+            "p95": 53248
+          },
+          "allocationOnlyBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "median": 1,
+            "p95": 1
+          },
+          "triangles": {
+            "median": 15584,
+            "p95": 15584
+          }
+        }
+      }
+    },
+    {
+      "root": "v14",
+      "sha256": "e9059054ed12f18e16b777cc70d2166bd13c0dbfc2eaa8e6add8ab81bf0bea55",
+      "chamber": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "isolated": true,
+        "canvas": [
+          900,
+          600
+        ],
+        "nodes": 1690,
+        "cells": 7776,
+        "facets": 1440,
+        "orbit": {
+          "submitMs": {
+            "median": 0.09,
+            "p95": 0.11
+          },
+          "rafIntervalMs": {
+            "median": 6.945,
+            "p95": 6.965
+          },
+          "callbackSpacingMs": {
+            "median": 6.945,
+            "p95": 6.975
+          },
+          "meanCallbackSpacingMs": 6.944,
+          "uploadBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "textureUploadBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "allocationOnlyBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "median": 1,
+            "p95": 1
+          },
+          "triangles": {
+            "median": 1440,
+            "p95": 1440
+          }
+        },
+        "timeline": {
+          "submitMs": {
+            "median": 0.205,
+            "p95": 0.27
+          },
+          "rafIntervalMs": {
+            "median": 6.945,
+            "p95": 6.96
+          },
+          "callbackSpacingMs": {
+            "median": 6.94,
+            "p95": 6.985
+          },
+          "meanCallbackSpacingMs": 6.943,
+          "uploadBytes": {
+            "median": 28672,
+            "p95": 28672
+          },
+          "textureUploadBytes": {
+            "median": 28672,
+            "p95": 28672
+          },
+          "allocationOnlyBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "median": 1,
+            "p95": 1
+          },
+          "triangles": {
+            "median": 1440,
+            "p95": 1440
+          }
+        }
+      },
+      "lug": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "isolated": true,
+        "canvas": [
+          900,
+          600
+        ],
+        "nodes": 3078,
+        "cells": 1543,
+        "facets": 974,
+        "orbit": {
+          "submitMs": {
+            "median": 0.09,
+            "p95": 0.13
+          },
+          "rafIntervalMs": {
+            "median": 6.945,
+            "p95": 6.97
+          },
+          "callbackSpacingMs": {
+            "median": 6.945,
+            "p95": 6.975
+          },
+          "meanCallbackSpacingMs": 6.944,
+          "uploadBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "textureUploadBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "allocationOnlyBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "median": 1,
+            "p95": 1
+          },
+          "triangles": {
+            "median": 15584,
+            "p95": 15584
+          }
+        },
+        "timeline": {
+          "submitMs": {
+            "median": 0.23,
+            "p95": 0.28
+          },
+          "rafIntervalMs": {
+            "median": 6.945,
+            "p95": 6.965
+          },
+          "callbackSpacingMs": {
+            "median": 6.95,
+            "p95": 6.97
+          },
+          "meanCallbackSpacingMs": 6.944,
+          "uploadBytes": {
+            "median": 53248,
+            "p95": 53248
+          },
+          "textureUploadBytes": {
+            "median": 53248,
+            "p95": 53248
+          },
+          "allocationOnlyBytes": {
+            "median": 0,
+            "p95": 0
+          },
+          "drawCalls": {
+            "median": 1,
+            "p95": 1
+          },
+          "triangles": {
+            "median": 15584,
+            "p95": 15584
+          }
+        }
+      }
+    }
+  ]
+}

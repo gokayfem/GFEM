@@ -1,0 +1,301 @@
+{
+  "platform": "win32",
+  "arch": "x64",
+  "node": "v24.15.0",
+  "cpu": "AMD Ryzen 7 5800X 8-Core Processor             ",
+  "warmups": 2,
+  "runs": 5,
+  "model": "96 × 24 × 24 mm Hex8 beam, E=70000 MPa, nu=0.3, fixed at Xmin, total -100 N along Z distributed over Xmax.",
+  "timing": "Independent medians, milliseconds. Warm engine, parsed model, one RHS. Assembly includes topology, local stiffness, support checks, sparse graph and scatter. Direct numerical factorization and linear solve are separate. Solve includes reduced RHS and lifting. Total ends before stress recovery. Blood call timings include bridge overhead. Entry counts refer to lower CSC factor storage for sparse and original lower CSC for PCG. These are not peak-memory measurements.",
+  "accuracy": "Infinity norm of the difference divided by reference infinity norm. Reference is WebAssembly direct sparse on the same mesh. Results include a separate full solve with recovery. Free residual in N is independently recomputed from element forces.",
+  "cases": [
+    {
+      "backend": "wasm",
+      "solver": "sparse",
+      "size": 12,
+      "elements": 32,
+      "dofs": 243,
+      "free": 216,
+      "entries": 7398,
+      "median_ms": {
+        "assembly": 2.3048,
+        "factor": 0.2323,
+        "solve": 0.0709,
+        "total": 2.6089
+      },
+      "freeResidualN": 8.114398042380344e-12,
+      "energyNmm": 0.6789379059774875,
+      "relativeError": {
+        "displacement": 0,
+        "reaction": 0,
+        "energy": 0,
+        "stress": 0
+      }
+    },
+    {
+      "backend": "wasm",
+      "solver": "pcg",
+      "size": 12,
+      "elements": 32,
+      "dofs": 243,
+      "free": 216,
+      "entries": 4959,
+      "iterations": 42,
+      "relativeResidual": 8.115444251051175e-11,
+      "median_ms": {
+        "assembly": 2.238,
+        "factor": 0,
+        "solve": 0.5602,
+        "total": 2.7764
+      },
+      "freeResidualN": 1.2766339096970114e-9,
+      "energyNmm": 0.6789379059774237,
+      "relativeError": {
+        "displacement": 8.123285878579933e-14,
+        "reaction": 1.3016060097094736e-12,
+        "energy": 9.402601232588016e-14,
+        "stress": 2.2942504518727887e-12
+      }
+    },
+    {
+      "backend": "wasm",
+      "solver": "sparse",
+      "size": 6,
+      "elements": 256,
+      "dofs": 1275,
+      "free": 1200,
+      "entries": 119886,
+      "median_ms": {
+        "assembly": 17.4163,
+        "factor": 11.2178,
+        "solve": 0.64,
+        "total": 29.3295
+      },
+      "freeResidualN": 1.7774226535038906e-11,
+      "energyNmm": 0.752951707189136,
+      "relativeError": {
+        "displacement": 0,
+        "reaction": 0,
+        "energy": 0,
+        "stress": 0
+      }
+    },
+    {
+      "backend": "wasm",
+      "solver": "pcg",
+      "size": 6,
+      "elements": 256,
+      "dofs": 1275,
+      "free": 1200,
+      "entries": 35583,
+      "iterations": 89,
+      "relativeResidual": 9.72222702772731e-11,
+      "median_ms": {
+        "assembly": 13.1907,
+        "factor": 0,
+        "solve": 7.6044,
+        "total": 20.7226
+      },
+      "freeResidualN": 3.03415959024278e-10,
+      "energyNmm": 0.7529517071900549,
+      "relativeError": {
+        "displacement": 6.392509882010864e-13,
+        "reaction": 9.053711319057438e-13,
+        "energy": 1.2204389587118807e-12,
+        "stress": 1.918014420464183e-12
+      }
+    },
+    {
+      "backend": "wasm",
+      "solver": "sparse",
+      "size": 4,
+      "elements": 864,
+      "dofs": 3675,
+      "free": 3528,
+      "entries": 635742,
+      "median_ms": {
+        "assembly": 76.3251,
+        "factor": 123.6305,
+        "solve": 3.201,
+        "total": 203.2072
+      },
+      "freeResidualN": 2.0545343204503297e-11,
+      "energyNmm": 0.7698868474949081,
+      "relativeError": {
+        "displacement": 0,
+        "reaction": 0,
+        "energy": 0,
+        "stress": 0
+      }
+    },
+    {
+      "backend": "wasm",
+      "solver": "pcg",
+      "size": 4,
+      "elements": 864,
+      "dofs": 3675,
+      "free": 3528,
+      "entries": 115479,
+      "iterations": 134,
+      "relativeResidual": 8.156270976613618e-11,
+      "median_ms": {
+        "assembly": 41.2185,
+        "factor": 0,
+        "solve": 37.0585,
+        "total": 78.309
+      },
+      "freeResidualN": 1.1798206855928584e-10,
+      "energyNmm": 0.7698868474951646,
+      "relativeError": {
+        "displacement": 6.167055278451223e-13,
+        "reaction": 1.1100538515671552e-12,
+        "energy": 3.3311585919787695e-13,
+        "stress": 2.6422071165811474e-12
+      }
+    },
+    {
+      "backend": "dll",
+      "solver": "sparse",
+      "size": 12,
+      "elements": 32,
+      "dofs": 243,
+      "free": 216,
+      "entries": 7398,
+      "median_ms": {
+        "assembly": 1.4456,
+        "factor": 0.1804,
+        "solve": 0.058,
+        "total": 1.6794
+      },
+      "freeResidualN": 8.114398042380344e-12,
+      "energyNmm": 0.6789379059774875,
+      "relativeError": {
+        "displacement": 0,
+        "reaction": 0,
+        "energy": 0,
+        "stress": 0
+      }
+    },
+    {
+      "backend": "dll",
+      "solver": "pcg",
+      "size": 12,
+      "elements": 32,
+      "dofs": 243,
+      "free": 216,
+      "entries": 4959,
+      "iterations": 42,
+      "relativeResidual": 8.115444251051175e-11,
+      "median_ms": {
+        "assembly": 1.6968,
+        "factor": 0,
+        "solve": 0.4046,
+        "total": 2.1172
+      },
+      "freeResidualN": 1.2766339096970114e-9,
+      "energyNmm": 0.6789379059774237,
+      "relativeError": {
+        "displacement": 8.123285878579933e-14,
+        "reaction": 1.3016060097094736e-12,
+        "energy": 9.402601232588016e-14,
+        "stress": 2.2942504518727887e-12
+      }
+    },
+    {
+      "backend": "dll",
+      "solver": "sparse",
+      "size": 6,
+      "elements": 256,
+      "dofs": 1275,
+      "free": 1200,
+      "entries": 119886,
+      "median_ms": {
+        "assembly": 14.2549,
+        "factor": 8.8117,
+        "solve": 0.5006,
+        "total": 23.6181
+      },
+      "freeResidualN": 1.7774226535038906e-11,
+      "energyNmm": 0.752951707189136,
+      "relativeError": {
+        "displacement": 0,
+        "reaction": 0,
+        "energy": 0,
+        "stress": 0
+      }
+    },
+    {
+      "backend": "dll",
+      "solver": "pcg",
+      "size": 6,
+      "elements": 256,
+      "dofs": 1275,
+      "free": 1200,
+      "entries": 35583,
+      "iterations": 89,
+      "relativeResidual": 9.72222702772731e-11,
+      "median_ms": {
+        "assembly": 11.7725,
+        "factor": 0,
+        "solve": 6.0016,
+        "total": 17.6303
+      },
+      "freeResidualN": 3.03415959024278e-10,
+      "energyNmm": 0.7529517071900549,
+      "relativeError": {
+        "displacement": 6.392509882010864e-13,
+        "reaction": 9.053711319057438e-13,
+        "energy": 1.2204389587118807e-12,
+        "stress": 1.918014420464183e-12
+      }
+    },
+    {
+      "backend": "dll",
+      "solver": "sparse",
+      "size": 4,
+      "elements": 864,
+      "dofs": 3675,
+      "free": 3528,
+      "entries": 635742,
+      "median_ms": {
+        "assembly": 75.3174,
+        "factor": 96.4338,
+        "solve": 2.33,
+        "total": 174.5438
+      },
+      "freeResidualN": 2.0545343204503297e-11,
+      "energyNmm": 0.7698868474949081,
+      "relativeError": {
+        "displacement": 0,
+        "reaction": 0,
+        "energy": 0,
+        "stress": 0
+      }
+    },
+    {
+      "backend": "dll",
+      "solver": "pcg",
+      "size": 4,
+      "elements": 864,
+      "dofs": 3675,
+      "free": 3528,
+      "entries": 115479,
+      "iterations": 134,
+      "relativeResidual": 8.156270976613618e-11,
+      "median_ms": {
+        "assembly": 39.4418,
+        "factor": 0,
+        "solve": 29.0734,
+        "total": 68.1974
+      },
+      "freeResidualN": 1.1798206855928584e-10,
+      "energyNmm": 0.7698868474951646,
+      "relativeError": {
+        "displacement": 6.167055278451223e-13,
+        "reaction": 1.1100538515671552e-12,
+        "energy": 3.3311585919787695e-13,
+        "stress": 2.6422071165811474e-12
+      }
+    }
+  ]
+}

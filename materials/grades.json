@@ -1,0 +1,250 @@
+[
+  {
+    "name": "ASTM A36 mild steel",
+    "group": "Steel",
+    "source": "https://www.azom.com/article.aspx?ArticleID=6117",
+    "props": {
+      "E": 200000,
+      "nu": 0.26,
+      "rho": 7.85e-9
+    },
+    "note": "AZoM 6117, physical and mechanical tables. Grade-level properties. No heat treatment or test temperature specified."
+  },
+  {
+    "name": "AISI 1018 carbon steel · cold drawn",
+    "group": "Steel",
+    "source": "https://www.azom.com/article.aspx?ArticleID=9138",
+    "props": {
+      "E": 205000,
+      "nu": 0.29,
+      "rho": 7.87e-9,
+      "k": 51.9
+    },
+    "note": "AZoM 9138. Mechanical table for cold-drawn stock. Conductivity is listed separately for the grade."
+  },
+  {
+    "name": "AISI 4130 steel · normalized",
+    "group": "Steel",
+    "source": "https://quickparts.com/wp-content/uploads/2024/05/Steel-4130.pdf",
+    "props": {
+      "E": 205000,
+      "nu": 0.29,
+      "rho": 7.85e-9
+    },
+    "note": "Quickparts sheet, p. 1. Normalized at 870 °C. E is typical for steel and ν is calculated. Normalizing temperature is a processing condition."
+  },
+  {
+    "name": "AISI 4140 steel · annealed",
+    "group": "Steel",
+    "source": "https://s3.amazonaws.com/xometry.craft/files/specsheets/datasheet-AISI-4140-steel.pdf",
+    "props": {
+      "E": 205000,
+      "nu": 0.29,
+      "rho": 7.85e-9
+    },
+    "note": "Xometry sheet, p. 1. A 25 mm round annealed at 815 °C, furnace cooled to 665 °C and air cooled. E is typical for steel and ν is calculated."
+  },
+  {
+    "name": "AISI 8620 steel · 1.9 mm case",
+    "group": "Steel",
+    "source": "https://asm.matweb.com/search/SpecificMaterial.asp?bassnum=M862AR",
+    "props": {
+      "E": 205000,
+      "nu": 0.29,
+      "rho": 7.85e-9
+    },
+    "note": "ASM M862AR, 1.9 mm case depth. E is typical for steel and ν is calculated. One homogeneous set cannot resolve the case and core."
+  },
+  {
+    "name": "Aluminum 6063-T6",
+    "group": "Aluminum",
+    "source": "https://www.allianceorg.com/pdfs/alumext/6063t6.pdf",
+    "props": {
+      "E": 68900,
+      "nu": 0.33,
+      "rho": 2.7e-9,
+      "alpha": 23.4,
+      "k": 200,
+      "cp": 900
+    },
+    "note": "Alliance 6063-T6 sheet. Linear expansion at 68 °F. The sheet lists single conductivity and specific heat values."
+  },
+  {
+    "name": "AISI 304 stainless steel · strip",
+    "group": "Stainless steel",
+    "source": "https://www.matthey.ch/fileadmin/user_upload/downloads/fichetechnique/EN/1.4301_v22E.pdf",
+    "props": {
+      "E": 200000,
+      "nu": 0.29,
+      "rho": 8e-9,
+      "alpha": 16,
+      "k": 15,
+      "cp": 500
+    },
+    "note": "Lamineries Matthey 1.4301, p. 2. Baseline E and expansion. Conductivity and heat capacity at 20 °C."
+  },
+  {
+    "name": "AISI 316 stainless steel · strip",
+    "group": "Stainless steel",
+    "source": "https://www.matthey.ch/fileadmin/user_upload/downloads/fichetechnique/EN/1.4401-316_v25E.pdf",
+    "props": {
+      "E": 200000,
+      "nu": 0.33,
+      "rho": 8e-9,
+      "alpha": 16.5,
+      "k": 15,
+      "cp": 500
+    },
+    "note": "Lamineries Matthey 1.4401, p. 2. Mean expansion over 20–100 °C. Conductivity and heat capacity at 20 °C."
+  },
+  {
+    "name": "C93200 bearing bronze · AZoM 6294",
+    "group": "Copper",
+    "source": "https://www.azom.com/article.aspx?ArticleID=6294",
+    "props": {
+      "E": 100000,
+      "nu": 0.34,
+      "rho": 8.93e-9
+    },
+    "note": "Bearing bronze sheet 6294, metric columns. Sheet 6552 gives a different modulus for this designation. Verify casting condition before selection."
+  },
+  {
+    "name": "C93200 high-leaded tin bronze · AZoM 6552",
+    "group": "Copper",
+    "source": "https://www.azom.com/article.aspx?ArticleID=6552",
+    "props": {
+      "E": 117000,
+      "nu": 0.34,
+      "rho": 8.93e-9,
+      "alpha": 18,
+      "k": 59
+    },
+    "note": "Cast alloy. Sheet 6294 gives a different modulus for this designation. Mean expansion over 0–100 °C and conductivity at 20 °C."
+  },
+  {
+    "name": "C36000 free-cutting brass",
+    "group": "Copper",
+    "source": "https://www.azom.com/article.aspx?ArticleID=6391",
+    "props": {
+      "E": 117000,
+      "nu": 0.34,
+      "rho": 8.49e-9,
+      "alpha": 20.5,
+      "k": 115
+    },
+    "note": "AZoM 6391, metric columns. Expansion over 20–300 °C and conductivity at 20 °C. Temper unspecified."
+  },
+  {
+    "name": "Tungsten (W)",
+    "group": "Refractory metals",
+    "source": "https://www.azom.com/article.aspx?ArticleID=9119",
+    "props": {
+      "E": 400000,
+      "nu": 0.28,
+      "rho": 1.93e-8,
+      "alpha": 4.4,
+      "k": 163.3
+    },
+    "note": "AZoM 9119, elemental tungsten. Expansion over 20–100 °C. No alloy or product form implied."
+  },
+  {
+    "name": "Diamond · CVD handbook",
+    "group": "Carbon",
+    "source": "https://e6cvd.com/media/wysiwyg/pdf/Diamond_Handbook_2024.pdf",
+    "props": {
+      "E": 1050000,
+      "nu": 0.1,
+      "rho": 3.51524e-9
+    },
+    "note": "Element Six CVD Diamond Handbook, p. 4. Scalar reference values. No crystal orientation, direction-dependent elasticity or fracture model supplied."
+  },
+  {
+    "name": "Gold (Au)",
+    "group": "Precious metals",
+    "source": "https://www.azom.com/article.aspx?ArticleID=9083",
+    "props": {
+      "E": 77200,
+      "nu": 0.42,
+      "rho": 1.932e-8,
+      "alpha": 14.4,
+      "k": 301
+    },
+    "note": "AZoM 9083, elemental reference. Expansion over 20–100 °C. Purity and temper unspecified."
+  },
+  {
+    "name": "Silver (Ag)",
+    "group": "Precious metals",
+    "source": "https://www.azom.com/article.aspx?ArticleID=9282",
+    "props": {
+      "E": 76000,
+      "nu": 0.37,
+      "rho": 1.05e-8,
+      "alpha": 19.6,
+      "k": 419
+    },
+    "note": "AZoM 9282, elemental reference. Expansion over 20–100 °C. Purity and temper unspecified."
+  },
+  {
+    "name": "Palladium (Pd)",
+    "group": "Precious metals",
+    "source": "https://www.azom.com/article.aspx?ArticleID=9234",
+    "props": {
+      "E": 117000,
+      "nu": 0.39,
+      "rho": 1.202e-8,
+      "alpha": 11.1,
+      "k": 71.2
+    },
+    "note": "AZoM 9234, elemental reference. Expansion over 20–100 °C. Purity and temper unspecified."
+  },
+  {
+    "name": "Platinum (Pt)",
+    "group": "Precious metals",
+    "source": "https://www.azom.com/article.aspx?ArticleID=9235",
+    "props": {
+      "E": 168000,
+      "nu": 0.39,
+      "rho": 2.145e-8,
+      "alpha": 9.1,
+      "k": 69.1,
+      "cp": 133
+    },
+    "note": "AZoM 9235, elemental platinum property table. Expansion at 20 °C. Purity and temper unspecified."
+  },
+  {
+    "name": "Inconel 625 · annealed",
+    "group": "Nickel",
+    "source": "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-625.pdf",
+    "props": {
+      "E": 207500,
+      "nu": 0.278,
+      "rho": 8.44e-9,
+      "cp": 410
+    },
+    "note": "Special Metals, Tables 2 and 4. Dynamic modulus and ν at 21 °C, annealed hot-rolled rod. Grade-level density and 21 °C heat capacity."
+  },
+  {
+    "name": "Inconel 625 · solution-treated",
+    "group": "Nickel",
+    "source": "https://www.specialmetals.com/documents/technical-bulletins/inconel/inconel-alloy-625.pdf",
+    "props": {
+      "E": 204800,
+      "nu": 0.312,
+      "rho": 8.44e-9,
+      "cp": 410
+    },
+    "note": "Special Metals, Tables 2 and 4. Dynamic modulus and ν at 21 °C, solution-treated hot-rolled rod. Grade-level density and 21 °C heat capacity."
+  },
+  {
+    "name": "Inconel 725 · UNS N07725",
+    "group": "Nickel",
+    "source": "https://www.azom.com/article.aspx?ArticleID=7703",
+    "props": {
+      "E": 204000,
+      "nu": 0.31,
+      "rho": 8.3e-9,
+      "alpha": 13
+    },
+    "note": "AZoM 7703, physical and mechanical tables. Expansion over 21–100 °C. No heat treatment specified for these constants."
+  }
+]

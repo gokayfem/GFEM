@@ -1,0 +1,131 @@
+namespace gfem
+
+/// h starts with version, depth, then five words per level (order, number
+/// of off-diagonals, h offset, d offset, work offset). Sparse levels store
+/// CSR row offsets, columns and optional aggregate IDs in h, diagonal and
+/// off-diagonal values in d. A small final level uses dense Cholesky.
+fn ml_mg_valid(n:u64,h:[u32],d:[f64],size:u64) -> bool {
+    if n==0 || h.len()<2 || h[0]!=1 { return false }
+    let depth=h[1].to_u64()
+    let a=2+5*depth
+    if depth==0 || depth>12 || h.len()<a || h[2].to_u64()!=n { return false }
+    let b=0u64
+    let w=0u64
+    for l in 0..depth {
+        let j=2+5*l
+        let m=h[j].to_u64()
+        let nz=h[j+1].to_u64()
+        if m==0 || h[j+2].to_u64()!=a || h[j+3].to_u64()!=b || h[j+4].to_u64()!=w { return false }
+        w+=2*m
+        if m<=144 {
+            if l+1!=depth || nz!=0 || b+m*m>d.len() { return false }
+            for i in 0..m { if d[b+i*m+i]<=0.0 { return false } }
+            b+=m*m
+        } else {
+            let c=a+m+1
+            if c+nz>h.len() || b+m+nz>d.len() || h[a]!=0 || h[a+m].to_u64()!=nz { return false }
+            for i in 0..m {
+                let lo=h[a+i].to_u64()
+                let hi=h[a+i+1].to_u64()
+                if lo>hi || hi>nz || d[b+i]<=0.0 { return false }
+                for k in lo..hi {
+                    let v=h[c+k].to_u64()
+                    if v>=m || v==i || (k>lo && h[c+k-1]>=h[c+k]) { return false }
+                }
+            }
+            b+=m+nz
+            a=c+nz
+            if l+1<depth {
+                let count=h[j+5].to_u64()
+                if a+m>h.len() || 5*count>4*m { return false }
+                // Aggregate IDs are assigned in order of first use.
+                let next=0u64
+                for i in 0..m {
+                    let p=h[a+i].to_u64()
+                    if p>next { return false }
+                    if p==next { next+=1 }
+                }
+                if next!=count { return false }
+                a+=m
+            }
+        }
+    }
+    if a!=h.len() || b!=d.len() || w!=size { return false }
+    for v in d { if !std.f64.is_finite(v) { return false } }
+    true
+}
+
+/// Apply a validated hierarchy. Each work block contains the restricted
+/// right hand side followed by the correction. Forward solves overwrite
+/// all corrections, so successive cycles can reuse dirty scratch space.
+fn ml_mg(n:u64,h:[u32],d:[f64],r:[f64],mut z:[f64],mut work:[f64]) {
+    let depth=h[1].to_u64()
+    for i in 0..n { work[i]=r[i] }
+    for l in 0..depth {
+        let j=2+5*l
+        let m=h[j].to_u64()
+        let a=h[j+2].to_u64()
+        let b=h[j+3].to_u64()
+        let w=h[j+4].to_u64()
+        let x=w+m
+        let c=a+m+1
+        for i in 0..m {
+            let t=work[w+i]
+            if m<=144 {
+                for k in 0..i { t-=d[b+i*m+k]*work[x+k] }
+                work[x+i]=t/d[b+i*m+i]
+            } else {
+                for k in h[a+i].to_u64()..h[a+i+1].to_u64() {
+                    let v=h[c+k].to_u64()
+                    if v>=i { break }
+                    t-=d[b+m+k]*work[x+v]
+                }
+                work[x+i]=t/d[b+i]
+            }
+        }
+        if l+1<depth {
+            // Forward GS satisfied (D+L)x = r. Restrict -U x.
+            let p=c+h[j+1].to_u64()
+            let rhs=x+m
+            for i in 0..h[j+5].to_u64() { work[rhs+i]=0.0 }
+            for i in 0..m {
+                let t=0.0
+                for k in h[a+i].to_u64()..h[a+i+1].to_u64() {
+                    let v=h[c+k].to_u64()
+                    if v>i { t-=d[b+m+k]*work[x+v] }
+                }
+                work[rhs+h[p+i].to_u64()]+=t
+            }
+        }
+    }
+    for step in 0..depth {
+        let l=depth-1-step
+        let j=2+5*l
+        let m=h[j].to_u64()
+        let a=h[j+2].to_u64()
+        let b=h[j+3].to_u64()
+        let w=h[j+4].to_u64()
+        let x=w+m
+        let c=a+m+1
+        if l+1<depth {
+            let p=c+h[j+1].to_u64()
+            let coarse=x+m+h[j+5].to_u64()
+            for i in 0..m { work[x+i]+=work[coarse+h[p+i].to_u64()] }
+        }
+        for offset in 0..m {
+            let i=m-1-offset
+            if m<=144 {
+                let t=work[x+i]
+                for k in (i+1)..m { t-=d[b+k*m+i]*work[x+k] }
+                work[x+i]=t/d[b+i*m+i]
+            } else {
+                let t=work[w+i]
+                for k in h[a+i].to_u64()..h[a+i+1].to_u64() {
+                    t-=d[b+m+k]*work[x+h[c+k].to_u64()]
+                }
+                work[x+i]=t/d[b+i]
+            }
+        }
+    }
+    for i in 0..n { z[i]=work[n+i] }
+}

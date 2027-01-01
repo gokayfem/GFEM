@@ -1,0 +1,90 @@
+namespace gfem
+
+/// Apply symmetric lower CSC stiffness including the diagonal.
+fn pcg_mul(ptr:[u32], col:[u32], a:[f64], p:[f64], mut y:[f64]) {
+    let n=ptr.len()-1
+    for i in 0..n { y[i]=0.0 }
+    for j in 0..n {
+        let start=ptr[j].to_u64()
+        let x=p[j]
+        let sum=y[j]+a[start]*x
+        for k in (start+1)..ptr[j+1].to_u64() {
+            let i=col[k].to_u64()
+            y[i]+=a[k]*x
+            sum+=a[k]*p[i]
+        }
+        y[j]=sum
+    }
+}
+
+/// Jacobi-preconditioned CG. Output x[n], iterations, true relative L2 residual.
+/// Work vectors are residual, search direction, matrix times search direction.
+@export("gfem_pcg")
+pub fn pcg(ptr:[u32], col:[u32], a:[f64], b:[f64], mut out:[f64], mut r:[f64], mut p:[f64], mut y:[f64]) -> i32 {
+    if !valid_sparse(ptr,col,a) { return 0 }
+    let n=ptr.len()-1
+    if b.len()!=n || out.len()!=n+2 || r.len()!=n || p.len()!=n || y.len()!=n { return 0 }
+    let scale=0.0
+    for i in 0..n {
+        if !std.f64.is_finite(b[i]) { return 0 }
+        if a[ptr[i].to_u64()]<=0.0 { return -4 }
+        let v=std.f64.abs(b[i])
+        if v>scale { scale=v }
+        out[i]=0.0
+    }
+    out[n]=0.0
+    out[n+1]=0.0
+    if scale==0.0 { return 1 }
+    let norm=0.0
+    let rz=0.0
+    for i in 0..n {
+        r[i]=b[i]/scale
+        norm+=r[i]*r[i]
+        p[i]=r[i]/a[ptr[i].to_u64()]
+        rz+=r[i]*p[i]
+    }
+    for step in 0..5000 {
+        if step>4*n+100 || step*a.len()>250000000 { return -6 }
+        pcg_mul(ptr,col,a,p,mut y)
+        let d=0.0
+        for i in 0..n { d+=p[i]*y[i] }
+        if d<=0.0 || rz<=0.0 || !std.f64.is_finite(d) || !std.f64.is_finite(rz) { return -4 }
+        let alpha=rz/d
+        let rr=0.0
+        for i in 0..n {
+            out[i]+=alpha*p[i]
+            r[i]-=alpha*y[i]
+            rr+=r[i]*r[i]
+        }
+        if !std.f64.is_finite(rr) { return -4 }
+        let restart=rr<=1.0e-20*norm
+        if restart {
+            // A recursive residual may be artificially small from roundoff.
+            pcg_mul(ptr,col,a,out,mut y)
+            rr=0.0
+            for i in 0..n {
+                r[i]=b[i]/scale-y[i]
+                rr+=r[i]*r[i]
+            }
+            if rr<=1.0e-20*norm {
+                for i in 0..n {
+                    out[i]*=scale
+                    if !std.f64.is_finite(out[i]) { return -4 }
+                }
+                out[n]=(step+1).to_f64()
+                out[n+1]=std.f64.sqrt(rr/norm)
+                return 1
+            }
+        }
+        let next=0.0
+        for i in 0..n {
+            y[i]=r[i]/a[ptr[i].to_u64()]
+            next+=r[i]*y[i]
+        }
+        let beta=if restart { 0.0 } else { next/rz }
+        for i in 0..n { p[i]=y[i]+beta*p[i] }
+        rz=next
+    }
+    -6
+}
+

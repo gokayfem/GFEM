@@ -1,0 +1,103 @@
+namespace gfem
+
+/// Hex8 scalar diffusion with consistent capacity. Cell properties are
+/// [conductivity, volumetric heat capacity]. Each output row holds one
+/// temperature per node, starting at t=0. Power is a constant nodal load.
+@export("gfem_thermal")
+pub fn thermal(h:[u32], g:[f64], props:[f64], fix:[u32], initial:[f64], power:[f64], method:[f64], mut states:[f64]) -> i32 {
+    let n = initial.len()
+    let ne = h.len()/8
+    if n == 0 || fix.len()!=n || power.len()!=n || states.len()<n || states.len()%n!=0 { return 0 }
+    if ne == 0 || h.len()%8!=0 || props.len()!=2*ne || g.len()!=200*ne || method.len()!=2 { return 0 }
+    let dt = method[0]
+    let theta = method[1]
+    if !(dt>0.0 && std.f64.is_finite(dt) && theta>=0.5 && theta<=1.0) { return 0 }
+    for i in 0..n {
+        if fix[i]>1 || !std.f64.is_finite(power[i]) || !std.f64.is_finite(initial[i]) { return 0 }
+        states[i] = initial[i]
+    }
+    for v in g { if !std.f64.is_finite(v) { return 0 } }
+    for v in props { if !std.f64.is_finite(v) { return 0 } }
+    let w:u64 = 1
+    for e in 0..ne {
+        if props[2*e]<0.0 || props[2*e+1]<=0.0 { return 0 }
+        let lo = n
+        let hi:u64 = 0
+        for i in 0..8 {
+            let a = h[8*e+i].to_u64()
+            if a>=n || g[200*e+25*i+24]<=0.0 { return 0 }
+            for j in 0..i { if h[8*e+j]==h[8*e+i] { return 0 } }
+            if a<lo { lo=a }
+            if a>hi { hi=a }
+        }
+        if hi-lo+1>w { w=hi-lo+1 }
+    }
+    if n>8000000/w || n*w>1200000000/w {return 0}
+    let k = Vec.with_capacity<f64>(n*w)
+    let cap = Vec.with_capacity<f64>(n*w)
+    for i in 0..n*w {
+        k.push(0.0)
+        cap.push(0.0)
+    }
+    let shape:[f64;64] = [0.0;64]
+    basis_mass(mut shape)
+    for e in 0..ne {
+        for i in 0..8 {
+            let a = h[8*e+i].to_u64()
+            for j in 0..8 {
+                let b = h[8*e+j].to_u64()
+                if a<b { continue }
+                let pos = a*w+(a-b)
+                let conduct:f64 = 0.0
+                let capacity:f64 = 0.0
+                for q in 0..8 {
+                    let base = 200*e+25*q
+                    let dv = g[base+24]
+                    let p = base+3*i
+                    let r = base+3*j
+                    conduct += dv*(g[p]*g[r]+g[p+1]*g[r+1]+g[p+2]*g[r+2])
+                    capacity += dv*shape[8*q+i]*shape[8*q+j]
+                }
+                k[pos] += props[2*e]*conduct
+                cap[pos] += props[2*e+1]*capacity
+            }
+        }
+    }
+    // (C + theta dt K) deltaT = dt (power - K T). Fixed increments vanish.
+    for i in 0..n {
+        let reach = if i<w { i } else { w-1 }
+        for d in 0..=reach {
+            let pos = i*w+d
+            if !std.f64.is_finite(k[pos]) || !std.f64.is_finite(cap[pos]) { return 0 }
+            if fix[i]!=0 || fix[i-d]!=0 {
+                cap[pos] = if d==0 { 1.0 } else { 0.0 }
+            } else {
+                cap[pos] += theta*dt*k[pos]
+            }
+        }
+    }
+    if !factor(mut cap,w) { return 0 }
+    let rhs = power.to_vec()
+    for step in 1..states.len()/n {
+        let prev = (step-1)*n
+        for i in 0..n { rhs[i] = power[i] }
+        // Zero row sums of K let us use pairwise differences, so a uniform
+        // temperature gives exactly zero internal flux even at large offsets.
+        for i in 0..n {
+            let reach = if i<w { i } else { w-1 }
+            for d in 1..=reach {
+                let flux = k[i*w+d]*(states[prev+i]-states[prev+i-d])
+                rhs[i] += flux
+                rhs[i-d] -= flux
+            }
+        }
+        for i in 0..n { rhs[i] = if fix[i]==1 { 0.0 } else { dt*rhs[i] } }
+        backsolve(cap,w,mut rhs)
+        for i in 0..n {
+            let v = states[prev+i]+rhs[i]
+            if !std.f64.is_finite(v) { return 0 }
+            states[prev+n+i] = v
+        }
+    }
+    1
+}

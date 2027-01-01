@@ -1,0 +1,102 @@
+namespace gfem
+
+fn sph_refresh(x:[f64],cfg:[f64],mut grid:[u32],mut row:[u32],mut col:[u32],mut rho:[f64],nf:u64) -> i32 {
+    let s=sph_grid_rows(x,cfg,mut grid,mut row,mut col,nf)
+    if s!=1 {return s}
+    let n=rho.len()
+    let m=row[n].to_u64()
+    if sph_rows_density(x,row,col[0..m],cfg[0..4],mut rho)!=1 {return 0}
+    for j in nf..n {rho[j]=cfg[2]}
+    1
+}
+
+fn sph_bound(x:f64,j:u64,cfg:[f64])->f64 {
+    if x<cfg[11+j] {return cfg[11+j]}
+    if x>cfg[14+j] {return cfg[14+j]}
+    x
+}
+
+// Single adaptive substep or field evaluation (dt=0). Pressure and rho
+// describe the input x for WCSPH. Evaluate again for plotting after a step.
+// cfg: support, mass, rest density, c, fluid count, nu, gravity xyz,
+// maximum dt, iterations (0 WCSPH, +PBF, -DFSPH), lower/upper center limits xyz.
+@export("gfem_sph_step")
+pub fn sph_step(cfg:[f64],mut x:[f64],mut v:[f64],mut rho:[f64],mut p:[f64],
+    mut grid:[u32],mut row:[u32],mut col:[u32],mut acc:[f64],mut prev:[f64],mut dtout:[f64])->i32 {
+    let n=rho.len()
+    if cfg.len()!=17 || dtout.len()!=1 || x.len()!=3*n || v.len()!=3*n || p.len()!=n || acc.len()!=3*n || prev.len()!=3*n {return 0}
+    for y in cfg {if !std.f64.is_finite(y) {return 0}}
+    if cfg[4]<1.0 || cfg[4]>n.to_f64() || cfg[9]<0.0 || std.f64.abs(cfg[10])>20.0 || cfg[5]<0.0 {return 0}
+    let nf=cfg[4].to_u64()
+    let df=cfg[10]<0.0
+    let it=std.f64.abs(cfg[10]).to_u64()
+    if nf.to_f64()!=cfg[4] || it.to_f64()!=std.f64.abs(cfg[10]) {return 0}
+    for j in 0..3 {if cfg[11+j]>=cfg[14+j] {return 0}}
+    // Grid construction checks positions and produces valid CSR rows.
+    // Validate the remaining core parameters once for all internal passes.
+    for k in 0..4 {if cfg[k]<=0.0 {return 0}}
+    let code=sph_refresh(x,cfg,mut grid,mut row,mut col,mut rho,nf)
+    if code!=1 {return code}
+    let m=row[n].to_u64()
+    if it==0 {
+        if sph_pressure_rows(x,row,col[0..m],cfg[0..4],rho,mut p,mut acc,nf)!=1 {return 0}
+    } else {
+        for i in 0..n {p[i]=0.0}
+        for i in 0..(3*n) {acc[i]=0.0}
+    }
+    dtout[0]=0.0
+    if cfg[9]==0.0 {return 1}
+    if df && sph_df(x,mut v,row,col[0..m],cfg,rho,mut p,0.0,it)!=1 {return 0}
+    if sph_viscosity_rows(x,v,row,col[0..m],cfg,rho,mut acc)!=1 {return 0}
+    let dt=cfg[9]
+    let h=cfg[0]
+    if cfg[5]>0.0 {
+        let visc=0.025*h*h/cfg[5]
+        if dt>visc {dt=visc}
+    }
+    for i in 0..nf {
+        let vv=0.0
+        let aa=0.0
+        for j in 0..3 {
+            let k=i*3+j
+            acc[k]+=cfg[6+j]
+            aa+=acc[k]*acc[k]
+            vv+=v[k]*v[k]
+        }
+        let c=0.0
+        if it==0 {
+            let r=if rho[i]>cfg[2] {rho[i]/cfg[2]} else {1.0}
+            c=cfg[3]*r*r*r
+        }
+        let rate=c+2.0*std.f64.sqrt(vv)+std.f64.sqrt(h*std.f64.sqrt(aa))
+        if rate>0.0 && dt*rate>0.22*h {dt=0.22*h/rate}
+    }
+    if dt<cfg[9] && dt*1.3>cfg[9] {dt=0.5*cfg[9]}
+    if dt<1.0e-13 {return -11}
+    for k in 0..(3*nf) {
+        prev[k]=x[k]
+        v[k]+=dt*acc[k]
+    }
+    if df && sph_df(x,mut v,row,col[0..m],cfg,rho,mut p,dt,it)!=1 {return 0}
+    for k in 0..(3*nf) {
+        x[k]=sph_bound(x[k]+dt*v[k],k%3,cfg)
+    }
+    for iter in 0..it {
+        if df {break}
+        let s=sph_refresh(x,cfg,mut grid,mut row,mut col,mut rho,nf)
+        if s!=1 {return s}
+        let len=row[n].to_u64()
+        if sph_project_rows(x,row,col[0..len],cfg[0..5],rho,mut p,mut acc)!=1 {return 0}
+        for k in 0..(3*nf) {
+            x[k]=sph_bound(x[k]+0.5*acc[k],k%3,cfg)
+        }
+    }
+    for k in 0..(3*nf) {
+        let j=k%3
+        if it>0 && !df {v[k]=(x[k]-prev[k])/dt}
+        if (x[k]<=cfg[11+j] && v[k]<0.0) || (x[k]>=cfg[14+j] && v[k]>0.0) {v[k]=0.0}
+        if !std.f64.is_finite(v[k]) || !std.f64.is_finite(x[k]) {return 0}
+    }
+    dtout[0]=dt
+    1
+}
