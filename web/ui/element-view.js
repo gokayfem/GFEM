@@ -20,6 +20,36 @@ function peelElementSkin(top,axis,at,high){
  return {nodes,skins:[...sides.values()],kept,internal}
 }
 if(typeof module!=='undefined')module.exports=peelElementSkin
+// Curved-face interpolation shared by the engineering viewport and Media.
+function makeFaceGrid(){
+ const lattice=new Map()
+ function grid(nc,n,steps){
+  const key=[nc,n,steps].join('-')
+  if(lattice.has(key))return lattice.get(key)
+  const t=ElementLibrary.quadFace(nc,n),q=[],tri=[],wire=[],ids=[],uv=[],shape=[]
+  for(let j=0;j<=steps;j++){
+   ids[j]=[]
+   for(let i=0;i<=(nc===3?steps-j:steps);i++){
+    const r=i/steps,s=j/steps
+    ids[j].push(q.length)
+    const basis=t.eval(nc===3?r:2*r-1,nc===3?s:2*s-1,0)
+    q.push(basis.map(a=>a[0]));shape.push(basis);uv.push([r,s])
+   }
+  }
+  for(let j=0;j<steps;j++)for(let i=0;i<ids[j].length-1;i++){
+   const a=ids[j][i],b=ids[j][i+1],c=ids[j+1][i],d=ids[j+1][i+1]
+   tri.push([a,b,c]);if(d!=null)tri.push([c,b,d])
+   if(!j)wire.push([a,b])
+   if(!i)wire.push([a,c])
+   if(d==null)wire.push([b,c])
+   if(nc===4&&i===steps-1)wire.push([b,d])
+   if(nc===4&&j===steps-1)wire.push([c,d])
+  }
+  const padding=Math.max(0,...q.map(weights=>-weights.reduce((s,x)=>s+Math.min(x,0),0)))
+  lattice.set(key,{q,tri,wire,uv,shape,padding});return lattice.get(key)
+ }
+ return grid
+}
 function makeElementView(el,probe){
  const ink=el('ink'),g=ink.getContext('2d'),gpu=el('gpu'),gl=gpu.getContext('webgl2',{antialias:true})
  const norm=v=>Math.hypot(...v),diff=(a,b)=>a.map((v,i)=>v-b[i])
@@ -112,32 +142,7 @@ function makeElementView(el,probe){
  init()
  gpu.addEventListener('webglcontextlost',event=>{event.preventDefault();prog=null;rebuild()})
  gpu.addEventListener('webglcontextrestored',()=>{init();rebuild()})
- const lattice=new Map()
- function grid(nc,n,steps){
-  const key=[nc,n,steps].join('-')
-  if(lattice.has(key))return lattice.get(key)
-  const t=ElementLibrary.quadFace(nc,n),q=[],tri=[],wire=[],ids=[],uv=[],shape=[]
-  for(let j=0;j<=steps;j++){
-   ids[j]=[]
-   for(let i=0;i<=(nc===3?steps-j:steps);i++){
-    const r=i/steps,s=j/steps
-    ids[j].push(q.length)
-    const basis=t.eval(nc===3?r:2*r-1,nc===3?s:2*s-1,0)
-    q.push(basis.map(a=>a[0]));shape.push(basis);uv.push([r,s])
-   }
-  }
-  for(let j=0;j<steps;j++)for(let i=0;i<ids[j].length-1;i++){
-   const a=ids[j][i],b=ids[j][i+1],c=ids[j+1][i],d=ids[j+1][i+1]
-   tri.push([a,b,c]);if(d!=null)tri.push([c,b,d])
-   if(!j)wire.push([a,b])
-   if(!i)wire.push([a,c])
-   if(d==null)wire.push([b,c])
-   if(nc===4&&i===steps-1)wire.push([b,d])
-   if(nc===4&&j===steps-1)wire.push([c,d])
-  }
-  const padding=Math.max(0,...q.map(weights=>-weights.reduce((s,x)=>s+Math.min(x,0),0)))
-  lattice.set(key,{q,tri,wire,uv,shape,padding});return lattice.get(key)
- }
+ const grid=makeFaceGrid()
  function interval(points,d){
   let min=Infinity,max=-Infinity
   for(const v of points){min=Math.min(min,v[d]);max=Math.max(max,v[d])}

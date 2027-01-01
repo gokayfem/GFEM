@@ -11,6 +11,7 @@
   },
   "scripts": {
     "build": "node scripts/build-web.js",
+    "build:site": "node scripts/build-web.js --site",
     "check": "node scripts/check.js && node tests/unit/test-legacy-import.js",
     "test": "node scripts/verify.js --wasm-only",
     "test:native": "node tests/native/test-cli.js",

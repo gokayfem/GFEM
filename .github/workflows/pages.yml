@@ -22,10 +22,9 @@ jobs:
       - name: Build and verify the public files
         run: |
           npm run check
-          mkdir .site
-          node scripts/build-web.js .site/index.html
-          cmp dist/GFEM.html .site/index.html
-          cp LICENSE .site/
+          npm run build
+          git diff --exit-code -- dist/GFEM.html
+          npm run build:site
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: .site

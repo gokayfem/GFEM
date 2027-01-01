@@ -4,6 +4,8 @@ Start with the [workbench guide](GUIDE.md) or [build GFEM from source](../README
 
 ## First study
 
+To explore shaders first, select **Examples** in the title bar. Compare the [oxide-film effect](https://gokayfem.github.io/GFEM/#examples/film) with the [displacement field](https://gokayfem.github.io/GFEM/#examples/enamel). **Open live in Media** runs the rotor example separately from the active project.
+
 1. In **Project**, choose **Bonded bracket · combined loads**, then **Add example** and **Run study**. The [bracket walkthrough](workbench/PROJECT.md#run-a-model-and-check-the-forces) shows how to check the applied forces and moments against the reactions.
 2. Use **Capture load case** before editing. [Select a surface](workbench/WORKBENCH.md#make-a-region), change a pressure or restraint, and inspect the highlighted faces and [units](workbench/UNITS.md).
 3. Run the updated study. Check the balance again, then [compare meshes](physics/CONVERGENCE.md) before interpreting a local stress maximum.

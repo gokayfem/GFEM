@@ -2,7 +2,7 @@
 'use strict'
 const U=GFEMMeasure,P=GFEMProject, $=id=>document.getElementById('pj'+id)
 const pretty=v=>JSON.stringify(v,null,2),json=JSON.stringify
-const mediaDemo=document.documentElement.dataset.startMedia==='yes'||location.hash==='#media'
+const mediaDemo=document.documentElement.dataset.startMedia==='yes'||['#media','#film'].includes(location.hash)
 if(mediaDemo)document.documentElement.dataset.startMedia='yes'
 const rotorDemo=mediaDemo||location.hash==='#rotor'||document.documentElement.dataset.demo==='rotor'
 const adaptiveDemo=location.hash==='#adaptive'||document.documentElement.dataset.demo==='adaptive'

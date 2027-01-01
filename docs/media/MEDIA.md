@@ -34,7 +34,11 @@ The Photo renderer uses a triangle hierarchy, stochastic light transport, a grou
 
 ## Expressions
 
-An expression returns one GLSL `vec3`. For example, `mix(base, spectrum(0.2 + v - t), 0.35)` gives a moving spectral finish. Try the built-in Thin film, Luminous contours or Layered alloy styles. A rejected expression leaves the last successful shader active.
+An expression returns one GLSL `vec3`. For example, `mix(base, spectrum(0.2 + v - t), 0.35)` gives a moving spectral finish. Try Oxide film, Thin film, Luminous contours or Layered alloy. A rejected expression leaves the last successful shader active.
+
+Open **Examples** in the title bar to compare two six-second recordings. **Oxide film** modulates the reflected light using the surface normal, displacement and clip phase. It is an artistic approximation. **Lagoon enamel** reveals the calculated displacement with a legend in millimetres. **Open live in Media** solves the steel rotor once in a separate worker and reuses its surface on later visits. Close Media to return to your own model. If your device requests reduced motion, the previews start on still frames.
+
+The [recording workflow](../../.github/workflows/shader-previews.yml) samples the workbench at 120 phases and packages the images as looping WebP files on GitHub-hosted runners. The recordings run at 20 fps independently of solver speed.
 
 | Input | Meaning |
 |---|---|

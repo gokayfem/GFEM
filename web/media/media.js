@@ -108,7 +108,7 @@ function refresh(){
  $('Bake').disabled=!possible
  $('Unbake').disabled=!session.bake
  $('BakeNote').textContent=session.bake?'Ambient visibility and one diffuse bounce baked.':possible?'Bake sky occlusion and one approximate diffuse bounce.':'Bake requires a stationary, uncut triangle surface.'
- $('Live').hidden=session.page!=='fluids'||!!source().history
+ $('Live').hidden=session.page!=='fluids'||!d.points||!!source().history
  $('Caps').disabled=!source().closed
  $('CutNote').textContent=source().closed?'Orange hatching marks the cut surface. No values are sampled inside the cut.':'Open geometry · cut surface stays open.'
  const ext=$('Export').value
@@ -402,6 +402,21 @@ function product(enamel){
    lens:85,bevel:4,aperture:7,section:0,ground:true,denoise:true,expression:'base',effect:'Shaded'})
  $('Expression').value='base'
  changed()
+}
+function rotorPreset(id){
+ const film=id==='film'
+ product(true)
+ const s=current()
+ Object.assign(s,{camera:1,light:-20,sun:29,ev:0,stage:film?1:0,blend:100,palette:'Lagoon',
+   contours:!film,reveal:!film,influence:true,loadFactor:200,rampLoad:true})
+ Object.assign(s.a,{yaw:-78,pitch:8})
+ if(film){
+  Object.assign(s,{effect:'Oxide film',blend:0,rough:19,ev:0.4})
+  s.a.yaw=-70
+  s.expression=$('Expression').value=GFEMEffects.effects[s.effect]
+ }
+ tab(film?'Shader':'Motion');changed()
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play()
 }
 $('product').onclick=()=>product(false)
 $('coat').onclick=()=>product(true)
@@ -701,7 +716,62 @@ function dispose(){
  preview.width=preview.height=1
 }
 view.addEventListener('close',()=>{if(!view.open)dispose()})
-document.querySelector('#mediaOpen').onclick=()=>{
+// This runs in an isolated worker. Never add the example to the user's
+// project or send their project to the worker. Retain just the display skin.
+function rotorFrame(model){
+ const p=GFEMProject.empty(model.name),id=GFEMProject.addModel(p,model)
+ const r=GFEMProject.execute(p,id)
+ if(!gfemCanScaleLoad(GFEMProject.resolve(p,id),r))throw Error('Rotor needs a proportional linear response.')
+ const {X,bounds}=ElementLibrary.topology(model),skins=[...bounds.values()]
+ const extent=[0,1,2].map(k=>{
+  const x=X.map(row=>row[k])
+  return [Math.min(...x),Math.max(...x)]
+ })
+ const scalar=r.U.map(([x,y,z])=>Math.hypot(x,y,z))
+ const span=Math.max(...extent.map(([a,b])=>b-a)),peak=Math.max(...scalar)
+ if(!(peak>0)||!Number.isFinite(peak))throw Error('Rotor displacement is unavailable.')
+ const range=[Math.min(...scalar),peak],factor=Math.max(1,Math.min(1e5,.067*span/peak))
+ const {get,...src}=gfemFiniteElementSource({
+  title:model.name+' · drive load',field:'Displacement',unit:'mm',limits:range,
+  X,skins,rodcells:[],grid:makeFaceGrid(),fine:4,extent,qty:'u',res:{liveLoad:true},
+  range,closed:true,factor,U:r.U,scalar
+ })
+ return {src,data:get(0)}
+}
+let cachedRotor
+async function loadRotor(signal){
+ if(cachedRotor)return cachedRotor
+ signal.throwIfAborted()
+ const engine=document.getElementById('elengine').textContent
+ const script=[engine,makeFaceGrid,gfemCanScaleLoad,gfemFiniteElementSource,rotorFrame,`
+self.onmessage=({data})=>{
+ try{
+  const frame=rotorFrame(data)
+  postMessage(frame,[frame.data.triangles.buffer])
+ }catch(error){postMessage({error:error.message})}
+}`].join('\n;\n')
+ const url=URL.createObjectURL(new Blob([script],{type:'text/javascript'}))
+ let worker,abort
+ try{
+  worker=new Worker(url)
+  const {src,data}=await new Promise((resolve,reject)=>{
+   abort=()=>reject(signal.reason)
+   signal.addEventListener('abort',abort,{once:true})
+   worker.onerror=event=>reject(Error(event.message||'Rotor worker failed.'))
+   worker.onmessageerror=()=>reject(Error('Could not read the rotor result.'))
+   worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data)
+   worker.postMessage(gfemRotor)
+  })
+  signal.throwIfAborted()
+  cachedRotor={...src,get:()=>data}
+  return cachedRotor
+ }finally{
+  if(abort)signal.removeEventListener('abort',abort)
+  worker?.terminate()
+  URL.revokeObjectURL(url)
+ }
+}
+function openMedia(demo=false){
  dispose()
  const page=document.querySelector('#pages .on').dataset.page
  session={page,maps:[],images:[]}
@@ -711,17 +781,12 @@ document.querySelector('#mediaOpen').onclick=()=>{
  const active=session.active
  $('Current').textContent=active?.title||'Open a model or run a study, then return to Media.'
  $('Return').disabled=!active
- if(active){
+ if(active&&!demo){
   try{
    selectSource(active)
    if(document.documentElement.dataset.startMedia==='ready'&&active.liveLoad){
     document.documentElement.dataset.startMedia=''
-    const s=current()
-    product(true)
-    Object.assign(s,{light:-16,sun:28,ev:-.4,blend:100,reveal:true,influence:true,loadFactor:200,rampLoad:true})
-    Object.assign(s.a,{yaw:-66,pitch:12})
-    tab('Motion');changed()
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)play()
+    rotorPreset(location.hash==='#film'?'film':'enamel')
    }
    return
   }catch(e){problem=e.message}
@@ -730,6 +795,19 @@ document.querySelector('#mediaOpen').onclick=()=>{
  $('Subject').textContent=$('Note').textContent=$('Output').textContent=$('Clock').textContent=''
  $('save').disabled=$('play').disabled=true
  tab('Study')
- info(problem||'No simulation view available. Choose Optimize plate to create one.',!!problem)
+ if(demo)info('Solving the six-spoke rotor…')
+ else info(problem||'No simulation view available. Choose Optimize plate to create one.',!!problem)
+}
+document.querySelector('#mediaOpen').onclick=()=>openMedia()
+globalThis.openGFEMShader=async id=>{
+ if(!['enamel','film'].includes(id))throw Error('Unknown shader example.')
+ openMedia(true)
+ const opened=session
+ await task(async(sess,signal,check)=>{
+  const src=await loadRotor(signal)
+  check()
+  selectSource(src)
+ })
+ if(view.open&&session===opened&&source())rotorPreset(id)
 }
 })()

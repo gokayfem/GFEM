@@ -1,6 +1,12 @@
 ;(()=>{
 const effects={
  'Shaded':'base',
+ 'Oxide film':`base * (0.97 + 0.43*cos(
+  TAU * vec3(1.0,1.18,1.40)
+  * sqrt(0.63+0.37*N.z*N.z)
+  * (1.40+0.45*v
+     +0.025*cos(TAU*t))
+))`,
  'Thin film':`mix(base, spectrum(
   0.43 + 0.63*v + 0.41*N.z
   + 0.06*cos(TAU*t)

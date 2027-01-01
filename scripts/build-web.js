@@ -69,7 +69,27 @@ function mediaData() {
   ])
 }
 
-function renderer() {
+// Pages fetches only the selected recording. The portable app embeds both.
+function galleryAssets(directory) {
+  const assets = {}
+  for (const id of ['enamel', 'film']) {
+    const item = assets[id] = {}
+    for (const type of ['loop', 'poster']) {
+      const name = id + (type === 'poster' ? '-poster' : '') + '.webp'
+      const bytes = fs.readFileSync(path.join(root, 'web/assets/previews', name))
+      if (directory) {
+        const key = require('node:crypto').createHash('sha256').update(bytes).digest('hex').slice(0, 12)
+        item[type] = 'previews/' + key + '-' + name
+        fs.writeFileSync(path.join(directory, item[type]), bytes)
+      } else {
+        item[type] = 'data:image/webp;base64,' + bytes.toString('base64')
+      }
+    }
+  }
+  return assets
+}
+
+function renderer(directory) {
   const credits = [
     'materials/NOTICES.md', 'materials/ANSYS.md', 'notices/LGPL-2.0-or-later.txt',
     'notices/LGPL-2.1-or-later.txt', 'notices/GPL-2.0-only.txt'
@@ -98,11 +118,12 @@ function renderer() {
     mediaData(),
     ...['shot', 'effects', 'env', 'bvh', 'trace', 'visibility', 'temporal',
         'render', 'bake', 'topology', 'glb', 'export'].map(media),
-    read('web/media/media.js'), ui('commands'), ui('workbench'), ui('split')
+    read('web/media/media.js'), ui('commands'), ui('workbench'), ui('split'),
+    'const gfemGalleryAssets=' + safe(galleryAssets(directory)), ui('shader-gallery')
   ])
 }
 
-function build() {
+function build(directory) {
   const wasm = base64('native/gfem.wasm')
   const blocks = {
     SPHNOTICE: read('notices/SPlisHSPlasH.txt'),
@@ -112,7 +133,7 @@ function build() {
     BASE: style('base').replace(/svg/g, 'svg:not(.ico)'),
     SHELL: ['shell', 'secondary', 'bore', 'elements', 'spatial', 'catalog', 'check-ui',
             'guide', 'project', 'legacy-desktop', 'workbench', 'project-log', 'commands',
-            'split', 'subpages', 'material-units', 'measure', 'convert', 'media'].map(style).join('\n'),
+            'split', 'subpages', 'material-units', 'measure', 'convert', 'media', 'shader-gallery'].map(style).join('\n'),
     CAMERA: shader('camera').split('/// Focal')[0],
     CATALOG: template('catalog'),
     CONTENT: tabs.map(template).join('\n'),
@@ -126,7 +147,7 @@ function build() {
       read('src/materials/quantities.js'), ui('measure'), ui('subpages'), ui('icons'),
       ui('ribbon'), ui('controller')
     ]),
-    RENDERER: renderer()
+    RENDERER: renderer(directory)
   }
   const source = template('studio')
   for (const token of Object.keys(blocks)) {
@@ -136,8 +157,15 @@ function build() {
 }
 
 if (require.main === module) {
-  const output = process.argv[2] || path.join(root, 'dist/GFEM.html')
-  fs.mkdirSync(path.dirname(output), { recursive: true })
-  fs.writeFileSync(output, build())
+  if (process.argv[2] === '--site') {
+    const directory = path.join(root, '.site')
+    fs.mkdirSync(path.join(directory, 'previews'), { recursive: true })
+    fs.writeFileSync(path.join(directory, 'index.html'), build(directory))
+    fs.copyFileSync(path.join(root, 'LICENSE'), path.join(directory, 'LICENSE'))
+  } else {
+    const output = process.argv[2] || path.join(root, 'dist/GFEM.html')
+    fs.mkdirSync(path.dirname(output), { recursive: true })
+    fs.writeFileSync(output, build())
+  }
 }
 module.exports = { build }

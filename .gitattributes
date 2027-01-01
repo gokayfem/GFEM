@@ -5,4 +5,5 @@ gfem.h linguist-generated=true
 *.wasm binary
 *.hdr binary
 *.jpg binary
+*.webp binary
 materials/freecad-source/** linguist-vendored
