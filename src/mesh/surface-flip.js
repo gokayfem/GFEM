@@ -16,6 +16,7 @@ function flipSurface(mesh,crease=45){
  const points=f=>f.map(i=>X[i])
  const normals=faces.map(f=>normal(points(f))),quality=faces.map(f=>score(points(f)))
  const limit=Math.cos(Math.min(crease,20)*Math.PI/180)-1e-12
+ const creaseLimit=Math.cos(crease*Math.PI/180)-1e-12
  const locked=new Set()
  // Only disjoint face pairs change per sweep. Rebuild incidence between
  // sweeps, retaining original creases even if adjacent normals change.
@@ -33,6 +34,21 @@ function flipSurface(mesh,crease=45){
     }
    }
   })
+  // A new diagonal rotates the incident faces. Preserve the crease
+  // classification used by topology, pairing and smoothing on all four sides.
+  function preserves(a,b,face,next){
+   const e=edges.get(key(a,b))
+   if(e.j===undefined)return true
+   const outside=normals[e.i===face?e.j:e.i]
+   return (dot(normals[face],outside)<creaseLimit)===(dot(next,outside)<creaseLimit)
+  }
+  // Disjoint pairs may still share a side. Keep its incident face index
+  // current so the next pair tests against the updated normal.
+  function reassign(a,b,from,to){
+   const e=edges.get(key(a,b))
+   if(e.i===from)e.i=to
+   else e.j=to
+  }
   let count=0
   for(const [id,{a,b,i,j,c,d}] of edges){
    if(j===undefined||changed[i]||changed[j]||locked.has(id)||c===d||edges.has(key(c,d)))continue
@@ -43,6 +59,10 @@ function flipSurface(mesh,crease=45){
    const s=normal(p),t=normal(q)
    if(!(Math.min(dot(s,t),dot(s,normals[i]),dot(s,normals[j]),
                  dot(t,normals[i]),dot(t,normals[j]))>=limit))continue
+   if(!preserves(a,d,j,s)||!preserves(c,a,i,s)||
+      !preserves(b,c,i,t)||!preserves(d,b,j,t))continue
+   reassign(a,d,j,i)
+   reassign(b,c,i,j)
    faces[i]=f;faces[j]=g
    normals[i]=s;normals[j]=t
    quality[i]=u;quality[j]=v
