@@ -192,7 +192,14 @@ function refresh(render=true){
  resetProbe();syncShell();paint()
 }
 all('[data-page]').forEach(b=>b.onclick=()=>{
- all('[data-page]').forEach(t=>t.classList.toggle('on',t===b));all('main>section').forEach(e=>e.hidden=e.id!==b.dataset.page);window.scrollTo(0,0);resize()
+ all('[data-page]').forEach(t=>{
+  t.classList.toggle('on',t===b)
+  if(t===b)t.setAttribute('aria-current','page')
+  else t.removeAttribute('aria-current')
+ })
+ all('main>section').forEach(e=>e.hidden=e.id!==b.dataset.page)
+ window.scrollTo(0,0)
+ resize()
 })
 $('n').onchange=e=>update(()=>p.n=+e.target.value)
 $('undo').onclick=()=>{[p,sel,tab]=undoStack.pop();$('example').value=5;refresh()}

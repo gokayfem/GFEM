@@ -239,7 +239,7 @@
   if(legend){
    const [title,min,max]=legend,fmt=v=>String(+v.toPrecision(4))
    ctx.fillStyle='rgba(255,255,255,.88)';ctx.fillRect(9,9,164,55)
-   ctx.fillStyle='#20364d';ctx.font='600 12px Segoe UI';ctx.textAlign='left'
+   ctx.fillStyle='#20364d';ctx.font='600 12px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif';ctx.textAlign='left'
    ctx.fillText(title,16,24)
    const ramp=ctx.createLinearGradient(16,0,166,0)
    palette.forEach((c,i)=>ramp.addColorStop(i/6,c))
@@ -247,7 +247,7 @@
    ctx.fillStyle='#20364d';ctx.font='12px Consolas';ctx.fillText(fmt(min),16,55)
    if(max!==min){ctx.textAlign='right';ctx.fillText(fmt(max),166,55)}
   }
-  ctx.textAlign='center';ctx.font='bold 12px Segoe UI'
+  ctx.textAlign='center';ctx.font='bold 12px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif'
   for(let j=0;j<3;j++){
    const x=w-55,y=h-52
    ctx.strokeStyle=ctx.fillStyle=['#b93830','#178045','#1857bc'][j]

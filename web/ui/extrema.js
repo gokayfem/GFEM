@@ -67,7 +67,7 @@ function makeFieldExtrema(el,peel,rebuild,formatSample){
    // Very short views cannot fit two leaders. Keep both readouts together.
    if(width<68||bottom-top<36)return
    g.save()
-   g.font='600 11px Segoe UI'
+   g.font='600 11px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif'
    g.fillStyle='#ffffffed'
    g.fillRect(left,top,width,36)
    marks.forEach(({label,value,color},i)=>{
@@ -118,9 +118,9 @@ function makeFieldExtrema(el,peel,rebuild,formatSample){
    g.fillStyle='#fffffffa';g.fill()
    g.strokeStyle='#8196aa';g.lineWidth=1;g.stroke()
    g.fillStyle=color;g.fillRect(l+1,t+4,3,height-8)
-   g.font=compact?'600 11px Segoe UI':'600 12px Segoe UI'
+   g.font=compact?'600 11px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif':'600 12px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif'
    g.fillText(label,l+10,t+(compact?13:16),width-16)
-   g.fillStyle='#152c40';g.font=compact?'12px Segoe UI':'600 14px Segoe UI'
+   g.fillStyle='#152c40';g.font=compact?'12px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif':'600 14px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif'
    g.fillText(value,l+10,t+height-6,width-16)
   }
   g.restore()

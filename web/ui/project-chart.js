@@ -15,7 +15,7 @@ function projectChart(canvas,readout){
   const left=84,right=w-45,bottom=h-38
   const x=v=>left+(v-min)/(max-min)*(right-left)
   const y=v=>bottom+(v-lo)/(hi-lo)*(top-bottom)
-  ctx.font='12px Segoe UI';ctx.fillStyle='#344f68'
+  ctx.font='12px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif';ctx.fillStyle='#344f68'
   ctx.textAlign='right'
   for(let i=0;i<=4;i++){
    const v=lo+(hi-lo)*i/4

@@ -14,7 +14,7 @@ function gfemResponseChart({title,field,unit,axis,x,ys,names,frame,lo,hi}){
   const colors=light?[palette[1],palette[4]]:[palette[2],palette[4]]
   g.save()
   g.lineJoin=g.lineCap='round'
-  g.font='500 '+fs+'px "Segoe UI", sans-serif'
+  g.font='500 '+fs+'px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif'
   g.textBaseline='middle'
   function label(text,x,y,align='center',width=r-l){
    g.fillStyle=ink;g.textAlign=align;g.fillText(text,x,y,width)

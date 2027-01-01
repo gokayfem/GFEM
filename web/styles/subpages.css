@@ -1,8 +1,8 @@
 #gfemSubpages[hidden],#gfemSubpages dialog[hidden],main[hidden]{display:none!important}
-#gfemSubpages{display:flex;flex-direction:column;min-height:0;background:white;color:#243749;font:13px/1.4 "Segoe UI",sans-serif}
+#gfemSubpages{display:flex;flex-direction:column;min-height:0;background:white;color:#243749;font:13px/1.4 var(--font-ui)}
 #gfemSubpages .subTrail{display:flex;gap:14px;align-items:center;background:#f2f5f8;border-bottom:1px solid #bcc8d2;padding:6px 12px;white-space:nowrap}
 #gfemSubpages .subTrail span{overflow:hidden;text-overflow:ellipsis}
-#gfemBack{background:white;color:#1763a3;font:600 13px "Segoe UI",sans-serif;padding:4px 9px;border:1px solid #bcc8d2;border-radius:2px;width:auto}
+#gfemBack{background:white;color:#1763a3;font:600 13px var(--font-ui);padding:4px 9px;border:1px solid #bcc8d2;border-radius:2px;width:auto}
 #gfemBack:hover{background:#e0edfa;border-color:#1763a3}
 #gfemSubpages dialog[open]{position:static;inset:auto;flex:1;box-sizing:border-box;margin:0;min-height:0;width:100%;height:auto;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none;overflow:auto;background:white;color:#243749;font:inherit}
 #gfemSubpages #gfemCommands[open]{display:flex;flex-direction:column}

@@ -56,7 +56,7 @@ function paintScope(g,scope,project,a,b,c,w,h,cut){
  }
  const title=scope.name||'Selection'
  const subtitle=q?.kind==='traction'?'Traction direction only':'Force direction only'
- const font='600 12px "Segoe UI",sans-serif'
+ const font='600 12px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif'
  g.font=font
  const inset=direction?38:10,height=direction?42:25
  const limit=h<172+height?w-legend-112:w-16
@@ -107,7 +107,7 @@ function paintScope(g,scope,project,a,b,c,w,h,cut){
   }
   g.fillText(label,l+inset,t+17)
   if(direction){
-   g.font='11px "Segoe UI",sans-serif'
+   g.font='11px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif'
    g.fillStyle='#49637a'
    g.fillText(available<100?'Direction only':subtitle,l+inset,t+33,available)
    const [dx,dy,dz]=direction

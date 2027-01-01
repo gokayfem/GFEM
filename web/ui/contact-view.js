@@ -92,7 +92,7 @@ function makeContactView(el,probe){
   if(c===d){c-=.5;d+=.5}
   const X=x=>L+(x-a)/(b-a)*(R-L),Y=y=>B-(y-c)/(d-c)*(B-T)
   const text=(s,x,y,align='center')=>{
-   g.fillStyle='#36516a';g.font='11px Segoe UI, sans-serif';g.textAlign=align;g.fillText(s,x,y)
+   g.fillStyle='#36516a';g.font='11px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif';g.textAlign=align;g.fillText(s,x,y)
   }
   g.fillStyle='#e3ebf3';g.fillRect(L,T,R-L,B-T)
   g.save();g.beginPath();g.rect(L,T,R-L,B-T);g.clip()

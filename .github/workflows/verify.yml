@@ -55,6 +55,9 @@ jobs:
         with:
           node-version: 24
       - run: npm install --no-save --ignore-scripts playwright@1.56.1
+      - run: node tests/browser/ui-navigation.cjs
+        env:
+          GFEM_PREVIEW_DIR: ${{ runner.temp }}/gallery
       - run: npm run test:browser
         env:
           BROWSER_CHANNEL: chrome

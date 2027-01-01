@@ -1,4 +1,4 @@
-#modelCheck{color:#173648;background:#fff;padding:0;font:15px/1.45 "Segoe UI",sans-serif}
+#modelCheck{color:#173648;background:#fff;padding:0;font:15px/1.45 var(--font-ui)}
 #modelCheck[open]{display:flex;flex-direction:column}
 #modelCheck .ck-bar,#modelCheck .ck-actions{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:#102434;color:white}
 #modelCheck .ck-actions{justify-content:flex-end;background:#edf4f5;border-top:1px solid #cedde1}

@@ -34,7 +34,7 @@ function caption(g,w,h,src,s,p,data,field){
  const white=light?'#122a3d':'#edf6fa',muted=light?'#294359':'#b5cbdc'
  const text=(content,x,y,scale,color,bold=false,align='left',max=w-2*margin)=>{
   g.textAlign=align;g.textBaseline='alphabetic'
-  g.fillStyle=color;g.font=(bold?'600 ':'400 ')+em*scale+'px "Segoe UI",Arial'
+  g.fillStyle=color;g.font=(bold?'600 ':'400 ')+em*scale+'px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif'
   if(s.stage===3||s.stage===4){g.shadowColor='#061523';g.shadowBlur=em*.36;g.lineWidth=.14*em;g.strokeStyle='#0c1b2cad';g.strokeText(content,x,y,max)}
   g.fillText(content,x,y,max)
   g.shadowBlur=0

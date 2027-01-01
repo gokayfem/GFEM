@@ -212,7 +212,7 @@ function arrow(a,b,c,halo=false){
  line2(a,b,c,2.5)
  ctx.fillStyle=c;ctx.fill(head)
 }
-function lettering(str,x,y,font='12px "Segoe UI",sans-serif',color='#192f47',align='left',halo=false){
+function lettering(str,x,y,font='12px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif',color='#192f47',align='left',halo=false){
  ctx.font=font;ctx.textAlign=align
  if(halo){ctx.lineWidth=3;ctx.strokeStyle='#f5faffbd';ctx.strokeText(str,x,y)}
  ctx.fillStyle=color;ctx.fillText(str,x,y)
@@ -312,9 +312,9 @@ function paintArrows(list,direction){
 
 function guide(sc,w,h,compact){
  const {field,mag,constant,lo,hi,smooth}=sc,x=compact?10:24
- const u=field>=2?'MPa':'mm',f='12px "Segoe UI",sans-serif'
+ const u=field>=2?'MPa':'mm',f='12px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif'
  const note=(val,y,style)=>lettering(val,x,y,style||f,'#14293e','left',zoom>1.05||pan.some(Boolean))
- note(field===3?p.bc==='pin'?'Pin contact pressure':'Bearing pressure':field===2?titles.stress:field?'Total deformation':titles[tab],compact?20:31,'600 15px "Segoe UI",sans-serif')
+ note(field===3?p.bc==='pin'?'Pin contact pressure':'Bearing pressure':field===2?titles.stress:field?'Total deformation':titles[tab],compact?20:31,'600 15px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif')
  if(!field){
   let setup=tab==='mat'?[['Primary',4],...(p.tip?[['Secondary',5]]:[])]:['mesh','geo'].includes(tab)?[]:[['Support',1],...(p.loads[sel]?[['Active load',2],['Overlap',3]]:[]),...(p.bc==='pin'?[['Contact faces',5]]:[])]
   setup.forEach(([str,i],j)=>{let y=52+20*j;ctx.fillStyle=setupColors[i];ctx.fillRect(x,y-10,12,10);lettering(str,x+19,y)})
@@ -341,7 +341,7 @@ function guide(sc,w,h,compact){
   const yy=y+bh*j/n,v=hi-(hi-lo)*j/n
   line2([x+bw,yy],[x+bw+5,yy],'#34485f')
   const end=j===0||j===n
-  lettering((Math.abs(v)<1e-10?'0':String(+v.toPrecision(compact?3:5)))+(end&&!compact&&!constant?(j?'  Min':'  Max'):''),x+bw+9,yy+4,(end?'600 ':'')+(compact?'11':'13')+'px "Segoe UI",sans-serif','#122a43','left',true)
+  lettering((Math.abs(v)<1e-10?'0':String(+v.toPrecision(compact?3:5)))+(end&&!compact&&!constant?(j?'  Min':'  Max'):''),x+bw+9,yy+4,(end?'600 ':'')+(compact?'11':'13')+'px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif','#122a43','left',true)
  }
 }
 function marker(a,text,c,w,h){
@@ -349,7 +349,7 @@ function marker(a,text,c,w,h){
  line2(a,[x,y+15],c,1.5)
  ctx.fillStyle=c;ctx.beginPath();ctx.arc(a[0],a[1],3.7,0,2*Math.PI);ctx.fill()
  ctx.strokeStyle='white';ctx.lineWidth=1;ctx.stroke()
- ctx.fillRect(x,y,width,19);lettering(text,x+width/2,y+13,'600 12px Segoe UI','white','center')
+ ctx.fillRect(x,y,width,19);lettering(text,x+width/2,y+13,'600 12px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif','white','center')
 }
 function ruler(w,h,scale,compact){
  const target=Math.min(w*.3,245)/scale,order=10**Math.floor(Math.log10(target))
@@ -358,7 +358,7 @@ function ruler(w,h,scale,compact){
  ctx.fillStyle='white';ctx.fillRect(x,y,width,6)
  ctx.fillStyle='#243347';for(const i of [0,2])ctx.fillRect(x+i*width/4,y,width/4,6)
  ctx.strokeStyle='#243347';ctx.lineWidth=.8;ctx.strokeRect(x,y,width,6)
- for(const i of [0,.5,1])lettering(fmt(i*dist)+(i===1?' mm':''),x+i*width,y-6,'11px Segoe UI','#192f47','center',true)
+ for(const i of [0,.5,1])lettering(fmt(i*dist)+(i===1?' mm':''),x+i*width,y-6,'11px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif','#192f47','center',true)
 }
 function orientation(w,h,dir,compact){
  let D=compact?25:43,center=[w-1.8*D,h-1.65*D,0]
@@ -383,7 +383,7 @@ function orientation(w,h,dir,compact){
   ctx.fillStyle=['#bed1e4','#e9f2fc','#fafcff'][k];ctx.strokeStyle='#718ba5';ctx.lineWidth=1;ctx.fill(path);ctx.stroke(path)
   const [tx,ty]=draw(normal)
   ctx.save();ctx.transform(vx[0],vx[1],vy[0],vy[1],tx,ty)
-  lettering(name.toUpperCase(),0,3,'600 '+len*.36+'px Segoe UI','#324b64','center');ctx.restore()
+  lettering(name.toUpperCase(),0,3,'600 '+len*.36+'px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif','#324b64','center');ctx.restore()
  }
 }
 const views={iso:[-.50,.87],top:[0,Math.PI/2-1e-6],bottom:[0,-Math.PI/2+1e-6],front:[0,0],back:[Math.PI,0],left:[-Math.PI/2,0],right:[Math.PI/2,0]}

@@ -1,12 +1,12 @@
 #gfemCommands {
 
  padding:0;background:#fff;color:#18364f;
- font:13px/1.4 "Segoe UI",sans-serif;
+ font:13px/1.4 var(--font-ui);
 }
 #gfemCommands .fcSearch,#gfemCommands .fcFooter,#fcList [role=option] {display:flex;align-items:center;gap:10px}
 #gfemCommands .fcSearch {padding:9px 13px;border-bottom:2px solid #1763a3}
-#gfemCommands input {flex:1;min-width:0;border:0;outline:none;background:#fff;color:#14354f;font:15px "Segoe UI",sans-serif;padding:5px 0;margin:0}
-#gfemCommands button {font:12px "Segoe UI",sans-serif;background:#f3f7fa;color:#34556f;border:1px solid #c3d2de;border-radius:3px;padding:3px 7px;width:auto;cursor:pointer}
+#gfemCommands input {flex:1;min-width:0;border:0;outline:none;background:#fff;color:#14354f;font:15px var(--font-ui);padding:5px 0;margin:0}
+#gfemCommands button {font:12px var(--font-ui);background:#f3f7fa;color:#34556f;border:1px solid #c3d2de;border-radius:3px;padding:3px 7px;width:auto;cursor:pointer}
 #gfemCommands button:hover {background:#e1effb}
 #fcList {max-height:min(370px,55vh);overflow:auto;overscroll-behavior:contain;padding:5px 0}
 #fcList:not(:has(div)) {padding:24px;text-align:center;color:#4a6379}
@@ -14,5 +14,5 @@
 #fcList [role=option]:hover {background:#f1f6fa}
 #fcList [aria-selected=true] {background:#deefff;color:#0f487c;box-shadow:inset 3px 0 #1763a3}
 #fcList svg {flex:none}
-#fcList small {margin-left:auto;text-align:right;color:#4c657c;font:12px "Segoe UI",sans-serif}
+#fcList small {margin-left:auto;text-align:right;color:#4c657c;font:12px var(--font-ui)}
 #gfemCommands .fcFooter {justify-content:space-between;border-top:1px solid #d5e0e9;background:#f3f7fa;padding:7px 14px;font-size:12px;color:#445f77}

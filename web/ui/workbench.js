@@ -42,15 +42,48 @@ for(const [d,name] of [[-1,'Previous modules'],[1,'More modules']]){
  b.onclick=()=>pages.scrollBy({left:d*pages.clientWidth*.8})
  scrollers.append(b)
 }
-function updateStrip(){
- const available=pages.parentElement.clientWidth
- scrollers.hidden=pages.scrollWidth<=available
- pages.style.width=scrollers.hidden?'100%':'calc(100% - 50px)'
+function updateArrows(){
  scrollers.firstChild.disabled=pages.scrollLeft<1
  scrollers.lastChild.disabled=pages.scrollLeft+pages.clientWidth>=pages.scrollWidth-1
 }
+function updateStrip(){
+ const available=pages.parentElement.clientWidth
+ scrollers.hidden=pages.scrollWidth<=available
+ pages.style.width=scrollers.hidden?'100%':'calc(100% - '+scrollers.offsetWidth+'px)'
+ updateArrows()
+}
+// Reveal keyboard and command selections inside the strip only. Never move
+// the target underneath a pointer, even when its label is partially visible.
+function reveal(button){
+ const box=button.getBoundingClientRect(),strip=pages.getBoundingClientRect()
+ if(box.left<strip.left)pages.scrollLeft+=Math.floor(box.left-strip.left)
+ else if(box.right>strip.right)pages.scrollLeft+=Math.ceil(box.right-strip.right)
+}
+pages.addEventListener('mousedown',e=>{
+ const button=e.target.closest('[data-page]')
+ if(button&&e.button===0){
+  e.preventDefault()
+  button.focus({preventScroll:true})
+ }
+})
+pages.addEventListener('click',e=>{
+ const button=e.target.closest('[data-page]')
+ if(button&&e.detail===0)reveal(button)
+})
+pages.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return
+ const buttons=Array.from(pages.querySelectorAll('[data-page]'))
+ const i=buttons.indexOf(e.target)
+ if(i<0)return
+ const last=buttons.length-1
+ const next=({ArrowLeft:Math.max(0,i-1),ArrowRight:Math.min(last,i+1),Home:0,End:last})[e.key]
+ if(next==null)return
+ e.preventDefault()
+ buttons[next].focus({preventScroll:true})
+ reveal(buttons[next])
+})
 window.addEventListener('resize',updateStrip)
-pages.addEventListener('scroll',updateStrip)
+pages.addEventListener('scroll',updateArrows)
+document.fonts?.ready.then(updateStrip)
 updateStrip()
-el('pages').addEventListener('click',e=>{e.target.closest('button')?.scrollIntoView({block:'nearest',inline:'nearest'})})
 })()

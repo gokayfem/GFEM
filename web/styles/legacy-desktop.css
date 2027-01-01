@@ -11,12 +11,12 @@ section.secondary{--ink:var(--ui);--rule:var(--line);background:#dfe8ef}
 }
 #elbar,.spatial .sp-bar,.secondary .sTools{gap:6px;padding:6px 10px}
 #elbar strong,.sp-bar strong,.secondary .sTools h1{
- font:600 14px "Segoe UI",sans-serif;color:#244462
+ font:600 14px var(--font-ui);color:#244462
 }
 #viewTools,.spatial .sp-tools{background:white;border-color:var(--edge)}
 .spatial .sp-tools,#elements #eltools{padding:5px 8px;gap:5px}
 .spatial :is(.sp-bar,.sp-tools) :is(button,select),#elements #elbar :is(button,select){
- font:13px/1.35 "Segoe UI",sans-serif;padding:4px 8px
+ font:13px/1.35 var(--font-ui);padding:4px 8px
 }
 .secondary button{background:white}
 :is(section.spatial,section.secondary,#elements) :is(button,input,select,textarea){
@@ -50,8 +50,9 @@ section.secondary{--ink:var(--ui);--rule:var(--line);background:#dfe8ef}
 #elsettings .econtrol button{
  background:transparent;border:0;border-radius:0;padding:6px 3px;flex:auto
 }
+#elsettings .econtrol button,.secondary .subnav button{font-weight:600}
 #elsettings .econtrol button.active,.secondary .subnav button.active{
- background:white;color:#104976;box-shadow:inset 0 -2px var(--focus);font-weight:600
+ background:white;color:#104976;box-shadow:inset 0 -2px var(--focus)
 }
 #workspace .split,#elgrip,.secondary .sDivider{
  background:#dfe8ef;border-color:#b7cad9;place-items:center

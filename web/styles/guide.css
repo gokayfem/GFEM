@@ -1,4 +1,4 @@
-#studyGuide{padding:0;color:#1d354d;font:13px/1.5 "Segoe UI",sans-serif}
+#studyGuide{padding:0;color:#1d354d;font:13px/1.5 var(--font-ui)}
 #studyGuide[open]{display:flex;flex-direction:column}
 #studyGuide :is(button,select,input){font:inherit;color:inherit;border-radius:2px;margin:0}
 .gdHeading,.gdFilters,.gdHelp{padding:10px 14px}

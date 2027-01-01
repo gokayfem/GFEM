@@ -340,7 +340,7 @@ function makeElementView(el,probe){
  function stroke(a,b,c,width=1){
   g.lineWidth=width;g.strokeStyle=c;g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()
  }
- function text(s,x,y,style='13px Segoe UI',color='#122f49'){
+ function text(s,x,y,style='13px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif',color='#122f49'){
   g.font=style;g.strokeStyle='#ffffffab';g.lineWidth=3;g.strokeText(s,x,y)
   g.fillStyle=color;g.fillText(s,x,y)
  }
@@ -396,7 +396,7 @@ function makeElementView(el,probe){
    if(!dots&&!marks&&skins.length)continue
    const p=project(i);g.beginPath();g.arc(p[0],p[1],!skins.length?4:2,0,Math.PI*2)
    g.fillStyle=!marks?'#17324a':load.has(i)?loaded:supported;g.fill()
-   if(dots&&model.nodes.length<150)text(String(i+1),p[0]+4,p[1]-5,'11px Segoe UI')
+   if(dots&&model.nodes.length<150)text(String(i+1),p[0]+4,p[1]-5,'11px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif')
   }
   if(marked)for(const id of new Set([...marked.keys(),...(draft||[])])){
    const side=top.bounds.get(id)
@@ -412,10 +412,10 @@ function makeElementView(el,probe){
   const x=small?8:23,y=small?23:34
   const kind=fieldKind()
   const title=({fluidP:'Fluid pressure',u:res?.field?'Temperature':res?.modal?'Mode shape':'Displacement',vm:'Peak von Mises',axial:'Axial force',pressure:'Contact pressure',meanP:'Contact pressure',bc:'Assignments'})[qty]
-  text(qty==='bc'||kind==='relative'?title:title+' ('+unit(kind)+')',x,y,'600 15px Segoe UI')
+  text(qty==='bc'||kind==='relative'?title:title+' ('+unit(kind)+')',x,y,'600 15px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif')
   if(qty==='bc'){
-   text('■ Restrained',x,y+24,'13px Segoe UI',supported);text(model.obstacles?.length?'■ Load or obstacle':'■ Loaded',x,y+45,'13px Segoe UI',loaded)
-   if(draft)text(draft.nodes?'◆ Selected · '+draft.nodes.size+' nodes':'◆ Draft · '+draft.size,x,y+((model.equations||[]).length?87:66),'600 13px Segoe UI','#785500')
+   text('■ Restrained',x,y+24,'13px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif',supported);text(model.obstacles?.length?'■ Load or obstacle':'■ Loaded',x,y+45,'13px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif',loaded)
+   if(draft)text(draft.nodes?'◆ Selected · '+draft.nodes.size+' nodes':'◆ Draft · '+draft.size,x,y+((model.equations||[]).length?87:66),'600 13px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif','#785500')
    const eq=model.equations||[]
    if(eq.length){
     const shade='#762da0'
@@ -427,7 +427,7 @@ function makeElementView(el,probe){
      if(a)for(const id of ids.slice(1))if(Number.isInteger(id)&&project(id)&&(!cut||cut.nodes.has(id)))stroke(a,screen[id],shade,2.4)
     }
     g.setLineDash([])
-    text('┄ Coupling'+(eq.length>1000?' · first 1000':''),x,y+66,'13px Segoe UI',shade)
+    text('┄ Coupling'+(eq.length>1000?' · first 1000':''),x,y+66,'13px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif',shade)
    }
   }else if(!range)text(qty==='pressure'?'No active contact':'No values',x,y+24)
   else{
@@ -440,7 +440,7 @@ function makeElementView(el,probe){
    const n=hh>180?8:4
    for(let i=0;i<=(constant?0:n);i++)text(fmt(display(range[1]-delta(range)*i/n,kind)),x+24,y0+i*hh/n+4)
   }
-  if(cut)text(cut.kept?'Peel · '+report.textContent:'No visible cells · adjust Peel',12,h-36,'600 12px Segoe UI','#08596a')
+  if(cut)text(cut.kept?'Peel · '+report.textContent:'No visible cells · adjust Peel',12,h-36,'600 12px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif','#08596a')
   const origin=[w-60,h-55],axis=top.cells[0].mode===3?['r','z','']:['X','Y','Z']
   for(let j=0;j<3;j++){
    if(Math.hypot(a[j],b[j])<.1||!axis[j])continue
@@ -453,7 +453,7 @@ function makeElementView(el,probe){
   for(let i=0;i<4;i++){g.fillStyle=i%2?'white':'#20364d';g.fillRect((w-bar)/2+i*bar/4,h-20,bar/4,6)}
   g.strokeStyle='#20364d';g.lineWidth=1;g.strokeRect((w-bar)/2,h-20,bar,6)
   g.save();g.textAlign='center'
-  text(fmt(dist)+' '+unit('length'),w/2,h-26,'11px Segoe UI')
+  text(fmt(dist)+' '+unit('length'),w/2,h-26,'11px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif')
   g.restore()
   if(draft?.nodes&&typeof paintScope==='function')paintScope(g,draft,project,a,b,c,w,h,cut)
   if(extrema)extrema.paint(g,project,w,h)

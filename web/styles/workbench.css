@@ -1,19 +1,23 @@
 /* GFEM desktop chrome. Views and tools share a compact grid. */
 :root{--ui:#243749;--focus:#1763a3;--rule:#bcc8d2;--line:#dae2e8;--wash:#f3f6f8;--sel:#dbedfc;--brand:#1a2d42}
-body #titlebar{background:var(--brand);gap:12px;font:13px "Segoe UI",sans-serif}
+body #titlebar{background:var(--brand);gap:10px;font:14px var(--font-ui)}
 #titlebar b{font-weight:650;letter-spacing:0}
-#titlebar #titleContext{text-align:left;color:#cbdcea;font-size:12px;padding-left:14px;border-left:1px solid #576a7b}
-#titlebar button:not(#help){background:transparent;color:white;border:0;padding:3px 7px;font:12px "Segoe UI",Arial,sans-serif;border-radius:2px;display:flex;align-items:center;gap:6px}
+#titlebar #titleContext{text-align:left;color:#dde9f4;font-size:13px;padding-left:14px;border-left:1px solid #576a7b}
+#titlebar button:not(#help){background:transparent;color:white;border:0;padding:3px 7px;font:500 13px var(--font-ui);border-radius:2px;display:flex;align-items:center;gap:6px}
 #titlebar #gfemFind{background:#33495f;min-width:196px;color:#ecf3f8}
-#titlebar kbd{margin-left:auto;font:11px "Segoe UI",Arial,sans-serif;color:#c4d7e5}
+#titlebar kbd{margin-left:auto;font:11px var(--font-ui);color:#c4d7e5}
 #titlebar button:hover{background:#495f75!important}
+/* Switching studies can change document height, especially on small screens. */
+html{scrollbar-gutter:stable}
 #pageScroll:not([hidden]){display:flex;position:absolute;top:32px;right:0;z-index:1}
-#pageScroll button{width:25px;height:32px;border:1px solid #c4d1dc;border-right:0;background:#e5ecf2;color:#1763a3;font:20px/1 Segoe UI}
-#pjDialogBody h3{margin:12px 0 0}
-#pages{background:#e0e6ec;gap:0}
-#pages [data-page]{font:500 13px "Segoe UI",Arial,sans-serif;padding:0 12px;color:#2c4258;border:1px solid transparent;border-bottom:0;box-shadow:none}
-#pages button.on{background:#f7f9fb;box-shadow:inset 0 3px #146cb2;color:#10578b;border-color:var(--rule)}
-#pages button:hover:not(.on){background:#f3f6f9}
+#pageScroll button{
+ width:28px;height:32px;padding:0;border:0;border-left:1px solid var(--line);
+ border-bottom:1px solid var(--rule);border-radius:0;background:#f7f9fb;
+ color:var(--focus);font:600 20px/1 var(--font-ui)
+}
+#pageScroll button:enabled:hover{background:var(--sel)}
+#pageScroll button:disabled{color:#8da0b0;cursor:default}
+#titlebar button:focus-visible{outline:2px solid #95d5ff;outline-offset:-1px}
 #project :is(button,select,input,textarea):focus-visible,body :is(button,select,summary):focus-visible{outline:2px solid #2278c3;outline-offset:-2px}
 #project .pjbar{background:var(--wash);padding:5px 8px;border-color:var(--rule)}
 #project #pjCommands{background:#f7f9fb;padding:6px 10px;gap:0;flex-wrap:nowrap;align-items:stretch}
@@ -23,7 +27,7 @@ body #titlebar{background:var(--brand);gap:12px;font:13px "Segoe UI",sans-serif}
 #project .pjTools button .ico{width:26px;height:26px}
 #project button:hover:not(:disabled){background-color:var(--sel);border-color:#93b8d3}
 #project .combo{display:grid;align-content:center;align-items:center;gap:3px 4px;grid-template-columns:minmax(85px,222px) max-content;min-width:0}
-#project .combo label{color:#566a7b;font:600 11px "Segoe UI",Arial,sans-serif;grid-column:span 2}
+#project .combo label{color:#566a7b;font:600 11px var(--font-ui);grid-column:span 2}
 #project .combo :is(select,button){font-size:12px;padding:3px 7px;height:28px;white-space:nowrap}
 #project .combo select{width:100%}
 .pjRun{margin-left:auto;align-items:center}
@@ -42,7 +46,7 @@ body #titlebar{background:var(--brand);gap:12px;font:13px "Segoe UI",sans-serif}
 #project #pjtasks{padding:4px 5px;scrollbar-width:thin}
 #project .olBranch{display:flex;align-items:center}
 #project .olChildren{margin-left:12px;border-left:1px dotted #c4d2de;padding-left:4px}
-#project #pjtasks button{background:none;color:var(--ui);font:13px/1.2 "Segoe UI",Arial,sans-serif;box-shadow:none;justify-content:start;gap:6px;white-space:nowrap;min-height:23px;padding:3px 6px}
+#project #pjtasks button{background:none;color:var(--ui);font:13px/1.2 var(--font-ui);box-shadow:none;justify-content:start;gap:6px;white-space:nowrap;min-height:23px;padding:3px 6px}
 #project #pjtasks .olArrow{width:17px;flex:none;justify-content:center;padding:0}
 .olArrow::before{content:"";width:5px;height:5px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(-45deg)}
 .olArrow[aria-expanded=true]::before{transform:translateY(-2px) rotate(45deg)}
@@ -56,22 +60,22 @@ body #titlebar{background:var(--brand);gap:12px;font:13px "Segoe UI",sans-serif}
 #project #pjtasks button:hover{background:#edf4fa}
 #project #pjtasks .chosenObject{background:#d4e9f9;color:#0d456b;box-shadow:inset 2px 0 var(--focus)}
 #project #pjtabs,.econtrol{gap:0;padding:0}
-#project #pjtabs button{border:none;border-radius:0;box-shadow:none;background:transparent;padding:6px}
-#project #pjtabs .active{background:white;box-shadow:inset 0 -2px var(--focus);font-weight:600}
+#project #pjtabs button{font-weight:600;border:none;border-radius:0;box-shadow:none;background:transparent;padding:6px}
+#project #pjtabs .active{background:white;box-shadow:inset 0 -2px var(--focus);color:#094e84}
 #projedit,#pjpanel,.viewOptions{scrollbar-width:thin}
 #pjpanel h3,#pjdialog h3{font-size:12px;background:#e8eef3;border-color:#c7d4df;padding:5px 10px}
 :is(#project,#pjdialog) .pjrow{padding:0;font-size:12.5px;border-color:var(--line);grid-template-columns:46% 54%}
 :is(#project,#pjdialog) .pjrow>span{padding:5px 9px}
 .pjrow>span+span{border-left:1px solid var(--line);background:#f7f9fa;color:#243e55;min-height:100%;align-content:center}
 #project .pjbuttons{padding:6px 9px;gap:4px}
-#project .pjbuttons button{font:12px "Segoe UI",Arial,sans-serif;padding:4px 7px}
+#project .pjbuttons button{font:12px var(--font-ui);padding:4px 7px}
 #pjPerformance{margin:0;padding:6px 0;font-size:12px;border-top:0}
 #pjview,#elview{background:linear-gradient(#dae4ed,#fcfdfe)}
 #pjprobe{right:auto;top:auto;bottom:32px;left:12px;pointer-events:none;max-width:65%;border-left:3px solid var(--focus)}
 #project #pjscene>.pjbar:first-child,#elements #eltools{background:#fff;gap:4px}
 :is(#pjscene,#eltools) button[aria-pressed=true],:is(#pjscene,#eltools) button[aria-expanded=true]{background:var(--sel)}
-#project #pjscene>.pjbar:first-child :is(select,button){font:12px "Segoe UI",Arial,sans-serif;padding:4px 7px;height:28px}
-#project #pjscene>.pjbar:first-child label{font:12px "Segoe UI",Arial,sans-serif;margin-left:5px}
+#project #pjscene>.pjbar:first-child :is(select,button){font:12px var(--font-ui);padding:4px 7px;height:28px}
+#project #pjscene>.pjbar:first-child label{font:12px var(--font-ui);margin-left:5px}
 #project #pjscene>.pjbar:first-child button:not([aria-expanded=true]):not([aria-pressed=true]){border-color:transparent}
 #project #pjscene>.pjbar:first-child input{accent-color:#1763a3}
 #pjfoot{align-items:center;background:#234661}
@@ -87,7 +91,7 @@ body #titlebar{background:var(--brand);gap:12px;font:13px "Segoe UI",sans-serif}
 .viewOptions{flex:1;overflow:auto;min-height:0;background:white}
 .viewOptions[hidden]{display:none!important}
 .viewOptions:not([hidden]) ~ :is(#pjpanel,#elbody),#pjdialog:has(.viewOptions:not([hidden]))>:not(.viewOptions){display:none!important}
-:is(#project,#elements) .viewOptions>:is(label,div,p,output,header,footer){margin:0!important;padding:7px 10px;border-bottom:1px solid var(--line);font:13px "Segoe UI",Arial,sans-serif;color:var(--ui);text-transform:none;letter-spacing:0}
+:is(#project,#elements) .viewOptions>:is(label,div,p,output,header,footer){margin:0!important;padding:7px 10px;border-bottom:1px solid var(--line);font:13px var(--font-ui);color:var(--ui);text-transform:none;letter-spacing:0}
 :is(#project,#elements) .viewOptions>:is(header,footer,label){display:flex;align-items:center;justify-content:space-between;gap:6px}
 .viewOptions>:first-child{background:#e8eef4}
 .viewOptions input{width:auto;accent-color:#1763a3}
@@ -105,7 +109,7 @@ body #titlebar{background:var(--brand);gap:12px;font:13px "Segoe UI",sans-serif}
 #project #pjdialog .pjrow>input[disabled]{background:#f0f2f4;color:#71859a}
 #pjDialogBody{height:auto;flex:0 1 auto}
 #project #pjconfirm{padding:6px 14px}
-#pjwork aside:has(.viewOptions:not([hidden])) #pjtabs button,#elsettings:has(.viewOptions:not([hidden])) [data-model]{background:transparent;color:var(--ui);box-shadow:none;font-weight:400}
+#pjwork aside:has(.viewOptions:not([hidden])) #pjtabs button,#elsettings:has(.viewOptions:not([hidden])) [data-model]{background:transparent;color:var(--ui);box-shadow:none}
 @media(max-width:1100px){
  #project #pjCommands{padding:4px}
  .pjGroup{padding-right:4px;margin-right:4px}

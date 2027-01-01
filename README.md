@@ -65,4 +65,4 @@ Include a small reproducible case, its units and an expected result with a solve
 
 ## License
 
-Original GFEM code is released under the [MIT License](LICENSE). Third-party code, textures and material cards retain their individual terms. See [software notices](notices/), [material credits and editable sources](materials/NOTICES.md) and [environment assets](docs/media/MEDIA-ENV.md).
+Original GFEM code is released under the [MIT License](LICENSE). The interface bundles [Source Sans 3](notices/Source-Sans-3.txt) under the SIL Open Font License. Third-party code, textures and material cards retain their individual terms. See [software notices](notices/), [material credits and editable sources](materials/NOTICES.md) and [environment assets](docs/media/MEDIA-ENV.md).

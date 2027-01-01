@@ -20,9 +20,9 @@ function makeOrientationCube(view,align){
   svg{width:96px;height:96px;filter:drop-shadow(0 2px 2px #31415522)}
   polygon{pointer-events:fill;cursor:pointer;stroke:#526b80;stroke-width:1.2;stroke-linejoin:round}
   polygon:hover{fill:#94cff9;stroke:#125c92}
-  text{fill:#1d3345;text-anchor:middle;dominant-baseline:central;font:650 13px "Segoe UI",sans-serif}
+  text{fill:#1d3345;text-anchor:middle;dominant-baseline:central;font:650 13px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif}
   select{pointer-events:auto;cursor:pointer;background:#ffffffed;color:#213a4d;border:1px solid #9aafbf;
-   border-radius:4px;font:600 12px "Segoe UI",sans-serif;width:68px;height:26px;padding:0 5px}
+   border-radius:4px;font:600 12px "Source Sans 3 Variable", "Segoe UI", Arial, sans-serif;width:68px;height:26px;padding:0 5px}
   select:focus-visible{outline:2px solid #1263a3;outline-offset:1px}
   :host([data-size=small]) svg{width:76px;height:76px}
   :host([data-size=menu]) svg{display:none}

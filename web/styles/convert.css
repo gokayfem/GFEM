@@ -1,10 +1,10 @@
 #gfemSubpages #unitConverter{padding:0}
 #unitConverter #ucHeading{font-size:15px;font-weight:600}
 #unitConverter .ucBody{max-width:940px;padding:14px 18px 24px}
-#unitConverter label{display:grid;min-width:0;gap:4px;font:600 13px "Segoe UI",sans-serif;text-transform:none;letter-spacing:normal}
+#unitConverter label{display:grid;min-width:0;gap:4px;font:600 13px var(--font-ui);text-transform:none;letter-spacing:normal}
 #unitConverter .ucBody>label{max-width:250px}
 #unitConverter .ucFields{display:grid;grid-template-columns:minmax(0,1fr) 124px auto minmax(0,1fr) 124px auto;align-items:end;gap:8px;margin:12px 0 6px}
-#unitConverter :is(button,input,select){min-width:0;height:32px;font:13px "Segoe UI",sans-serif;padding:4px 8px;border-radius:2px;border:1px solid #9eafbf;background:white;color:#20374b}
+#unitConverter :is(button,input,select){min-width:0;height:32px;font:13px var(--font-ui);padding:4px 8px;border-radius:2px;border:1px solid #9eafbf;background:white;color:#20374b}
 #unitConverter :is(input,select){width:100%}
 #unitConverter input,#unitConverter td:last-child{font:14px Consolas,monospace}
 #unitConverter #ucResult{background:#f2f7fb}
