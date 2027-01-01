@@ -1,6 +1,11 @@
 name: Record shader previews
 on:
   workflow_dispatch:
+    inputs:
+      stress:
+        description: Record only the README stress orbit
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -10,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        id: [enamel, film]
+        id: ${{ fromJSON(inputs.stress && '["stress"]' || '["enamel","film"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -21,16 +26,16 @@ jobs:
       - run: |
           npm install --no-save --ignore-scripts playwright@1.56.1
           npm run build
-      - name: Sample the Media workspace
+      - name: Sample the workbench
         run: node tools/media/capture-shaders.cjs ${{ matrix.id }} --sample
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sample-${{ matrix.id }}
           path: ${{ runner.temp }}/${{ matrix.id }}/ui-*.png
           retention-days: 2
-      - name: Record the entire load cycle and prepare the GIF encoder
+      - name: Record the loop and prepare the GIF encoder
         run: |
-          cargo install gifski --version 1.34.0 --locked -j 2 > "$RUNNER_TEMP/gifski-build.log" 2>&1 &
+          cargo install gifski --version 1.34.0 --locked -j 3 > "$RUNNER_TEMP/gifski-build.log" 2>&1 &
           pid=$!
           node tools/media/capture-shaders.cjs ${{ matrix.id }}
           wait "$pid" || { cat "$RUNNER_TEMP/gifski-build.log"; exit 1; }
@@ -38,8 +43,10 @@ jobs:
         working-directory: ${{ runner.temp }}/${{ matrix.id }}
         run: |
           id=${{ matrix.id }}
-          cp scene-000.png "$id-poster.png"
-          gifski --quiet --fps 25 --width 1280 --quality 96 -o "$id.gif" scene-*.png
+          if [ "$id" != stress ]; then
+            cp scene-000.png "$id-poster.png"
+            gifski --quiet --fps 25 --width 1280 --quality 96 -o "$id.gif" scene-*.png
+          fi
           gifski --quiet --fps 25 --width 1550 --quality 96 -o "workbench-$id.gif" ui-*.png
           ls -lh *.gif
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

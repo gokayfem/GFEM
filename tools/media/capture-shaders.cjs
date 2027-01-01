@@ -10,12 +10,34 @@ const { resolve } = require('node:path')
 const { pathToFileURL } = require('node:url')
 const assert = require('node:assert/strict')
 
+// Rotate the camera with the ordinary orbit control. The solution, load,
+// stress scale and deformation magnification stay fixed for the whole loop.
+async function orbitStress(page, out, sample) {
+  await page.locator('#pjstatus').filter({hasText: 'Computed'}).waitFor()
+  assert.equal(await page.locator('#pjfield').inputValue(), 'vm')
+  await page.evaluate(() => document.fonts.ready)
+  const box = await page.locator('#pjink').boundingBox()
+  const x = box.x + box.width / 2, y = box.y + box.height / 2
+  await page.mouse.move(x, y)
+  await page.mouse.down()
+  const count = 150
+  for (const i of sample ? [0, 38, 74] : Array.from({length: count}, (_, n) => n)) {
+    const t = 2 * Math.PI * i / count
+    await page.mouse.move(x + 105 * Math.sin(t), y + 46 + 16 * Math.cos(t))
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(() => done()))))
+    await page.screenshot({path: resolve(out, 'ui-' + String(i).padStart(3, '0') + '.png'), scale: 'device'})
+    if (i % 30 === 0) console.log('stress', i)
+  }
+  await page.mouse.up()
+  assert.equal(await page.locator('#pjfield').inputValue(), 'vm')
+}
+
 async function record(id, sample) {
-  assert(['enamel', 'film'].includes(id))
+  assert(['enamel', 'film', 'stress'].includes(id))
   const out = resolve(process.env.RUNNER_TEMP, id)
   mkdirSync(out, { recursive: true })
   const url = pathToFileURL(resolve(__dirname, '../../dist/GFEM.html'))
-  url.hash = id === 'film' ? 'film' : 'media'
+  url.hash = id === 'stress' ? 'stress' : id === 'film' ? 'film' : 'media'
   const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] })
   try {
     const page = await browser.newPage({
@@ -25,6 +47,11 @@ async function record(id, sample) {
     page.on('pageerror', e => errors.push(e.message))
     page.setDefaultTimeout(60000)
     await page.goto(url.href)
+    if (id === 'stress') {
+      await orbitStress(page, out, sample)
+      assert.deepEqual(errors, [])
+      return
+    }
     await page.locator('#msPreview').waitFor()
     await page.waitForFunction(() => document.querySelector('#msClock')?.textContent.includes(' s'))
     assert.equal(await page.locator('#msEffect').inputValue(), id === 'film' ? 'Matte blue' : 'Shaded')

@@ -4,7 +4,9 @@ const U=GFEMMeasure,P=GFEMProject, $=id=>document.getElementById('pj'+id)
 const pretty=v=>JSON.stringify(v,null,2),json=JSON.stringify
 const mediaDemo=document.documentElement.dataset.startMedia==='yes'||['#media','#film'].includes(location.hash)
 if(mediaDemo)document.documentElement.dataset.startMedia='yes'
-const rotorDemo=mediaDemo||location.hash==='#rotor'||document.documentElement.dataset.demo==='rotor'
+const stressDemo=location.hash==='#stress'
+let initialStress=stressDemo
+const rotorDemo=stressDemo||mediaDemo||location.hash==='#rotor'||document.documentElement.dataset.demo==='rotor'
 const adaptiveDemo=location.hash==='#adaptive'||document.documentElement.dataset.demo==='adaptive'
 const storage=adaptiveDemo?'gfem-adaptive-demo-v1':rotorDemo?'gfem-rotor-demo-v1':'gfem-project-v1'
 let inspection
@@ -116,7 +118,7 @@ function dialog(title,action,build){
 }
 function store(s){
  try{
-  if(adaptiveDemo||mediaDemo)return
+  if(adaptiveDemo||mediaDemo||stressDemo)return
   if(!storeOK||P.storedValue(localStorage,storage)!==loadedKey)throw Error()
   localStorage.setItem(storage,s);loadedKey=s
   $('storage').textContent='Inputs saved in browser'
@@ -214,7 +216,7 @@ function open(){
  })
  menu($('type'),Object.entries(P.types))
  try{
-  if(mediaDemo||adaptiveDemo)storeOK=false
+  if(mediaDemo||adaptiveDemo||stressDemo)storeOK=false
   else loadedKey=P.storedValue(localStorage,storage)
   if(loadedKey)p=P.parse(loadedKey)
  }catch{storeOK=false}
@@ -224,7 +226,7 @@ function open(){
   if(adaptiveDemo){P.resolve(p,id).part.model.solver='pcg-mg';$('wire').checked=true}
  }else id=p.studies[0]?.id
  P.snapshot(p)
- $('storage').textContent=adaptiveDemo||mediaDemo?'Demo · Save project to keep edits':!storeOK?'Autosave unavailable · Save project':loadedKey?'Restored local project':'Autosave on edit'
+ $('storage').textContent=adaptiveDemo||mediaDemo||stressDemo?'Demo · Save project to keep edits':!storeOK?'Autosave unavailable · Save project':loadedKey?'Restored local project':'Autosave on edit'
  if(rotorDemo&&!loadedKey){
   $('wire').checked=false
   view.style.quality.value='fine'
@@ -787,6 +789,13 @@ self.onmessage=({data})=>{
   cache.set(id,{result,elapsed:data.elapsed,roundTrip:received-started,stats:data.stats})
   if(cache.size>8)cache.delete(cache.keys().next().value)
   tab='results';render()
+  if(initialStress){
+   initialStress=false
+   if($('field').querySelector('option[value=vm]')){
+    $('field').value='vm'
+    $('field').onchange()
+   }
+  }
   const missed=result.summary.converged===false
   const excursion=result.summary['Boundary envelope excursion · K']>1e-8
   if(result.summary.paused)return status('Paused at step '+result.summary.steps+' · Attach the checkpoint to resume.')
