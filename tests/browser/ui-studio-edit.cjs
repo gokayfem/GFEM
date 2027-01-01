@@ -1,0 +1,65 @@
+'use strict'
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright')
+const assert=require('node:assert/strict')
+const {pathToFileURL}=require('node:url')
+const {join}=require('node:path')
+
+async function run(){
+ const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',args:['--enable-unsafe-swiftshader']})
+ const page=await browser.newPage({viewport:{width:1440,height:900}})
+ page.setDefaultTimeout(5000)
+ const errors=[]
+ page.on('pageerror',err=>errors.push(err.message))
+ const geo=name=>page.locator('#geo'+name)
+ const recipe=async()=>JSON.parse(await geo('Recipe').inputValue())
+ const clean=async()=>assert.equal(await geo('Error').textContent(),'')
+ async function drag(target,dx,dy){
+  const box=await target.boundingBox()
+  assert(box,'Missing drag target '+target)
+  const x=box.x+box.width/2,y=box.y+box.height/2
+  await page.mouse.move(x,y)
+  await page.mouse.down()
+  await page.mouse.move(x+dx,y+dy,{steps:5})
+  await page.mouse.up()
+  await clean()
+ }
+ try{
+  await page.goto(pathToFileURL(join(__dirname,'../../dist/GFEM.html')).href)
+  await page.locator('#pages [data-page=geometry]').click()
+  await geo('Kind').selectOption('sphere')
+  await geo('Front').click()
+  const sphere=await recipe()
+  await page.locator('#geometry [data-panel=Objects]').click()
+  const position=axis=>geo('Objects').getByLabel('Position '+axis).inputValue().then(Number)
+  await geo('Tool').selectOption('move')
+  await drag(page.locator('.gs-gizmo [data-axis=X] path'),45,0)
+  assert(await position('X')>0)
+  assert.equal(await position('Y'),0)
+  assert.equal(await position('Z'),0)
+  await geo('Undo').click()
+  assert.equal(await position('X'),0)
+
+  await geo('Tool').selectOption('sculpt')
+  await page.getByLabel('Sculpt brush').selectOption('Inflate')
+  await drag(geo('Canvas'),35,0)
+  const sculpt=await recipe()
+  assert.equal(sculpt.kind,'mesh')
+  assert(sculpt.vertices.some(p=>Math.hypot(...p)>sphere.radius+.01),'Inflate should push vertices beyond the sphere')
+
+  await geo('Tool').selectOption('edit')
+  await page.getByLabel('Mesh element').selectOption('Face')
+  await drag(geo('Canvas'),6,-4)
+  const edited=await recipe()
+  assert.deepEqual(edited.triangles,sculpt.triangles)
+  const moved=edited.vertices.filter((p,i)=>p.some((v,j)=>Math.abs(v-sculpt.vertices[i][j])>1e-8))
+  assert.equal(moved.length,3,'A face drag should move exactly three vertices')
+  await geo('Undo').click()
+  assert.deepEqual(await recipe(),sculpt)
+  await geo('Undo').click()
+  assert.deepEqual(await recipe(),sphere)
+  await clean()
+  assert.deepEqual(errors,[])
+  console.log('Checked Studio Move, Inflate, mesh face drag and undo')
+ }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

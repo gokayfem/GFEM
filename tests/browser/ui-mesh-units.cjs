@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
@@ -63,8 +64,7 @@ async function run(){
   await confirm()
   assert.deepEqual((await saved()).parts.at(-1).geometry,{...pipe.geometry,radial:3})
 
-  await q('example').selectOption('mapped')
-  await click('addExample')
+  await openModel(page,'mapped','project')
   const original=(await saved()).parts.at(-1).model.nodes
   await click('rotate')
   await q('RotateAngle').fill('2 mm')

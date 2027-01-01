@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 // Run after build-web.js with the same Playwright settings as ui-camera.cjs.
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
@@ -20,13 +21,12 @@ async function run(){
    await page.locator('[data-page='+name+']').click()
    if(name==='project'){
     await id('new').click()
-    await id('example').selectOption('structural')
-    await id('addExample').click()
+    await openModel(page,'structural','project')
     await id('run').click()
     await id('cancel').waitFor({state:'hidden'})
     await id('field').selectOption('u')
    }else{
-    await id('type').selectOption('Hex8')
+    await openModel(page,'Hex8','elements')
     await id('quantity').selectOption('u')
    }
    await id('Render').click()

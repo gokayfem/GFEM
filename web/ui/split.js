@@ -97,13 +97,13 @@ splitter(outline,false,'Outline height',90)
 splitter(document.getElementById('tree'),false,'Resize details panel',90,document.getElementById('vsplit'))
 splitter(document.getElementById('outline'),true,'Resize model builder',295,document.getElementById('hsplit'))
 splitter(document.getElementById('elsettings'),true,'Resize editor',295,document.getElementById('elgrip'))
-for(const panel of document.querySelectorAll('.sp-main aside')){
+for(const panel of document.querySelectorAll('.sp-main aside,.gg-inspector')){
  const handle=document.createElement('div')
  handle.className='sDivider'
  panel.id=panel.closest('section').id+'-settings'
  panel.after(handle)
 }
-for(const panel of document.querySelectorAll('.sSettings,.sp-main aside')){
+for(const panel of document.querySelectorAll('.sSettings,.sp-main aside,.gg-inspector')){
  splitter(panel,true,'Settings width',295,panel.nextElementSibling)
 }
 })()

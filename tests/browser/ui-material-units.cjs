@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
 const {join}=require('node:path')
@@ -37,7 +38,7 @@ async function run(){
   await page.click('[data-page=elements]')
   const field=id=>page.locator('#elpropslist input[aria-describedby=elUnit'+id+']')
   const props=async()=>JSON.parse(await page.inputValue('#elsource')).props
-  await page.selectOption('#eltype','Beam2')
+  await openModel(page,'Beam2','elements')
   const before=await props()
   await field('E').fill('2 kg')
   await field('E').press('Tab')
@@ -47,7 +48,7 @@ async function run(){
    ['Beam2','E','199 GPa',199000],['Beam2','width','2 in',50.8],['Beam2','height','3 cm',30],
    ['Shell3','thickness','1 in',25.4],['Truss2','area','2 cm^2',200],['Spring2','k','2 kN/mm',2000]
   ]){
-   if(await page.inputValue('#eltype')!==type)await page.selectOption('#eltype',type)
+   if(await page.inputValue('#eltype')!==type)await openModel(page,type,'elements')
    await field(key).fill(input)
    assert.match(await page.innerText('#elUnit'+key),/^= /)
    await field(key).press('Enter')

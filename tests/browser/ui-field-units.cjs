@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
 const {join}=require('node:path')
@@ -41,8 +42,7 @@ async function run(){
   await units('base')
   await pj('new').click()
   async function solve(key){
-   await pj('example').selectOption(key)
-   await pj('addExample').click()
+   await openModel(page,key,'project')
    await pj('run').click()
    await pj('cancel').waitFor({state:'hidden'})
    assert.match(await pj('status').textContent(),/^Computed/)
@@ -98,7 +98,7 @@ async function run(){
   assert.equal(await title(),relative)
   assert.ok((await frame()).labels.includes('Mode shape'))
   await page.click('#pages [data-page=elements]')
-  await page.selectOption('#eltype','Hex20')
+  await openModel(page,'Hex20','elements')
   await page.waitForSelector('#elresults:enabled',{state:'attached'})
   await page.selectOption('#elquantity','u')
   await page.click('#elExtrema')

@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
@@ -29,8 +30,7 @@ async function run(){
   await click('pjnew')
   assert.deepEqual(errors,[])
   for(const key of ['thermal','impact']){
-   await select('pjexample',key)
-   await click('pjaddExample')
+   await openModel(page,key,'project')
    await click('pjrun')
    await page.locator('#pjcancel').waitFor({state:'hidden',timeout:45000})
    const s=await capture()
@@ -53,13 +53,13 @@ async function run(){
   const cut=await capture('elements')
   assert(cut.closed&&cut.size!==lug.size&&cut.hi===lug.hi)
   for(const key of ['Beam2','Truss3']){
-   await select('eltype',key)
+   await openModel(page,key,'elements')
    await solved()
    const s=await capture('elements')
    assert(s.valid&&s.lines&&!s.closed&&s.moved)
    assert.equal(s.size%(key==='Beam2'?16:192),0)
   }
-  await select('eltype','Impact')
+  await openModel(page,'Impact','elements')
   await solved()
   await page.locator('#elhistory input').evaluate(e=>{e.value=1;e.dispatchEvent(new Event('input'))})
   const history=await capture('elements')

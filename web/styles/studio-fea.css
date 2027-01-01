@@ -1,0 +1,13 @@
+dialog.gs-fea{width:min(94vw,560px);padding:18px;border:1px solid #afc1d1;border-radius:6px;color:#243749;background:white;font:14px/1.45 var(--font-ui);overflow-wrap:anywhere}
+.gs-fea::backdrop{background:#10243470}
+.gs-fea h3{margin:0;font-size:18px}
+.gs-fea p{margin:9px 0}
+.gs-fea h3+p+div{display:grid;grid-template-columns:1fr 1.8fr;gap:12px}
+.gs-fea label{min-width:0;font:600 13px/1.5 var(--font-ui);letter-spacing:normal;text-transform:none}
+.gs-fea :is(select,input){display:block;margin-top:3px;width:100%;padding:5px;border:1px solid #afc1d1;border-radius:3px}
+.gs-fea canvas{height:auto}
+.gs-fea-warning{padding:8px 10px;background:#fff5df;color:#68420c}
+.gs-fea [role=alert]{color:#a2351c}
+.gs-fea-actions{display:flex;justify-content:end;flex-wrap:wrap;gap:8px;margin-top:14px}
+.gs-fea-actions button:last-child{background:#1469a6;color:white}
+.gs-fea-actions button:disabled{opacity:.5}

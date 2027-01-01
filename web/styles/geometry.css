@@ -1,0 +1,58 @@
+#geometry[hidden],#geometry [hidden]{display:none!important}
+#geometry{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;min-height:410px;overflow:hidden;background:white;font:14px/1.35 var(--font-ui);color:#193752}
+#geometry :is(button,select,input,textarea){font:inherit;color:inherit;border:1px solid #bccdd9;background:white;border-radius:5px;min-width:0;min-height:29px;padding:4px 8px}
+#geometry :is(select,button){cursor:pointer;font-weight:600;width:auto;white-space:nowrap}
+#geometry button:hover:not(:disabled){background:#e4f4ff;border-color:#72a6ca}
+#geometry button:disabled{cursor:default;opacity:.45}
+#geometry button.gg-primary{background:#1165a3;color:white;border-color:#1165a3}
+#geometry button.gg-primary:hover:not(:disabled){background:#124b7c}
+#geometry :focus-visible{outline:2px solid #1785b5;outline-offset:1px}
+#geometry :is(.gg-tools,.gg-views,.gg-foot,.gg-review,.gg-apply,.gg-heading,.gg-metrics){display:flex;gap:7px;align-items:center;padding:8px 12px;overflow:auto;scrollbar-width:thin}
+#geometry .gg-tools{height:var(--commands);padding-block:4px;background:#f5f8fb;border-bottom:1px solid #becdd8}
+#geometry .gg-select{display:grid;gap:3px;font-size:12px;font-weight:600;letter-spacing:0;color:#36536c;text-transform:none;min-width:178px}
+#geometry #geoKind{font-size:14px;color:#163b58}
+#geometry .gg-divider{height:28px;min-width:1px;background:#c8d6e1;margin:0 3px}
+#geometry #geoChat{margin-left:auto}
+#geometry .gg-layout{display:grid;grid-template-columns:var(--sidebar) var(--divider) minmax(0,1fr);min-height:0}
+#geometry .gg-inspector{min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;border-right:1px solid #c0d0dc;background:white;font-size:13px}
+#geometry .gg-heading{justify-content:space-between;background:#eaf1f7;min-height:41px}
+#geometry .gg-scroll{overflow:auto;padding:12px;scrollbar-width:thin}
+#geometry .gg-title{display:grid;gap:4px;margin-bottom:12px}
+#geometry label{font:inherit;letter-spacing:normal;text-transform:none;color:inherit}
+#geometry .gg-apply{border-top:1px solid #d4e0e8}
+#geometry #geoBuild{flex:1}
+#geometry #geoAdvanced{margin:12px 0;border-top:1px solid #d4e0e8}
+#geometry summary{cursor:pointer;padding:9px 1px;font:600 13px var(--font-ui);color:#285778}
+#geometry textarea{width:100%;resize:vertical;font:12px/1.5 monospace;height:290px}
+#geometry #geoError{color:#a2351c;overflow-wrap:anywhere}
+#geometry .gg-main{display:flex;flex-direction:column;min-height:0;min-width:0}
+#geometry .gg-views{padding:5px 10px;height:var(--view-tools);flex:none;font-size:13px;border-bottom:1px solid #cfdae4}
+#geometry .gg-views label{display:flex;align-items:center;gap:5px;margin-left:6px}
+#geometry #geoWire{width:15px;min-height:15px;margin:0}
+#geometry .gg-stage{flex:1;min-height:100px;position:relative;overflow:hidden;background:radial-gradient(#bccfdd91 .75px,transparent 1px) center/19px 19px,linear-gradient(#f5f9fc,#deebf3)}
+#geometry canvas{display:block;position:absolute;inset:0;width:100%;height:100%;cursor:grab;background:transparent}
+#geometry canvas:active{cursor:grabbing}
+#geometry .gg-overlay,#geometry .gg-hint{position:absolute;pointer-events:none;color:#42637d;font-size:13px}
+#geometry .gg-overlay{left:16px;top:14px;display:grid;gap:2px;max-width:85%}
+#geometry .gg-overlay strong{color:#1b405b;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#geometry .gg-hint{bottom:10px;width:100%;text-align:center;font-size:12px}
+#geometry .gg-metrics{border-top:1px solid #cfdae4;font-size:12px;color:#4b6579;gap:22px;white-space:nowrap}
+#geometry .gg-metrics b{display:block;font-size:14px;color:#184064;font-variant-numeric:tabular-nums}
+#geometry .gg-review{background:#e7f5ff;flex-wrap:wrap;max-height:30%}
+#geometry #geoSummary{flex:1;min-width:120px}
+#geometry .gg-foot{height:var(--status);padding-block:4px;font-size:13px;justify-content:space-between;background:#edf3f8;border-top:1px solid #c6d4df;max-height:75px}
+#geometry #geoStats{white-space:nowrap}
+main.wideView #geometry .gg-layout{grid-template-columns:minmax(0,1fr)}
+main.wideView #geometry .gg-tools{display:none}
+main.wideView #geometry{grid-template-rows:minmax(0,1fr) auto}
+#geometry .gg-views .expandView{margin-left:auto;display:grid;place-items:center}
+@media(max-width:760px){
+ #geometry .gg-layout{display:flex;flex-direction:column-reverse}
+ #geometry .gg-inspector{height:40%}
+ #geometry .gg-heading,#geometry .gg-hint,#geometry #geoStats{display:none}
+ #geometry .gg-inspector{grid-template-rows:minmax(0,1fr) auto}
+ #geometry .gg-main{flex:1}
+ #geometry .gg-metrics{display:none}
+ #geometry .gg-overlay{top:4px;left:7px;font-size:11px}
+ #geometry .gg-overlay strong{font-size:13px}
+}

@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const {join}=require('node:path')
 const {pathToFileURL}=require('node:url')
@@ -16,8 +17,7 @@ async function main(){
   await page.goto(pathToFileURL(process.argv[2]||join(__dirname,'../../dist/GFEM.html')).href)
   await page.locator('[data-page=project]').click()
   assert.equal(await pj('messages').getAttribute('aria-expanded'),'false')
-  await pj('example').selectOption('mapped')
-  await pj('addExample').click()
+  await openModel(page,'mapped','project')
   await pj('run').click()
   await page.waitForFunction(()=>document.getElementById('pjstatus').textContent.includes('Computed'))
   await pj('file').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{')})

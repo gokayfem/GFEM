@@ -1,0 +1,17 @@
+#geometry .gs-objects{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;font-size:13px}
+#geometry .gs-objects[inert]{opacity:.65}
+#geometry .gs-object-bar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px}
+#geometry .gs-object-list{max-height:145px;overflow:auto;scrollbar-width:thin;border:1px solid #cddce7;border-radius:5px}
+#geometry .gs-object-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#geometry .gs-object-row.gs-active{background:#dcefff;color:#0a568d;box-shadow:inset 3px 0 #1678bc}
+#geometry .gs-object-row button{border:0;background:transparent;font-weight:400;color:inherit}
+#geometry .gs-object-row button:first-child{text-align:left;overflow:hidden;text-overflow:ellipsis}
+#geometry .gs-object-row button:first-child::before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;background:var(--gs-color);box-shadow:inset 0 0 0 1px #19375240}
+#geometry .gs-object-row.gs-active button:first-child{font-weight:650}
+#geometry .gs-object-row.gs-muted button:first-child{opacity:.55}
+#geometry .gs-object-row button:last-child{font-size:12px;color:#46647d}
+#geometry .gs-object-field,#geometry .gs-object-grid{display:grid;align-items:center;gap:4px;grid-template-columns:76px minmax(0,1fr)}
+#geometry .gs-object-grid{grid-template-columns:76px repeat(3,minmax(0,1fr));font-size:12px}
+#geometry .gs-object-grid b{text-align:center;color:#46647d}
+#geometry .gs-object-grid input{appearance:textfield;padding-inline:3px;width:100%;box-sizing:border-box}
+#geometry .gs-object-grid input::-webkit-inner-spin-button{appearance:none}

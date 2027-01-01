@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
@@ -28,8 +29,7 @@ async function run(){
   }
   await page.locator('[data-page=project]').click()
   await click('new')
-  await q('example').selectOption('bore')
-  await click('addExample')
+  await openModel(page,'bore','project')
   const original=await saved(),part=original.parts[0]
   assert.equal(part.geometry.radius,10)
   await preview()

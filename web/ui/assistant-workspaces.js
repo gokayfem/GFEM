@@ -8,11 +8,11 @@ byId('pages').addEventListener('click',e=>{
  const page=e.target.closest('[data-page]')?.dataset.page
  if(pages.has(page))opened.add(page)
 })
-const fields={
+const fields={geometry:'geoKind geoStats geoStatus',
  lab:'arch enhanced n field stressOutput counts',project:'pjfield pjUnits pjmeshStats',
- elements:'eltype elmode elquantity elwire eldots elmag',
- fluids:'flPreset flScheme flRes flDt flIterations flRho flNu flField flCount flTime',
- remesh:'rmexample rmmode rmlength rmcrease rmnodes rmtris rmquads rmarea rmcomponents',
+ elements:'eltitle elmode elquantity elwire eldots elmag',
+ fluids:'flCase flScheme flRes flDt flIterations flRho flNu flField flCount flTime',
+ remesh:'rmSource rmmode rmlength rmpreserve rmlimit rmdeviation rmcrease rmnodes rmtris rmquads rmarea rmcomponents',
  printing:'prSource prProfile prUp prMaterial prNozzle prLayer prWalls prFill prSize',
  import:'miCounts miDisplay miE miNu miSupport miMode miFx miFy miFz',
  motion:'motField motTime motForce motTorque motE motMode motScale',
@@ -26,7 +26,7 @@ function current(){
  return {workspace,label:pages.get(workspace),subpage}
 }
 function describe(){
- return [...pages].map(([workspace,label])=>({workspace,label,opened:opened.has(workspace),edits:workspace==='project'}))
+ return [...pages].map(([workspace,label])=>({workspace,label,opened:opened.has(workspace),edits:workspace==='project'||workspace==='geometry'}))
 }
 function inspect(workspace){
  if(!pages.has(workspace))throw Error('Unknown workspace. Use describe to see the available IDs.')

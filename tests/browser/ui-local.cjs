@@ -1,4 +1,5 @@
 // Browser check on built-in graded meshes. Optional GFEM_PREVIEW_DIR.
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
 const path=require('node:path')
@@ -21,10 +22,10 @@ const rows=require('../../examples/local-study.json')
    await p.screenshot({path:path.join(process.env.GFEM_PREVIEW_DIR,name+'.png')})
   }
   await p.click('[data-page=elements]')
-  await p.selectOption('#eltype','Modes');await solved()
+  await openModel(p,'Modes','elements');await solved()
   await p.getByLabel('Vibration mode').selectOption('3')
   await shot('v7-Modes')
-  await p.selectOption('#eltype','HardLocal');await solved()
+  await openModel(p,'HardLocal','elements');await solved()
   await p.selectOption('#elquantity','vm')
   await p.getByRole('button',{name:'Contact map'}).click()
   await p.getByLabel('History response').selectOption('forceZ')

@@ -21,7 +21,7 @@ function expand(on){
  }
  window.dispatchEvent(new Event('resize'))
 }
-for(const bar of main.querySelectorAll('#viewTools,#pjscene>.pjbar:first-child,#eltools,.sp-tools,.stage>.row:first-of-type')){
+for(const bar of main.querySelectorAll('#viewTools,#pjscene>.pjbar:first-child,#eltools,.sp-tools,.gg-views,.stage>.row:first-of-type')){
  const b=bar.querySelector('#pjfocus')||document.createElement('button')
  if(!b.id){
   b.id=bar.closest('section').id+'Focus'

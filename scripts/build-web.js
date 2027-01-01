@@ -18,7 +18,7 @@ const media = name => read('web/media/media-' + name + '.js')
 const example = name => json('examples/' + name + '.json')
 const scripts = parts => parts.join('\n;\n')
 const safe = value => JSON.stringify(value).replace(/</g, '\\u003c')
-const tabs = ['project', 'elements', 'fluids', 'remesh', 'motion', 'coupon', 'heat', 'import', 'points', 'printing']
+const tabs = ['project', 'elements', 'fluids', 'remesh', 'motion', 'coupon', 'heat', 'import', 'points', 'printing','geometry']
 
 // This function is embedded in the document. Defer parsing large fixtures until
 // first use and keep them out of the engine script copied to each worker.
@@ -112,7 +112,7 @@ function renderer(directory) {
     read('src/studies/bracket-study.js'),
     ...['project-chart', 'project-data', 'project-contact', 'project-actuator',
         'project-pressure', 'project-transform', 'case-combination', 'project-geometry',
-        'project-loads', 'project-log', 'project-support', 'outline', ...tabs.filter(name=>name!=='printing')].map(ui),
+        'project-loads', 'project-log', 'project-support', 'outline', ...tabs.filter(name=>!['printing','geometry'].includes(name))].map(ui),
     'const fieldShaders=' + safe([shader('field.vert'), shader('field.frag')]),
     ...['field-options', 'field-renderer', 'orientation', 'extrema', 'scope',
         'element-view', 'secondary', 'convert'].map(ui),
@@ -121,10 +121,16 @@ function renderer(directory) {
         'render', 'bake', 'topology', 'glb', 'export'].map(media),
     read('web/media/media.js'), ui('commands'), ui('workbench'), ui('split'), ui('workspace'),
     ...['print-preview', 'print-section', 'print-study', 'print-material', 'print-design', 'printing'].map(ui),
+    ...['primitives','profiles','curves','implicit','engine','remesh','mesh-ops','modifiers','scene','volume'].map(name=>read('src/geometry/'+name+'.js')),
+    'const solidSource='+safe(scripts([read('native/manifold/manifold.mjs').replaceAll('import.meta.url','self.location.href').replace('export default Module;',''),read('src/print/audit.js'),
+      read('src/print/intersections.js'),read('src/geometry/boolean.js'),read('src/geometry/float-solid.js'),ui('solid-worker')]))+
+      ',solidBinary='+safe(base64('native/manifold/manifold.wasm'))+',solidLicense='+safe(read('notices/Manifold.txt')),
+    ui('studio-solid'), 'const studioNormalShader='+safe(read('web/shaders/studio-normals.wgsl')), ui('studio-compute'),
+    ...['geometry-view','geometry-io','geometry-examples','geometry-editor','studio-reference','studio-demo','studio-radial','studio-edit','studio-glb','studio-material','studio-fea','studio-modifiers','studio-sculpt','studio-gizmo','studio-objects','geometry','study-commands','command-buttons'].map(ui),
     'const gfemGalleryAssets=' + safe(galleryAssets(directory)), ui('shader-gallery'),
     ...['agent-read','agent-plan','agent-results'].map(name=>read('src/project/'+name+'.js')),
     ...['assistant-workspaces','assistant-review','assistant-actions','assistant-connection',
-        'assistant-local','assistant-dock','assistant'].map(ui)
+        'assistant-local','assistant-preview','assistant-images','assistant-dock','assistant'].map(ui)
   ])
 }
 
@@ -139,7 +145,7 @@ function build(directory) {
       (_, file) => 'data:font/woff2;base64,' + base64('web/assets/fonts/' + file)) + style('base').replace(/svg/g, 'svg:not(.ico)'),
     SHELL: ['shell', 'secondary', 'bore', 'elements', 'spatial', 'catalog', 'check-ui',
             'guide', 'project', 'legacy-desktop', 'workbench', 'project-log', 'commands',
-            'split', 'subpages', 'material-units', 'measure', 'convert', 'media', 'shader-gallery', 'layout', 'workspace', 'inspector', 'printing','assistant'].map(style).join('\n'),
+            'split', 'subpages', 'material-units', 'measure', 'convert', 'media', 'shader-gallery', 'layout', 'workspace', 'inspector', 'printing','assistant','geometry','geometry-editor','studio','studio-material','studio-fea','studio-modifiers','studio-objects','command-buttons'].map(style).join('\n'),
     CAMERA: shader('camera').split('/// Focal')[0],
     PRINTCORE: scripts(require('./print-order.json').map(read)),
     CATALOG: template('catalog'),
@@ -152,7 +158,7 @@ function build(directory) {
     CONTROLLER: scripts([
       'globalThis.GFEMSources={};globalThis.GFEMPrintSources={}', media('sources'), media('fe'), media('bars'),
       read('src/materials/quantities.js'), ui('measure'), ui('subpages'), ui('icons'),
-      ui('ribbon'), ui('controller')
+      ui('command-icons'), ui('ribbon'), ui('controller')
     ]),
     RENDERER: renderer(directory)
   }

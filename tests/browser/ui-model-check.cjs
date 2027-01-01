@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 // Run against the generated bundle. Optional first argument points to an alternate build.
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
@@ -18,7 +19,7 @@ async function run(){
   page.setDefaultTimeout(10000)
   await page.goto(pathToFileURL(process.argv[2]||join(__dirname,'../../dist/GFEM.html')).href)
   await page.locator('#pages [data-page=elements]').click()
-  await page.selectOption('#eltype','Hex8')
+  await openModel(page,'Hex8','elements')
   await page.locator('#elsettings [data-model=json]').click()
   const source=page.locator('#elsource')
   const model=JSON.parse(await source.inputValue())

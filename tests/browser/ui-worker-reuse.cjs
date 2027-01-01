@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 // Exercise the built Project renderer with real solves and deterministic worker races.
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const {join}=require('node:path')
@@ -19,8 +20,7 @@ async function main(){
   const click=id=>pj(id).click()
   const status=()=>pj('status').innerText()
   await click('new')
-  await pj('example').selectOption('structural')
-  await click('addExample')
+  await openModel(page,'structural','project')
   await page.evaluate(()=>{
    // Hold selected requests before dispatch. Save the original callbacks so even
    // events already queued when terminate() ran can be replayed after a retry.

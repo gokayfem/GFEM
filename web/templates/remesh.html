@@ -1,7 +1,6 @@
 <section hidden id=remesh class=spatial>
  <div class=sp-bar>
-  <div class="casePicker"><strong>Surface Meshing</strong>
-  <select id=rmexample aria-label="Source surface"></select></div>
+  <select hidden id=rmexample aria-label="Source surface"></select>
   <button id=rmopen>Open OBJ</button><input hidden id=rmfile type=file accept=".obj">
   <button id=rmsave disabled>Export OBJ</button>
   <button id=rmshell disabled>Send to Elements</button>
@@ -9,14 +8,15 @@
  </div>
  <div class=sp-main>
   <aside>
-   <h3>Input surface</h3>
+   <h3>Input surface · <span id="rmSource" aria-label="Surface name"></span></h3>
    <label><span>Vertices</span><span id=rmvertices></span></label>
    <label><span>Faces</span><span id=rmfaces></span></label>
    <small>OBJ coordinates are in mm. Use triangles or quads with up to 30,000 vertices.</small>
    <h3>Meshing controls</h3>
    <label><span>Face type</span><select id=rmmode><option value=tri>Triangles</option><option selected value=mixed>Quad dominant</option><option value=quad>All quads</option></select></label>
    <label><span>Target edge (mm)</span><input id=rmlength type=number required min=0 step=any></label>
-   <label title="Retries up to five progressively finer meshes. This limit applies to sampled distances only."><span>Deviation limit (mm)</span><input id=rmlimit type=number min=0 step=any placeholder="Off"></label>
+   <label title="Keep source contours when the target mesh exceeds the sampled limit. This can increase vertex count."><span>Preserve shape</span><input id=rmpreserve type=checkbox checked></label>
+   <label title="Automatic limit is 5% of target edge length. Enter a distance to override it. With Preserve shape off, a limit retries up to five finer meshes."><span>Deviation limit (mm)</span><input id=rmlimit type=number min=0 step=any placeholder="Auto (5%)"></label>
    <label><span>Crease angle (°)</span><input id=rmcrease type=number required min=1 max=180 step=any value=45></label>
    <label><span>Iterations</span><input id=rmiterations type=number required min=1 max=80 value=16></label>
    <h3>Remeshed surface</h3>

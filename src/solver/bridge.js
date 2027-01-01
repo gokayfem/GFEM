@@ -10,6 +10,7 @@ function makeGFEM(bytes) {
     gfem_build_i: "dudDDDD",
     gfem_sample_i: "udddDD",
     gfem_iso: "ddddD",
+    gfem_surface: "duD",
     gfem_bushing: "dddD",
     gfem_pivot:"DD",
     gfem_sph_density:"duudD",

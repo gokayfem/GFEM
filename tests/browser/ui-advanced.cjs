@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 // Run after build-web.js. Pass a standalone HTML bundle as argv[2] to test a distribution.
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
@@ -38,7 +39,7 @@ async function run(){
   }
   const choose=async k=>{
    const before=workers
-   await el('type').selectOption(k)
+   await openModel(page,k,'elements')
    await solved()
    if(examples[k]?.steps||examples[k]?.transient||k==='Pin'||k==='Refined')assert(workers>before,k)
   }

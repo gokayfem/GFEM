@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 // Run after build-web.js. Launches a new isolated profile and compares worker exports to Node.
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const {join}=require('node:path')
@@ -37,8 +38,7 @@ async function main(){
   await picker.setFiles({name:'case.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(data))})
  }
  const add=async key=>{
-  await pj('example').selectOption(key)
-  await click('addExample')
+  await openModel(page,key,'project')
   assert.match(await current().innerText(),/Not run/,await status())
   return Number(await current().getAttribute('data-study'))
  }

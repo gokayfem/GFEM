@@ -131,11 +131,11 @@ section.secondary {
 #motion .stage label:has(#motWire) {margin-left:auto}
 #motion .panel label:has(#motMode) {display:block; margin:10px 0; border:0}
 #motion #motMode, #points #ptModel {width:100%; margin:4px 0}
-#motion svg {
+#motion svg:not(.ico) {
  width:calc(100% - 24px); margin:0 12px; height:98px; flex:none;
  background:repeating-linear-gradient(#fff,#fff 23px,#dce4ea 24px);
 }
-#motion svg path {fill:none; stroke-width:2; vector-effect:non-scaling-stroke}
+#motion svg:not(.ico) path {fill:none; stroke-width:2; vector-effect:non-scaling-stroke}
 #motRamp {height:10px; flex:1; background:linear-gradient(90deg,#192cc0,#076aff,#00bef5,#00dcca,#48d33f,#cde52c,#ffd52b,#ff7623,#dd251c)}
 #motScale {margin-left:auto}
 #cpSolid {flex:.7; min-height:115px}

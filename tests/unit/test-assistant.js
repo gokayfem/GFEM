@@ -44,7 +44,11 @@ assert.equal(copy.project.parts[1].geometry.radius,12)
 near(inspect(copy.project,copy.studyId).applied.forceN[0],1000)
 let state={document:'test',revision:1,project:original,studyId:2}
 let writes=0,cards=0
-const r=create({read:()=>state,onReview(){cards++},onChange(){},commit(doc,rev,p,id){
+const r=create({read:()=>state,onReview(summary,candidate){
+ assert.equal(candidate.project.studies.some(s=>s.id===candidate.studyId),true)
+ assert(!('project' in summary))
+ cards++
+},onChange(){},commit(doc,rev,p,id){
  assert.equal(doc,state.document)
  assert.equal(rev,state.revision)
  writes++
@@ -52,6 +56,7 @@ const r=create({read:()=>state,onReview(){cards++},onChange(){},commit(doc,rev,p
 }})
 const req={document:'test',baseRevision:1,studyId:2,requestId:'one',operations}
 const a=r.stage(req,'mcp')
+assert(!('project' in a)&&!('candidate' in a))
 assert.equal(r.stage(req,'mcp').proposalId,a.proposalId)
 assert.equal(cards,1)
 assert.equal(writes,0)

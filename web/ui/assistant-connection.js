@@ -45,7 +45,7 @@ function create({onState,onEvent,onCall}){
   }
  }
  return {available:!!key,connect,disconnect,
-  prompt({turnId,text,context}){write({type:'prompt',turnId,text,context})},
+  prompt({turnId,text,context,images}){write({type:'prompt',turnId,text,context,images})},
   abort(){if(ready)write({type:'abort'})},
   allowExternal(enabled){external=enabled===true;write({type:'external',enabled:external})}
  }

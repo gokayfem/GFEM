@@ -32,14 +32,12 @@
 #gfemChat .agent-card ul{padding-left:18px;margin:10px 0}
 #gfemChat .agent-card li+li{margin-top:5px}
 #gfemChat .agent-footer{padding:9px 12px 12px;background:white;border-top:1px solid var(--line);max-height:48%;overflow:auto}
-#gfemChat [data-ref=suggestions]{margin-bottom:9px}
+#gfemChat [data-ref=suggestions],#gfemChat .gs-critique{margin-bottom:9px}
 #gfemChat [data-ref=suggestions] button{font-size:12.5px;border-radius:12px;padding:3px 8px}
 #gfemChat .agent-box{border:1px solid #8ea8bb;border-radius:8px;padding:9px;background:white}
 #gfemChat .agent-box:focus-within{border-color:#1b71b5;box-shadow:0 0 0 2px #dceffe}
 #gfemChat textarea{display:block;width:100%;resize:vertical;min-height:44px;max-height:20vh;font-size:14px;font-weight:400;padding:0 2px;border:none;outline:none}
 #gfemChat .agent-controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
-#gfemChat .agent-controls label{display:flex;align-items:center;gap:3px;margin-right:auto;font-size:12px;letter-spacing:normal;color:#39546c}
-#gfemChat .agent-controls input{margin:0}
 #gfemChat .agent-grip{position:absolute;top:0;bottom:0;left:-4px;width:7px;cursor:col-resize;touch-action:none}
 #gfemChat .agent-grip:is(:hover,:focus-visible){background:#82b7dd}
 @media(min-width:1100px){
@@ -52,3 +50,21 @@
 @media(max-width:910px){#titlebar #gfemAssistant span{display:none}}
 @media(max-width:540px){#gfemChat{width:100vw}#titlebar #gfemAssistant{padding:2px!important}}
 .gfem-located{outline:3px solid #d88013!important;outline-offset:2px}
+#titlebar #gfemMcpAccess[hidden]{display:none}
+#titlebar #gfemMcpAccess{display:flex;align-items:center;gap:4px;font-size:12px;color:inherit}
+#gfemChat .agent-controls select{margin-right:auto}
+#gfemChat .agent-model{margin:8px 0;border:1px solid #cbdce9;border-radius:8px;overflow:hidden;background:#f3f8fc;white-space:normal}
+#gfemChat .agent-model figcaption,#gfemChat .agent-key{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;padding:7px 9px;color:#405975;font-size:12px}
+#gfemChat .agent-model figcaption{justify-content:space-between;font-weight:600}
+#gfemChat .agent-model button{font-size:12px;padding:3px 7px}
+#gfemChat .agent-model button+button{margin-left:3px}
+#gfemChat .agent-model canvas{display:block;position:static;width:100%;height:auto;aspect-ratio:1.8;cursor:grab;touch-action:none;background:radial-gradient(#bed5e5 0.7px,transparent 1px) center/14px 14px}
+#gfemChat .agent-model canvas:active{cursor:grabbing}
+#gfemChat .agent-model canvas:focus-visible{outline-offset:-2px}
+#gfemChat .agent-key{background:#fff;border-top:1px solid #dbe7ef}
+#gfemChat .agent-key span:before{content:'';display:inline-block;width:9px;height:9px;background:var(--swatch);border-radius:2px;margin-right:4px}
+#gfemChat .agent-images{display:flex;flex-wrap:wrap;gap:5px}
+#gfemChat .agent-images:not(:empty){margin-bottom:6px}
+#gfemChat .agent-images img{display:block;width:68px;height:52px;object-fit:contain;background:white;border-radius:4px}
+#gfemChat .agent-images button{display:flex;align-items:flex-start;padding:2px 4px 2px 2px;gap:2px}
+#gfemChat [data-ref=imageHint]{display:block;margin-bottom:6px;font-size:12px;color:#405975}

@@ -1,0 +1,18 @@
+#geoParams .ge-editor {color:#1b3d55;font-size:13px;line-height:1.35}
+#geoParams .ge-stack {display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+#geoParams .ge-editor details {border-top:1px solid #dce5ea;margin:0;padding:0;min-width:0}
+#geoParams .ge-editor summary {margin:0;padding:7px 0;color:inherit;cursor:pointer;font:inherit;font-weight:600;text-transform:capitalize}
+#geoParams .ge-editor details>.ge-stack {padding-bottom:6px}
+#geoParams .ge-editor label {display:grid;align-items:center;gap:4px;min-width:0;color:inherit;font:inherit;letter-spacing:normal;text-transform:none;margin:0}
+#geoParams .ge-editor .ge-field {grid-template-columns:1fr 48%}
+#geoParams .ge-editor :is(input,select,button) {font:inherit;min-width:0;width:100%;padding:4px 5px;margin:0;height:28px;box-sizing:border-box;color:inherit;background:white;border:1px solid #bccdd7;border-radius:4px}
+#geoParams .ge-editor button {cursor:pointer;background:#f4f8fa}
+#geoParams .ge-editor button:hover:enabled {background:#e3eff7;border-color:#7c9aac}
+#geoParams .ge-editor button:disabled {opacity:.45;cursor:default}
+#geoParams .ge-vector {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 5px}
+#geoParams .ge-vector>span {grid-column:1/-1}
+#geoParams .ge-vector label {grid-template-columns:auto minmax(0,1fr);font-size:12px}
+#geoParams .ge-coords {display:grid;align-items:center;gap:3px}
+#geoParams .ge-coords span, #geoParams .ge-editor small {color:#506a7c;font-size:12px}
+#geoParams .ge-coords input, #geoParams .ge-vector input {padding-inline:3px;appearance:textfield}
+#geoParams :is(.ge-coords,.ge-vector) input::-webkit-inner-spin-button {appearance:none}

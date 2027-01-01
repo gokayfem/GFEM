@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 // Build GFEM.html first. Set PLAYWRIGHT_MODULE to a local Playwright installation.
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const {pathToFileURL}=require('node:url')
@@ -26,7 +27,7 @@ async function run(){
    await q('status').filter({hasText:/Computed|failed/i}).waitFor()
    assert.match(await q('status').innerText(),/^Computed/)
   }
-  const add=async k=>{await q('example').selectOption(k);await click('addExample')}
+  const add=async k=>{await openModel(page,k,'project')}
   const boundary=q('BoundaryTable').locator('tbody tr')
   await click('Boundaries')
   assert.equal(await boundary.count(),2)

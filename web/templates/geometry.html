@@ -1,0 +1,59 @@
+<section id="geometry" hidden aria-label="Geometry Generation">
+ <div class="gg-tools" role="group" aria-label="Geometry commands">
+  <label class="gg-select">Active shape
+   <select id="geoKind" aria-label="Geometry type">
+    <optgroup label="Solids"><option value="cylinder">Cylinder</option><option value="sleeve">Sleeve</option><option value="sphere">Sphere</option><option value="ellipsoid">Ellipsoid</option></optgroup>
+    <optgroup label="Paths"><option value="bezier">Bézier curve</option><option value="spline">Catmull–Rom spline</option></optgroup>
+    <optgroup label="Profile operations"><option value="extrude">Extrude</option><option value="revolve">Revolve</option><option value="loft">Loft</option><option value="sweep">Sweep</option></optgroup>
+    <optgroup label="Surfaces"><option value="mesh">Triangle mesh</option><option value="implicit">Implicit · SDF</option></optgroup>
+   </select>
+  </label>
+  <div class="gs-cluster"><span>Scene</span>
+   <button id="geoNew" title="Start with a cylinder">New</button>
+   <button id="geoOpen">Open file</button><input id="geoFile" type="file" hidden accept=".json,.stl,.obj">
+   <button id="geoSave">Save recipe</button>
+   <button id="geoReference">Reference</button>
+  </div>
+  <div class="gs-cluster"><span>History</span><button id="geoUndo" disabled>Undo</button><button id="geoRedo" disabled>Redo</button></div>
+  <div class="gs-cluster"><span>Prepare</span><button id="geoCombine">Combine solids</button><button id="geoFEA">Volume mesh</button><button id="geoPrint">Open in Print</button></div>
+  <div class="gs-cluster"><span>Export</span><button id="geoOBJ">OBJ</button><button id="geoSTL">STL</button><button id="geoGLB" title="Export visible objects with finishes">GLB</button></div>
+  <button id="geoChat" class="gg-primary">Ask OMP</button>
+ </div>
+ <div class="gg-layout">
+  <div class="gg-inspector inspector">
+   <div class="gs-tabs" aria-label="Inspector sections">
+    <button data-panel="Objects">Scene</button><button data-panel="Shape" aria-pressed="true">Shape</button><button data-panel="Modifiers">Modifiers</button><button data-panel="Material">Finish</button>
+   </div>
+   <div class="gg-scroll">
+    <div id="geoObjects" hidden></div>
+    <div id="geoModifiers" hidden></div>
+    <div id="geoMaterial" hidden></div>
+    <div id="geoShape">
+    <label class="gg-title">Name<input id="geoName" maxlength="120"></label>
+    <div id="geoParams"></div>
+    <details id="geoAdvanced"><summary>Recipe JSON</summary><textarea id="geoRecipe" aria-label="Geometry recipe JSON" spellcheck="false"></textarea></details>
+    </div>
+    <div id="geoError" role="alert"></div>
+   </div>
+   <div class="gg-apply"><button id="geoReset">Reset</button><button class="gg-primary" id="geoBuild">Update geometry</button></div>
+  </div>
+  <div class="gg-main">
+   <div class="gg-views">
+    <select id="geoMode" aria-label="Viewport shading"><option value="rendered">Rendered</option><option value="material">Material</option><option value="matcap">MatCap</option><option value="solid">Solid</option><option value="wireframe">Wireframe</option><option value="quality">Triangle quality</option></select>
+    <select id="geoTool" aria-label="Interaction tool"><option value="select">Select</option><option value="move">Move</option><option value="rotate">Rotate</option><option value="scale">Scale</option><option value="edit">Edit mesh</option><option value="sculpt">Sculpt</option></select>
+    <button id="geoFit" title="Fit to view (F)">Fit</button><button id="geoSolo" aria-pressed="false" title="Isolate the selected object in this view only (/)">Isolate</button><div class="gs-directions" role="group" aria-label="View direction"><button id="geoIso">Iso</button><button id="geoFront">Front</button><button id="geoTop">Top</button><button id="geoRight">Right</button></div>
+    <label><input type="checkbox" id="geoWire"> Mesh</label>
+   </div>
+   <div class="gg-stage">
+    <canvas id="geoCanvas" aria-label="Interactive geometry viewport" tabindex="0"></canvas>
+    <div class="gg-overlay"><strong id="geoLabel"></strong><span id="geoSize"></span></div>
+    <div id="geoIsolated" hidden>Isolated view · Exports use the full scene</div>
+    <span id="geoQuality" hidden></span>
+    <div class="gg-hint">Drag to orbit · Shift + drag to pan · Scroll to zoom</div>
+   </div>
+   <div class="gg-review" hidden id="geoReview"><span id="geoSummary"></span><button id="geoDiscard">Discard</button><button class="gg-primary" id="geoApply">Use geometry</button></div>
+   <div class="gg-metrics" id="geoMetrics"></div>
+  </div>
+ </div>
+ <div class="gg-foot"><span role="status" id="geoStatus"></span><span id="geoBackend"></span><span id="geoStats"></span></div>
+</section>

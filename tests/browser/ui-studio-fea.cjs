@@ -1,0 +1,45 @@
+'use strict'
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
+const assert=require('node:assert/strict')
+const {pathToFileURL}=require('node:url')
+const {join}=require('node:path')
+
+async function run(){
+ const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',args:['--enable-unsafe-swiftshader']})
+ const page=await browser.newPage({viewport:{width:1440,height:900}})
+ page.setDefaultTimeout(5000)
+ const errors=[]
+ page.on('pageerror',err=>errors.push(err.message))
+ const project=()=>page.evaluate(()=>GFEMAgentProject.read().project)
+ try{
+  await page.goto(pathToFileURL(join(__dirname,'../../dist/GFEM.html')).href)
+  await page.locator('#pages [data-page=geometry]').click()
+  await page.locator('#geoKind').selectOption('cylinder')
+  await page.locator('#geoFEA').click()
+  const dialog=page.getByRole('dialog',{name:'Volume mesh'})
+  const preview=dialog.getByLabel('Projected exterior mesh preview')
+  const replace=dialog.getByRole('button',{name:'Replace Project'})
+  await preview.waitFor()
+  const original=await project()
+  await dialog.getByLabel(/Longest side/).fill('8')
+  assert(await replace.isDisabled())
+  assert.equal(await preview.count(),0)
+  await dialog.getByRole('button',{name:'Preview mesh'}).click()
+  await preview.waitFor()
+  await dialog.getByLabel('Isotropic material').selectOption({label:'Aluminum 6063-T6'})
+  await replace.click()
+  await page.locator('#pjundo').waitFor()
+  const {parts,studies}=await project()
+  assert.deepEqual(studies.map(s=>s.kind),['structural'])
+  assert.equal(parts.length,1)
+  const {model}=parts[0]
+  assert(model.elements.length>0&&model.elements.every(e=>e.type==='Hex8'))
+  assert.match(model.notes,/8 divisions · Aluminum 6063-T6/)
+  assert.deepEqual(model.props,{E:68900,nu:.33,rho:2.7e-9})
+  await page.locator('#pjundo').click()
+  assert.deepEqual(await project(),original)
+  assert.deepEqual(errors,[])
+  console.log('Checked cylinder mesh preview, aluminum Project replacement and Undo')
+ }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

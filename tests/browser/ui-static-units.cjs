@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
@@ -13,7 +14,7 @@ async function run(){
   const errors=[]
   page.on('pageerror',e=>errors.push(e.stack))
   await page.goto(pathToFileURL(process.argv[2]||join(__dirname,'../../dist/GFEM.html')).href)
-  const q=id=>page.locator('#'+id),load=k=>q('example').selectOption(String(k))
+  const q=id=>page.locator('#'+id),load=k=>openModel(page,String(k),'lab')
   const tab=k=>page.locator('#ribbon [data-tab='+k+']').click()
   const edit=async(id,value,n)=>{
    await q(id).fill(value)

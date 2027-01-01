@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const {pathToFileURL}=require('node:url')
 const {join}=require('node:path')
@@ -15,8 +16,7 @@ async function run(){
   const pj=k=>page.locator('#pj'+k)
   const field=label=>pj('panel').getByLabel(label,{exact:true})
   const add=async key=>{
-   await pj('example').selectOption(key)
-   await pj('addExample').click()
+   await openModel(page,key,'project')
   }
   const set=async(label,suffix,expected)=>{
    await field(label).fill(suffix)

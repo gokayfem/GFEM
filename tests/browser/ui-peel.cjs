@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const {join}=require('node:path')
 const {pathToFileURL}=require('node:url')
@@ -23,7 +24,7 @@ async function run(){
    const open=()=>el('Peel').click()
    await tab(prefix==='el'?'elements':'project')
    if(prefix==='el'){
-    await el('type').selectOption('Hex20')
+    await openModel(page,'Hex20','elements')
     await el('quantity').selectOption('bc')
    }
    await open()
@@ -54,7 +55,7 @@ async function run(){
    await center(prefix)
    if(prefix==='el'){
     assert(await el('probe').getByRole('button',{name:'Restrain'}).isVisible())
-    await el('type').selectOption('Quad8')
+    await openModel(page,'Quad8','elements')
     assert(await el('Peel').isDisabled())
    }
   }

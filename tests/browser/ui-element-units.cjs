@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const {pathToFileURL}=require('node:url')
 const {join}=require('node:path')
@@ -22,7 +23,7 @@ async function run(){
    await input.press('Tab')
   }
   async function example(name){
-   await el('type').selectOption(name)
+   await openModel(page,name,'elements')
    await page.waitForSelector('#elresults:enabled',{state:'attached'})
    await page.click('#elsettings [data-model=bc]')
   }

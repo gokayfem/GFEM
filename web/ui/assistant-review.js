@@ -44,7 +44,8 @@ function create({read,commit,onReview,onChange}){
   const row={id,document,revision:baseRevision,studyId,signature,candidate,source,state:'pending',expiry:Date.now()+10*60*1000}
   records.set(id,row);requests.set(key,id)
   const summary={...receipt(row),document,changes:candidate.changes}
-  onReview(summary)
+  // Geometry stays local. Only the receipt and change list cross the connection.
+  onReview(summary,candidate)
   return summary
  }
  function status(id,source){

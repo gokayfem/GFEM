@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
@@ -71,8 +72,7 @@ async function run(){
   await shot('weighted')
   await view('solid')
 
-  await id('Source').selectOption('block')
-  await id('Use').click()
+  await openModel(page,'block','printing')
   await block('Test block')
   assert.equal(await id('Rank').locator('button').count(),6)
   await id('Wire').check()

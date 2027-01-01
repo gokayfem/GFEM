@@ -4,7 +4,7 @@ function dockViewOptions(el,button,p){
  const parent=el('panel')||el('body')||el('fit')
  parent.before(p)
  button.setAttribute('aria-controls',p.id)
- if(typeof icon==='function')button.insertAdjacentHTML('afterbegin',icon(button.id.endsWith('Peel')?'mesh':'stress',16))
+ if(typeof commandIcon==='function')button.insertAdjacentHTML('afterbegin',commandIcon(button.id.endsWith('Peel')?'mesh':'stress',16))
  function toggle(open){
   p.hidden=!open;button.setAttribute('aria-expanded',String(open))
   if(open){

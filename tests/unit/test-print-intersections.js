@@ -37,3 +37,20 @@ for(const faces of [new Array(200001),[[0,1,9]],[[0,0,2]]]){
  assert.ok(result.warning)
 }
 console.log('Print intersection checks passed')
+
+// Pairs that span different tree leaves must be found exactly once.
+const tiles={vertices:[],faces:[]}
+for(let i=0;i<32;i++){
+ const offset=tiles.vertices.length
+ tiles.vertices.push(...base.map(([x,y,z])=>[x+8*i,y,z]))
+ tiles.faces.push([offset,offset+1,offset+2])
+}
+tiles.vertices.push([-1,1,-1],[260,1,-1],[130,1,2])
+tiles.faces.push([96,97,98])
+const all=check(tiles)
+const expected=[]
+for(let i=0;i<32;i++)if(check({vertices:tiles.vertices,faces:[tiles.faces[i],tiles.faces[32]]}).pairs)expected.push(i)
+assert(expected.length>8)
+assert.equal(all.complete,true)
+assert.equal(all.pairs,expected.length)
+assert.deepEqual(all.badFaces,[...expected,32])

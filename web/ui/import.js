@@ -272,7 +272,9 @@ el('File').onchange=async e=>{
   load(await f.text(),f.name)
  }catch(err){message('Could not open '+f.name+'. '+err.message,true)}
 }
-el('Download').onclick=()=>downloadText('arch.msh',demoMSH)
-el('Demo').onclick=()=>load(demoMSH,'Sample arch')
-el('Demo').onclick()
+document.getElementById('import').addEventListener('gfem:open-example',e=>{
+ if(e.detail==='download')downloadText('arch.msh',demoMSH)
+ else load(demoMSH,'Sample arch')
+})
+load(demoMSH,'Sample arch')
 })()

@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
 const {join}=require('node:path')
@@ -20,12 +21,11 @@ async function run(){
    const btn=id('Extrema'),field=id(prefix==='pj'?'field':'quantity')
    if(prefix==='pj'){
     await id('new').click()
-    await id('example').selectOption('structural')
-    await id('addExample').click()
+    await openModel(page,'structural','project')
     await id('run').click()
     await id('cancel').waitFor({state:'hidden'})
    }else{
-    await id('type').selectOption('Hex20')
+    await openModel(page,'Hex20','elements')
     await page.locator('#elresults:enabled').waitFor({state:'attached'})
    }
    await field.selectOption('u')

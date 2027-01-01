@@ -56,12 +56,16 @@ function call(ws, source, name, args, turnId) {
   })
 }
 
-async function prompt(ws, {turnId, text, context}) {
+async function prompt(ws, {turnId, text, context, images=[]}) {
   const s = ws.data
   const error = t => send(ws, {type:'error',turnId,text:t})
   if (s.turn) return error('Wait for the previous turn to finish.')
   if (typeof turnId !== 'string' || typeof text !== 'string' || !text.trim() || text.length > 8000)
     return error('Send a question of up to 8,000 characters.')
+  if (!Array.isArray(images) || images.length > 3 || images.some(i =>
+    i?.type !== 'image' || i.mimeType !== 'image/jpeg' || typeof i.data !== 'string' ||
+    i.data.length > 2*1024*1024 || i.data.length%4 || !i.data.startsWith('/9j/') || /[^A-Za-z0-9+/=]/.test(i.data)))
+    return error('Invalid reference images. Attach up to three images.')
   s.turn = turnId
   s.cancelled = false
   try {
@@ -75,7 +79,8 @@ async function prompt(ws, {turnId, text, context}) {
       })
     }
     if (ws !== active) { await s.session.dispose(); return }
-    if (!s.cancelled) await s.session.prompt(text,context)
+    if (images.length && !s.session.supportsImages) return error('Choose an OMP model with image input and reconnect.')
+    if (!s.cancelled) await s.session.prompt(text,context,images.map(({data})=>({type:'image',mimeType:'image/jpeg',data})))
     send(ws,{type:'done',turnId})
   } catch (e) {
     if (s.cancelled) send(ws,{type:'done',turnId})
@@ -115,7 +120,7 @@ Bun.serve({
     return new Response(null,{status:404})
   },
   websocket:{
-    maxPayloadLength:262144, idleTimeout:0,
+    maxPayloadLength:7*1024*1024, idleTimeout:0,
     open(ws) {
       if (active) return ws.close(1008,'Already paired')
       active = ws
@@ -149,4 +154,4 @@ Bun.serve({
   }
 })
 console.log('Open this private URL in one window. Keep the fragment secret.\n'+origin+'/#assistant='+pairKey)
-console.log(externalKey ? 'MCP requires Allow MCP in the paired panel.' : 'MCP is off. Set GFEM_MCP_TOKEN before launch to enable pairing.')
+console.log(externalKey ? 'MCP requires Allow MCP in the paired workbench title bar.' : 'MCP is off. Set GFEM_MCP_TOKEN before launch to enable pairing.')

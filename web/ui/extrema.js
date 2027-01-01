@@ -17,7 +17,7 @@ function makeFieldExtrema(el,peel,rebuild,formatSample){
  toggle.type='button'
  toggle.id=el('fit').id.slice(0,-3)+'Extrema'
  toggle.textContent='Min/Max'
- if(typeof icon==='function')toggle.insertAdjacentHTML('afterbegin',icon('extrema',16))
+ if(typeof commandIcon==='function')toggle.insertAdjacentHTML('afterbegin',commandIcon('extrema',16))
  toggle.setAttribute('aria-pressed','false')
  toggle.disabled=true
  peel.after(toggle)

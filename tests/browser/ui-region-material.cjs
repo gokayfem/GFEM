@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
@@ -22,7 +23,7 @@ async function run(){
   const regions=()=>page.locator('[data-model=regions]').click()
   const mode=async()=>{await regions();await rg('Purpose').selectOption('material')}
   await page.locator('[data-page=elements]').click()
-  await el('type').selectOption('Hex8')
+  await openModel(page,'Hex8','elements')
   const old=await save()
   await mode()
   await rg('CellIDs').fill('20')

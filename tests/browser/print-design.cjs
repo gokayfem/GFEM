@@ -42,16 +42,18 @@ module.exports=async function(page,shot){
   assert.equal(await id('3MF').isEnabled(),true,await id('Issues').textContent())
  }
  await tab('Design')
+ await design.locator('select').selectOption('lattice')
  const weighted=design.getByRole('checkbox',{name:'Use source stress'})
  await weighted.check()
- await generate('Generate lattice','Stress-weighted lattice')
+ await generate('Generate part','Stress-weighted lattice')
  assert.equal(await id('Size').textContent(),'65 × 33 × 3 mm')
  await shot('lattice')
 
  await tab('Design')
  assert(await weighted.isDisabled())
  assert.equal(await weighted.isChecked(),false)
- await generate('Generate cantilever','SIMP surface')
+ await design.locator('select').selectOption('topology')
+ await generate('Generate part','SIMP surface')
  assert.match(await id('Issues').textContent(),/Normalized compliance/)
  await shot('topology')
 }

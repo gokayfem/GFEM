@@ -56,7 +56,7 @@ function check(mesh){
  }
  if(!Array.isArray(vertices)||!Array.isArray(faces)||!faces.length)return result('No triangles to check.')
  if(faces.length>200000||vertices.length>100000)return result('Intersection check exceeds mesh size limits.')
- const boxes=[],low=[Infinity,Infinity,Infinity],high=[-Infinity,-Infinity,-Infinity]
+ const boxes=[]
  for(let index=0;index<faces.length;index++){
   const ids=faces[index],points=[]
   if(!triple(ids))return result('Invalid triangle.')
@@ -75,31 +75,50 @@ function check(mesh){
   for(let k=0;k<3;k++){
    lo[k]=Math.min(a[k],b[k],c[k])
    hi[k]=Math.max(a[k],b[k],c[k])
-   low[k]=Math.min(low[k],lo[k])
-   high[k]=Math.max(high[k],hi[k])
   }
   boxes.push({index,ids,points,lo,hi,scale,normal:n.map(x=>x/length)})
  }
- // Sweep the longest dimension. Charge even rejected boxes against the
- // budget, since a dense slab can otherwise require quadratic work.
- const span=sub(high,low),x=span.indexOf(Math.max(...span)),y=(x+1)%3,z=(x+2)%3
- boxes.sort((a,b)=>a.lo[x]-b.lo[x])
- let budget=5000000
- for(let i=0;i<boxes.length;i++){
-  const a=boxes[i]
-  for(let j=i+1;j<boxes.length;j++){
-   const b=boxes[j]
-   if(b.lo[x]>a.hi[x])break
-   if(--budget<0)return result('Intersection check incomplete. Work limit reached.')
-   if(a.hi[y]<b.lo[y]||b.hi[y]<a.lo[y]||a.hi[z]<b.lo[z]||b.hi[z]<a.lo[z])continue
-   budget-=20
-   if(budget<0)return result('Intersection check incomplete. Work limit reached.')
-   if(!intersects(a,b))continue
-   pairs++
-   bad.add(a.index)
-   bad.add(b.index)
+ // Bound dense slabs by splitting along each subtree's longest axis.
+ // A pair visits exactly one leaf pair. Touching boxes must still be tested.
+ function tree(items){
+  const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity]
+  for(const item of items)for(let k=0;k<3;k++){
+   lo[k]=Math.min(lo[k],item.lo[k])
+   hi[k]=Math.max(hi[k],item.hi[k])
   }
+  const count=items.length
+  if(count<=8)return {lo,hi,count,items}
+  const span=sub(hi,lo),k=span.indexOf(Math.max(...span)),mid=count>>1
+  items.sort((a,b)=>(a.lo[k]+a.hi[k])-(b.lo[k]+b.hi[k]))
+  return {lo,hi,count,left:tree(items.slice(0,mid)),right:tree(items.slice(mid))}
  }
+ function overlaps(a,b){
+  for(let k=0;k<3;k++)if(a.hi[k]<b.lo[k]||b.hi[k]<a.lo[k])return false
+  return true
+ }
+ // Linear allowance for ordinary meshes, hard cap for pathological overlaps.
+ let budget=Math.min(32000000,Math.max(5000000,boxes.length*450))
+ function visit(a,b){
+  if(--budget<0)return false
+  if(a!==b&&!overlaps(a,b))return true
+  if(a===b&&!a.items)return visit(a.left,a.left)&&visit(a.left,a.right)&&visit(a.right,a.right)
+  if(!a.items&&a.count>=b.count)return visit(a.left,b)&&visit(a.right,b)
+  if(!b.items)return visit(a,b.left)&&visit(a,b.right)
+  for(let i=0;i<a.count;i++)for(let j=a===b?i+1:0;j<b.count;j++){
+   const first=a.items[i],second=b.items[j]
+   if(--budget<0)return false
+   if(!overlaps(first,second))continue
+   budget-=20
+   if(budget<0)return false
+   if(!intersects(first,second))continue
+   pairs++
+   bad.add(first.index)
+   bad.add(second.index)
+  }
+  return true
+ }
+ const root=tree(boxes)
+ if(!visit(root,root))return result('Intersection check incomplete. Work limit reached.')
  return result()
 }
 globalThis.PrintIntersections={check}

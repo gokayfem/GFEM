@@ -43,7 +43,7 @@
   const stats=result?.stats
   const quads=result?.faces.filter(f=>f.length===4).length
   const values=result?[result.vertices.length,result.faces.length-quads,quads,fmt(stats.meanLength),
-   fmt(stats.area),((stats.area/stats.inputArea-1)*100).toFixed(2)+'%',stats.components,stats.euler,fmt(stats.sampleMax),fmt(result.quality.reduce((a,b)=>Math.min(a,b),1))]:[]
+   fmt(stats.area),((stats.area/stats.inputArea-1)*100).toFixed(2).replace(/^-0\.00$/,'0.00')+'%',stats.components,stats.euler,stats.sampleMax<1e-10?'0':fmt(stats.sampleMax),fmt(result.quality.reduce((a,b)=>Math.min(a,b),1))]:[]
   ;['nodes','tris','quads','mean','area','delta','components','euler','deviation','worst'].forEach((id,i)=>{
    rm(id).textContent=values[i]??'—'
   })
@@ -63,7 +63,7 @@
   for(const id of ['length','limit','crease','iterations'])if(!rm(id).reportValidity())return
   stop()
   if(result)publish(null)
-  const options={length,mode:rm('mode').value,crease:+rm('crease').value,iterations:+rm('iterations').value}
+  const options={length,preserveShape:rm('preserve').checked,mode:rm('mode').value,crease:+rm('crease').value,iterations:+rm('iterations').value}
   if(rm('limit').value!=='')options.maxDeviation=rm('limit').valueAsNumber
   const source=document.getElementById('elengine').textContent+`
    ;self.onmessage=async({data})=>{
@@ -85,10 +85,11 @@
     stop()
     if(data.error)return message(data.error)
     publish(data.mesh)
-    const {passes,usedTarget,sampleMax}=data.mesh.stats
+    const {passes,usedTarget,sampleMax,conforming,deviationLimit}=data.mesh.stats
     const attempts=passes?' · '+passes+' passes · final target '+fmt(usedTarget)+' mm':''
+    const shape=deviationLimit?' · '+(conforming?'Source contours retained':'Target mesh accepted')+' · Sampled limit '+fmt(deviationLimit)+' mm':''
     const caution=sampleMax>.2*length||data.mesh.quality.some(q=>q<.2)?' · Inspect geometry and face quality before analysis':''
-    message('Remeshed in '+Math.round(performance.now()-start)+' ms'+attempts+caution)
+    message('Remeshed in '+Math.round(performance.now()-start)+' ms'+attempts+shape+caution)
    }
    rm('run').disabled=true
    rm('cancel').hidden=false
@@ -113,6 +114,7 @@
   preset.querySelector('[value=external]')?.remove()
   if(!key)preset.add(new Option(mesh.name||'Imported surface','external'))
   preset.value=key||'external'
+  rm('Source').textContent=rm('Source').title=preset.selectedOptions[0].text
   rm('length').value=mesh.length||target(mesh.vertices)
   rm('vertices').textContent=mesh.vertices.length
   rm('faces').textContent=mesh.faces.length
@@ -121,11 +123,16 @@
   run()
  }
 
+ function populate(){
+  if(examples)return
+  examples=surfaceExamples()
+  for(const [key,mesh] of Object.entries(examples))preset.add(new Option(mesh.name,key))
+ }
+ preset.addEventListener('gfem:populate',populate)
  function init(){
   if(scene)return
   scene=spatial(rm('gpu'),rm('overlay'))
-  examples=surfaceExamples()
-  for(const [key,mesh] of Object.entries(examples))preset.add(new Option(mesh.name,key))
+  populate()
  }
  page.addEventListener('click',()=>{
   init()
@@ -158,7 +165,8 @@
   try{globalThis.openShellModel(surfaceIO.asShell(result))}
   catch(err){message(err.message)}
  }
- for(const id of ['mode','length','limit','crease','iterations'])rm(id).oninput=()=>{
+ for(const id of ['mode','preserve','length','limit','crease','iterations'])rm(id).oninput=()=>{
+  rm('limit').placeholder=rm('preserve').checked?'Auto (5%)':'Off'
   stop()
   if(result)publish(null)
   message('Settings changed. Select Remesh to update.')

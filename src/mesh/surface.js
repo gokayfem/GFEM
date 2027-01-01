@@ -9,7 +9,20 @@ const bvh=node?require('./surface-project'):projectSurface
 const smooth=node?require('./surface-smooth'):smoothSurface
 const F=Float64Array
 function surfaceRemesh(mesh,opts={},engine){
- const {maxDeviation,...setup}=opts
+ const {preserveShape=false,...options}=opts
+ if(typeof preserveShape!=='boolean')throw Error('Expected a boolean preserveShape option.')
+ const {maxDeviation,...setup}=options
+ if(preserveShape){
+  const limit=maxDeviation===undefined ? 0.05*(setup.length??mesh.length):maxDeviation
+  if(!(Number.isFinite(limit)&&limit>0))throw Error('Use a positive sampled deviation limit.')
+  // Keep the requested density where it resolves the source surface.
+  const target=pass(mesh,setup,engine)
+  const conform=target.stats.sampleMax>limit
+  const result=conform?pass(mesh,setup,engine,true):target
+  if(result.stats.sampleMax>limit)throw Error('Source refinement exceeded the sampled deviation limit.')
+  Object.assign(result.stats,{conforming:conform,deviationLimit:limit})
+  return result
+ }
  if(maxDeviation===undefined)return pass(mesh,setup,engine)
  if(!(Number.isFinite(maxDeviation)&&maxDeviation>0))throw Error('Use a positive sampled deviation limit.')
  let length=setup.length??mesh.length,error=Infinity
@@ -23,7 +36,7 @@ function surfaceRemesh(mesh,opts={},engine){
  }
  throw Error('Sampled deviation limit missed after five meshes. Smallest deviation '+error.toPrecision(5)+' mm.')
 }
-function pass(mesh,opts,engine){
+function pass(mesh,opts,engine,conform=false){
  const {length=mesh.length,crease=45,iterations=16,mode='mixed'}=opts
  if(!(length>0)||!Number.isFinite(length)||!Number.isFinite(crease)||crease<1||crease>180||
     !Number.isInteger(iterations)||iterations<1||iterations>80||!['tri','mixed','quad'].includes(mode)||
@@ -32,27 +45,34 @@ function pass(mesh,opts,engine){
  if(mesh.vertices.length>30000||mesh.faces.length>60000)throw Error('Surface size limit exceeded.')
  const old=analyze(mesh,crease)
  const rt=engine??(node?require('../solver/wasm-runtime')():makeGFEM(gfemBytes))
- const h=mode==='quad'?length*2:length,sym=mode==='tri'?6:4
+ const h=mode==='quad'&&!conform?length*2:length,sym=mode==='tri'?6:4
  const input={vertices:mesh.vertices,faces:mesh.faces.flatMap(f=>f.length===3?[f]:[f.slice(0,3),[f[0],f[2],f[3]]])}
- const closest=bvh(input),work=split(input,.83*h)
+ // On fallback, retain source vertices and restrict flips and quad pairing
+ // to effectively coplanar patches. Allow for a square's diagonal when splitting.
+ const lock=conform ? 0.001 : crease
+ const threshold=conform ? length*(sym===4?Math.SQRT2:1) : .83*h
+ const closest=bvh(input),work=split(input,threshold)
  const orient=(T,it)=>rt.call('gfem_orient',T.normals,T.csr,T.ids,T.flags,F.of(sym,it),T.field)
  // split only adds vertices. With no splits or quad diagonals the original
  // analysis already has the identical ordered one-rings and field.
  const T=work.vertices.length===mesh.vertices.length && input.faces.length===mesh.faces.length
    ?old:analyze(work,crease)
- const X=new F(3*work.vertices.length)
- for(let i=0;i<work.vertices.length;i++)X.set(work.vertices[i],3*i)
- const P=X.slice()
  orient(T,iterations)
- rt.call('gfem_position',X,T.normals,T.field,T.csr,T.ids,T.flags,F.of(sym,iterations,h),P)
- let out=extract(work,T,P,h,closest)
- out=(node?require('./surface-flip'):flipSurface)(out,crease)
+ let out={...work,field:T.field}
+ if(!conform){
+  const X=new F(3*work.vertices.length)
+  for(let i=0;i<work.vertices.length;i++)X.set(work.vertices[i],3*i)
+  const P=X.slice()
+  rt.call('gfem_position',X,T.normals,T.field,T.csr,T.ids,T.flags,F.of(sym,iterations,h),P)
+  out=extract(work,T,P,h,closest)
+ }
+ out=(node?require('./surface-flip'):flipSurface)(out,lock)
  const prior=out.field
- if(mode!=='tri')out=pair(out,prior,crease)
- if(mode==='quad'){
+ if(mode!=='tri')out=pair(out,prior,lock)
+ if(mode==='quad'&&(!conform||out.faces.some(f=>f.length!==4))){
   const n=out.vertices.length
-  out=smooth(allQuads(out,true),closest,crease,n)
- }else out=smooth(out,closest,crease)
+  out=conform?allQuads(out):smooth(allQuads(out,true),closest,crease,n)
+ }else if(!conform)out=smooth(out,closest,lock)
  const {vertices,faces}=out,B=analyze(out,crease)
  if(old.euler!==B.euler||old.components!==B.components)throw Error('Topology changed. Try a smaller edge length.')
  const {field,normals,edges,area,euler,components}=B

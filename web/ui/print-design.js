@@ -41,10 +41,9 @@ function create(root){
  function number(title,value,min,max,step='any'){
   return field(title,{type:'number',required:true,value,min,max,step})
  }
- function action(title,task,fields,extra){
-  const button=add('button',title)
-  button.type='button'
-  button.onclick=()=>{
+ const methods=new Map()
+ function method(task,fields,extra){
+  methods.set(task,()=>{
    const params={}
    for(const [name,input] of Object.entries(fields)){
     if(!input.reportValidity())return
@@ -52,25 +51,37 @@ function create(root){
    }
    if(extra)Object.assign(params,extra())
    return generate(task,params)
-  }
+  })
  }
- add('h3','Design examples')
- add('small','Each example loads a new part in Print. The original study stays unchanged. These examples do not verify strength or printability.')
- add('h3','SIMP cantilever')
+ add('h3','Parametric design')
+ const label=add('label','Method'),picker=document.createElement('select')
+ picker.add(new Option('SIMP cantilever','topology'))
+ picker.add(new Option('Lattice plate','lattice'))
+ label.append(picker)
+ add('small','Generating a part replaces the Print preview. Check strength and printability separately.')
+ const start=root.children.length
  add('small','A 10 × 5 × 5 grid is clamped at one end and loaded downward at the other. The density threshold sets the final shape, so its volume can differ from the target.')
  const fraction=number('Target fraction',.45,.15,1)
  const iterations=number('Iterations',12,1,40,1)
  const threshold=number('Density threshold',.3,0,1)
  const cell=number('Cell size · mm',6,.01,100)
- action('Generate cantilever','topology',{fraction,iterations,threshold,cell})
+ method('topology',{fraction,iterations,threshold,cell})
 
- add('h3','Lattice plate')
+ const middle=root.children.length
  add('small','An 8 × 4 array of square holes in a 3 mm plate. Stress weighting shrinks holes in columns with higher peak von Mises stress.')
  const pitch=number('Pitch · mm',8,4,16)
  const wall=number('Minimum wall · mm',1,.5,2)
  const weighted=field('Use source stress',{type:'checkbox'})
  const note=add('small')
- action('Generate lattice','lattice',{pitch,wall},()=>({stress:weighted.checked?peaks:null}))
+ method('lattice',{pitch,wall},()=>({stress:weighted.checked?peaks:null}))
+ const controls=Array.from(root.children).slice(start)
+ picker.onchange=()=>controls.forEach((control,i)=>{
+  control.hidden=(i+start<middle)!==(picker.value==='topology')
+ })
+ picker.onchange()
+ const button=add('button','Generate part')
+ button.type='button'
+ button.onclick=()=>methods.get(picker.value)()
  return state=>{
   generate=state.generate
   if(source===state.source)return

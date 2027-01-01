@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 // Run after build-web.js, with the same Playwright configuration as ui-smoke.
 // Optional first argument: path to the HTML bundle to test.
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright')
@@ -53,7 +54,7 @@ async function run(){
     assert.doesNotMatch(values,/NaN|Infinity/)
    }
   }
-  const newExample=async name=>{await select('type',name);await state(true)}
+  const newExample=async name=>{await openModel(page,name,'elements');await state(true)}
   // Exercise the bundled public solver independently of the status bar.
   // A free body with no load also has a zero-residual displacement field.
   // It must be rejected just as reliably as one carrying the preset load.

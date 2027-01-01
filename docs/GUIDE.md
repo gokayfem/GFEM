@@ -46,15 +46,15 @@ The release also changes mesh import and construction, surface remeshing, sparse
 
 ## GPU field display in 0.13
 
-[Open the rotor demonstration](../dist/GFEM.html#rotor) or select **Project → Six-spoke rotor · drive load → Add example → Run study**. The standalone demo uses separate browser recovery storage. **Display** in Project and Elements controls resolution, feature edges, palette, lighting, isolines and PNG export. Choose **True scale** to remove display magnification. Particle Fluids offers shaded spheres and flat field colors.
+[Open the rotor demonstration](../dist/GFEM.html#rotor) or select **Examples → Project → Six-spoke rotor · drive load → Add to Project → Run study**. The standalone demo uses separate browser recovery storage. **Display** in Project and Elements controls resolution, feature edges, palette, lighting, isolines and PNG export. Choose **True scale** to remove display magnification. Particle Fluids offers shaded spheres and flat field colors.
 
 [Rendering guide and benchmark](media/RENDERING.md) · [Browser checks](reports/logs/verify-0.13-browser.txt) · [Solver checks](reports/logs/verify-0.13.txt)
 
-The current release has 29 Project examples. These changes accelerate visualization. GFEM still runs its physics solvers on the CPU. The historical guides below describe the earlier releases.
+The Examples menu includes Project studies. These changes accelerate visualization. GFEM still runs its physics solvers on the CPU. The historical guides below describe the earlier releases.
 
 ## Mechanics and coupled studies in 0.12
 
-Start in **Project**. In the example list choose **Arc-length continuation**, then **Add example → Run study**. Click the equilibrium curve to see the arch at the nearest saved increment. The **Study guide** covers 38 tasks. Project has 28 examples across 15 study types.
+Open **Examples → Project** and choose **Arc-length continuation**, then **Add to Project → Run study**. Click the equilibrium curve to see the arch at the nearest saved increment. The **Study guide** covers 38 tasks. Project has 28 examples across 15 study types.
 
 [What's new, how to run it and remaining limitations](reports/RELEASE-0.12.md) · [Solver and Windows checks](reports/logs/verify-0.12.txt) · [Edge checks](reports/logs/verify-0.12-browser.txt)
 
@@ -62,7 +62,7 @@ The [moving-fluid benchmark](reports/MOVING-CHECK.md) remains sensitive to mesh 
 
 ## Linked projects in 0.11
 
-Go to **Project**, choose **Bonded bracket · combined loads**, then **Add example → Run study**. Inspect the applied and support forces in Results. Use **Setup → Edit in Elements** to change a face load or support. **To Project** commits the change.
+Go to **Examples → Project**, choose **Bonded bracket · combined loads**, then **Add to Project → Run study**. Inspect the applied and support forces in Results. Use **Setup → Edit in Elements** to change a face load or support. **To Project** commits the change.
 
 [Start here for the project workflow, implementation status and remaining acceptance tests](workbench/PROJECT.md). The 0.11 Study guide covered 34 tasks. The [15 examples](../tests/browser/ui-project.cjs) span nine study types. Use [Save project](workbench/PROJECT.md) to keep a portable file. Separate logs cover [solver, CAD and native tests](reports/logs/verify-0.11.txt) and [browser checks](reports/logs/verify-0.11-browser.txt).
 
@@ -94,9 +94,9 @@ See [the spatial guide](physics/SPATIAL.md) for command-line examples, file form
 
 ## Using the workspace
 
-The default **Example case** drives a pin 0.10 mm along X inside the small bore of a 120 mm connecting link. The large bore is fixed. After 0.02 mm of radial clearance, compression-only springs transfer force into the link. Open **Bore map** for the resulting pressures or **Balance** for the reactions. The default mesh gives about 8.63 kN along X at the driven bore. The separate bearing example prescribes 9.60 kN and distributes it as a half-cosine pressure.
+The default Static Structural case drives a pin 0.10 mm along X inside the small bore of a 120 mm connecting link. The large bore is fixed. After 0.02 mm of radial clearance, compression-only springs transfer force into the link. Open **Bore map** for the resulting pressures or **Balance** for the reactions. The default mesh gives about 8.63 kN along X at the driven bore. The separate bearing example prescribes 9.60 kN and distributes it as a half-cosine pressure.
 
-Choose a link, hollow shaft or four-hole flange in **Example case** and edit dimensions in **Geometry**. In **Loads**, hover to preview a region and click to assign it. A drop-down also reaches hidden surfaces. **Compare** runs three mesh levels on these parts or six axial bar resolutions. **Mesh** shows the minimum corner scaled Jacobian and the element ID, and offers **Export .msh**. This quality measure alone cannot establish validity. Use **Stress** or **Deformation** to view the solution.
+Choose a link, hollow shaft or four-hole flange in **Examples → Static Structural** and edit dimensions in **Geometry**. In **Loads**, hover to preview a region and click to assign it. A drop-down also reaches hidden surfaces. **Compare** runs three mesh levels on these parts or six axial bar resolutions. **Mesh** shows the minimum corner scaled Jacobian and the element ID, and offers **Export .msh**. This quality measure alone cannot establish validity. Use **Stress** or **Deformation** to view the solution.
 
 Under **Mesh → Formulation**, choose **Hex8I · enhanced** to add nine incompatible modes inside each brick. These modes can reduce artificial stiffness in bending and are eliminated locally before the global solve. Compare both formulations at several mesh resolutions, especially on distorted cells. The results in [the static mechanics guide](physics/MECHANICS.md) use standard Hex8.
 

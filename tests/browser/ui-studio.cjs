@@ -1,0 +1,102 @@
+'use strict'
+const openModel=require('./open-model.cjs')
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright')
+const assert=require('node:assert/strict')
+const {pathToFileURL}=require('node:url')
+const {join}=require('node:path')
+const {readFileSync,mkdirSync}=require('node:fs')
+
+async function checkGLB(download){
+ assert.match(download.suggestedFilename(),/\.glb$/)
+ const data=readFileSync(await download.path())
+ assert.equal(data.toString('ascii',0,4),'glTF')
+ assert.equal(data.readUInt32LE(4),2)
+ assert.equal(data.readUInt32LE(8),data.length)
+ assert.equal(data.toString('ascii',16,20),'JSON')
+ const end=20+data.readUInt32LE(12)
+ const doc=JSON.parse(data.toString('utf8',20,end))
+ assert.equal(end+8+data.readUInt32LE(end),data.length)
+ assert.deepEqual(doc.nodes.map(n=>n.name),['Base','Sphere'])
+ const [cylinder,sphere]=doc.nodes.map(n=>doc.meshes[n.mesh].primitives[0])
+ const finish=doc.materials[sphere.material].pbrMetallicRoughness
+ assert.equal(finish.metallicFactor,1)
+ assert.equal(finish.roughnessFactor,.23)
+ assert.notEqual(doc.materials[cylinder.material].pbrMetallicRoughness.metallicFactor,1)
+ // World-space bounds in metres include the cylinder translation and both spheres.
+ const positions=p=>doc.accessors[p.attributes.POSITION]
+ assert.equal(Math.round(1000*positions(cylinder).min[0]),-100)
+ const {min,max}=positions(sphere)
+ assert.equal(Math.round(1000*(max[0]-min[0])),105)
+}
+
+async function run(){
+ const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',args:['--enable-unsafe-swiftshader']})
+ const page=await browser.newPage({viewport:{width:1440,height:900}})
+ page.setDefaultTimeout(10000)
+ const errors=[]
+ page.on('pageerror',err=>errors.push(err.message))
+ const geo=name=>page.locator('#geo'+name)
+ const panel=name=>page.locator('#geometry [data-panel='+name+']').click()
+ const object=name=>geo('Objects').getByRole('button',{name,exact:true})
+ const size=()=>geo('Size').innerText()
+ const clean=async()=>assert.equal(await geo('Error').textContent(),'')
+ const shot=async name=>{
+  const directory=process.env.GFEM_PREVIEW_DIR
+  if(!directory)return
+  mkdirSync(directory,{recursive:true})
+  await page.screenshot({path:join(directory,name+'.png')})
+ }
+ try{
+  await page.goto(pathToFileURL(join(__dirname,'../../dist/GFEM.html')).href)
+  await page.locator('#pages [data-page=geometry]').click()
+  await geo('Canvas').waitFor()
+  await geo('Kind').selectOption('cylinder')
+  await panel('Objects')
+  await page.getByLabel('Add object',{exact:true}).selectOption('sphere')
+  await clean()
+  assert.equal(await object('Sphere').getAttribute('aria-pressed'),'true')
+  await object('Cylinder').click()
+  assert.equal(await geo('Kind').inputValue(),'cylinder')
+  const name=page.locator('#gsObjectName')
+  await name.fill('Base')
+  await name.blur()
+  const x=geo('Objects').getByLabel('Position X')
+  await x.fill('-80')
+  await x.blur()
+  await clean()
+  assert.equal(await size(),'175 × 50 × 50 mm')
+  await object('Sphere').click()
+  await panel('Material')
+  const copper=geo('Material').getByRole('button',{name:'Copper'})
+  await copper.click()
+  assert.equal(await copper.getAttribute('aria-pressed'),'true')
+  await panel('Modifiers')
+  await geo('Modifiers').getByLabel('Modifier type').selectOption('array')
+  await geo('Modifiers').getByRole('button',{name:'Add modifier'}).click()
+  await clean()
+  assert.equal(await size(),'230 × 50 × 50 mm')
+  await geo('Undo').click()
+  assert.equal(await size(),'175 × 50 × 50 mm')
+  assert.equal(await geo('Modifiers').getByLabel('Count').count(),0)
+  await geo('Redo').click()
+  assert.equal(await geo('Modifiers').getByLabel('Count').inputValue(),'2')
+  const [download]=await Promise.all([page.waitForEvent('download'),geo('GLB').click()])
+  await checkGLB(download)
+  await openModel(page,'studio')
+  await clean()
+  assert.equal(await object('Amber breast').getAttribute('aria-pressed'),'true')
+  await object('Kingfisher • head').click()
+  assert.equal(await page.locator('#gsParent option:checked').innerText(),'Amber breast')
+  await shot('studio-bird')
+  await geo('Undo').click()
+  await clean()
+  assert.equal(await size(),'230 × 50 × 50 mm')
+  assert.equal(await object('Sphere').getAttribute('aria-pressed'),'true')
+  assert.deepEqual(errors,[])
+  console.log('Checked Studio scene, selection, transform, finish, array, history, GLB and demo')
+ }catch(e){
+  await shot('studio-error')
+  throw e
+ }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

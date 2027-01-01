@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const assert=require('node:assert/strict')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const {pathToFileURL}=require('node:url')
@@ -37,8 +38,7 @@ async function run(){
    await picker.setFiles({name:'refined.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(refinedThermal()))})
    await page.waitForFunction(()=>!document.querySelector('#pjrun').disabled)
   }else{
-   await page.selectOption('#pjexample','thermal')
-   await page.click('#pjaddExample')
+   await openModel(page,'thermal','project')
   }
   await page.click('#pjrun')
   await page.locator('#pjcancel').waitFor({state:'hidden',timeout:45000})

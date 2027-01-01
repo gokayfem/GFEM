@@ -22,7 +22,7 @@
 #shaderGallery button:hover{background:#edf6fd;border-color:var(--blue)}
 #shaderGallery h2{padding:9px 15px;background:var(--soft);font-weight:600;border-bottom:1px solid var(--line)}
 #shaderGallery .sgList{grid-area:list}
-#shaderGallery .sgList button{
+#shaderGallery .sgList>button{
  width:100%;display:grid;grid-template-columns:32px 1fr;column-gap:11px;text-align:left;
  border:0;border-left:3px solid transparent;border-bottom:1px solid #dbe3ea;
  border-radius:0;padding:11px 12px;align-items:center
@@ -68,13 +68,20 @@
  }
  #shaderGallery .sgList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  #shaderGallery .sgList h2{display:none}
- #shaderGallery .sgList button{padding:8px;column-gap:5px}
+ #shaderGallery .sgList>button{padding:8px;column-gap:5px}
  #shaderGallery .sgViewport{border-left:0}
  #shaderGallery .sgImage{aspect-ratio:16/9}
  #shaderGallery .sgDetails{overflow:visible}
 }
 @media(max-width:430px){
- #shaderGallery .sgList button{grid-template-columns:1fr}
+ #shaderGallery .sgList>button{grid-template-columns:1fr}
  #shaderGallery .sgList .sgSwatch,#sgName{display:none}
  #shaderGallery .sgToolbar span{margin:0 auto 0 0}
 }
+
+#shaderGallery .sgModels{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:10px 12px}
+#shaderGallery .sgModels select{min-width:0;width:100%;font:inherit;grid-column:1/-1}
+#shaderGallery #sgOpen{grid-column:2;grid-row:3}
+#shaderGallery #sgDownload{grid-column:1;grid-row:3;justify-self:start}
+#shaderGallery #sgOpen{background:var(--blue);border-color:var(--blue);color:white}
+#shaderGallery #sgOpen:hover{background:#11578e}

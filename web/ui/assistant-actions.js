@@ -6,7 +6,7 @@ function create(reviews){
  const owner=globalThis.GFEMAgentProject
  function context(){
   const current=GFEMAgentWorkspaces.current(), s=owner.read()
-  return {...current,project:s?{document:s.document,revision:s.revision,studyId:s.studyId,
+  return {...current,geometryVersion:current.workspace==='geometry'?GFEMGeometryStudio.version:undefined,project:s?{document:s.document,revision:s.revision,studyId:s.studyId,
    name:s.project.name,selection:s.selection,busy:s.busy,dirty:s.dirty}:null}
  }
  function call(name,args={},who={}){
@@ -29,6 +29,12 @@ function create(reviews){
     }
     return {ok:true,cards,units:{E:'MPa',rho:'tonne/mm³'},scope:'Built-in cards. Confirm the exact source and suitability before assigning.'}
    }
+   if(name==='stage_geometry'){
+    if(who.source!=='omp'||who.mode!=='review'||who.context?.workspace!=='geometry'||GFEMAgentWorkspaces.current().subpage)
+     return error('READ_ONLY','Open Geometry Generation and use OMP in Review mode.')
+    return GFEMGeometryStudio.stage(args.recipe,who.context.geometryVersion,who.active)
+   }
+   if(name==='inspect'&&args.workspace==='geometry')return {ok:true,view:GFEMAgentWorkspaces.inspect('geometry'),geometry:GFEMGeometryStudio.inspect()}
    if(name==='request_compute')return error('COMPUTE_DISABLED','The assistant cannot start computations. It can read existing results.')
    if(name==='review_status')return {ok:true,...reviews.status(args.proposalId,who.source)}
    if(name==='inspect'&&args.workspace&&args.workspace!=='project')

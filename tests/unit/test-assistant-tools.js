@@ -13,7 +13,7 @@ async function test(){
   assert(!validCall(name,{}))
  }
  const pages=[...read('web/templates/studio.html').matchAll(/data-page=["']?([a-z]+)/g)].map(m=>m[1])
- assert.equal(pages.length,12)
+ assert.equal(pages.length,13)
  const workspaces=tools.find(t=>t.name==='inspect').inputSchema.properties.workspace.enum
  assert.deepEqual([...workspaces].sort(),pages.sort())
  assert(validCall('describe',{}))

@@ -1,0 +1,14 @@
+#geometry .gs-mod-add,
+#geometry .gs-mod-head,
+#geometry .gs-mod-vector{display:flex;align-items:center;gap:5px}
+#geometry .gs-mod-add{margin:8px 0}
+#geometry .gs-mod-add select{flex:1}
+#geometry .gs-mod{border-top:1px solid #cfdae4;padding:9px 0;display:grid;gap:5px;grid-template-columns:minmax(0,1fr)}
+#geometry .gs-mod>label{display:grid;grid-template-columns:1fr 47%;align-items:center;gap:4px}
+#geometry .gs-mod-head label{display:flex;align-items:center;gap:6px;flex:1;font-weight:600}
+#geometry .gs-mod-head button{width:28px;padding:2px;font-size:15px;background:#f5f8fb}
+#geometry .gs-mod-head input{width:15px;min-height:15px;height:15px;margin:0;accent-color:#1165a3}
+#geometry .gs-mod-head:has(:not(:checked)[type=checkbox]) label{color:#617787}
+#geometry .gs-mod-vector label{display:flex;gap:4px;align-items:center;min-width:0;flex:1}
+#geometry .gs-mod-vector input{width:100%;padding-inline:3px;appearance:textfield}
+#geometry .gs-mod-vector input::-webkit-inner-spin-button{appearance:none}

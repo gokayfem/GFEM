@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 // Run after build-web.js. Optional HTML path as argv[2]. Set GFEM_PREVIEW_DIR for a screenshot.
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
@@ -90,14 +91,14 @@ async function run(){
   await noAlpha()
   await apply()
   await fields({E:2,nu:.4,rho:1150,alpha:0})
-  await select('example','3')
+  await openModel(page,'3','lab')
   await noAlpha()
   assert(await el('mcApply').isDisabled())
   assert.match(await read('mcReason'),/expansion/i)
   await click('mcClose')
 
   await moduleTab('elements')
-  await select('eltype','Hex8')
+  await openModel(page,'Hex8','elements')
   await aluminum('elements')
   await apply()
   const iso=await solveElements()

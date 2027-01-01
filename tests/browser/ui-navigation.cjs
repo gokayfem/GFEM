@@ -46,6 +46,27 @@ async function run(){
   for(const id of modules){
    await tab(id).evaluate(b=>b.click())
    await settle()
+   if(id==='geometry'){
+    // The geometry editor stacks its inspector below the canvas on narrow screens.
+    const canvas=await page.locator('#geoCanvas').boundingBox()
+    const inspector=await page.locator('#geometry .gg-inspector').boundingBox()
+    assert.ok(canvas.width>180&&canvas.height>100)
+    const divider=await page.locator('#geometry .sDivider').boundingBox()
+    if(!results.lab[3]){
+     assert.equal(inspector,null)
+     assert.equal(divider,null)
+    }else if(width<=760){
+     assert.equal(divider,null)
+     assert.ok(canvas.y+canvas.height<=inspector.y+1)
+    }else{
+     assert.deepEqual([inspector.x,inspector.width,inspector.y,inspector.height,canvas.x,canvas.y].map(Math.round),results.lab.slice(2,8))
+     assert.equal(divider.x,inspector.x+inspector.width)
+     assert.equal(divider.x+divider.width,canvas.x)
+    }
+    assert.ok(canvas.x>=0&&canvas.y>=0&&canvas.x+canvas.width<=width+1&&canvas.y+canvas.height<=page.viewportSize().height+1)
+    if(width===1440)await shot('layout-geometry')
+    continue
+   }
    results[id]=await geometry(id)
    assert.ok(results[id][8]>180&&results[id][9]>100,id+' drawing surface has area')
    if(width>760&&results[id][3]){
@@ -76,6 +97,9 @@ async function run(){
    await checkSwitch(strip,tab(id))
    assert.equal(await page.locator('#pages [aria-current=page]').getAttribute('data-page'),id)
    assert(await page.locator('main>#'+id).isVisible())
+   const active=page.locator('main>#'+id)
+   assert.equal(await active.locator(':is(#example,#pjexample,#eltype,#flPreset,#rmexample):visible').count(),0,id)
+   assert.equal(await active.locator('button:visible').filter({hasText:/^(Add example|Load sample|Get sample .msh|Studio bird|Radial engine|Generate cantilever|Generate lattice)$/i}).count(),0,id)
    if(id==='elements'){
     await shot('navigation-elements')
     for(const button of await page.locator('#elsettings [data-model]').all())
@@ -89,7 +113,7 @@ async function run(){
   }
   await page.locator('#examplesOpen').click()
   await checkSwitch(strip,tab('lab'))
-  for(const width of [1150,940,760,390]){
+  for(const width of [1440,1150,940,760,390]){
    await page.setViewportSize({width,height:760})
    await settle()
    console.log('Checking width '+width)
@@ -100,7 +124,7 @@ async function run(){
    }),'titlebar overflow at '+width)
    await checkSwitch(strip,tab('project'))
    await checkSwitch(strip,tab('lab'))
-   if(width>940){
+   if(width>1150){
     assert(await page.locator('#pageScroll').isHidden())
     continue
    }
@@ -149,7 +173,24 @@ async function run(){
     await page.locator('#hsplit').press('ArrowRight')
     assert.equal((await geometry('lab'))[3],before[3]+12)
     await allViews(modules,width)
+    await tab('geometry').click()
+    const divider=page.locator('#geometry .sDivider')
+    const rect=await divider.boundingBox()
+    await page.mouse.move(rect.x+3,rect.y+30)
+    await page.mouse.down()
+    await page.mouse.move(rect.x+63,rect.y+30,{steps:4})
+    await page.mouse.up()
+    await settle()
+    const resized=(await page.locator('#geometry-settings').boundingBox()).width
+    assert.equal(Math.round(resized),before[3]+72)
+    await tab('project').click()
+    assert.equal((await geometry('project'))[3],Math.round(resized))
+    await page.locator('#pjwidth').press('ArrowLeft')
+    await tab('geometry').click()
+    assert.equal(Math.round((await divider.boundingBox()).x),before[3]+62)
+    await divider.press('Home')
     await tab('lab').click()
+    assert.equal((await geometry('lab'))[3],295)
     await page.locator('#hsplit').dblclick()
     const splitY=id=>page.locator('#'+id).evaluate(el=>el.getBoundingClientRect().top)
     await page.locator('#vsplit').press('ArrowDown')

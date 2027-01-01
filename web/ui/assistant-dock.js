@@ -26,17 +26,26 @@ globalThis.createGFEMDock=function(){
   <div data-ref="log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation" tabindex="0"></div>
   <div class="agent-footer">
    <div data-ref="suggestions"></div>
+   <button data-ref="critique" class="gs-critique" type="button" hidden title="Attach Front, Right, Top and Iso views to an editable message">Critique / refine · 4 views</button>
    <div class="agent-box">
+    <input data-ref="files" type="file" multiple hidden accept="image/png,image/jpeg,image/webp" aria-label="Reference images">
+    <div data-ref="references" class="agent-images"></div>
+    <small data-ref="imageHint" role="status" hidden></small>
     <textarea data-ref="composer" aria-label="Message the assistant" rows="3"></textarea>
     <div class="agent-controls">
      <select data-ref="mode" aria-label="Assistant permissions"><option value="ask">Ask</option><option value="review" selected>Review</option></select>
-     <label><input type="checkbox" data-ref="external" disabled> Allow MCP</label>
+     <button data-ref="attach" type="button" title="Attach up to three reference images">+ Image</button>
      <button data-ref="stop" hidden>Stop</button><button data-ref="send" class="primary">Send ↵</button>
     </div>
    </div>
   </div>`
  document.body.append(root)
- const ui={root,toggle,open}
+ const access=document.createElement('label')
+ access.hidden=true
+ access.id='gfemMcpAccess'
+ access.innerHTML='<input type="checkbox"> Allow MCP'
+ bar.insertBefore(access,toggle)
+ const ui={root,toggle,open,external:access.querySelector('input')}
  for(const item of root.querySelectorAll('[data-ref]'))ui[item.dataset.ref]=item
  const grip=root.querySelector('.agent-grip')
  let width=380

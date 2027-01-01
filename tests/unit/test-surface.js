@@ -107,3 +107,28 @@ for(const [patch,error] of [
 for(const opts of [{length:0},{crease:181},{iterations:.5},{mode:'other'}])
  assert.throws(()=>remesh(rect,opts,engine),/Check/)
 console.log('Surface field kernels, presets, topology, locks, sizing, distance and rejection checks passed')
+
+const baseline=JSON.stringify(examples)
+for(const mode of ['tri','mixed','quad']){
+ for(const mesh of [examples.torus,examples.flange]){
+  const result=remesh(mesh,{mode,preserveShape:true},engine)
+  const {stats,faces,quality}=result
+  assert(stats.conforming)
+  assert(stats.sampleMax<1e-8)
+  assert(Math.abs(stats.area/stats.inputArea-1)<1e-10)
+  assert.equal(stats.euler,0)
+  assert.equal(stats.components,1)
+  if(mode!=='mixed')assert(faces.every(f=>f.length===(mode==='quad'?4:3)))
+  if(mesh===examples.torus){
+   assert(Math.min(...quality)>.7)
+   if(mode!=='tri')assert.equal(faces.length,mesh.faces.length/2)
+  }
+ }
+ const {stats}=remesh(examples.saddle,{mode,preserveShape:true},engine)
+ assert.equal(stats.conforming,false)
+ assert(stats.sampleMax<=stats.deviationLimit)
+}
+assert(remesh(examples.saddle,{preserveShape:true,maxDeviation:.01},engine).stats.sampleMax<=.01)
+assert.throws(()=>remesh(examples.torus,{preserveShape:true,maxDeviation:0},engine),/positive/)
+assert.throws(()=>remesh(examples.torus,{preserveShape:'false'},engine),/boolean/)
+assert.equal(JSON.stringify(examples),baseline)

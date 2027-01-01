@@ -1,0 +1,16 @@
+'use strict'
+const assert=require('node:assert/strict')
+const make=require('../../src/solver/bridge')
+const runtime=make(require('node:fs').readFileSync(require.resolve('../../native/gfem.wasm')))
+const vertices=new Float64Array([0,0,0,1,0,0,.5,Math.sqrt(3)/2,0])
+const faces=new Uint32Array([0,1,2,2,1,0,0,0,1])
+const out=new Float64Array(15)
+runtime.call('gfem_surface',vertices,faces,out)
+assert.equal(out[2],1)
+assert.equal(out[7],-1)
+assert.equal(out[3],Math.sqrt(3)/4)
+assert(Math.abs(out[4]-1)<1e-12)
+assert.deepEqual([...out.slice(10)],[0,0,0,0,0])
+faces[0]=3
+assert.throws(()=>runtime.call('gfem_surface',vertices,faces,out))
+console.log('Blood surface orientation, area, quality and invalid indices passed')

@@ -1,10 +1,11 @@
 // Wavefront surface geometry. OBJ indices are one-based, mesh indices zero-based.
 ;(()=>{
 'use strict'
-const limit=30000
+const defaultLimit={count:30000,label:'30,000'},geometryLimit={count:120000,label:'120,000'}
+const vertexLimit=options=>options?.geometry===true?geometryLimit:defaultLimit
 function check(ok,message){if(!ok)throw Error(message)}
-function validate({vertices,faces}){
- check(Array.isArray(vertices)&&vertices.length>0&&vertices.length<=limit,'Expected 1 to 30,000 vertices.')
+function validate({vertices,faces},limit){
+ check(Array.isArray(vertices)&&vertices.length>0&&vertices.length<=limit.count,'Expected 1 to '+limit.label+' vertices.')
  check(Array.isArray(faces)&&faces.length,'Expected triangle or quad faces.')
  for(const v of vertices)check(Array.isArray(v)&&v.length===3&&v.every(Number.isFinite),'Expected finite XYZ coordinates.')
  for(const f of faces){
@@ -12,7 +13,8 @@ function validate({vertices,faces}){
   check(new Set(f).size===f.length&&f.every(i=>Number.isInteger(i)&&i>=0&&i<vertices.length),'Repeated or invalid face index.')
  }
 }
-function readOBJ(source){
+function readOBJ(source,options){
+ const limit=vertexLimit(options)
  const vertices=[],faces=[]
  let textures=0,normals=0,line=0
  for(const raw of source.split(/\r\n?|\n/)){
@@ -24,7 +26,7 @@ function readOBJ(source){
    check(values.every(Number.isFinite)&&args.every(s=>/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?$/i.test(s)),at+'expected finite coordinates.')
    if(kind==='v'){
     check(values.length>=3,at+'expected XYZ coordinates.')
-    check(vertices.length<limit,at+'maximum 30,000 vertices.')
+    check(vertices.length<limit.count,at+'maximum '+limit.label+' vertices.')
     vertices.push(values.slice(0,3))
    }else if(kind==='vt'){
     check(values.length>=1&&values.length<=3,at+'invalid texture coordinate.')
@@ -52,11 +54,11 @@ function readOBJ(source){
   }
  }
  const mesh={vertices,faces}
- validate(mesh)
+ validate(mesh,limit)
  return mesh
 }
-function writeOBJ(mesh){
- validate(mesh)
+function writeOBJ(mesh,options){
+ validate(mesh,vertexLimit(options))
  const lines=['# GFEM surface']
  for(const v of mesh.vertices)lines.push('v '+v.join(' '))
  for(const f of mesh.faces)lines.push('f '+f.map(i=>i+1).join(' '))
@@ -85,8 +87,8 @@ function splitFace(f,nodes,line){
  const [i,j,k,l]=f
  return a>threshold?[[i,j,k],[i,k,l]]:[[i,j,l],[j,k,l]]
 }
-function asShell(mesh){
- validate(mesh)
+function asShell(mesh,options){
+ validate(mesh,vertexLimit(options))
  const used=new Set(mesh.faces.flat()),nodes=[],map=[]
  mesh.vertices.forEach((v,i)=>{if(used.has(i)){map[i]=nodes.length;nodes.push(v.slice())}})
  const elements=[]

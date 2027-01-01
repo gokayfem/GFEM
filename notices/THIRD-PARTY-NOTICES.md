@@ -569,3 +569,8 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
+
+## Manifold 4.0.0
+
+The solid operations worker includes manifold-3d 4.0.0 (manifold.js renamed to manifold.mjs and manifold.wasm), from https://github.com/elalish/manifold. Copyright the Manifold contributors. Distributed under the [Apache License 2.0](Manifold.txt).
+The standalone build adapts the ES module export and module URL for a classic inline worker.

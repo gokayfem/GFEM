@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 // Build GFEM.html first. PLAYWRIGHT_MODULE can point to playwright-core.
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const {pathToFileURL}=require('node:url')
@@ -14,7 +15,7 @@ async function run(){
   await page.goto(pathToFileURL(process.argv[2]||join(__dirname,'../../dist/GFEM.html')).href)
   await page.click('#pages [data-page=project]')
   const q=id=>page.locator('#pj'+id),click=id=>q(id).click()
-  const add=async kind=>{await q('example').selectOption(kind);await click('addExample')}
+  const add=async kind=>{await openModel(page,kind,'project')}
   const apply=async()=>{await click('confirm');await q('dialog').waitFor({state:'detached'})}
   const error=async pattern=>{await click('confirm');await q('DialogError').filter({hasText:pattern}).waitFor()}
   const read=async()=>{

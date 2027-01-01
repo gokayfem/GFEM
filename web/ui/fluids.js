@@ -223,6 +223,7 @@ function load(initial){
  el('Card').textContent=typeof scene.catalog?.name==='string'?scene.catalog.name+' · '+scene.catalog.origin:''
  for(const [id,key] of Object.entries(params))el(id).value=scene[key]
  el('G').value=scene.gravity?.[2]??''
+ el('Case').textContent=el('Preset').selectedOptions[0].text
  el('Res').disabled=el('Preset').value==='file'
  const pbf=scene.scheme!=='WCSPH'
  el('Sound').disabled=pbf

@@ -1,0 +1,162 @@
+/* Shared command surfaces, including toolbars built by the workspace controller. */
+main{
+ --cmd-text:#30465d;--cmd-icon:#345570;--cmd-rule:#d9e2ea;--cmd-wash:#f8fafc;
+ --cmd-hover:#e7eef5;--cmd-down:#d7e5f1;--cmd-active:#deedfb;
+}
+main .cmd-icon{display:block;color:var(--cmd-icon);pointer-events:none;flex:none}
+main section:not(#lab) :is(#pjCommands,#elbar,.sp-bar,.sTools),#geometry .gg-tools{
+ background:var(--cmd-wash);border-color:var(--cmd-rule);scrollbar-width:thin
+}
+main :is(#pjCommands .pjTools,#elbar,.sp-bar,.sTools,section:not(#lab) .viewBar,#geometry .gs-cluster,#geometry .gg-views,#geometry .gs-object-bar) button:not(.primary,#elsolve,#geoChat,[hidden]){
+ border:1px solid transparent;background:transparent;box-shadow:none;color:var(--cmd-text);
+ border-radius:5px;font-weight:500;cursor:pointer;align-items:center;justify-content:center;
+ transition:background-color 100ms,color 100ms
+}
+main :is(#project #pjCommands .pjTools,.cmd-group,#geometry .gs-cluster) button:has(.cmd-icon):not([hidden]){
+ display:inline-flex;flex-direction:column;gap:3px;min-width:46px;height:48px;
+ padding:2px 8px;font:500 12.5px/16px var(--font-ui);white-space:nowrap
+}
+main #pjCommands .pjTools button .cmd-icon{width:21px;height:21px}
+main :is(#elbar,.sp-bar){gap:4px}
+main :is(#pjCommands .pjTools,#elbar,.sp-bar,.sTools,section:not(#lab) .viewBar,#geometry .gs-cluster,#geometry .gg-views,#geometry .gs-object-bar) button:not(.primary,#elsolve,#geoChat):is(.on,[aria-pressed=true],[aria-expanded=true]){
+ background:var(--cmd-active);color:#064f90;border-color:transparent
+}
+main :is(#pjCommands .pjTools,#elbar,.sp-bar,.sTools,section:not(#lab) .viewBar,#geometry .gs-cluster,#geometry .gg-views,#geometry .gs-object-bar) button:not(.primary,#elsolve,#geoChat):enabled:hover{
+ background:var(--cmd-hover);color:#103b64;border-color:transparent
+}
+main :is(#pjCommands .pjTools,#elbar,.sp-bar,.sTools,section:not(#lab) .viewBar,#geometry .gs-cluster,#geometry .gg-views,#geometry .gs-object-bar) button:not(.primary,#elsolve,#geoChat):enabled:active{background:var(--cmd-down)}
+main section:not(#lab) :is(#pjCommands,#elbar,.sp-bar,.sTools,.viewBar,#geometry) button:disabled{opacity:.45;cursor:default}
+main section:not(#lab) :is(#pjCommands,#elbar,.sp-bar,.sTools,.viewBar,#geometry) button:focus-visible{outline:2px solid #1672bf;outline-offset:-2px}
+main section:not(#lab) :is(#pjCommands,#elbar,.sp-bar,.sTools,.viewBar,#geometry) button:is(:hover:enabled,[aria-pressed=true],.on) .cmd-icon{color:inherit}
+main :is(:is(.sp-bar,.sTools) button.primary,#elsolve,#pjrun,#geometry #geoChat,#geometry #geoBuild){
+ background:#1263a5;color:white;border:0;border-radius:6px;min-height:33px;padding-inline:15px;
+ font:600 13px var(--font-ui);box-shadow:none
+}
+main :is(:is(.sp-bar,.sTools) button.primary,#elsolve,#pjrun,#geometry #geoChat,#geometry #geoBuild):enabled:hover{background:#0b4d88}
+main :is(:is(.sp-bar,.sTools) button.primary,#elsolve,#pjrun,#geometry #geoChat,#geometry #geoBuild):focus-visible{outline:2px solid white;outline-offset:-4px}
+main section:not(#lab) :is(#pjCommands,#elbar,.sp-bar,.sTools,.viewBar,#geometry) select{
+ border:1px solid #cbd7e1;border-radius:5px;background-color:white;color:#243e57;font-weight:500
+}
+main section:not(#lab) :is(#pjCommands,#elbar,.sp-bar,.sTools,.viewBar,#geometry) select:enabled:hover{border-color:#7499b8}
+main .cmd-group>span,#geometry .gs-cluster>span{color:#60748a;font:500 11.5px/14px var(--font-ui)}
+main :is(#project #pjscene>.viewBar,section:not(#lab) .viewBar) button:has(.cmd-icon):not([hidden]){display:inline-flex;gap:5px}
+#geometry .gg-tools{gap:9px;padding:3px 12px;overflow-y:hidden}
+#geometry .gg-select{min-width:164px;gap:4px}
+main .cmd-group,#geometry .gs-cluster{display:flex;position:relative;align-items:start;gap:2px;padding:0 0 14px 10px;border-color:var(--cmd-rule)}
+main .cmd-group>span,#geometry .gs-cluster>span{position:absolute;bottom:0;left:10px;right:0;text-align:center}
+#geometry .gs-cluster:last-of-type{align-items:center;height:62px}
+#geometry .gs-cluster:last-of-type button{min-width:39px;padding:4px 6px;font-size:12.5px}
+#geometry #geoChat{display:inline-flex;align-items:center;gap:7px;flex:none;position:static}
+#geometry #geoChat .cmd-icon{width:17px;height:17px;color:inherit}
+#geometry .gg-views{gap:4px;padding-inline:10px}
+#geometry .gg-views button:not([hidden]){display:inline-flex;align-items:center;gap:5px;padding-inline:7px}
+#geometry .gs-directions{display:flex;margin-inline:4px;background:#eff3f7;padding:2px;border-radius:6px}
+#geometry .gs-directions button{min-height:26px;height:26px}
+#geometry .gs-directions button[aria-pressed=true]{box-shadow:0 1px 3px #19375224;background:white;color:#095eaa;font-weight:600}
+#geometry .gg-views label{margin-left:2px}
+#geometry .gg-views input{margin:0}
+#geometry .gg-views select{font-size:13px}
+#geometry .gs-tabs{background:#fff}
+#geometry .gs-tabs button[aria-pressed=true]{background:#eff6fc;box-shadow:inset 0 -2px #1765aa}
+#geometry .gs-object-bar{gap:3px}
+#geometry .gs-object-bar button,#geometry .gs-object-row button:last-child{display:grid;place-items:center;width:31px;padding:0}
+#geometry .gs-object-row button:last-child .cmd-icon{color:#627b92}
+#geometry #gsDelete:enabled:hover{background:#fce7e6;color:#b3372f}
+#geometry .gs-object-list{max-height:clamp(145px,26vh,330px);border-color:var(--cmd-rule)}
+#geometry .gs-object-row.gs-active{background:#e8f2fc;box-shadow:inset 2px 0 #1765aa}
+#geometry .gs-objects{gap:8px}
+#geometry .gs-object-grid{border-top:1px solid var(--cmd-rule);padding-top:8px}
+#geometry .gs-object-grid input{padding-inline:5px}
+#geometry .gg-inspector input:not([type=checkbox],[type=range]){border-color:#cfdae4}
+#geometry .gg-inspector input:focus-visible{border-color:#1672bf}
+#geometry .gg-foot{background:#f8fafc}
+@media(prefers-reduced-motion:reduce){main button{transition:none!important}}
+main .cmd-group{flex:none;border-left:1px solid var(--cmd-rule);margin-right:6px}
+main .casePicker+.cmd-group,main .studyTitle+.cmd-group{border:0;padding-left:0}
+main .sTools .studyTitle{border-right:1px solid var(--cmd-rule);padding-right:16px;margin-right:4px}
+main .sTools button.primary,main .sp-bar button.primary,main #elsolve{margin:0 0 0 auto}
+main section.secondary .sTools :is(#ptReset,#cpSolve,#motSolve,#miSolve){margin-top:0}
+main .sTools .cmd-group button{width:auto}
+main .sTools .cmd-group button:has(.cmd-icon){gap:3px}
+main .sTools :is(#htPlay,#motPlay,#cpPlay){min-width:53px}
+main .cmd-group>span{white-space:nowrap}
+main :is(#elbar,.sp-bar,.sTools,.gg-tools){container-type:inline-size;container-name:commands}
+#geometry .gg-views{container-type:inline-size;container-name:camera}
+@container commands (max-width:1320px){
+ main :is(#elements #elbar,.sp-bar,.sTools,#geometry .gs-cluster) button:has(.cmd-icon):not([hidden]){padding-inline:5px;min-width:39px}
+ #geometry .gg-select{min-width:142px}
+ #geometry .gg-tools .gs-cluster{gap:0;padding-left:6px}
+}
+@container commands (max-width:1010px){
+ main #geometry .gg-tools .gs-cluster:is(:nth-of-type(1),:nth-of-type(2)) button:has(.cmd-icon){font-size:0;gap:0;height:40px;line-height:0}
+ #geometry .gg-tools .gs-cluster>span{left:0}
+ #geometry #geoChat{padding-inline:9px}
+}
+@container commands (max-width:865px){
+ main #geometry .gg-tools .gs-cluster button:has(.cmd-icon),main :is(.sp-bar,#elements #elbar) .cmd-group button:has(.cmd-icon){
+  font-size:0;gap:0;height:40px;line-height:0;min-width:35px;padding-inline:5px
+ }
+ #geometry .gg-tools .gs-cluster:last-of-type{height:54px}
+ #geometry .gg-tools .gs-cluster:last-of-type button{min-width:32px;padding-inline:3px}
+}
+@container camera (max-width:820px){
+ #geometry .gg-views :is(#geoFit,#geoSolo){font-size:0;padding-inline:6px;gap:0}
+ #geometry .gg-views .gs-directions button{padding-inline:5px}
+ #geometry .gg-views select{max-width:104px}
+}
+@container camera (max-width:630px){
+ #geometry .gg-views select{max-width:82px}
+ #geometry .gg-views .gs-directions{margin:0}
+}
+/* Constrain toolbars to the available pane, including when the assistant opens. */
+#elements #eltools,#project #pjscene>.viewBar{
+ flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;container:study-view / inline-size
+}
+main section:not(#lab) .studyScene>.viewBar .expandView:not(:hover){
+ background:white;box-shadow:-6px 0 5px white
+}
+#geometry .gg-views{padding-block:4px}
+#geometry .gg-views select{min-width:90px}
+#project #pjCommands{container:project-commands / inline-size}
+@container project-commands (max-width:1010px){
+ main #project #pjCommands .pjTools button:has(.cmd-icon):not([hidden]){
+  font-size:0;line-height:0;gap:0;min-width:34px;height:36px;padding:5px
+ }
+ #project #pjCommands .pjGroup.combo{grid-template-columns:minmax(115px,135px) max-content}
+}
+@container commands (max-width:865px){
+ main #geometry .gg-tools .gs-cluster:nth-of-type(3) button:has(.cmd-icon){
+  font-size:0;gap:0;height:40px;line-height:0;min-width:37px;padding-inline:4px
+ }
+ main :is(.sp-bar,#elements #elbar) .cmd-group button:has(.cmd-icon):not([hidden]){
+  padding-inline:4px;min-width:38px
+ }
+}
+@container commands (max-width:1020px){
+ main :is(.sp-bar,#elements #elbar) .cmd-group button:has(.cmd-icon):not([hidden]){
+  font-size:0;line-height:0;gap:0;height:40px
+ }
+ main section .cmd-group>span{left:4px}
+ main section .cmd-group{min-width:65px;justify-content:center}
+}
+@container study-view (max-width:770px){
+ main :is(#elements #eltools,#project #pjscene>.viewBar) button:has(.cmd-icon):not([hidden]){
+  font-size:0;line-height:0;gap:0;padding-inline:6px;min-width:30px
+ }
+ main :is(#elements #eltools,#project #pjscene>.viewBar) select{max-width:105px}
+}
+main section:not(#lab) :is(.gg-tools,#pjCommands,.sp-bar,#elbar,.sTools,.gg-views,.viewBar){
+ scroll-padding-inline:42px;overscroll-behavior-x:contain;scrollbar-width:none
+}
+main section:not(#lab) :is(.gg-tools,#pjCommands,.sp-bar,#elbar,.sTools,.gg-views,.viewBar) button.cmd-scroll{
+ position:sticky;z-index:2;flex:none;align-self:center;display:grid;place-items:center;
+ min-width:26px;width:26px;height:30px;padding:0;background:#eaf1f7;color:#234d73;
+ border:0;border-radius:5px;font:500 23px/1 var(--font-ui);cursor:pointer
+}
+main section:not(#lab) button.cmd-scroll:first-child{left:0;box-shadow:5px 0 6px var(--cmd-wash)}
+main section:not(#lab) button.cmd-scroll:last-child{right:0;box-shadow:-5px 0 6px var(--cmd-wash)}
+main section:not(#lab) button.cmd-scroll:disabled{visibility:hidden}
+main section:not(#lab) .viewBar:has(.cmd-scroll) .expandView{position:static}
+main section:not(#lab) button.cmd-scroll:enabled:hover{background:#c8e1f6}
+#flCase,#rmSource{margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+main :is(#elbar,#fluids .sp-bar,#remesh .sp-bar) .cmd-group:first-of-type{border:0;padding-left:0}

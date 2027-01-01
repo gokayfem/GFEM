@@ -8,8 +8,8 @@ const supportedVersions=[current,...previous]
 const cache={ttlMs:0,cacheScope:'private'}
 const output=msg=>process.stdout.write(JSON.stringify(msg)+'\n')
 const calls=new Map()
-const catalog=tools.map(t=>({...t,annotations:{
- readOnlyHint:!['propose','focus','locate'].includes(t.name),destructiveHint:false,
+const catalog=tools.filter(t=>t.name!=='stage_geometry').map(t=>({...t,annotations:{
+ readOnlyHint:!['propose','stage_geometry','focus','locate'].includes(t.name),destructiveHint:false,
  openWorldHint:false,idempotentHint:true
 }}))
 const toolError=(code,message)=>({ok:false,code,message})

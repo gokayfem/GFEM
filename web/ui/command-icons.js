@@ -1,0 +1,36 @@
+// Single-stroke command drawings. Keep the illustrated study tree icons separate.
+const commandIcon=(()=>{
+ const box='M3 7 12 2 21 7V17L12 22 3 17Z M3 7 12 12 21 7M12 12V22'
+ const layers='M2 7 12 2 22 7 12 12Z M2 12 12 17 22 12M2 17 12 22 22 17'
+ const page='M5 2H15L20 7V22H5Z M15 2V7H20'
+ const paths={
+  new:page+' M9 14H16M12.5 10.5V17.5',
+  open:'M2 18V5Q2 4 3 4H9L12 7H20V10M2 19 5 10H22L19 19Z',
+  save:'M4 3H17L21 7V21H3V3Z M8 3V9H16V3M7 21V14H17V21',
+  undo:'M4 10H14Q21 10 21 18M10 4 4 10 10 16',
+  redo:'M20 10H10Q3 10 3 18M14 4 20 10 14 16',
+  geo:box,mat:layers,mesh:box+' M7.5 4.5 16.5 9.5V19.5M16.5 4.5 7.5 9.5V19.5M3 12 12 17 21 12',
+  stress:'M3 4H21V20H3ZM3 16Q14 18 15 4M3 11Q9 13 10 4M11 20Q19 16 21 9',
+  start:'M5 5V19M19 5 8 12 19 19Z',end:'M19 5V19M5 5 16 12 5 19Z',
+  native:page+' M11 11 8 14 11 17M14 11 17 14 14 17',
+  vtk:box+' M3 17 12 2 21 17M12 22V12',
+  image:'M3 4H21V20H3ZM3 17 9 11 14 16 17 13 21 17M16 8A1 1 0 1 0 18 8A1 1 0 1 0 16 8',
+  combine:'M3 4H15V16H3ZM9 16A6.5 6.5 0 1 0 15 9',
+  print:'M6 9V3H18V9M6 18H3V9H21V18H18M6 14H18V21H6ZM17 11.5H18',
+  chat:'M3 4H21V17H10L5 21V17H3ZM7 9H17M7 13H13',
+  export:'M12 2V15M7 10 12 15 17 10M3 15V21H21V15',
+  fit:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15M8 8H16V16H8Z',
+  isolate:'M3 7V3H7M17 3H21V7M21 17V21H17M7 21H3V17M6 9 12 6 18 9V15L12 18 6 15ZM6 9 12 12 18 9M12 12V18',
+  copy:'M9 9H21V21H9ZM5 15H3V3H15V5',trash:'M3 6H21M6 6 7 21H17L18 6M9 6V3H15V6M10 10V17M14 10V17',
+  eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM9 12A3 3 0 1 0 15 12A3 3 0 1 0 9 12',
+  off:'M3 3 21 21M6 6Q3 9 2 12Q9 22 17 18M10 5Q17 4 22 12L19 16',
+  reset:'M4 4V10H10M4 10A8.5 8.5 0 1 1 5 17',
+  repair:'M13 10 10 7 11 3Q5 4 6 11L2 16 7 21 13 15Q20 16 21 9L16 11Z',
+  check:'M3 12 9 18 21 5',table:'M3 4H21V20H3ZM3 9H21M3 14H21M10 9V20',
+  transfer:'M3 5H12V19H3ZM8 12H22M18 8 22 12 18 16',
+  rotate:'M4 13Q0 20 12 20Q24 20 20 13M8 16 12 20 8 23M6 5 12 2 18 5V11L12 14 6 11ZM6 5 12 8 18 5M12 8V14',
+  extrema:'M2 17 8 6 16 18 22 7M5 6H11M13 18H19',
+  play:'M6 3 21 12 6 21Z',pause:'M8 4V20M16 4V20',step:'M5 5 16 12 5 19ZM19 5V19'
+ }
+ return (key,size=20)=>`<svg class="ico cmd-icon" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${paths[key]}"/></svg>`
+})()

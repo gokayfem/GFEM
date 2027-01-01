@@ -187,6 +187,6 @@
    if(item.id==='pjlog')item.querySelector('.pjlogscroll').focus({preventScroll:true})
   }).observe(item,{attributes:true,attributeFilter:['hidden']})
  }
- for(const section of main.querySelectorAll(':scope>section'))install(section)
+ for(const section of main.querySelectorAll(':scope>section:not(#geometry)'))install(section)
  size(height,false)
 })()

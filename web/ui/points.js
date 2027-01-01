@@ -126,7 +126,7 @@ function update(){
 function reset(){
  model=models[el('Model').selectedIndex]
  el('Card').hidden=model!==library
- el('Reset').textContent=model===library?'Reset angle':'Reset preset'
+ el('Reset').textContent=model===library?'Reset angle':'Reset inputs'
  x=D.from({length:181},(_,i)=>model.start+i*model.step)
  cursor.value=model.marker
  el('X').textContent=model.x

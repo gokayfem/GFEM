@@ -4,7 +4,7 @@ Open **Print** or append `#print` to the workbench URL. Use this workspace to or
 
 ## Try the test block
 
-1. Choose **Example · test block** and click **Load part**.
+1. Choose **Examples → Print → Test block** and click **Open**.
 2. In **Setup**, choose **+Z** and a **0.2 mm** layer height. With a sufficiently large bed, **Checks** should show a 30 × 20 × 10 mm envelope, 6 cm³ of solid volume and 50 layers.
 3. Select **+X** to stand the block on end. The height becomes 30 mm and the count rises to 150 layers. Choose **Layer section** and drag the slider or press **Play**. The alternating hatch illustrates infill. Your slicer determines the actual paths.
 4. Click **Find orientation**, review **Checks**, then choose **Export 3MF**. Verify the dimensions, placement and supports in your slicer.
@@ -43,7 +43,7 @@ In **Analysis**, use the results as screening estimates.
 
 Choose **Stress weighted** under **Setup → Section infill** for a solved Static Structural part. The preview projects surface stresses onto a 32 × 32 grid through the build height. Local hatch density can increase up to twofold. This illustration leaves filament estimates, exported geometry and slicer settings unchanged.
 
-**Design** loads a new example into Print. **Generate cantilever** runs a SIMP optimization on a 10 × 5 × 5 grid. Compliance describes the density field before thresholding. Changing the density threshold can change the extracted volume and connectivity. The extraction keeps the largest face-connected region and fills sealed voids. Check that the intended supports and load path survived. **Generate lattice** creates a 3 mm plate with 8 × 4 square holes. With **Use source stress**, higher peak von Mises stress in a source X column produces smaller holes in the corresponding plate column. Check the resulting mesh and analyse the new geometry independently.
+In **Design**, select a method, edit its parameters and click **Generate part**. **SIMP cantilever** runs a SIMP optimization on a 10 × 5 × 5 grid. Compliance describes the density field before thresholding. Changing the density threshold can change the extracted volume and connectivity. The extraction keeps the largest face-connected region and fills sealed voids. Check that the intended supports and load path survived. **Lattice plate** creates a 3 mm plate with 8 × 4 square holes. With **Use source stress**, higher peak von Mises stress in a source X column produces smaller holes in the corresponding plate column. Check the resulting mesh and analyse the new geometry independently.
 
 ## Slice and review
 

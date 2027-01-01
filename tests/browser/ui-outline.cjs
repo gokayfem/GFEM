@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const {pathToFileURL}=require('node:url'),path=require('node:path'),assert=require('node:assert/strict')
 async function main(){
@@ -50,7 +51,7 @@ async function main(){
  }
  await page.setViewportSize({width:1240,height:820})
  await q('new').click()
- await q('example').selectOption('structural');await q('addExample').click()
+ await openModel(page,'structural','project')
  await q('view').getByLabel('View orientation').selectOption({label:'+X'})
  const b=await q('ink').boundingBox()
  await page.mouse.click(b.x+b.width/2+52,b.y+b.height/2)

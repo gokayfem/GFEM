@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
@@ -32,8 +33,8 @@ async function run(){
    const [file]=await Promise.all([page.waitForEvent('download'),el(id).click()])
    return text(await file.createReadStream())
   }
-  const checkExport=async(scheme,time)=>{
-   const saved=JSON.parse(await download('Save'))
+  const checkExport=async(scheme,time,pausedCase)=>{
+   const saved=pausedCase??JSON.parse(await download('Save'))
    assert.equal(saved.scheme,scheme)
    assert.equal(saved.time,time)
    assert.equal(saved.fluid.toLocaleString('en-US'),await el('Count').innerText())
@@ -66,7 +67,7 @@ async function run(){
   const dam=await checkExport('WCSPH',.38)
   assert.equal(dam.spacing,.05)
   await el('Field').selectOption('pressure')
-  await el('Preset').selectOption('drop')
+  await openModel(page,'drop','fluids')
   await ready()
   await el('Scheme').selectOption('PBF')
   await ready()
@@ -83,7 +84,7 @@ async function run(){
   await ready('Paused')
   const paused=JSON.parse(await download('Save'))
   assert(paused.time>0&&paused.time<10)
-  const drop=await checkExport('PBF',paused.time)
+  const drop=await checkExport('PBF',paused.time,paused)
   assert.equal(drop.iterations,3)
   assert.equal(drop.gravity[2],-8)
   assert.equal(drop.rho0,950)
@@ -100,7 +101,7 @@ async function run(){
   await el('Step').click()
   await ready('Paused')
   assert(parseFloat(await el('Time').innerText())>dam.time)
-  await el('Preset').selectOption('collision')
+  await openModel(page,'collision','fluids')
   await ready()
   await el('Scheme').selectOption('DFSPH')
   await ready()

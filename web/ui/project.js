@@ -872,7 +872,7 @@ $('cancel').onclick=()=>{
 }
 $('name').onchange=safe(()=>edit(d=>{d.name=$('name').value.trim()}))
 for(const key of ['details','results'])$(key).onclick=()=>{inspection=null;tab=key;render()}
-$('addExample').onclick=safe(()=>edit(d=>addExample(d,$('example').value)))
+document.getElementById('project').addEventListener('gfem:open-example',safe(()=>edit(d=>addExample(d,examples.value))))
 $('add').onclick=safe(()=>edit(d=>{
  const s=study(d),k=$('type').value
  const idx=P.addStudy(d,s.part,k,P.types[k],P.example(k).options)
@@ -909,6 +909,28 @@ function readForAssistant(){
  return {document:docKey,revision,project:p,studyId:id??null,selection,busy:!!(worker||cancelPreview),
   dirty:!!$('dialog')||$('name').value!==p.name||!!globalThis.projectEditor?.hasPendingLink?.(p)}
 }
+function studioTarget(){
+ if(!view){
+  if(rotorDemo||adaptiveDemo)throw Error('Open Project and finish the demo first.')
+  open()
+ }
+ const source=readForAssistant()
+ if(source.dirty||source.busy)throw Error('Finish the active Project edit or study first.')
+ if(storeOK&&P.storedValue(localStorage,storage)!==loadedKey)throw Error('Saved Project changed in another window. Reload before replacing it.')
+ return {document:source.document,revision,name:p.name,count:p.studies.length}
+}
+globalThis.GFEMStudioProject=Object.freeze({
+ read:studioTarget,
+ preview:geometry.draw,
+ replace(target,model){
+  const current=studioTarget()
+  if(current.document!==target.document||current.revision!==target.revision)throw Error('Project changed. Review the mesh again.')
+  const next=P.empty('Studio · Hex8')
+  set(next,P.addModel(next,model),true,true)
+  document.querySelector('[data-page=project]').click()
+  status('Imported approximate mesh. Verify connectivity and assign supports and loads in Elements.')
+ }
+})
 globalThis.GFEMAgentProject=Object.freeze({
  read:readForAssistant,
  result(studyId){return cache.get(studyId)?.result??null},

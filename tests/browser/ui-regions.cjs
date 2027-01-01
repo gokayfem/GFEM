@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 // Run after build-web.js with the Playwright installation used by ui-elements.cjs.
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
@@ -47,7 +48,7 @@ async function run(){
   await guide.locator('input').fill('exterior regions')
   await guide.locator('tbody button').first().click()
   assert(await page.locator('#elements').isVisible())
-  await el('type').selectOption('Hex8')
+  await openModel(page,'Hex8','elements')
   await state(true)
   const base=await download('save')
   await tab()
@@ -106,7 +107,7 @@ async function run(){
   assert.deepEqual(saved.loads.at(-1),{kind:'force',group:'Top',vector:[0,0,-80]})
   await rg('Revert').click()
   assert.deepEqual(await download('save'),base)
-  await el('type').selectOption('Quad4')
+  await openModel(page,'Quad4','elements')
   await tab()
   assert.equal(await rg('Axis').locator('option').count(),2)
   await rg('Min').click()
@@ -143,7 +144,7 @@ async function run(){
   await rg('2').fill('')
   await commit()
   assert.deepEqual((await download('save')).supports.at(-1),{group:'Guided end',values:[null,0,null]})
-  await el('type').selectOption('Lug')
+  await openModel(page,'Lug','elements')
   await tab()
   await rg('Copy').selectOption('Upper bore')
   await rg('Copy').selectOption('Lower bore')

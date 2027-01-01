@@ -1,6 +1,6 @@
 # GFEM Assistant
 
-The **Assistant** button in the title bar opens one resizable conversation across all 12 workspaces and the workbench subpages. It runs in two modes. Local slash commands work offline. Natural-language conversation uses an optional local [oh-my-pi](https://omp.sh/docs/sdk) companion. External MCP clients can also request tools against the same open window.
+The **Assistant** button in the title bar opens one resizable conversation across all 13 workspaces and the workbench subpages. It runs in two modes. Local slash commands work offline. Natural-language conversation uses an optional local [oh-my-pi](https://omp.sh/docs/sdk) companion. External MCP clients can also request tools against the same open window.
 
 ![The Project workspace with an OMP review card for a change to the force on the bore](assistant-preview.svg)
 
@@ -9,11 +9,12 @@ The **Assistant** button in the title bar opens one resizable conversation acros
 ## What you can do
 
 - Ask about the visible workspace and its available settings. In Review mode the assistant can point out an exposed control on screen. It never activates an unopened tab to inspect it.
+- Open [Geometry Generation](GEOMETRY.md) to design a path or triangulated surface in millimetres. Keep it visible and choose **Ask OMP** in **Review** mode. Inspect the preview, then choose **Use geometry** or **Discard** in that workspace. Geometry has its own undo history and creates no Project study or volume mesh.
 - Open **Project** manually for model editing. Click a named region, support, load or tree entry, then use **+** beside the selection in the dock to attach it. The target shows the project, study number and input revision even when you visit the Material library or another tab.
 - Create a bored plate, sleeve or bonded box assembly from a recipe. Add the loaded plate or bracket example. Edit supported linear static materials, named translational supports, total forces, traction and pressure. Copy or resize eligible generated bores and sleeves. Capture a case, duplicate a study and combine compatible cases.
 - Inspect existing results and compare compatible cached studies. An input force preview is an expected load, not a measured reaction. Displayed settings outside Project may reflect pending edits. Verify scope, units, equilibrium and convergence before interpreting any result.
 
-**Ask** permits reads. **Review** permits proposed edits and visual hints. The agent cannot apply an edit. Check each target and unit in the card, then choose **Apply** or **Discard**. One accepted card makes one Project undo entry. A competing edit can expire a card. To undo, use **Project → Undo**. Effects on shared cases are real. Capture a separate case before editing shared loads. Duplicating a study alone shares the same inputs.
+**Ask** permits reads. **Review** permits proposed edits and visual hints. The agent cannot apply an edit. For Project edits, check each target and unit in the card, then choose **Apply** or **Discard**. One accepted card makes one Project undo entry. A competing edit can expire a card. To undo, use **Project → Undo**. Effects on shared cases are real. Capture a separate case before editing shared loads. Duplicating a study alone shares the same inputs.
 
 The assistant cannot launch a simulation, rendering, recording, export, shell command, arbitrary script, or file transfer. Some workspaces automatically run calculations when you open them.
 
@@ -24,6 +25,18 @@ The assistant cannot launch a simulation, rendering, recording, export, shell co
 *Illustrative conversation using the [bonded bracket fixture](../../examples/bracket.gfem.json). Study #2 uses case #5. Its +150 N end force and −36 N pressure contribution give +114 N along X. The 0.04 MPa pressure acts over 900 mm². These are input loads. No reaction or displacement is inferred.*
 
 The third excerpt shows a proposed case capture followed by a pressure edit. Until you accept it, the original case stays active. Applying it selects the new case in Project, even if another workspace is visible. An input revision change clears the pins.
+
+## Model from an image
+
+Open **Geometry Generation** for a standalone shape or **Project** for a study. Connect an image-capable OMP model and choose **Review**. Select **+ Image**, paste into the composer or drop up to three views into the panel. Use JPEG, PNG or WebP files up to 16 MiB each. The browser converts each to JPEG with a maximum long edge of 1,600 pixels. Remove unwanted thumbnails before sending. Send shares the converted images with the configured provider through OMP. Images are outside the Project JSON. Provider and OMP retention settings apply.
+
+Try “Build the part shown in these views using the labeled dimensions. Ask me about any missing sizes.” A reference alone also works. Include a scale, thickness, units and another view where needed. For a centered through hole, check that the proposed radius is half the labeled diameter.
+
+In Geometry Generation, try “Approximate this silhouette with a spline and sweep a 4 mm square along it.” In Project, the assistant can propose native centered bored plates, sleeves and axis-aligned box assemblies with rectangular cuts. Check the dimensions, mesh and placeholder materials before applying. Photos may obscure depth or interior features. Ask for an explicit simplification for unsupported geometry. An image is not a dimensional verification.
+
+## Mesh previews
+
+Inspect a Project study or stage a change to see an interactive mesh in the conversation. Drag to rotate or use the arrow keys. Choose Iso, Top or Front to reset the view. The preview shows input geometry with straight edges between corner nodes. Highlighted faces mark named load and support groups. These snapshots stay local and do not run the solver.
 
 ## Offline commands
 
@@ -60,7 +73,7 @@ If you leave the model unset, `npm run assistant` uses OMP’s automatic selecti
 
 If your sign-in has expired, use OMP’s `/login` again. After OMP confirms success, choose **Disconnect** and then **Connect OMP** in GFEM to start a new session. The previous failure remains in the conversation.
 
-**Check the connection.** Connect OMP pairs the browser with the local companion. The first natural-language prompt starts the OMP session. Open **Project**, choose **Ask** and send “Use inspect to tell me the current study name and ID.” Look for **OMP · inspect** and compare the reply with the model outline. Local commands such as `/inspect` work offline and cannot verify provider access. Leave **Allow MCP** off for this check.
+**Check the connection.** Connect OMP pairs the browser with the local companion. The first natural-language prompt starts the OMP session. Open **Project**, choose **Ask** and send “Use inspect to tell me the current study name and ID.” Look for **OMP · inspect** and compare the reply with the model outline. Local commands such as `/inspect` work offline and cannot verify provider access. Leave **Allow MCP** in the workbench title bar off if present for this check.
 
 Example prompts for the connected panel
 
@@ -74,7 +87,7 @@ Example prompts for the connected panel
 
 ## External MCP clients
 
-This optional adapter targets local **stdio** clients. It uses Node, without an OMP model call. It still needs the running workbench companion. Set a private random **GFEM_MCP_TOKEN** of 32–128 URL-safe characters in the companion environment *before* starting it. Supply the same secret through the MCP client's process environment. A trusted client can read workbench summaries and submit review requests while **Allow MCP** is enabled. Leaving the checkbox off denies access. Use a different token per companion. Never commit the token or share it with a model.
+This optional adapter targets local **stdio** clients. It uses Node, without an OMP model call. It still needs the running workbench companion. Set a private random **GFEM_MCP_TOKEN** of 32–128 URL-safe characters in the companion environment *before* starting it. Supply the same secret through the MCP client's process environment. A trusted client can read workbench summaries and submit review requests while **Allow MCP** is enabled in the workbench title bar. This control only appears when the paired companion has a token. Leaving the checkbox off denies access. Use a different token per companion. Never commit the token or share it with a model.
 
 Example client configuration, assuming the client passes the token through to the server process. Replace the path with the absolute path to your checkout. In external OMP this configuration can live in the trusted user MCP configuration.
 
@@ -97,6 +110,6 @@ Read `describe` then `inspect` to obtain the current document, revision and stud
 
 ## Scope and verification
 
-Only Project supports reviewed writes. Other tabs expose bounded context and control highlighting. There is no arbitrary CAD editing, external document access, agent-initiated solve or live result streaming. Keyboard and pointer resize are available on desktop. Narrow screens use a sheet. Model changes invalidate cached evidence through the native Project path.
+Project accepts reviewed proposals from local commands, OMP and authorized MCP clients. Only OMP in Review mode can stage a Geometry Generation recipe with `stage_geometry`. External MCP clients cannot stage recipes. Other tabs expose bounded context and control highlighting. There is no arbitrary CAD editing, external document access, agent-initiated solve or live result streaming. Keyboard and pointer resize are available on desktop. Narrow screens use a sheet. Model changes invalidate cached evidence through the native Project path.
 
 The [research and roadmap](WORKBENCH-AGENT.md) describe further capabilities. [Regression cases](../../tests/unit/test-assistant.js) cover the staged document workflow. On a suitably authorized development host, also check OMP with a configured provider, two concurrent clients, a disconnected browser, provider failures, a revoked token, tab switching during a turn and a manual edit during review.

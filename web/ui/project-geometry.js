@@ -242,7 +242,7 @@ function projectGeometry({node,button,dialog,info,row,status,edit,get,set}){
   const [x,y]=[0,1].map(i=>P.map(p=>p[i]))
   const a=Math.min(...x),b=Math.min(...y),w=Math.max(...x)-a,h=Math.max(...y)-b
   const scale=Math.min(1140/w,430/h)
-  const names=Object.keys(model.materials),palette=new Map(names.map((n,i)=>[n,colors[i%colors.length]]))
+  const names=Object.keys(model.materials||{}),palette=new Map(names.map((n,i)=>[n,colors[i%colors.length]]))
   const faces=Array.from(top.bounds.values(),s=>{
    const q=s.inds.slice(0,s.nc).map(i=>P[i])
    return {q,depth:q.reduce((t,x)=>t+x[2],0)/q.length,color:palette.get(s.e.e.material)}
@@ -251,7 +251,7 @@ function projectGeometry({node,button,dialog,info,row,status,edit,get,set}){
   for(const {q,color} of faces.sort((a,b)=>a.depth-b.depth)){
    ctx.beginPath()
    for(const [x,y] of q)ctx.lineTo(600+scale*(x-a-w/2),240+scale*(y-b-h/2))
-   ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.stroke()
+   ctx.closePath();ctx.fillStyle=color||colors[0];ctx.fill();ctx.stroke()
   }
   info(parent,'Exterior corners · '+model.nodes.length+' nodes · '+model.elements.length+' elements · '+Object.keys(model.groups).length+' boundary groups')
   const legend=node(parent,'div',null,'pjbuttons')
@@ -316,7 +316,7 @@ function projectGeometry({node,button,dialog,info,row,status,edit,get,set}){
    }
   })
  }
- return {build:()=>launch(null),replace:part=>launch(part)}
+ return {draw,build:()=>launch(null),replace:part=>launch(part)}
 }
 
 

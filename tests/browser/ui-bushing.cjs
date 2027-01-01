@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 // Run against the HTML bundle, with the Playwright setup used by ui-elements.cjs.
 const assert=require('node:assert/strict')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
@@ -15,7 +16,7 @@ async function run(){
   page.setDefaultTimeout(10000)
   await page.goto(pathToFileURL(process.argv[2]||join(__dirname,'../../dist/GFEM.html')).href)
   await page.locator('#pages [data-page=elements]').click()
-  await page.locator('#eltype').selectOption('Bushing2')
+  await openModel(page,'Bushing2','elements')
   const panel=page.locator('#elpropslist')
   const field=name=>panel.getByRole('spinbutton',{name,exact:true})
   const edit=async(name,v)=>{
@@ -57,7 +58,7 @@ async function run(){
   await menu('Local X','auto')
   await menu('Y reference','auto')
   assert.deepEqual(await props(),{kt:[2000,500,1500],kr:[200000,150000,200000]})
-  await page.locator('#eltype').selectOption('Spring2')
+  await openModel(page,'Spring2','elements')
   assert.equal(await field('Translation Y').count(),0)
   assert.deepEqual(errors,[])
   console.log('Bushing property edits, validation, local frame and resolved loads passed')

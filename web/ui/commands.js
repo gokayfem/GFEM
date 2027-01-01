@@ -12,16 +12,16 @@
  <div class="fcFooter"><span role="status"></span><span>↑ ↓ Navigate &nbsp; Enter Select</span></div>`
  document.body.append(dialog)
  const input=dialog.querySelector('input'),list=get('fcList'),status=dialog.querySelector('[role=status]')
- const modules={lab:'study',project:'project',elements:'mesh',fluids:'pressure',remesh:'edges',printing:'mesh',import:'open',motion:'rotate',heat:'temp',coupon:'def',points:'mat',cycle:'reactions'}
+ const modules={geometry:'mesh',lab:'study',project:'project',elements:'mesh',fluids:'pressure',remesh:'edges',printing:'mesh',import:'open',motion:'rotate',heat:'temp',coupon:'def',points:'mat',cycle:'reactions'}
  // Only expose explicitly selected controls. Never mirror general edit, reset or delete buttons.
- const actions={
+ const actions={geometry:'#geoFit,#geoFront,#geoTop,#geoIso',
   lab:'#ribbon [data-tab],#solve,#refine,#probe,#reactions,#save,#vtk,#native,#image,#tools button',
   project:'#pjsave,#pjbuild,#pjrun,#pjdetails,#pjresults,#pjfit,#pjreset,#pjplay,#pjRender,#pjPeel,#pjfocus,#pjmessages,#pjfilterBtn,#pjeditLoads,#pjeditSupport',
   elements:'[data-model],#elsave,#elresults,#elmeshOut,#elcheck,#elsolve,#elfit,#elreset',
   fluids:'#flSave,#flCSV,#flVTU,#flStep,#flRun,#flPause,#flFit,#flViewReset',
-  remesh:'#rmsave,#rmfit,#rmreset,#rmexample',
+  remesh:'#rmsave,#rmfit,#rmreset',
   printing:'#prOpen,#prUse,#prAuto,#prFit,#prReset,#prSTL,#pr3MF,#prRepair',
-  import:'#miDownload,#miReset,#miSimple,#miAdvanced,#miSolve,#miVTU,#miNative',
+  import:'#miReset,#miSimple,#miAdvanced,#miSolve,#miVTU,#miNative',
   motion:'#motReset,#motPlay,#motSolve',heat:'#htPlay,#htTime,#htHot',coupon:'#cpSolve',
   points:'#ptModel,#ptCursor',cycle:'#cyE,#cyY,#cyH,#cyA'
  }
@@ -52,7 +52,7 @@
   }
   for(const b of get(page).querySelectorAll(actions[page]))control(b,active.textContent.trim())
   control(document.getElementById('mediaOpen'),'Media · render, video and topology')
-  control(document.getElementById('examplesOpen'),'Shader examples · matte blue and displacement')
+  control(document.getElementById('examplesOpen'),'Examples · models, studies and shaders')
   control(document.getElementById('unitConvert'),'Unit converter')
   control(document.querySelector('[data-catalog=active]'),'Library')
   for(const b of document.querySelectorAll('#studyHelp,#help'))control(b,'Help')
@@ -63,9 +63,11 @@
   for(const opt of (examples.closest('[inert]')?[]:examples.options)){
    if(opt.matches(':disabled'))continue
    add('Project example',opt.label,'project',()=>{
-    if(get('project').hidden)document.querySelector('#pages [data-page=project]').click()
-    examples.value=opt.value
-    get('pjaddExample').focus()
+    get('examplesOpen').click()
+    get('sgWorkspace').value='project'
+    get('sgWorkspace').dispatchEvent(new Event('change'))
+    get('sgModel').value=opt.value
+    get('sgOpen').focus()
    },opt.value+' '+(opt.parentElement.label||''))
   }
   return rows
@@ -75,7 +77,7 @@
   if(index>=0)list.children[index].setAttribute('aria-selected','false')
   index=next
   const row=list.children[index]
-  status.textContent=matches[index].group==='Project example'?'Select in Project, then use Add example':count()
+  status.textContent=matches[index].group==='Project example'?'Review in Examples, then add to Project':count()
   row.setAttribute('aria-selected','true')
   input.setAttribute('aria-activedescendant',row.id)
   row.scrollIntoView({block:'nearest'})

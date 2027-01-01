@@ -19,7 +19,7 @@ Choose **Open live in Media** to orbit the part and edit its GLSL without replac
 
 </details>
 
-GFEM is a mechanical simulation workbench. Build a mesh, assign materials, apply loads to named surfaces and inspect the response. Blood kernels run on the CPU through WebAssembly. The browser handles study setup, plots and WebGL 2 graphics. Model files stay on your device.
+GFEM is a mechanical simulation workbench. Build a mesh, assign materials, apply loads to named surfaces and inspect the response. Blood kernels run through WebAssembly for simulation and triangle measurements. Geometry Generation uses WebGPU compute for shading normals when available, with a CPU fallback. WebGL 2 draws the viewport. Model files stay on your device.
 
 ## Try a study
 
@@ -31,10 +31,11 @@ For offline use, download [GFEM.html](https://raw.githubusercontent.com/gokayfem
 
 ## What you can study
 
-Open **Assistant** for a persistent conversation across workspaces. Local commands stage Project changes for review. Optional oh-my-pi chat shares prompts and requested model summaries with the configured provider. See the [panel preview](docs/development/assistant-preview.svg) and [Assistant setup](docs/development/ASSISTANT.md) for external MCP access and privacy details.
+Open **Assistant** for a persistent conversation across workspaces. Local commands stage Project changes for review. With an image-capable oh-my-pi model, attach up to three reference views to request a geometry preview or a Project proposal. Sending shares prompts, attached images and requested model summaries with the configured provider. See the [panel preview](docs/development/assistant-preview.svg) and [Assistant setup](docs/development/ASSISTANT.md) for external MCP access and privacy details.
 
 | Task | Guide |
 | --- | --- |
+| Explore the R7 radial engine, create curves and edit triangulated surfaces | [Geometry Generation](docs/development/GEOMETRY.md) |
 | Build solid, shell and member models | [Elements](docs/physics/ELEMENTS.md) and [mesh tools](docs/workbench/MESH-TOOLS.md) |
 | Combine loads, restraints and material assignments | [Project](docs/workbench/PROJECT.md), [materials](materials/LIBRARY.md) and [units](docs/workbench/UNITS.md) |
 | Examine time histories, impact and plastic deformation | [Studies](docs/physics/STUDIES.md) and [worked examples](docs/GUIDE.md) |

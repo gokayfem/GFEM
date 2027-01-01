@@ -1,0 +1,63 @@
+#geometry .gs-tabs{display:flex;align-items:stretch;min-height:var(--view-tools);background:#f5f8fb;border-bottom:1px solid #cfdae4}
+#geometry .gs-tabs button{flex:auto;padding:4px 3px;border:0;border-radius:0;background:transparent;font-size:13px}
+#geometry .gs-tabs button[aria-pressed=true]{color:#0c5589;background:#e2f0fb;box-shadow:inset 0 -3px #1469a6}
+#geometry .gg-scroll{min-width:0;overflow-wrap:anywhere}
+#geometry .gg-views>*{flex-shrink:0}
+#geometry .gg-stage[data-mode=rendered]{background:linear-gradient(155deg,#f6f8fa,#d3dfeb)}
+#geometry .gg-stage[data-mode=matcap]{background:radial-gradient(#edf1f5,#c2cfde)}
+#geometry .gg-overlay{max-width:75%}
+#geometry #geoError:not(:empty){margin-block:8px}
+@media(max-width:760px){
+ #geometry .gg-inspector{grid-template-rows:auto minmax(0,1fr) auto}
+ #geometry .gs-tabs{min-height:30px}
+ #geometry .gg-apply{padding-block:3px}
+}
+#geometry .gg-stage>svg{display:block;width:100%;height:100%;margin:0;padding:0;background:transparent;border:0;max-height:none}
+#geometry{grid-template-columns:minmax(0,1fr)}
+.gs-solid{width:min(940px,94vw);max-height:92vh;overflow:auto;background:white;border:1px solid #b9cddd;border-radius:10px;color:#183951;padding:0;font:14px/1.45 var(--font-ui);box-shadow:0 20px 80px #081c3855}
+.gs-solid::backdrop{background:#11294188}
+.gs-solid header,.gs-solid footer{display:flex;align-items:center;padding:12px 18px;gap:8px;background:#f5f8fb}
+.gs-solid header{justify-content:space-between;font-size:17px}
+.gs-solid footer{justify-content:flex-end;flex-wrap:wrap}
+.gs-solid button,.gs-solid select{border:1px solid #bacddd;background:white;color:#183951;padding:6px 10px;border-radius:5px;font:600 14px var(--font-ui);cursor:pointer}
+.gs-solid footer button:last-child{background:#1266a4;color:white}
+.gs-solid button:disabled{opacity:.46}
+.gs-solid footer button:first-child{margin-right:auto}
+.gs-solid-main{display:grid;grid-template-columns:minmax(220px,31%) 1fr}
+.gs-options{padding:17px}
+.gs-solid label{display:block;font:600 13px var(--font-ui);margin:0 0 14px;text-transform:none;letter-spacing:0;color:inherit}
+.gs-solid select{width:100%;margin-top:4px}
+.gs-solid input[type=checkbox]{width:16px;vertical-align:middle}
+.gs-solid p{font-size:13px;color:#45627a}
+.gs-solid section{display:flex;flex-direction:column;min-width:0;background:radial-gradient(#fff,#d3e2ef)}
+.gs-solid canvas{display:block;width:100%;height:clamp(220px,49vh,540px);background:none;cursor:grab}
+.gs-solid [role=status]{padding:14px;font-weight:600;color:#166660}
+.gs-solid .bad[role=status]{color:#9f3614}
+@media(max-width:680px){.gs-solid-main{display:block}.gs-solid canvas{height:200px}.gs-options{padding:10px}.gs-solid label{margin-bottom:6px}}
+#geometry .gs-cluster{display:grid;grid-auto-flow:column;gap:3px 4px;border-left:1px solid #cad7e2;padding-left:9px;flex:none}
+#geometry .gs-cluster span{grid-row:1;grid-column:1/-1;font-size:12px;font-weight:600;color:#496580}
+#geometry .gs-cluster button{grid-row:2;padding-inline:7px;font-size:13px;min-height:32px}
+#geometry #geoCombine{background:#e6f2fc;color:#075d96;border-color:#92b8d6}
+#geometry #geoChat{position:sticky;right:0;box-shadow:0 0 0 5px #f5f8fb}
+#geometry #geoSolo[aria-pressed=true]{background:#145e91;color:white}
+#geometry #geoIsolated{position:absolute;top:9px;right:10px;background:#164467;color:white;border-radius:5px;font-size:12px;padding:5px 9px;pointer-events:none}
+#geometry .gs-object-list{max-height:clamp(130px,27vh,380px)}
+#geometry .gs-object-search{width:100%;background:#f6f9fb}
+@media(max-width:960px){#geometry #geoIsolated{top:auto;bottom:30px}}
+.gs-solid header,.gs-solid header strong{color:#173d5b}
+.gs-solid pre{white-space:pre-wrap;max-height:120px;overflow:auto;font-size:11px}
+.gs-solid summary{font-size:12px;color:#496580;cursor:pointer}
+#geometry #geoObjects .gs-object-list{max-height:clamp(125px,26vh,360px)}
+#geometry .gs-scene-size:before{content:'Scene · '}
+#geometry .gs-compass{position:absolute;top:10px;right:12px;width:90px;height:90px;border-radius:50%;background:#ffffff61;pointer-events:none}
+#geometry .gs-compass button{position:absolute;top:33px;left:33px;width:24px;min-height:24px;height:24px;padding:0;border:2px solid white;border-radius:50%;color:white;background:#bc4256;font:700 12px var(--font-ui);pointer-events:auto;box-shadow:0 1px 4px #17344f29}
+#geometry .gs-compass button:nth-child(2){background:#167654}
+#geometry .gs-compass button:nth-child(3){background:#2461b4}
+#geometry .gs-compass button.aligned{outline:1px solid #506d84}
+#geometry .gs-compass button:hover:not(:disabled){background:#112e48;border-color:white}
+#geometry #geoIsolated{top:auto;bottom:35px}
+@media(max-width:960px){#geometry .gs-compass{display:none}}
+#geometry #geoBackend{white-space:nowrap;font-weight:600;color:#186357}
+#geometry #geoStatus{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#geometry #geoQuality{position:absolute;top:64px;left:16px;padding:5px 8px 9px;font-size:12px;font-weight:600;background:linear-gradient(90deg,#d12222,#ffc13d 40%,#109487) left bottom/100% 5px no-repeat,#ffffffed;white-space:pre;pointer-events:none;border-radius:4px}
+@media(max-width:760px){#geometry #geoBackend{font-size:11px}#geometry #geoQuality{top:45px;left:6px}}

@@ -313,7 +313,7 @@ function props(){
  const ts=[...new Set(model.elements.map(e=>e.type))]
  const config={E:'Modulus · MPa',nu:'Poisson ratio',eigen:'Free strain',thickness:'Thickness · mm',area:'Area · mm²',width:'Section width · mm',height:'Section height · mm',k:'Stiffness · N/mm',shear:'Shear factor'}
  cap(p,'Definition')
- make(p,'button','Material library…').dataset.catalog='elements'
+
  if(data.catalog){
   const tag=make(p,'small',data.catalog.name+' · '+data.catalog.origin)
   tag.title=data.catalog.source

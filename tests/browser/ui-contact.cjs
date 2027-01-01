@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 // Run after build-web.js. Optional argv[2] selects a packaged HTML file.
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
@@ -51,7 +52,7 @@ async function run(){
   await page.locator('#pages [data-page=elements]').click()
   await solved()
   for(const name of ['Slider','Hard','HardFine','HardDense','Hertz','Pulses']){
-   await el('type').selectOption(name)
+   await openModel(page,name,'elements')
    await solved()
    const r=await results(),frames=(r.steps||r.transient).frames
    assert(frames.length>=1&&frames.every(f=>Number.isFinite(f.residual)),name)

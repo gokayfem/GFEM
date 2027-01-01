@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const {pathToFileURL}=require('node:url')
 const {join}=require('node:path')
@@ -56,8 +57,7 @@ async function run(){
   await hot.fill('-459.67 °F')
   await apply()
   assert.equal((await read()).boundaries[0].temperature,-273.15)
-  await q('example').selectOption('mapped')
-  await click('addExample')
+  await openModel(page,'mapped','project')
   await click('EditPressure0')
   await area.fill('Node ID,kg\n16,1')
   await error(/Line 1.*Unknown unit/)

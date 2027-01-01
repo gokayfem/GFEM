@@ -171,8 +171,7 @@ function load(input,changes=[],original=null){
  text('Name',source.name)
  return inspect(false,true,changes)
 }
-function use(){
- const id=el('Source').value
+function use(id=el('Source').value){
  try{
   const input=id==='block'?block():id==='rotor'?elementSkin(gfemRotor):id==='elements'?elementSkin(projectEditor.take()):GFEMPrintSources[id]()
   load(input)
@@ -212,10 +211,10 @@ function details(changes){
  printDesign({source,generate})
 }
 function generate(task,params){
- return action('Generating '+task+' example…',async current=>{
+ return action('Generating '+task+' geometry…',async current=>{
   const {surface,history}=await request({task,params})
   if(!current())return
-  const notes=history?['Normalized compliance · '+fmt(history[0])+' → '+fmt(history.at(-1))+' before thresholding. Check the extracted shape independently.']:['Lattice example · Reanalyse before use.']
+  const notes=history?['Normalized compliance · '+fmt(history[0])+' → '+fmt(history.at(-1))+' before thresholding. Check the extracted shape independently.']:['Lattice plate · Reanalyse before use.']
   tab('Check')
   return load(surface,notes)
  })
@@ -383,7 +382,10 @@ el('Repair').onclick=()=>action('Repairing a copy…',async current=>{
  load(result.mesh,result.changes.concat(result.warnings),source)
 })
 el('Undo').onclick=()=>load(undo,['Restored the original geometry.'])
-el('Use').onclick=use
+el('Use').onclick=()=>use()
+root.addEventListener('gfem:open-example',e=>{
+ if(e.detail==='block'||e.detail==='rotor')use(e.detail)
+})
 el('Auto').onclick=()=>inspect(true,true)
 el('Fit').onclick=()=>viewer?.fit()
 el('Reset').onclick=()=>viewer?.reset()

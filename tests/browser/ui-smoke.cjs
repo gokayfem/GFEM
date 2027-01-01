@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 // Run after build-web.js. PLAYWRIGHT_MODULE may name an external installation.
 // BROWSER_CHANNEL defaults to msedge. Pass a built HTML path as argv[2].
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright')
@@ -21,7 +22,7 @@ async function run(){
   page.on('dialog',async dialog=>{errors.push(dialog.message());await dialog.dismiss()})
   const loc=id=>page.locator('#'+id)
   const click=id=>loc(id).click()
-  const loadCase=k=>loc('example').selectOption(String(k))
+  const loadCase=k=>openModel(page,String(k),'lab')
   const panel=name=>page.locator('#ribbon [data-tab='+name+']').click()
   const read=id=>loc(id).textContent()
   const edit=async(id,value)=>{

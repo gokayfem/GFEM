@@ -15,8 +15,15 @@ const examples={
 const trigger=document.getElementById('examplesOpen')
 const view=document.createElement('dialog')
 view.id='shaderGallery'
-view.setAttribute('aria-label','Shader examples')
-view.innerHTML=`<div class="sgList" role="group" aria-label="Shader examples">
+view.setAttribute('aria-label','Examples')
+view.innerHTML=`<div class="sgList">
+ <h2>Model examples</h2>
+ <div class="sgModels">
+  <select id="sgWorkspace" aria-label="Example workspace"></select>
+  <select id="sgModel" aria-label="Model example"></select>
+  <button type="button" id="sgOpen">Open</button>
+  <button type="button" id="sgDownload" hidden>Download .msh</button>
+ </div>
  <h2>Shader examples</h2>
 </div>
 <div class="sgDetails">
@@ -85,6 +92,49 @@ for(const id of ['film','enamel']){
  button.onclick=()=>{selected=id;update()}
  view.querySelector('.sgList').append(button)
 }
+// Browsing must not change the active study. Copy options and commit only on Open.
+const model=q('Model'),workspace=q('Workspace')
+const sources={lab:'example',project:'pjexample',elements:'eltype',fluids:'flPreset',remesh:'rmexample'}
+const standalone={
+ geometry:[['radial','R7 radial engine'],['exploded','R7 exploded view'],['studio','Kingfisher'],['bird','Bird · implicit surface']],
+ printing:[['rotor','Six-spoke rotor'],['block','Test block']],
+ import:[['arch','Arch · Gmsh']]
+}
+for(const tab of document.querySelectorAll('#pages [data-page]')){
+ const id=tab.dataset.page
+ if(sources[id]||standalone[id])workspace.add(new Option(tab.textContent.trim(),id))
+}
+function chooseWorkspace(){
+ const id=workspace.value,source=document.getElementById(sources[id])
+ model.replaceChildren()
+ if(source){
+  source.dispatchEvent(new Event('gfem:populate'))
+  for(const child of source.children){
+   if(child.disabled||child.value==='external')continue
+   const copy=child.cloneNode(true)
+   for(const item of copy.querySelectorAll('option:disabled'))item.remove()
+   if(copy.tagName!=='OPTGROUP'||copy.children.length)model.append(copy)
+  }
+  if([...model.options].some(o=>o.value===source.value))model.value=source.value
+ }else for(const [key,name] of standalone[id])model.add(new Option(name,key))
+ q('Download').hidden=id!=='import'
+ q('Open').textContent=id==='project'?'Add to Project':'Open'
+}
+workspace.onchange=chooseWorkspace
+q('Download').onclick=()=>document.getElementById('import').dispatchEvent(new CustomEvent('gfem:open-example',{detail:'download'}))
+q('Open').onclick=()=>{
+ const id=workspace.value,key=model.value,source=document.getElementById(sources[id])
+ if(!key)return
+ GFEMPages.close(view)
+ const tab=document.querySelector('#pages [data-page='+id+']')
+ if(!tab.classList.contains('on'))tab.click()
+ if(source){
+  if(source.disabled||source.closest('[inert]'))return
+  source.value=key
+  if(id!=='project')return source.dispatchEvent(new Event('change',{bubbles:true}))
+ }
+ document.getElementById(id).dispatchEvent(new CustomEvent('gfem:open-example',{detail:key}))
+}
 play.onclick=()=>{loop=!loop;update()}
 q('Editor').onclick=()=>GFEMPages.close(view)
 q('Live').onclick=()=>{
@@ -93,12 +143,15 @@ q('Live').onclick=()=>{
  globalThis.openGFEMShader(selected)
 }
 trigger.onclick=()=>{
+ const id=document.querySelector('#pages .on').dataset.page
+ workspace.value=sources[id]||standalone[id]?id:'geometry'
+ chooseWorkspace()
  GFEMPages.open(view,'Examples')
  update()
  try{localStorage.setItem('gfem-examples-seen','1')}catch{}
 }
 // Release the recording on Back, module navigation, nested subpages or a tab
-// switch. The editor and its studies are never modified by the gallery.
+// switch. Only opening a model explicitly changes the editor.
 new MutationObserver(update).observe(view,{attributes:true,attributeFilter:['open','hidden']})
 document.addEventListener('visibilitychange',update)
 window.addEventListener('pagehide',release)

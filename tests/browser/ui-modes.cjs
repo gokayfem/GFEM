@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
@@ -24,7 +25,7 @@ async function run(){
    assert.doesNotMatch(await el('data').innerText(),/NaN|Infinity/)
    assert.deepEqual(errors,[])
   }
-  const choose=async key=>{await el('type').selectOption(key);await solved()}
+  const choose=async key=>{await openModel(page,key,'elements');await solved()}
   const solve=async()=>{await el('solve').click();await solved()}
   const download=async key=>{
    const [file]=await Promise.all([page.waitForEvent('download'),el(key).click()])

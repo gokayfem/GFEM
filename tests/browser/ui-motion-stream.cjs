@@ -1,4 +1,5 @@
 'use strict'
+const openModel=require('./open-model.cjs')
 const assert=require('node:assert/strict')
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright')
 const {pathToFileURL}=require('node:url')
@@ -13,7 +14,7 @@ async function run(){
   page.on('pageerror',e=>errors.push(e.stack||e.message))
   await page.goto(pathToFileURL(process.argv[2]||join(__dirname,'../../dist/GFEM.html')).href)
   await page.click('[data-page=elements]')
-  await page.selectOption('#eltype','Hex20')
+  await openModel(page,'Hex20','elements')
   await page.waitForFunction(()=>/^Solved/.test(document.querySelector('#elstatus').textContent))
   const results=await page.evaluate(()=>{
    const check=(ok,msg)=>{if(!ok)throw Error(msg)}

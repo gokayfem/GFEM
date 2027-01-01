@@ -6,7 +6,7 @@ This guide records the 0.11 workflow and test results. See [GFEM 0.12](../report
 
 ## Run a model and check the forces
 
-1. Open **Project**, select **Bonded bracket · combined loads**, then **Add example → Run study**. This appends a steel wall bonded to an aluminum base with a rectangular cutout. The 696 Hex8 cells share nodes at the interface.
+1. Open **Examples → Project**, select **Bonded bracket · combined loads**, then **Add to Project → Run study**. This appends a steel wall bonded to an aluminum base with a rectangular cutout. The 696 Hex8 cells share nodes at the interface.
 2. In **Results**, check the final resultants. The 150 N end force and opposing 0.04 MPa side pressure give +114 N along X. The fixed underside returns −114 N. The load moments at the origin are +5100 N·mm about Y and −1710 N·mm about Z. Peak motion is 0.005247 mm. Use **Peak von Mises** and **Peel** to inspect cells. The field shows peak sampled stress per cell. Local stresses near the corner and restraint need a refinement study.
 3. In **Setup**, set **Moment origin** to (0, 0, 10) mm. Run again. The applied Y moment should be 3960 N·mm. Displacement should stay unchanged.
 4. Use **Capture load case** before trying a variation. **Edit in Elements** opens the selected case. In **Regions**, select a patch by picking facets or using a plane. Assign a force, pressure or support. **Material cells** assigns an existing material to a cell set. Check the model and use **To Project** to update the linked part or case. **From Elements** adds an independent copy.

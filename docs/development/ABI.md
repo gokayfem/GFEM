@@ -2,6 +2,8 @@
 
 GFEM Mechanical 0.7 extends the v1 Blood interface in namespace `gfem`. Each kernel returns i32 = 1 on success. Ignore all output on failure. Flat slices are pointer and length pairs in C and WebAssembly. Give each mutable slice exclusive storage and use consistent units.
 
+The geometry viewport calls `gfem_surface(x, faces, OUT metrics)` with interleaved XYZ float64 coordinates, zero-based uint32 triangle indices and five float64 outputs per triangle. Each output row contains the oriented unit normal XYZ, area and normalized shape quality (four times the square root of three times area divided by the sum of squared edge lengths). A collapsed triangle produces zeros. Invalid slice lengths, indices and nonfinite inputs return failure.
+
 The following conventions apply to the global brick kernels.
 
 - `x` holds node-major XYZ coordinates. `N=x.length` counts mechanical degrees of freedom, `nn=N/3` counts nodes.
