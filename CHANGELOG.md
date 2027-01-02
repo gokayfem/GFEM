@@ -6,6 +6,8 @@ Release notes for GFEM. Each entry describes its own build, including counts, li
 
 ### Geometry
 
+- Smoothed implicit bore rims and ellipsoid blends now use shared normals and local mesh refinement. Rebuild saved recipes to update the surface. Triangle counts and measured dimensions can change slightly.
+
 - Implicit surfaces keep sharp edges and corners, and each side of a crease is shaded separately in Geometry Generation and Media. Saved recipes rebuild with slightly different geometry.
 
 ## 0.19.0

@@ -19,7 +19,7 @@
       throw Error('Use union first, then union, subtract or intersect')
     if (!Number.isFinite(blend) || blend < 0) throw Error('Invalid implicit blend radius')
 
-    let lo, hi, distance, thickness
+    let lo, hi, distance, thickness, nearEdge, growth = [1,1,1]
     if (type === 'capsule') {
       const a = vector(shape.a, 'capsule start'), b = vector(shape.b, 'capsule end')
       const r = positive(shape.radius, 'capsule radius')
@@ -51,25 +51,35 @@
         extents = vector(shape.radii, 'radii').map(r => positive(r, 'half extent'))
         const [rx, ry, rz] = extents
         const scale = Math.min(rx, ry, rz)
-        distance = (x, y, z) => {
-          x = Math.abs(x-cx)-rx; y = Math.abs(y-cy)-ry; z = Math.abs(z-cz)-rz
-          const plane = Math.max(x, y, z)
-          if (type === 'box') {
+        if (type === 'box') {
+          // A single dominant plane is smooth, including a blended hole
+          // through the middle of that face. Protect only competing planes.
+          nearEdge = (x,y,z,pad) => {
+            x = Math.abs(x-cx)-rx; y = Math.abs(y-cy)-ry; z = Math.abs(z-cz)-rz
+            const limit = Math.max(x,y,z)-pad
+            return (x >= limit) + (y >= limit) + (z >= limit) >= 2
+          }
+          distance = (x, y, z) => {
+            x = Math.abs(x-cx)-rx; y = Math.abs(y-cy)-ry; z = Math.abs(z-cz)-rz
+            const plane = Math.max(x, y, z)
             if (plane <= 0) return plane
             x = Math.max(x,0); y = Math.max(y,0); z = Math.max(z,0)
             return Math.sqrt(x*x+y*y+z*z)
           }
-          // Bound the scaled ellipsoid field below by the enclosing box planes.
-          x = 1+x/rx; y = 1+y/ry; z = 1+z/rz
-          const d = Math.sqrt(x*x+y*y+z*z) - 1
-          return Math.max(plane, scale*d)
+        } else {
+          // Clamping against the box planes would crease smooth blends.
+          growth = extents.map(r => r/scale)
+          distance = (x, y, z) => {
+            x = (x-cx)/rx; y = (y-cy)/ry; z = (z-cz)/rz
+            return scale*(Math.sqrt(x*x+y*y+z*z) - 1)
+          }
         }
       } else throw Error('Unknown implicit primitive')
       thickness = 2*Math.min(...extents)
       lo = center.map((n, i) => n - extents[i])
       hi = center.map((n, i) => n + extents[i])
     }
-    return {op, blend, lo, hi, distance, thickness}
+    return {op, blend, lo, hi, distance, thickness, nearEdge, growth}
   }
 
   function minimum(a, b, k) {
@@ -77,7 +87,9 @@
     return Math.min(a, b) - k*h*h/4
   }
 
-  function build(recipe) {
+  function build(recipe) { return sample(recipe, true) }
+
+  function sample(recipe, retry) {
     if (!recipe || recipe.kind !== 'implicit') throw Error('Expected an implicit recipe')
     const {resolution = 32, shapes} = recipe
     if (!Number.isInteger(resolution) || resolution < 12 || resolution > 60)
@@ -85,13 +97,18 @@
     if (!Array.isArray(shapes) || !shapes.length || shapes.length > 64)
       throw Error('Expected 1 to 64 implicit shapes')
     const parts = Array.from(shapes, primitive)
-    const lo = parts[0].lo.slice(), hi = parts[0].hi.slice()
-    // A smooth minimum can lower the field by at most blend/4.
-    for (let i = 1; i < parts.length; i++) {
+    // Each smooth union lowers the field by at most blend/4. Walk backwards
+    // so each primitive pays only for the unions that can expand it. A scaled
+    // ellipsoid's level sets grow faster along its longer axes.
+    const lo = [Infinity,Infinity,Infinity], hi = [-Infinity,-Infinity,-Infinity]
+    let margin = 0
+    for (let i = parts.length-1; i >= 0; i--) {
       const p = parts[i]
-      if (p.op === 'union') for (let j = 0; j < 3; j++) {
-        lo[j] = Math.min(lo[j], p.lo[j]) - p.blend/4
-        hi[j] = Math.max(hi[j], p.hi[j]) + p.blend/4
+      if (p.op !== 'union') continue
+      if (i) margin += p.blend/4
+      for (let j = 0; j < 3; j++) {
+        lo[j] = Math.min(lo[j], p.lo[j] - p.growth[j]*margin)
+        hi[j] = Math.max(hi[j], p.hi[j] + p.growth[j]*margin)
       }
     }
     const spans = hi.map((v, i) => v-lo[i])
@@ -106,15 +123,26 @@
     })
     const [X, Y, Z] = axes, nx = X.length, ny = Y.length, layer = nx*ny
     const values = new Float64Array(layer*Z.length)
-    function field(x,y,z) {
+    function field(x,y,z, detect = false) {
       let d = parts[0].distance(x, y, z)
+      const pad = 2*step
+      let sharp = detect && parts[0].nearEdge?.(x,y,z,pad)
       for (let i = 1; i < parts.length; i++) {
         const p = parts[i], f = p.distance(x, y, z)
+        if (detect) {
+          // Positive margin favors the previous surface. Keep a crease
+          // only while that branch can influence this neighborhood.
+          const delta = p.op === 'union' ? f-d : p.op === 'subtract' ? d+f : d-f
+          const reach = pad+p.blend
+          sharp = (sharp && delta >= -reach) ||
+            (delta <= reach && p.nearEdge?.(x,y,z,pad)) ||
+            (!p.blend && Math.abs(delta) <= pad)
+        }
         d = p.op === 'union' ? minimum(d, f, p.blend)
           : -minimum(-d, p.op === 'subtract' ? f : -f, p.blend)
       }
       if (!Number.isFinite(d)) throw Error('Invalid implicit field value')
-      return d
+      return detect ? !!sharp : d
     }
     let cursor = 0
     for (const z of Z) for (const y of Y) for (const x of X) values[cursor++] = field(x,y,z)
@@ -185,21 +213,47 @@
         }
       }
     }
+    if (!retry && (!triangles.length || triangles.length > 120000)) return null
     if (!triangles.length) throw Error('Empty implicit surface, check shapes or increase resolution')
     const warnings = []
     parts.forEach((part, i) => {
       if (step > part.thickness)
         warnings.push(`Grid spacing exceeds the thickness of shape ${i+1} (${shapes[i].type}). The mesh may miss this feature. Try increasing resolution.`)
     })
-    // Shade the field itself without rounding edges.
-    const h=step*.04
+    // A fast change in the field normal alone does not identify a crease.
+    // Keep crease recovery local to boxes and unblended Boolean operations.
+    const hard = parts.some((p,i) => p.nearEdge || (i && !p.blend))
+    const nearHard = ([x,y,z]) => hard && field(x,y,z,true)
+    const h = step*0.001
     const gradient = ([x,y,z]) => [
       field(x+h,y,z)-field(x-h,y,z),field(x,y+h,z)-field(x,y-h,z),field(x,y,z+h)-field(x,y,z-h)
     ]
-    const gradients=vertices.map(gradient)
     cells.push(triangles.length)
-    const surface = restoreCreases(vertices, triangles, gradients, cells, field, gradient, step)
-    return {...surface, cornerNormals: shadeCorners(surface, field, step), warnings}
+    const gradients = vertices.map(gradient)
+    let surface = hard
+      ? restoreCreases(vertices, triangles, gradients, cells, field, gradient, step, nearHard)
+      : {vertices, triangles, gradients}
+    const mixed = hard && parts.some((p,i) => i && p.blend)
+    if (!hard || mixed) {
+      const fixed = surface.vertices.map(nearHard)
+      const fitted = fitCurves(surface, fixed, field, gradient, h, step)
+      if (fitted) surface = fitted
+      else {
+        if (!retry) return null
+        // A coarse cell can span opposite walls. Resample at most once.
+        if (!hard && resolution < 60 && triangles.length <= 120000) {
+          const finer = Math.min(60, Math.max(32, Math.ceil(resolution*1.5)))
+          const next = sample({...recipe, resolution: finer}, false)
+          if (next) {
+            next.warnings.push('Increased implicit sampling to '+finer+' to resolve tight curvature.')
+            return next
+          }
+        }
+        warnings.push('Could not resolve tight curvature. Check the mesh or increase the blend radius.')
+      }
+    }
+    const cornerNormals = hard ? shadeCorners(surface, field, step, nearHard) : []
+    return {...surface, cornerNormals, warnings}
   }
 
   const sub = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]]
@@ -208,6 +262,93 @@
   const norm = a => Math.sqrt(dot(a, a))
   const unit = a => { const d = norm(a); return d > 0 ? [a[0]/d, a[1]/d, a[2]/d] : [0, 0, 0] }
   const along = (a, d, t) => [a[0]+d[0]*t, a[1]+d[1]*t, a[2]+d[2]*t]
+
+  // Marching tetrahedra give consistent connectivity, but crossing positions
+  // can cluster on one lattice corner. Redistribute them on the zero set
+  // before adding samples where a curved strip turns through a large angle.
+  function fitCurves({vertices, triangles}, fixed, field, gradient, h, step) {
+    if (triangles.length > 120000) return null
+    function project(p, axis) {
+      let q = p
+      for (let i = 0; i < 5; i++) {
+        const f = field(...q)
+        if (Math.abs(f) <= step*1e-6) return q
+        const g = gradient(q), dir = axis || g, d = dot(g, dir)
+        if (d < h*h*1e-6) break
+        q = along(q, dir, -2*h*f/d)
+        if (norm(sub(q, p)) > step*0.75) break
+      }
+      return null
+    }
+    function relax() {
+      const sums = vertices.map(() => [0,0,0,0])
+      for (const t of triangles) for (let k = 0; k < 3; k++) {
+        // In a closed oriented mesh each directed half-edge occurs once.
+        const s = sums[t[k]], v = vertices[t[(k+1)%3]]
+        s[0] += v[0]; s[1] += v[1]; s[2] += v[2]; s[3]++
+      }
+      vertices = vertices.map((p, i) => {
+        if (fixed[i]) return p
+        const s = sums[i], m = [s[0]/s[3], s[1]/s[3], s[2]/s[3]]
+        return project(along(p, sub(m, p), 0.62)) || p
+      })
+    }
+    for (let j = 0; j < 4; j++) relax()
+    for (let pass = 0; pass < 6; pass++) {
+      const ns = vertices.map(p => unit(gradient(p)))
+      // One midpoint per undirected edge. Both neighbors must use it to
+      // avoid T-junctions. Each split adds two triangles to a closed mesh.
+      const count = vertices.length, mid = new Map()
+      const key = (a,b) => Math.min(a,b)*count + Math.max(a,b)
+      for (const t of triangles) for (let i = 0; i < 3; i++) {
+        const a = t[i], b = t[(i+1)%3]
+        if (a > b || fixed[a] || fixed[b] || dot(ns[a], ns[b]) > 0.97) continue
+        // Follow the bisector so the midpoint stays on the same fillet.
+        const axis = unit(along(ns[a], ns[b], 1))
+        const p = project(along(vertices[a], sub(vertices[b], vertices[a]), 0.5), axis)
+        if (!p) continue
+        mid.set(key(a,b), vertices.length)
+        vertices.push(p)
+      }
+      if (!mid.size) break
+      if (triangles.length + mid.size*2 > 120000) { vertices.length = count; break }
+      const next = []
+      const length = (a,b) => norm(sub(vertices[a], vertices[b]))
+      for (const t of triangles) {
+        const m = t.map((a,i) => mid.get(key(a,t[(i+1)%3])))
+        const n = m.filter(Boolean).length
+        if (!n) { next.push(t); continue }
+        // Rotate cyclically to put the first marked edge at a-b. For two
+        // splits, b is the shared corner. Keep the shorter quad diagonal.
+        const i = n === 2 ? (m.indexOf(undefined)+1)%3 : m.findIndex(Boolean)
+        const a = t[i], b = t[(i+1)%3], c = t[(i+2)%3]
+        const u = m[i], v = m[(i+1)%3], w = m[(i+2)%3]
+        if (n === 1) next.push([a,u,c], [u,b,c])
+        else {
+          next.push([u,b,v])
+          if (n === 3) next.push([v,c,w], [w,a,u], [u,v,w])
+          else if (length(a,v) < length(u,c)) next.push([a,u,v], [a,v,c])
+          else next.push([a,u,c], [u,v,c])
+        }
+      }
+      triangles = next
+      relax()
+      relax()
+    }
+    // Reject folds and intersections before replacing the sampled surface.
+    const gradients = vertices.map(gradient), ns = gradients.map(unit)
+    for (const t of triangles) {
+      if (t.some(i => fixed[i])) continue
+      const [a,b,c] = t.map(i => vertices[i])
+      const n = unit(cross(sub(b,a), sub(c,a)))
+      if (t.some(i => dot(n, ns[i]) < 0.75)) return null
+    }
+    const crossings = typeof module !== 'undefined' ? require('../print/intersections') : globalThis.PrintIntersections
+    if (!crossings) return null
+    const report = crossings.check({vertices, faces: triangles})
+    if (!report.complete || report.pairs) return null
+    return {vertices, triangles, gradients}
+  }
 
   // Least-squares intersection of tangent planes. Directions the planes leave
   // open, such as along a straight crease, stay at the centroid m.
@@ -247,7 +388,7 @@
   // Lattice crossings bevel every sharp edge. Following extended marching
   // cubes, each cell crossed by a crease gets one vertex where its tangent
   // planes meet, and diagonals between such vertices are turned onto the crease.
-  function restoreCreases(vertices, triangles, gradients, cells, field, gradient, step) {
+  function restoreCreases(vertices, triangles, gradients, cells, field, gradient, step, nearHard) {
     const SHARP = 0.82
     const at = q => field(q[0], q[1], q[2])
     // A tight stencil keeps samples beside a crease on their own side.
@@ -280,7 +421,7 @@
       let spread = 1
       for (let i = 0; i < ids.length; i++) for (let j = i+1; j < ids.length; j++)
         spread = Math.min(spread, dot(coarse[ids[i]], coarse[ids[j]]))
-      if (spread > 0.97) return
+      if (spread > 0.97 || !ids.some(i => nearHard(vertices[i]))) return
       spread = 1
       for (let i = 0; i < ids.length; i++) for (let j = i+1; j < ids.length; j++)
         spread = Math.min(spread, dot(normalAt(ids[i]), normalAt(ids[j])))
@@ -421,17 +562,16 @@
     }
   }
 
-  // One normal per vertex cannot describe both sides of a crease or a tight
-  // fillet. Where a triangle's corners disagree, sample the field just inside
-  // that triangle so each side keeps its own shading.
-  function shadeCorners({vertices, triangles, gradients}, field, step) {
+  // Only split normals near a possible hard edge. Adjacent triangles on a
+  // smooth fillet must interpolate the same field normal at each vertex.
+  function shadeCorners({vertices, triangles, gradients}, field, step, nearHard) {
     const e = 0.01*step
     const shared = gradients.map(unit), corners = []
     triangles.forEach((t, f) => {
       const [a, b, c] = t.map(v => vertices[v])
       const n = unit(cross(sub(b, a), sub(c, a)))
       const g = t.map(v => shared[v])
-      if (g.every(u => dot(u, n) > 0.95)) return
+      if (g.every(u => dot(u, n) > 0.95) || !t.some(i => nearHard(vertices[i]))) return
       const m = [0,1,2].map(k => (a[k]+b[k]+c[k])/3)
       const onField = ([x,y,z]) => {
         let d

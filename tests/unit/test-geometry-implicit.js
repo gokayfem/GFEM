@@ -78,6 +78,46 @@ const turned = build({kind: 'scene', objects: [
 axisAligned(turned)
 turned.cornerNormals.forEach((_, f) => assert.equal(turned.faceObjects[f], 1))
 
+// A smooth bore can turn through more than the crease threshold in a
+// single cell. Every face must track the field on all three corners, or
+// the display and GLB exporter fall back to unrelated facet normals.
+require('../../web/ui/geometry-examples')
+const {implicit: link, bird} = globalThis.GFEMGeometryExamples
+function checkSmooth(recipe, genus, inBlend) {
+  const {vertices, triangles, gradients, cornerNormals, report} = build(recipe)
+  assert.equal(report.ok, true, report.errors.join(', '))
+  assert.equal(report.components, 1)
+  assert.equal(vertices.length - triangles.length/2, 2 - 2*genus)
+  if (inBlend) axisAligned({cornerNormals})
+  else assert.equal(cornerNormals.length, 0)
+  const contacts = crossings.check({vertices, faces: triangles})
+  assert(contacts.complete && !contacts.pairs)
+  const unit = v => { const length = Math.hypot(...v); return v.map(x => x/length) }
+  const normals = gradients.map(unit)
+  let tested = 0
+  for (const [face,t] of triangles.entries()) {
+    if (inBlend && !t.every(i => inBlend(vertices[i]))) continue
+    tested++
+    assert(!cornerNormals[face])
+    const [a,b,c] = t.map(i => vertices[i])
+    const [x,y,z] = b.map((v,i) => v-a[i]), [u,v,w] = c.map((n,i) => n-a[i])
+    const [nx,ny,nz] = unit([y*w-z*v, z*u-x*w, x*v-y*u])
+    for (const i of t) {
+      const [gx,gy,gz] = normals[i]
+      assert(nx*gx+ny*gy+nz*gz > 0.9, 'fold or false crease at '+i)
+    }
+  }
+  assert(tested > 0)
+}
+checkSmooth(link, 2)
+checkSmooth({...link, resolution: 12}, 2)
+checkSmooth(bird, 0)
+// A sharp block should not cause false creases around a smooth cut.
+checkSmooth({kind: 'implicit', resolution: 32, shapes: [
+  {type: 'box', radii: [30,24,10]},
+  {type: 'capsule', a: [0,0,-16], b: [0,0,16], op: 'subtract', radius: 10, blend: 2}
+]}, 1, ([x,y]) => Math.hypot(x,y) < 16)
+
 // Restored creases must not fold the surface through itself.
 const crowded = implicit([
   {type: 'ellipsoid', center: [2.86, 2.25, 5.21], radii: [7.27, 10.68, 4.4]},
