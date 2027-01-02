@@ -15,7 +15,7 @@ Geometry edits, including unapplied Shape changes, are autosaved as a draft in b
 
 ## Rendering and triangle quality
 
-The status bar reports the active backend. Blood computes face normals, area and triangle shape quality in WebAssembly. WebGPU runs the WGSL angle-weighted smoothing pass when available. Software smoothing handles unsupported devices. WebGL2 draws the scene, with a simplified 2D fallback. Display normals never move vertices. The GLB exporter uses synchronous CPU smoothing.
+The status bar reports the active backend. Blood computes face normals, area and triangle shape quality in WebAssembly. WebGPU runs the WGSL angle-weighted smoothing pass when available. Software smoothing handles unsupported devices. WebGL2 draws the scene, with a simplified 2D fallback. Corners share a shading normal only within a connected fan of faces on one object. The fan stops at unpaired edges and folds of 40 degrees or more. Spheres and ellipsoids use their analytic normals. Display normals never move vertices. The updated loft, sweep and revolve examples use more samples to improve curved outlines. Existing recipes keep their own sampling. To improve the silhouette of an older recipe, increase the segment count or add intermediate profile points or loft sections. The GLB exporter uses synchronous CPU smoothing.
 
 Choose **Triangle quality** in the shading menu to see thin triangles in red and nearly equilateral triangles in teal. The minimum includes all visible scene triangles, even when isolating a part. Surface quality does not establish volume mesh quality or validate a structural result.
 

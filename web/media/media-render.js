@@ -111,7 +111,18 @@ function normals(a,animated,given){
  return out
 }
 // Pack per-vertex and per-corner normals of an indexed triangle mesh for normals().
-function givenNormals({vertices,triangles,gradients=[],cornerNormals=[]}){
+function givenNormals(mesh){
+ const {vertices,triangles,gradients=[],cornerNormals=[]}=mesh
+ // Static Geometry snapshots use the same fans as the editor and GLB.
+ // Simulation skins still compute their own normals as the load changes.
+ if(globalThis.prepareGeometryView){
+  const {data,count}=globalThis.prepareGeometryView(mesh)
+  const packed=new Float32Array(count*3)
+  for(let i=0;i<count;i++){
+   packed[3*i]=data[11*i+3];packed[3*i+1]=data[11*i+4];packed[3*i+2]=data[11*i+5]
+  }
+  return packed
+ }
  if(!gradients.length)return undefined
  const out=new Float32Array(triangles.length*9)
  triangles.forEach((t,f)=>{

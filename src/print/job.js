@@ -27,7 +27,7 @@ function run(data){
   case 'inspect':return inspect(data)
   case 'topology':{
    const result=PrintTopology.optimize(data.params)
-   const surface=PrintVoxel.surface(result,data.params.threshold,data.params.cell)
+   const surface=PrintVoxel.surface(result,data.params.threshold,data.params.cell,data.params.smooth!==false)
    return {surface,history:result.history}
   }
   case 'lattice':return {surface:PrintLattice.make(data.params)}

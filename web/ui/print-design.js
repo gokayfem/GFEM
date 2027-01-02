@@ -60,12 +60,20 @@ function create(root){
  label.append(picker)
  add('small','Generating a part replaces the Print preview. Check strength and printability separately.')
  const start=root.children.length
- add('small','A 10 × 5 × 5 grid is clamped at one end and loaded downward at the other. The density threshold sets the final shape, so its volume can differ from the target.')
- const fraction=number('Target fraction',.45,.15,1)
- const iterations=number('Iterations',12,1,40,1)
- const threshold=number('Density threshold',.3,0,1)
- const cell=number('Cell size · mm',6,.01,100)
- method('topology',{fraction,iterations,threshold,cell})
+ add('small','The beam is clamped at one end and loaded downward at the other. The extracted volume can differ from the target.')
+ const fine=field('Fine grid · 18 × 9 × 9',{type:'checkbox',checked:true})
+ add('small','Clear for 10 × 5 × 5. The finer solve takes longer and uses a smaller load pad.')
+ const fraction=number('Target fraction',.28,.15,1)
+ const iterations=number('Iterations',22,1,40,1)
+ const threshold=number('Density threshold',.4,0,1)
+ const cell=number('Cell size · mm',60/18,.01,100)
+ fine.onchange=()=>{
+  const pitch=cell.valueAsNumber*(fine.checked?10/18:18/10)
+  if(Number.isFinite(pitch))cell.value=String(Math.max(.01,Math.min(100,+pitch.toPrecision(12))))
+ }
+ const smooth=field('Smooth density surface',{type:'checkbox',checked:true})
+ add('small','Surface interpolation keeps the analysis grid fixed. Turn it off to inspect the thresholded cells.')
+ method('topology',{fraction,iterations,threshold,cell},()=>({smooth:smooth.checked,fine:fine.checked}))
 
  const middle=root.children.length
  add('small','An 8 × 4 array of square holes in a 3 mm plate. Stress weighting shrinks holes in columns with higher peak von Mises stress.')

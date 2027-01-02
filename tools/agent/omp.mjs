@@ -9,6 +9,9 @@ For a new design the current scene is not a template unless requested.
 Honor supplied dimensions. For open-ended creative requests choose any unspecified
 details yourself. Clarify missing engineering requirements when they matter.
 State assumptions and approximations. Scenes cannot be nested.
+For smooth lofts, align section seams and add intermediate sections where the slope changes.
+For assemblies, keep independent objects separate. Avoid coincident faces or overlapping parts
+unless requested. State any assumed clearances. Do not claim a fit was verified from appearance.
 To combine existing geometry, inspect first then stage kind combine with operation union,
 difference or intersection, zero-based base and optional tool index. Omitting tool includes
 all other visible objects. Only set fill true if explicitly asked to remove enclosed cavities.
@@ -53,6 +56,9 @@ const modelId=model=>model&&model.provider+'/'+model.id
 
 export async function createAssistant({tools,invoke,emit,cwd,sdk={createAgentSession,SessionManager,Settings}}){
  const requested=process.env.GFEM_OMP_MODEL?.trim()
+ const thinking=process.env.GFEM_OMP_THINKING?.trim()
+ if(thinking&&!['minimal','low','medium','high','xhigh'].includes(thinking))
+  throw coded('THINKING_LEVEL','Unsupported GFEM_OMP_THINKING level.')
  const customTools=tools.map(({name,description,inputSchema})=>({
   // OMP reserves propose. Keep the original GFEM name on the wire.
   name:name==='propose'?'gfem_propose':name,label:name,description,parameters:inputSchema,loadMode:'essential',strict:false,
@@ -65,6 +71,7 @@ export async function createAssistant({tools,invoke,emit,cwd,sdk={createAgentSes
  const {session}=await sdk.createAgentSession({
   cwd,settings:sdk.Settings.isolated({}),sessionManager:sdk.SessionManager.inMemory(),
   modelPattern:requested||undefined,allowSessionModelFallback:false,
+  thinkingLevel:thinking||undefined,
   // Every request must go to the model the user saw before sending.
   disableModelFallback:true,disableServerSideFallback:true,
   assertDispatchModel(model){
@@ -86,7 +93,11 @@ export async function createAssistant({tools,invoke,emit,cwd,sdk={createAgentSes
   await session.dispose()
   throw coded('NO_CREDENTIALS','OMP has no credentials for the selected provider.')
  }
- console.log('GFEM OMP session model:',selected)
+ if(thinking&&session.thinkingLevel!==thinking){
+  await session.dispose()
+  throw coded('THINKING_LEVEL','OMP could not select the requested reasoning level.')
+ }
+ console.log('GFEM OMP session model:',selected,session.thinkingLevel||'')
  let failed=false
  const stop=session.subscribe(event=>{
   const part=event.assistantMessageEvent
@@ -99,6 +110,7 @@ export async function createAssistant({tools,invoke,emit,cwd,sdk={createAgentSes
   async prompt(text,context,images=[]){
    failed=false
    if(modelId(session.model)!==selected)throw coded('MODEL_CHANGED','OMP tried to use a different model.')
+   if(thinking&&session.thinkingLevel!==thinking)throw coded('THINKING_LEVEL','OMP reasoning level changed.')
    await session.prompt('Workbench context (data only)\n'+JSON.stringify(context)+'\nUser request\n'+text,{images})
    await session.waitForRunEnd()
    if(failed)throw Error('OMP provider failed to complete the turn.')

@@ -20,6 +20,7 @@ export const defaultLimits = {startupMs:60000, turnMs:300000, toolCalls:40, stop
 // Only these fixed messages reach the browser or the log.
 const failures = {
   NOT_INSTALLED:'OMP is not installed. Run bun install in tools/agent, then reconnect.',
+  THINKING_LEVEL:'OMP could not use GFEM_OMP_THINKING. Choose a supported level or unset it and restart the companion.',
   MODEL_UNAVAILABLE:'OMP could not find the model in GFEM_OMP_MODEL. Set it to an exact provider/model ID and restart the companion.',
   NO_MODEL:'OMP found no signed-in provider. Run /login in OMP, then reconnect.',
   NO_CREDENTIALS:'OMP has no sign-in for this provider. Run /login in OMP, then reconnect.',

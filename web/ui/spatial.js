@@ -20,6 +20,8 @@
  // the fragment shader so intersecting particles and tank edges sort by depth.
  shader(gl.VERTEX_SHADER,`
   layout(location=0) in vec4 vertex;
+  layout(location=1) in vec3 smoothNormal;
+  out vec3 shading;
   uniform vec3 right,up,eye,scale;
   uniform vec2 pan;
   uniform float radius,bias;
@@ -30,6 +32,7 @@
   flat out float value;
   void main(){
    vec3 p=vertex.xyz;
+   shading=vec3(dot(right,smoothNormal),dot(up,smoothNormal),dot(eye,smoothNormal));
    position=vec3(dot(right,p),dot(up,p),dot(eye,p));
    uv=vec2(gl_VertexID&1,(gl_VertexID>>1)&1)*2.-1.;
    gl_Position=vec4((position+vec3(uv*radius,0.))*scale+vec3(pan,-bias),1.);
@@ -43,6 +46,7 @@
   precision highp float;
   in vec2 uv;
   in vec3 position;
+  in vec3 shading;
   flat in float value;
   flat in vec3 albedo;
   uniform vec3 scale;
@@ -73,7 +77,12 @@
     }
    }else if(value<=7.){
     vec3 n=normalize(cross(dFdx(position),dFdy(position)));
-    color*=.69+.4*abs(dot(n,light));
+    if(dot(shading,shading)>.001){
+     n=normalize(shading);
+     float shine=pow(max(0.,dot(n,normalize(light+vec3(0.,0.,1.)))),26.);
+     color*=.64+.45*max(0.,dot(n,light))+.12*n.y;
+     color+=vec3(.25,.26,.28)*shine;
+    }else color*=.69+.4*abs(dot(n,light));
    }
    pixel=vec4(color,1.)*coverage;
   }`)
@@ -105,14 +114,14 @@
   extent=hi.map((v,k)=>v-lo[k])
   depthSpan=Math.hypot(...extent)||1
  }
- function batch(data,mode,bias=0,radius=0){
+ function batch(data,mode,bias=0,radius=0,stride=4){
   if(!data.length)return
   if(batches.length===buffers.length)buffers.push(gl.createBuffer())
   const buffer=buffers[batches.length]
   const array=data instanceof Float32Array?data:new Float32Array(data)
   gl.bindBuffer(gl.ARRAY_BUFFER,buffer)
   gl.bufferData(gl.ARRAY_BUFFER,array,gl.DYNAMIC_DRAW)
-  batches.push({buffer,data:array,count:data.length/4,mode,bias,radius})
+  batches.push({buffer,data:array,count:data.length/stride,mode,bias,radius,stride})
  }
  function put(data,p,value){
   data.push(p[0]-center[0],p[1]-center[1],p[2]-center[2],value)
@@ -167,7 +176,7 @@
   legend=[{speed:'Speed (m/s)',pressure:'Pressure (Pa)',density:'Density (kg/m³)'}[quantity],min,max]
   draw()
  }
- function mesh({vertices,faces},{wire=true,field,normals,symmetry=4,length,quality,bed,faceValues}={}){
+ function mesh({vertices,faces},{wire=true,field,normals,symmetry=4,length,quality,bed,faceValues,smooth=false}={}){
   if(values.length)values=new Float64Array(0)
   const lo=vertices[0].slice(),hi=lo.slice()
   for(const p of vertices)for(let k=0;k<3;k++){
@@ -189,7 +198,25 @@
     put(edges,vertices[id],8);put(edges,vertices[f[(j+1)%f.length]],8)
    })
   })
-  batch(triangles,gl.TRIANGLES)
+  if(smooth){
+   // Only reconstructed density surfaces request smooth lighting. Face
+   // diagnostics, wire views and all other workspaces keep flat shading.
+   const sums=new Float64Array(3*vertices.length)
+   for(const [a,b,c] of faces){
+    const e=id=>vertices[id].map((v,k)=>v-vertices[a][k])
+    const n=cross(e(b),e(c))
+    for(const id of [a,b,c])for(let k=0;k<3;k++)sums[3*id+k]+=n[k]
+   }
+   const packed=new Float32Array(7*faces.length*3)
+   let corner=0
+   for(const face of faces)for(const id of face){
+    for(let k=0;k<4;k++)packed[7*corner+k]=triangles[4*corner+k]
+    const n=sums.subarray(3*id,3*id+3),len=Math.hypot(...n)||1
+    for(let k=0;k<3;k++)packed[7*corner+4+k]=n[k]/len
+    corner++
+   }
+   batch(packed,gl.TRIANGLES,0,0,7)
+  }else batch(triangles,gl.TRIANGLES)
   batch(edges,gl.LINES,.0001)
   if(bed){
    // Fit and orbit the part even when the printer is much larger.
@@ -231,9 +258,13 @@
   gl.uniform3fv(loc('right'),right);gl.uniform3fv(loc('eye'),eye);gl.uniform3fv(loc('up'),up)
   gl.uniform3f(loc('scale'),2*scale/w,2*scale/h,-1/depthSpan)
   gl.uniform2f(loc('pan'),2*pan[0]/w,-2*pan[1]/h)
-  for(const {buffer,count,mode,bias,radius} of batches){
+  for(const {buffer,count,mode,bias,radius,stride=4} of batches){
    gl.bindBuffer(gl.ARRAY_BUFFER,buffer)
-   gl.vertexAttribPointer(0,4,gl.FLOAT,false,16,0)
+   gl.vertexAttribPointer(0,4,gl.FLOAT,false,4*stride,0)
+   if(stride===7){
+    gl.enableVertexAttribArray(1)
+    gl.vertexAttribPointer(1,3,gl.FLOAT,false,28,16)
+   }else gl.disableVertexAttribArray(1)
    gl.vertexAttribDivisor(0,radius?1:0)
    gl.uniform1f(loc('radius'),radius)
    gl.uniform1f(loc('bias'),bias)

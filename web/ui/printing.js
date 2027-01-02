@@ -63,7 +63,7 @@ function triangles(input){
    if(stress)stress.push(input.stress[index])
   }
  })
- return {name:name||'Print part',vertices,faces,stress,tensors}
+ return {name:name||'Print part',vertices,faces,stress,tensors,reconstructed:input.reconstructed===true}
 }
 function options(){
  const bad=el('Setup').querySelector('input:invalid')
@@ -167,7 +167,7 @@ function load(input,changes=[],original=null){
  el('Pattern').querySelector('[value=stress]').disabled=!source.stress
  if(!source.stress)el('Pattern').value='uniform'
  el('PatternNote').hidden=el('Pattern').value!=='stress'
- el('View').value='overhang'
+ el('View').value=source.reconstructed?'solid':'overhang'
  text('Name',source.name)
  return inspect(false,true,changes)
 }
@@ -216,6 +216,9 @@ function generate(task,params){
   if(!current())return
   const notes=history?['Normalized compliance · '+fmt(history[0])+' → '+fmt(history.at(-1))+' before thresholding. Check the extracted shape independently.']:['Lattice plate · Reanalyse before use.']
   tab('Check')
+  if(history&&params.smooth)notes.push(surface.reconstructed?
+   'Interpolated surface. Reanalyse this geometry before use.':
+   'Using thresholded cells. Interpolation could not preserve a valid shell at this threshold.')
   return load(surface,notes)
  })
 }
@@ -275,7 +278,7 @@ function render(fit=false){
  }
  viewer??=printPreview(el('GPU'),el('Overlay'))
  const hot={overhang:pose.overhangs,wall:wall.thin,defects:audit.badFaces.concat(crossings.badFaces)}[view]
- viewer.draw(mesh,{view,hot,stress:source.stress,wire:el('Wire').checked,bed:el('Bed').checked?settings.bed:null})
+ viewer.draw(mesh,{view,hot,smooth:source.reconstructed,stress:source.stress,wire:el('Wire').checked,bed:el('Bed').checked?settings.bed:null})
  if(fit)viewer.fit()
  if(hot){
   const key={overhang:'Overhangs < '+settings.angle+'°',wall:'Samples < '+settings.wall+' mm',defects:'Flagged faces'}[view]

@@ -71,7 +71,11 @@ vec3 grade(vec3 base,vec3 P,vec3 D,vec3 N,float v,float t,vec3 env){
 void main(){
  vec3 p=surface,w=world;
  vec3 n=cross(dFdx(p),dFdy(p));
- if(dot(shading,shading)>.005)n=shading;
+ if(dot(shading,shading)>.005){
+  // Use the face orientation for the entire smooth patch at grazing angles.
+  n=gl_FrontFacing?shading:-shading;
+  n.z=max(n.z,.0001);
+ }
  gl_FragDepth=gl_FragCoord.z;
  if(mode==3){
   // Intersect the orthographic ray with the cut. The stencil excludes

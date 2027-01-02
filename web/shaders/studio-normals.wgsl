@@ -14,7 +14,7 @@ fn shade(@builtin(global_invocation_id) gid: vec3u) {
  var sum = vec3f(0);
  for (var j = 0u; j < span.y; j += step) {
   let other = corners[adjacent[span.x+j]];
-  if (dot(n,other.xyz) > 0.707107) { sum += other.xyz * other.w; }
+  sum += other.xyz * other.w;
  }
  var normal = n;
  if (dot(sum,sum) > 0.0) { normal = normalize(sum); }

@@ -93,6 +93,9 @@
         previous = current
       }
       cap(previous,rz,true)
+      // Analytic ellipsoid normals avoid triangulation bias at the poles.
+      const gradients=vertices.map(([x,y,z])=>[(x-cx)/(rx*rx),(y-cy)/(ry*ry),(z-cz)/(rz*rz)])
+      return {vertices,triangles,gradients}
     } else {
       throw Error('Unsupported primitive kind')
     }

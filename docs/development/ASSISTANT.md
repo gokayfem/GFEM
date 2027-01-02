@@ -93,6 +93,12 @@ npm run assistant
 
 If you leave the model unset, `npm run assistant` uses OMP’s automatic selection. The companion assembles the workbench from this checkout in memory and prints a private loopback URL. Open that exact URL in one browser window and choose **Connect OMP**. The URL fragment is removed from the address bar. Reopen the original private link after reloading. Close the companion when done to invalidate its pairing key. For a separate document window use another instance on another port via `GFEM_AGENT_PORT`.
 
+You can also set `GFEM_OMP_THINKING` to `minimal`, `low`, `medium`, `high` or `xhigh`. Leave it unset for OMP’s default. If the selected model cannot use the requested reasoning level, the companion reports the mismatch when you connect. To use GPT-6.3 Astra with extra-high reasoning on a signed-in account that has access, run this command from the repository root in a POSIX shell.
+
+```sh
+GFEM_OMP_MODEL=openai-codex/gpt-6.3-astra GFEM_OMP_THINKING=xhigh npm run assistant
+```
+
 **Confirm the provider.** **Connect OMP** pairs the browser with the local companion and starts the OMP session. The companion resolves the model at that point, and the panel shows the provider and model above the composer. Chat stays blocked until they appear. Pressing **Send** after seeing them confirms that your message, context and requested summaries go to that provider. The session cannot switch to another model. To change it, restart the companion with a different `GFEM_OMP_MODEL`.
 
 If OMP cannot start, the panel names the cause: a missing installation (`bun install` in `tools/agent`), an unknown `GFEM_OMP_MODEL`, no signed-in provider, missing credentials for the chosen provider, a reached usage limit or a startup that took longer than 60 seconds. The companion terminal logs only a short code for the failure. Local commands and external MCP access keep working.

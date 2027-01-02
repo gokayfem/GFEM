@@ -7,6 +7,12 @@ import {createAssistant} from '../../tools/agent/omp.mjs'
 import {tools} from '../../tools/agent/tools.mjs'
 
 const saved=process.env.GFEM_OMP_MODEL
+const savedThinking=process.env.GFEM_OMP_THINKING
+beforeEach(()=>{delete process.env.GFEM_OMP_THINKING})
+afterEach(()=>{
+ if(savedThinking===undefined)delete process.env.GFEM_OMP_THINKING
+ else process.env.GFEM_OMP_THINKING=savedThinking
+})
 let quiet
 beforeEach(()=>{delete process.env.GFEM_OMP_MODEL;quiet=spyOn(console,'log').mockImplementation(()=>{})})
 afterEach(()=>{quiet.mockRestore();if(saved===undefined)delete process.env.GFEM_OMP_MODEL;else process.env.GFEM_OMP_MODEL=saved})
@@ -57,6 +63,26 @@ test('the selected model is reported and pinned',async()=>{
  f.session.model={provider:'other',id:'m1',input:['text']}
  await expect(a.prompt('hi',{})).rejects.toMatchObject({code:'MODEL_CHANGED'})
  expect(f.prompts.length).toBe(0)
+})
+
+test('an explicit OMP reasoning level must take effect',async()=>{
+ const a=fakeSdk()
+ await a.start()
+ expect(a.options.thinkingLevel).toBeUndefined()
+ process.env.GFEM_OMP_THINKING=' xhigh '
+ const b=fakeSdk()
+ b.session.thinkingLevel='xhigh'
+ const assistant=await b.start()
+ expect(b.options.thinkingLevel).toBe('xhigh')
+ b.session.thinkingLevel='high'
+ await expect(assistant.prompt('hi',{})).rejects.toMatchObject({code:'THINKING_LEVEL'})
+ expect(b.prompts.length).toBe(0)
+ const c=fakeSdk()
+ c.session.thinkingLevel='high'
+ await expect(c.start()).rejects.toMatchObject({code:'THINKING_LEVEL'})
+ expect(c.disposed).toBe(1)
+ process.env.GFEM_OMP_THINKING='unknown'
+ await expect(fakeSdk().start()).rejects.toMatchObject({code:'THINKING_LEVEL'})
 })
 
 test('model selection failures carry distinct codes',async()=>{

@@ -6,9 +6,19 @@ Release notes for GFEM. Each entry describes its own build, including counts, li
 
 ### Geometry
 
+- Loft, sweep and revolve examples have finer profiles. Geometry Generation, Media and GLB use consistent shading across curved faces and retain sharp chamfers.
+
 - Smoothed implicit bore rims and ellipsoid blends now use shared normals and local mesh refinement. Rebuild saved recipes to update the surface. Triangle counts and measured dimensions can change slightly.
 
 - Implicit surfaces keep sharp edges and corners, and each side of a crease is shaded separately in Geometry Generation and Media. Saved recipes rebuild with slightly different geometry.
+
+### Print
+
+- Design offers an 18 × 9 × 9 SIMP solve alongside the 10 × 5 × 5 grid. Optional density interpolation produces an audited surface for preview and export. Reanalyse the extracted part before use.
+
+### Assistant
+
+- Set `GFEM_OMP_THINKING` to request a specific reasoning level from the selected OMP model.
 
 ## 0.19.0
 

@@ -8,7 +8,52 @@ const unit=a=>{
  return a.map(v=>v/d)
 }
 const modes=['solid','wireframe','matcap','material','rendered','quality']
-function prepare({vertices=[],triangles=[],lines=[],gradients=[],cornerNormals=[],faceStyles=[]},defer=false){
+// Build connected fans once, before either normal backend runs. Comparing
+// every corner to its own face gives each triangle a different neighborhood
+// on a curved surface. Only walk across a paired, consistently wound edge.
+function smoothFans(points,triangles,normals,faceObjects){
+ const ids=new Int32Array(points.length),weld=new Map()
+ for(let i=0;i<points.length;i++){
+  const key=points[i].join(',')
+  if(!weld.has(key))weld.set(key,weld.size)
+  ids[i]=weld.get(key)
+ }
+ const count=3*triangles.length,parent=new Int32Array(count),edges=new Map()
+ const next=i=>i%3===2?i-2:i+1
+ const vertex=i=>ids[triangles[Math.floor(i/3)][i%3]]
+ function root(i){
+  while(parent[i]!==i){parent[i]=parent[parent[i]];i=parent[i]}
+  return i
+ }
+ function join(i,j){parent[root(i)]=root(j)}
+ // A third incident face makes the edge non-manifold. Never smooth across it.
+ const paired=new Int32Array(count).fill(-1)
+ for(let i=0;i<count;i++){
+  parent[i]=i
+  const a=vertex(i),b=vertex(next(i))
+  const key=Math.min(a,b)*points.length+Math.max(a,b)
+  const first=edges.get(key)
+  if(first===undefined)edges.set(key,i)
+  else paired[first]=paired[first]===-1?i:-2
+ }
+ // Leave a margin below 45 degrees so inscribed chamfers stay crisp.
+ const crease=Math.cos(40*Math.PI/180)
+ for(let i=0;i<count;i++){
+  const j=paired[i]
+  if(j<0||vertex(i)!==vertex(next(j))||vertex(j)!==vertex(next(i)))continue
+  const f=Math.floor(i/3),g=Math.floor(j/3)
+  if(faceObjects[f]!==faceObjects[g]||dot(normals[f],normals[g])<=crease)continue
+  join(i,next(j));join(next(i),j)
+ }
+ const groups=new Map()
+ for(let i=0;i<count;i++){
+  const key=root(i)
+  if(!groups.has(key))groups.set(key,[])
+  groups.get(key).push(i)
+ }
+ return groups
+}
+function prepare({vertices=[],triangles=[],lines=[],gradients=[],cornerNormals=[],faceStyles=[],faceObjects=[]},defer=false){
  const lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x)
  for(const p of vertices)for(let i=0;i<3;i++){
   lo[i]=Math.min(lo[i],p[i])
@@ -22,7 +67,7 @@ function prepare({vertices=[],triangles=[],lines=[],gradients=[],cornerNormals=[
  // Join coincident corners in triangle soups, keeping a separate normal across creases.
  const metrics=count?GFEMStudioCompute.surface(vertices,triangles):null
  const quality=new Float32Array(count+lines.length*2),corners=new Float32Array(count*4)
- const groups=new Map(),normals=[],adjacent=[]
+ const normals=[]
  let cursor=0,minQuality=1,area=0
  for(const face of triangles){
   const index=normals.length*5
@@ -32,23 +77,18 @@ function prepare({vertices=[],triangles=[],lines=[],gradients=[],cornerNormals=[
   normals.push(normal)
   for(let k=0;k<3;k++){
    const i=face[k]
-   if(!adjacent[i]){
-    const key=points[i].join(',')
-    if(!groups.has(key))groups.set(key,[])
-    adjacent[i]=groups.get(key)
-   }
    // Weight by corner angle so thin triangles don't distort glossy highlights.
    const a=points[i],b=points[face[(k+1)%3]],c=points[face[(k+2)%3]]
    const x=b[0]-a[0],y=b[1]-a[1],z=b[2]-a[2]
    const u=c[0]-a[0],v=c[1]-a[1],w=c[2]-a[2]
    const weight=Math.atan2(Math.hypot(y*w-z*v,z*u-x*w,x*v-y*u),x*u+y*v+z*w)
-   adjacent[i].push(cursor)
    quality[cursor]=metrics[index+4]
    corners.set(normal,4*cursor)
    corners[4*cursor+3]=weight
    cursor++
   }
  }
+ const groups=smoothFans(vertices,triangles,normals,faceObjects)
  let offset=0
  const fixed=new Uint8Array(count)
  triangles.forEach((face,index)=>{
@@ -69,23 +109,22 @@ function prepare({vertices=[],triangles=[],lines=[],gradients=[],cornerNormals=[
   }
  })
  function applyNormals(computed){
-  for(let i=0;i<count;i++){
-   if(fixed[i])continue
-   const dst=11*i+3
-   if(computed){
-    data[dst]=computed[4*i];data[dst+1]=computed[4*i+1];data[dst+2]=computed[4*i+2]
-    continue
+  for(const group of groups.values()){
+   let n
+   if(computed&&group.length<=128){
+    const base=4*group[0]
+    n=computed.subarray(base,base+3)
+   }else{
+    let x=0,y=0,z=0
+    for(const id of group){
+     const m=normals[Math.floor(id/3)],weight=corners[4*id+3]
+     x+=m[0]*weight;y+=m[1]*weight;z+=m[2]*weight
+    }
+    n=unit([x,y,z])
    }
-   const n=normals[Math.floor(i/3)],neighbors=adjacent[triangles[Math.floor(i/3)][i%3]]
-   const step=Math.ceil(neighbors.length/128)
-   let x=0,y=0,z=0
-   for(let j=0;j<neighbors.length;j+=step){
-    const id=neighbors[j],m=normals[Math.floor(id/3)]
-    if(dot(n,m)<=.707107)continue
-    const weight=corners[4*id+3]
-    x+=m[0]*weight;y+=m[1]*weight;z+=m[2]*weight
+   for(const id of group){
+    if(!fixed[id]&&dot(n,normals[Math.floor(id/3)])>0)data.set(n,id*11+3)
    }
-   if(x||y||z)data.set(unit([x,y,z]),dst)
   }
  }
  if(!defer)applyNormals()
@@ -186,8 +225,10 @@ function renderer(gl){
    return;
   }
   if(line){color=vec4(.045,.37,.49,1.);return;}
-  vec3 n=normalize(N);
-  if(n.z<0.)n=-n;
+  // Orient the whole facet together. Flipping an interpolated normal
+  // per pixel draws a bright triangular seam across grazing silhouettes.
+  vec3 n=gl_FrontFacing?N:-N;
+  n=normalize(vec3(n.xy,max(n.z,.0001)));
   float metal=mode>=3?clamp(surface.x,0.,1.):mode==2?.72:.13;
   float rough=mode>=3?clamp(surface.y,.08,1.):mode==2?.29:.45;
   vec3 base=mode>=3?pow(paint,vec3(2.2)):mode==2?vec3(.86,.305,.145):vec3(.124,.363,.52);
