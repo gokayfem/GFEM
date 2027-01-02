@@ -26,7 +26,8 @@ function encode(scene,mesh){
   const vertices=mesh.vertices.slice(start,start+count)
   const gradients=mesh.gradients?.slice(start,start+count)
   const triangles=mesh.triangles.slice(faceStart,faceStart+faceCount).map(f=>f.map(v=>v-start))
-  const {data}=globalThis.prepareGeometryView({vertices,triangles,gradients})
+  const cornerNormals=mesh.cornerNormals?.slice(faceStart,faceStart+faceCount)
+  const {data}=globalThis.prepareGeometryView({vertices,triangles,gradients,cornerNormals})
   const positions=new Float32Array(faceCount*9),normals=new Float32Array(positions.length)
   const min=[Infinity,Infinity,Infinity],max=min.map(x=>-x)
   let p=0,n=3

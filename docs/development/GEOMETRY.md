@@ -63,7 +63,7 @@ Each object has a `kind` and an optional `name` of up to 120 characters. Use pos
 
 Use a simple polygon of 3–256 points for each profile. Closure is automatic. Paths and revolutions allow up to 2,048 segments. Allow at least one segment per spline or polyline span. For sweeps and revolutions keep the profile point count times the segment count at or below 59,000. Sweeps miter interior corners to preserve the section width. The miter stretch is capped at 4×, and sharper corners produce a warning.
 
-For implicit shapes, set `type` to `ellipsoid` or `box` with `radii` (half extents), `torus` with major `radius` and smaller `tube` radius, or `capsule` with endpoints `a`, `b` and `radius`. All except capsules accept `center`. Start with `union` (the default `op`), then use `union`, `subtract` or `intersect`. Optional `blend` smooths the join in mm. Fine details can disappear on a coarse grid.
+For implicit shapes, set `type` to `ellipsoid` or `box` with `radii` (half extents), `torus` with major `radius` and smaller `tube` radius, or `capsule` with endpoints `a`, `b` and `radius`. All except capsules accept `center`. Start with `union` (the default `op`), then use `union`, `subtract` or `intersect`. Optional `blend` smooths the join in mm. The mesher places vertices on sharp edges and corners and shades each side of a crease separately. Where that would make the surface cross itself, it keeps the plain sampled shape. On rounded blends, the mesher redistributes vertices on the surface and subdivides edges where the normal turns quickly. Smooth surfaces share normals across triangles. If the grid spans opposite walls, the mesher can retry once at higher resolution and reports the change. Check warnings before exporting. Very small features can still disappear on a coarse grid.
 
 ### Try a 4 mm wall sleeve
 
@@ -102,7 +102,7 @@ Use each index once. A patch preserves source recipes, merges material fields an
 ## Files and checks
 
 - **Open file** accepts recipe JSON, OBJ surfaces and STL. Imports and downloads are limited to 32 MiB per file. Built geometry allows up to 120,000 vertices and 120,000 triangles with coordinates within ±1e9 mm. Geometry OBJ uses up to 120,000 vertices and input accepts triangle or quad faces. STL allows up to 100,000 vertices. OBJ and STL import as meshes. Skipped OBJ geometry records, such as lines and points, are reported in the status.
-- **GLB** saves visible surfaces with finishes in metres, Y up. **Media** uses its own finish and lighting.
+- **GLB** saves visible surfaces with finishes in metres, Y up. **Media** uses its own finish and lighting and keeps the shading of implicit surfaces.
 - **OBJ** exports triangles or path lines. Save JSON to reopen a path. Paths report sampled length and cannot go directly to Print or STL.
 - **Closed** reports a topology check. Inspect shell count and open edges. **Open in Print** sends a surface for further checks including intersections and wall thickness. **STL** requires passing topology and intersection checks before and after binary conversion and rejects vertex loss.
 

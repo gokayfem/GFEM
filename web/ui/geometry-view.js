@@ -8,7 +8,7 @@ const unit=a=>{
  return a.map(v=>v/d)
 }
 const modes=['solid','wireframe','matcap','material','rendered','quality']
-function prepare({vertices=[],triangles=[],lines=[],gradients=[],faceStyles=[]},defer=false){
+function prepare({vertices=[],triangles=[],lines=[],gradients=[],cornerNormals=[],faceStyles=[]},defer=false){
  const lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x)
  for(const p of vertices)for(let i=0;i<3;i++){
   lo[i]=Math.min(lo[i],p[i])
@@ -55,10 +55,13 @@ function prepare({vertices=[],triangles=[],lines=[],gradients=[],faceStyles=[]},
   const n=normals[index],style=faceStyles[index]
   const rgb=parseInt(style?.color?.slice(1)||'649ab4',16)
   const material=[(rgb>>16)/255,((rgb>>8)&255)/255,(rgb&255)/255,style?.metallic??.18,style?.roughness??.36]
-  for(const i of face){
+  // Crease triangles carry their own normals. Previews clear gradients to drop both.
+  const split=gradients.length?cornerNormals[index]:null
+  for(let k=0;k<3;k++){
+   const i=face[k]
    data.set(points[i],offset)
-   const gradient=gradients[i]&&unit(gradients[i])
-   const analytic=gradient&&dot(gradient,n)>.707107
+   const gradient=split?unit(split[k]):gradients[i]&&unit(gradients[i])
+   const analytic=gradient&&(split||dot(gradient,n)>.707107)
    fixed[offset/11]=analytic?1:0
    data.set(analytic?gradient:n,offset+3)
    data.set(material,offset+6)

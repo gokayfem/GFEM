@@ -16,4 +16,14 @@ for(const count of [63,64,65]){
  assert.deepEqual([...result.slice(0,6)],[1,0,0,s,0,-s],count+' XY faces')
  assert.deepEqual([...result.slice(18,24)],[0,0,1,0,0,1])
 }
+// Source normals win over the estimate, and corners without one keep it.
+const vertices=[[0,0,0],[1,0,0],[0,1,0],[1,1,.2]],triangles=[[0,1,2],[1,3,2]]
+const skin=new Float32Array(48)
+triangles.flat().forEach((i,j)=>skin.set(vertices[i],8*j))
+assert.equal(GFEMStage.givenNormals({vertices,triangles}),undefined)
+const given=GFEMStage.givenNormals({vertices,triangles,gradients:[[0,0,5],[1,0,0]],cornerNormals:[undefined,[[0,0,1],[0,1,1],[0,0,1]]]})
+const plain=GFEMStage.normals(skin,false),mixed=GFEMStage.normals(skin,false,given)
+assert.deepEqual([...mixed.slice(0,6)],[0,0,1,0,0,1])
+assert.deepEqual([...mixed.slice(6,18)],[...plain.slice(6,18)])
+assert(Math.abs(mixed[25]-Math.SQRT1_2)<1e-6)
 console.log('Media corner normals passed')

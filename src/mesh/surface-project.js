@@ -14,7 +14,20 @@ function projectSurface({vertices,faces}){
     if(f.length!==3 || !f.every(i=>Number.isInteger(i) && i>=0 && i<points.length))
       throw new RangeError('Expected three valid vertex indices')
     const a=points[f[0]], b=points[f[1]], c=points[f[2]]
-    return {a,b,c,center:a.map((v,k)=>(v+b[k]+c[k])/3)}
+    const ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2]
+    const vx=c[0]-a[0], vy=c[1]-a[1], vz=c[2]-a[2]
+    const rx=uy*vz-uz*vy, ry=uz*vx-ux*vz, rz=ux*vy-uy*vx
+    // Scale before squaring. A raw squared normal grows as length^4.
+    const scale=Math.max(Math.abs(rx),Math.abs(ry),Math.abs(rz))||1
+    const x=rx/scale, y=ry/scale, z=rz/scale
+    // Cancellation on slivers can tilt the rounded normal along the long
+    // edge. Remove that component before projecting, even for on-face queries.
+    const uu=ux*ux+uy*uy+uz*uz, vv=vx*vx+vy*vy+vz*vz
+    const ex=uu>=vv?ux:vx, ey=uu>=vv?uy:vy, ez=uu>=vv?uz:vz
+    const along=(x*ex+y*ey+z*ez)/(Math.max(uu,vv)||1)
+    const nx=x-along*ex, ny=y-along*ey, nz=z-along*ez
+    const area=rx*nx+ry*ny+rz*nz, norm2=nx*nx+ny*ny+nz*nz
+    return {a,b,c,nx,ny,nz,area,norm2,center:a.map((v,k)=>(v+b[k]+c[k])/3)}
   })
 
   function build(items){
@@ -51,17 +64,15 @@ function projectSurface({vertices,faces}){
       const t=len2 ? Math.max(0,Math.min(1,dot/len2)) : 0
       candidate(a[0]+t*i,a[1]+t*j,a[2]+t*k)
     }
-    function triangle({a,b,c}){
+    function triangle({a,b,c,nx,ny,nz,area,norm2}){
       const ux=b[0]-a[0], uy=b[1]-a[1], uz=b[2]-a[2]
       const vx=c[0]-a[0], vy=c[1]-a[1], vz=c[2]-a[2]
       const dx=x-a[0], dy=y-a[1], dz=z-a[2]
-      const nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx
-      const area2=nx*nx+ny*ny+nz*nz
-      // Signed subareas test the orthogonal projection without normalizing.
+      // Compare signed subareas with the total in the same scaled frame.
       const s=(dy*vz-dz*vy)*nx+(dz*vx-dx*vz)*ny+(dx*vy-dy*vx)*nz
       const t=(uy*dz-uz*dy)*nx+(uz*dx-ux*dz)*ny+(ux*dy-uy*dx)*nz
-      if(area2>0 && s>=0 && t>=0 && s+t<=area2){
-        const h=(dx*nx+dy*ny+dz*nz)/area2
+      if(area>0 && s>=0 && t>=0 && s+t<=area){
+        const h=(dx*nx+dy*ny+dz*nz)/norm2
         candidate(x-h*nx,y-h*ny,z-h*nz)
       }else{
         // Includes collinear triangles and repeated vertices.
