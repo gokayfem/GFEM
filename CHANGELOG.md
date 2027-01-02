@@ -2,6 +2,12 @@
 
 Release notes for GFEM. Each entry describes its own build, including counts, limitations and measurements. Historical reports and logs refer to the original measurements, with names updated for this distribution. Logs from before 0.18 are kept in the repository history. For current instructions, see the [workbench guide](docs/GUIDE.md).
 
+## Unreleased
+
+### Geometry
+
+- Implicit surfaces keep sharp edges and corners, and each side of a crease is shaded separately in Geometry Generation and Media. Saved recipes rebuild with slightly different geometry.
+
 ## 0.19.0
 
 ### Solver and studies

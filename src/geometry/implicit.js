@@ -31,7 +31,8 @@
       distance = (x, y, z) => {
         x -= a[0]; y -= a[1]; z -= a[2]
         const t = length2 ? Math.max(0, Math.min(1, (x*u + y*v + z*w) / length2)) : 0
-        return Math.hypot(x-t*u, y-t*v, z-t*w) - r
+        x -= t*u; y -= t*v; z -= t*w
+        return Math.sqrt(x*x+y*y+z*z) - r
       }
     } else {
       const center = vector(shape.center === undefined ? [0, 0, 0] : shape.center, 'center')
@@ -41,7 +42,11 @@
         const r = positive(shape.radius, 'torus radius'), t = positive(shape.tube, 'tube radius')
         if (t >= r) throw Error('Torus tube must be smaller than its major radius')
         extents = [r+t, r+t, t]
-        distance = (x, y, z) => Math.hypot(Math.hypot(x-cx, y-cy)-r, z-cz) - t
+        distance = (x, y, z) => {
+          x -= cx; y -= cy; z -= cz
+          const q = Math.sqrt(x*x+y*y)-r
+          return Math.sqrt(q*q+z*z) - t
+        }
       } else if (type === 'box' || type === 'ellipsoid') {
         extents = vector(shape.radii, 'radii').map(r => positive(r, 'half extent'))
         const [rx, ry, rz] = extents
@@ -49,10 +54,14 @@
         distance = (x, y, z) => {
           x = Math.abs(x-cx)-rx; y = Math.abs(y-cy)-ry; z = Math.abs(z-cz)-rz
           const plane = Math.max(x, y, z)
-          if (type === 'box')
-            return plane <= 0 ? plane : Math.hypot(Math.max(x,0), Math.max(y,0), Math.max(z,0))
+          if (type === 'box') {
+            if (plane <= 0) return plane
+            x = Math.max(x,0); y = Math.max(y,0); z = Math.max(z,0)
+            return Math.sqrt(x*x+y*y+z*z)
+          }
           // Bound the scaled ellipsoid field below by the enclosing box planes.
-          const d = Math.hypot(1+x/rx, 1+y/ry, 1+z/rz) - 1
+          x = 1+x/rx; y = 1+y/ry; z = 1+z/rz
+          const d = Math.sqrt(x*x+y*y+z*z) - 1
           return Math.max(plane, scale*d)
         }
       } else throw Error('Unknown implicit primitive')
@@ -90,8 +99,10 @@
     const axes = spans.map((span, i) => {
       if (!(span > 0) || Math.max(Math.abs(lo[i]), Math.abs(hi[i]))*Number.EPSILON > step*1e-7)
         throw Error('Implicit bounds exceed coordinate precision')
-      const count = Math.ceil(span/step) + 4
-      return Array.from({length: count}, (_, j) => lo[i]+span/2+(j-(count-1)/2)*step)
+      // Offset the lattice so that bounds, which are often flat faces, fall
+      // inside cells and leave room to recover their edges.
+      const count = Math.ceil(span/step) + 5
+      return Array.from({length: count}, (_, j) => lo[i]+span/2+(j-(count-1)/2+0.37)*step)
     })
     const [X, Y, Z] = axes, nx = X.length, ny = Y.length, layer = nx*ny
     const values = new Float64Array(layer*Z.length)
@@ -108,20 +119,35 @@
     let cursor = 0
     for (const z of Z) for (const y of Y) for (const x of X) values[cursor++] = field(x,y,z)
 
-    const vertices = [], triangles = [], edges = new Map()
+    const vertices = [], triangles = [], edges = new Map(), cells = []
     function cut(a, b) {
       const key = Math.min(a,b)*values.length + Math.max(a,b)
       if (edges.has(key)) return edges.get(key)
+      const x0 = X[a%nx], y0 = Y[Math.floor(a/nx)%ny], z0 = Z[Math.floor(a/layer)]
+      const dx = X[b%nx]-x0, dy = Y[Math.floor(b/nx)%ny]-y0, dz = Z[Math.floor(b/layer)]-z0
+      // Linear interpolation misses the surface where the field bends inside
+      // an edge, so refine with safeguarded regula falsi (Illinois variant).
+      let t0 = 0, t1 = 1, f0 = values[a], f1 = values[b], side = 0
+      let t = f0/(f0-f1)
+      for (let i = 0; i < 10; i++) {
+        const f = field(x0+dx*t, y0+dy*t, z0+dz*t)
+        if (Math.abs(f) <= 1e-4*step || t1-t0 < 1e-5) break
+        if ((f < 0) === (values[a] < 0)) {
+          t0 = t; f0 = f
+          if (side > 0) f1 /= 2
+          side = 1
+        } else {
+          t1 = t; f1 = f
+          if (side < 0) f0 /= 2
+          side = -1
+        }
+        t = t0 + (t1-t0)*f0/(f0-f1)
+      }
       // Keep exact zeros outside and crossings strictly inside each lattice edge.
-      const t = Math.max(1e-4, Math.min(1-1e-4, values[a]/(values[a]-values[b])))
-      const mix = (p, q) => p + (q-p)*t
+      t = Math.max(1e-4, Math.min(1-1e-4, t))
       const id = vertices.length
       if (id >= 200000) throw Error('Implicit surface too large, lower the resolution')
-      vertices.push([
-        mix(X[a%nx], X[b%nx]),
-        mix(Y[Math.floor(a/nx)%ny], Y[Math.floor(b/nx)%ny]),
-        mix(Z[Math.floor(a/layer)], Z[Math.floor(b/layer)])
-      ])
+      vertices.push([x0+dx*t, y0+dy*t, z0+dz*t])
       edges.set(key, id)
       return id
     }
@@ -134,6 +160,7 @@
       for (let i = 0; i < nx-1; i++) {
         const base = i+j*nx+k*layer
         if (corners.every(c => (values[base+c] < 0) === (values[base] < 0))) continue
+        cells.push(triangles.length)
         for (let s = 0; s < 6; s++) {
           const inside = [], outside = []
           let swaps = 0
@@ -164,12 +191,269 @@
       if (step > part.thickness)
         warnings.push(`Grid spacing exceeds the thickness of shape ${i+1} (${shapes[i].type}). The mesh may miss this feature. Try increasing resolution.`)
     })
-    // Shade the field itself without rounding edges or changing the mesh used for analysis.
+    // Shade the field itself without rounding edges.
     const h=step*.04
-    const gradients=vertices.map(([x,y,z])=>[
+    const gradient = ([x,y,z]) => [
       field(x+h,y,z)-field(x-h,y,z),field(x,y+h,z)-field(x,y-h,z),field(x,y,z+h)-field(x,y,z-h)
-    ])
-    return {vertices, triangles, warnings, gradients}
+    ]
+    const gradients=vertices.map(gradient)
+    cells.push(triangles.length)
+    const surface = restoreCreases(vertices, triangles, gradients, cells, field, gradient, step)
+    return {...surface, cornerNormals: shadeCorners(surface, field, step), warnings}
+  }
+
+  const sub = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]]
+  const dot = (a, b) => a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+  const cross = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
+  const norm = a => Math.sqrt(dot(a, a))
+  const unit = a => { const d = norm(a); return d > 0 ? [a[0]/d, a[1]/d, a[2]/d] : [0, 0, 0] }
+  const along = (a, d, t) => [a[0]+d[0]*t, a[1]+d[1]*t, a[2]+d[2]*t]
+
+  // Least-squares intersection of tangent planes. Directions the planes leave
+  // open, such as along a straight crease, stay at the centroid m.
+  function solve(points, normals, m, step) {
+    const A = [[0,0,0],[0,0,0],[0,0,0]], r = [0,0,0], E = [[1,0,0],[0,1,0],[0,0,1]]
+    points.forEach((p, k) => {
+      const n = normals[k], d = dot(n, sub(p, m))
+      for (let i = 0; i < 3; i++) {
+        r[i] += n[i]*d
+        for (let j = 0; j < 3; j++) A[i][j] += n[i]*n[j]
+      }
+    })
+    for (let sweep = 0; sweep < 8; sweep++) for (const [i, j] of [[0,1],[0,2],[1,2]]) {
+      if (Math.abs(A[i][j]) < 1e-12) continue
+      const theta = (A[j][j]-A[i][i])/(2*A[i][j])
+      const t = (theta < 0 ? -1 : 1)/(Math.abs(theta)+Math.sqrt(theta*theta+1))
+      const c = 1/Math.sqrt(t*t+1), s = t*c
+      for (const M of [A, E]) for (let k = 0; k < 3; k++) {
+        const u = M[k][i], v = M[k][j]
+        M[k][i] = c*u-s*v; M[k][j] = s*u+c*v
+      }
+      for (let k = 0; k < 3; k++) {
+        const u = A[i][k], v = A[j][k]
+        A[i][k] = c*u-s*v; A[j][k] = s*u+c*v
+      }
+    }
+    const top = Math.max(A[0][0], A[1][1], A[2][2])
+    let x = [0,0,0]
+    for (let i = 0; i < 3; i++) {
+      if (A[i][i] < 0.04*top) continue
+      const axis = [E[0][i], E[1][i], E[2][i]]
+      x = along(x, axis, dot(axis, r)/A[i][i])
+    }
+    return norm(x) <= 1.2*step ? along(m, x, 1) : null
+  }
+
+  // Lattice crossings bevel every sharp edge. Following extended marching
+  // cubes, each cell crossed by a crease gets one vertex where its tangent
+  // planes meet, and diagonals between such vertices are turned onto the crease.
+  function restoreCreases(vertices, triangles, gradients, cells, field, gradient, step) {
+    const SHARP = 0.82
+    const at = q => field(q[0], q[1], q[2])
+    // A tight stencil keeps samples beside a crease on their own side.
+    const e = 1e-3*step
+    const slope = ([x,y,z]) => [(field(x+e,y,z)-field(x-e,y,z))/(2*e), (field(x,y+e,z)-field(x,y-e,z))/(2*e), (field(x,y,z+e)-field(x,y,z-e))/(2*e)]
+    const normals = [], coarse = gradients.map(unit)
+    const normalAt = i => normals[i] || (normals[i] = unit(slope(vertices[i])))
+    function settle(q) {
+      for (let i = 0; i < 6; i++) {
+        const f = at(q)
+        if (Math.abs(f) < 1e-5*step) return q
+        const g = slope(q), g2 = dot(g, g)
+        if (!(g2 > 1e-6)) return null
+        q = along(q, g, -f/g2)
+      }
+      return Math.abs(at(q)) < 0.01*step ? q : null
+    }
+    const plain = {vertices, triangles, gradients}
+    const patches = [], fans = []
+    for (let c = 0; c+1 < cells.length; c++) {
+      const patch = triangles.slice(cells[c], cells[c+1])
+      patches.push(patch)
+      const found = patch.length >= 2 && fan(patch)
+      if (found) fans[c] = found
+    }
+    if (!fans.length) return plain
+
+    function fan(patch) {
+      const ids = [...new Set(patch.flat())]
+      let spread = 1
+      for (let i = 0; i < ids.length; i++) for (let j = i+1; j < ids.length; j++)
+        spread = Math.min(spread, dot(coarse[ids[i]], coarse[ids[j]]))
+      if (spread > 0.97) return
+      spread = 1
+      for (let i = 0; i < ids.length; i++) for (let j = i+1; j < ids.length; j++)
+        spread = Math.min(spread, dot(normalAt(ids[i]), normalAt(ids[j])))
+      if (spread > SHARP || spread < -0.7) return
+      // Only a single disk-shaped patch can become a fan.
+      const half = new Set()
+      for (const t of patch) for (let k = 0; k < 3; k++) half.add(t[k]+','+t[(k+1)%3])
+      const next = new Map()
+      for (const t of patch) for (let k = 0; k < 3; k++) {
+        const a = t[k], b = t[(k+1)%3]
+        if (half.has(b+','+a)) continue
+        if (next.has(a)) return
+        next.set(a, b)
+      }
+      if (next.size < 3) return
+      const loop = [], start = next.keys().next().value
+      let v = start
+      do { loop.push(v); v = next.get(v) } while (v !== undefined && v !== start && loop.length <= next.size)
+      if (v !== start || loop.length !== next.size) return
+      const points = ids.map(i => vertices[i]), ns = ids.map(normalAt)
+      const m = [0,1,2].map(k => points.reduce((s, p) => s+p[k], 0)/points.length)
+      const raw = solve(points, ns, m, step)
+      // On a smoothly curved patch the planes meet away from the surface.
+      if (!raw || Math.abs(at(raw)) > 0.12*step) return
+      const q = settle(raw)
+      if (!q || norm(sub(q, m)) < 0.03*step || norm(sub(q, m)) > 1.3*step) return
+      const weak = []
+      for (let k = 0; k < loop.length; k++) {
+        const i = loop[k], j = loop[(k+1)%loop.length]
+        const n = cross(sub(vertices[i], q), sub(vertices[j], q)), size = norm(n)
+        if (size <= 1e-7*step*step) return
+        if (Math.max(dot(n, normalAt(i)), dot(n, normalAt(j))) > 0.2*size) continue
+        // At a corner a fan triangle can straddle two faces until its edge is turned.
+        if (dot(normalAt(i), normalAt(j)) > SHARP) return
+        weak.push([i, j])
+      }
+      const id = vertices.length
+      vertices.push(q); gradients.push(gradient(q))
+      return {id, loop, weak}
+    }
+
+    const count = vertices.length, cellOf = new Map()
+    fans.forEach(({id}, c) => cellOf.set(id, c))
+    const normalOf = (a, b, c) => cross(sub(vertices[b], vertices[a]), sub(vertices[c], vertices[a]))
+    function assemble() {
+      const out = [], owner = new Map(), joined = new Set()
+      for (let c = 0; c < patches.length; c++) {
+        if (!fans[c]) { for (const t of patches[c]) out.push(t); continue }
+        const {id, loop} = fans[c]
+        for (let k = 0; k < loop.length; k++) out.push([id, loop[k], loop[(k+1)%loop.length]])
+      }
+      const index = (t, f) => { for (let k = 0; k < 3; k++) owner.set(t[k]*count+t[(k+1)%3], f) }
+      const drop = t => { for (let k = 0; k < 3; k++) owner.delete(t[k]*count+t[(k+1)%3]) }
+      out.forEach((t, f) => { if (cellOf.has(t[0])) index(t, f) })
+      for (let f = 0; f < out.length; f++) {
+        const [p, a, b] = out[f]
+        if (!cellOf.has(p)) continue
+        const g = owner.get(b*count+a)
+        if (g === undefined) continue
+        const [q] = out[g]
+        const key = Math.min(p, q)*count+Math.max(p, q)
+        if (!cellOf.has(q) || p === q || joined.has(key)) continue
+        if (dot(normalAt(a), normalAt(b)) > SHARP) continue
+        const one = [p, a, q], two = [q, b, p]
+        const n1 = normalOf(...one), n2 = normalOf(...two)
+        if (norm(n1) < 1e-7*step*step || norm(n2) < 1e-7*step*step) continue
+        if (dot(unit(n1), normalAt(a)) < 0.7 || dot(unit(n2), normalAt(b)) < 0.7) continue
+        drop(out[f]); drop(out[g])
+        out[f] = one; out[g] = two
+        index(one, f); index(two, g)
+        joined.add(key)
+      }
+      return {out, owner}
+    }
+    function assembleSound() {
+      for (;;) {
+        const {out, owner} = assemble()
+        let changed = false
+        fans.forEach(({weak}, c) => {
+          if (weak.some(([i, j]) => owner.has(i*count+j))) { delete fans[c]; changed = true }
+        })
+        if (!changed) return out
+      }
+    }
+
+    // A crease vertex may reach past its cell. Where that folds the surface
+    // through itself, restore the plain patches nearby and try again.
+    const crossings = typeof module !== 'undefined' ? require('../print/intersections') : globalThis.PrintIntersections
+    const fallback = () => { vertices.length = gradients.length = coarse.length; return plain }
+    if (!crossings) return fallback()
+    const reach = 3*step
+    const origin = [0,1,2].map(k => vertices.reduce((s, p) => Math.min(s, p[k]), Infinity))
+    const slot = x => Math.floor(x/step)
+    function bins(t, visit) {
+      const [a, b, c] = t.map(v => vertices[v]), lo = [], hi = []
+      for (let k = 0; k < 3; k++) {
+        lo[k] = slot(Math.min(a[k], b[k], c[k])-origin[k])
+        hi[k] = slot(Math.max(a[k], b[k], c[k])-origin[k])
+      }
+      for (let i = lo[0]; i <= hi[0]; i++) for (let j = lo[1]; j <= hi[1]; j++)
+        for (let k = lo[2]; k <= hi[2]; k++) if (visit((i*1024+j)*1024+k)) return true
+      return false
+    }
+    for (let attempt = 0; ; attempt++) {
+      const out = assembleSound()
+      const near = new Set(), live = []
+      fans.forEach((_, c) => live.push(c))
+      if (!live.length) return fallback()
+      for (const t of out) if (cellOf.has(t[0])) bins(t, key => { near.add(key) })
+      const faces = out.filter(t => cellOf.has(t[0]) || bins(t, key => near.has(key)))
+      const report = crossings.check({vertices, faces})
+      if (!report.complete) return fallback()
+      if (!report.pairs) {
+        if (out.length > 120000 && triangles.length <= 120000) return fallback()
+        // Interior vertices of replaced patches are no longer referenced.
+        const remap = new Int32Array(count).fill(-1), V = [], G = []
+        const T = out.map(t => t.map(v => {
+          if (remap[v] < 0) { remap[v] = V.length; V.push(vertices[v]); G.push(gradients[v]) }
+          return remap[v]
+        }))
+        return {vertices: V, triangles: T, gradients: G}
+      }
+      if (attempt === 4) return fallback()
+      const hit = new Set()
+      for (const f of report.badFaces) for (const v of faces[f]) {
+        if (cellOf.has(v)) hit.add(cellOf.get(v))
+        else hit.add(null)
+      }
+      // Later rounds clear a wider area, including creases that only touch through plain faces.
+      if (attempt || hit.has(null)) {
+        const spots = report.badFaces.map(f => vertices[faces[f][0]])
+        for (const c of live) {
+          const q = vertices[fans[c].id]
+          if (spots.some(s => norm(sub(s, q)) < reach)) hit.add(c)
+        }
+      }
+      for (const c of hit) if (c !== null) delete fans[c]
+    }
+  }
+
+  // One normal per vertex cannot describe both sides of a crease or a tight
+  // fillet. Where a triangle's corners disagree, sample the field just inside
+  // that triangle so each side keeps its own shading.
+  function shadeCorners({vertices, triangles, gradients}, field, step) {
+    const e = 0.01*step
+    const shared = gradients.map(unit), corners = []
+    triangles.forEach((t, f) => {
+      const [a, b, c] = t.map(v => vertices[v])
+      const n = unit(cross(sub(b, a), sub(c, a)))
+      const g = t.map(v => shared[v])
+      if (g.every(u => dot(u, n) > 0.95)) return
+      const m = [0,1,2].map(k => (a[k]+b[k]+c[k])/3)
+      const onField = ([x,y,z]) => {
+        let d
+        for (let i = 0; i < 2; i++) {
+          const f = field(x,y,z)
+          d = [field(x+e,y,z)-f, field(x,y+e,z)-f, field(x,y,z+e)-f]
+          const d2 = dot(d, d)
+          if (!(d2 > 0) || i) break
+          const k = e*f/d2
+          x -= d[0]*k; y -= d[1]*k; z -= d[2]*k
+        }
+        return unit(d)
+      }
+      const mid = onField(m)
+      const base = dot(mid, n) > 0.5 ? mid : n
+      corners[f] = t.map((v, k) => {
+        const near = onField(along(vertices[v], sub(m, vertices[v]), 0.2))
+        if (dot(near, base) < 0.8) return base
+        return dot(g[k], near) > 0.97 ? g[k] : near
+      })
+    })
+    return corners
   }
 
   const api = {build}

@@ -69,7 +69,7 @@ function build(scene){
  if(scene.name!=null&&(typeof scene.name!=='string'||scene.name.length>120))throw Error('Use a scene name up to 120 characters.')
  if(!Array.isArray(objects)||!objects.length||objects.length>32||!Number.isInteger(active)||!objects[active])throw Error('Use 1–32 objects and a valid active index.')
  const engine=node?require('./engine'):globalThis.GFEMGeometry
- const vertices=[],triangles=[],gradients=[],faceStyles=[],faceObjects=[],ranges=[],warnings=[]
+ const vertices=[],triangles=[],gradients=[],cornerNormals=[],faceStyles=[],faceObjects=[],ranges=[],warnings=[]
  let lines,total=0
  for(const [i,obj] of objects.entries()){
   if(!obj?.recipe||obj.recipe.kind==='scene')throw Error('Each object needs one non-scene geometry recipe.')
@@ -88,6 +88,7 @@ function build(scene){
   ranges.push({start,count:local.vertices.length,faceStart:triangles.length,faceCount:local.triangles.length})
   for(const p of local.vertices)vertices.push(xform.move(p,false))
   if(local===base&&base.gradients)base.gradients.forEach((n,i)=>{gradients[start+i]=xform.move(n,false,true)})
+  if(local===base&&base.cornerNormals){const first=triangles.length;base.cornerNormals.forEach((c,i)=>{cornerNormals[first+i]=c.map(n=>xform.move(n,false,true))})}
   for(const f of local.triangles){
    triangles.push(f.map(v=>v+start));faceStyles.push(style);faceObjects.push(i)
   }
@@ -95,7 +96,7 @@ function build(scene){
  }
  if(!vertices.length)throw Error('Keep at least one object visible.')
  const combined=engine.measure({vertices,triangles,lines,warnings})
- return {...combined,gradients,faceStyles,faceObjects,ranges}
+ return {...combined,gradients,cornerNormals,faceStyles,faceObjects,ranges}
 }
 const api={build,normalize,modify,toLocal:(s,i,p)=>transform(s,i).move(p,true),toWorld:(s,i,p)=>transform(s,i).move(p,false)}
 if(node)module.exports=api

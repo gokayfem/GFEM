@@ -439,7 +439,7 @@ async function trace(save){
    cached=null
    info('Building ray acceleration structure…')
    await new Promise(r=>setTimeout(r,30));check()
-   const geometry=gfemMediaBVH(data,bounds,p.shape*p.load,s.smooth?GFEMStage.normals(a,!!src.factor):null)
+   const geometry=gfemMediaBVH(data,bounds,p.shape*p.load,s.smooth?GFEMStage.normals(a,!!src.factor,data.normals):null)
    cached={key,geometry}
    if(geometry.tree.byteLength+geometry.mesh.byteLength<=36*1024*1024)
     sess.traceCache=new WeakMap([[data,cached]])

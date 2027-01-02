@@ -98,11 +98,33 @@ function smoothNormals({heads,next,face,weight},out,reference,displaced){
  }
  return out
 }
-function normals(a,animated){
+function normals(a,animated,given){
  const plan=normalPlan(a),len=plan.face.length
  const displaced=animated?new Float32Array(len):plan.face
  if(animated)facetNormals(a,displaced,null,a,8,3)
- return smoothNormals(plan,new Float32Array(len*6),true,displaced)
+ const out=smoothNormals(plan,new Float32Array(len*6),true,displaced)
+ // Exact normals from the source replace the estimate. Zeros keep it.
+ if(given?.length===len*3&&!animated)for(let i=0;i<len;i++){
+  const x=given[3*i],y=given[3*i+1],z=given[3*i+2]
+  if(x||y||z)out.set([x,y,z,x,y,z],6*i)
+ }
+ return out
+}
+// Pack per-vertex and per-corner normals of an indexed triangle mesh for normals().
+function givenNormals({vertices,triangles,gradients=[],cornerNormals=[]}){
+ if(!gradients.length)return undefined
+ const out=new Float32Array(triangles.length*9)
+ triangles.forEach((t,f)=>{
+  const [a,b,c]=t.map(i=>vertices[i])
+  const face=unit(cross(b.map((v,k)=>v-a[k]),c.map((v,k)=>v-a[k])))
+  t.forEach((i,k)=>{
+   const own=cornerNormals[f]?.[k],n=own||gradients[i]
+   if(!n)return
+   const u=unit(n)
+   if(own||dot(u,face)>.707107)out.set(u,9*f+3*k)
+  })
+ })
+ return out
 }
 function render(canvas){
  const gl=canvas.getContext('webgl2',{alpha:true,antialias:false,preserveDrawingBuffer:false})
@@ -250,7 +272,7 @@ function render(canvas){
     if(same&&!smooth&&!smoothed)continue
     gl.bindBuffer(gl.ARRAY_BUFFER,b.n)
     if(lit){
-     gl.bufferData(gl.ARRAY_BUFFER,normals(a,animated),gl.DYNAMIC_DRAW)
+     gl.bufferData(gl.ARRAY_BUFFER,normals(a,animated,data.normals),gl.DYNAMIC_DRAW)
      attrib(3,3,6,0);attrib(4,3,6,3)
     }else{
      gl.bufferData(gl.ARRAY_BUFFER,0,gl.STATIC_DRAW)
@@ -457,5 +479,5 @@ function render(canvas){
   resize(1,1);bind(0,color);gl.generateMipmap(gl.TEXTURE_2D)
  }}}
 }
-globalThis.GFEMStage={box,render,view,normals}
+globalThis.GFEMStage={box,render,view,normals,givenNormals}
 })()

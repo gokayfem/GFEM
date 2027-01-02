@@ -348,10 +348,10 @@ if(globalThis.GFEMSources)GFEMSources.geometry=()=>{
  guard()
  const {mesh,recipe}=current
  if(mesh.lines)throw Error('Sweep the curve to create a surface for Media.')
- const triangles=GFEMSkin(mesh.vertices,mesh.triangles)
+ const triangles=GFEMSkin(mesh.vertices,mesh.triangles),normals=GFEMStage.givenNormals(mesh)
  return {title:title(recipe),field:'Geometry',unit:'',lo:0,hi:0,factor:0,frames:1,frame:0,
   closed:!!mesh.report?.ok,note:'Geometry snapshot · Media uses its own finish and lighting.',
-  get:()=>({triangles})}
+  get:()=>({triangles,normals})}
 }
 globalThis.GFEMPrintSources.geometry=()=>{
  if(!current||current.mesh.lines)throw Error('Create a surface in Geometry Generation first.')
