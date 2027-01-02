@@ -22,3 +22,12 @@
 @media(max-width:1050px){#prRail:has(#prCursor:not([hidden])) #prBrief,#prSize{display:none}}
 #printing .inspector #prDesign input[type=checkbox]{width:16px;height:16px;margin:0 10px;justify-self:start}
 #printing .prEmpty canvas{visibility:hidden}
+#prDesign .prWebTabs{display:flex;margin:8px 10px;gap:4px}
+#printing #prDesign .prWebTabs button{margin:0;flex:1;font-size:12px;min-width:0}
+#printing #prDesign .prWebMap{display:block;height:auto;width:calc(100% - 20px);margin:0 10px;background:#f3f7fa;border:1px solid #d5e0e8}
+#printing #prDesign .prWebSlider{margin:0 10px;width:calc(100% - 20px)}
+#prDesign .prWebBrief{margin:8px 10px}
+#prDesign .prWebBrief summary{font-weight:600;cursor:pointer;padding:4px 0}
+#prDesign .prWebBrief textarea{width:100%;box-sizing:border-box;height:200px;font:12px/1.4 monospace;resize:vertical}
+#prDesign .prWebError{color:#963316;overflow-wrap:anywhere}
+#prDesign .prWebError:empty{display:none}

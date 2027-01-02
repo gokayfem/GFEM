@@ -112,7 +112,7 @@ The [spatial guide](physics/SPATIAL.md) covers command-line examples, file forma
 
 ### Print
 
-Load an undeformed part from another workspace or open an STL, OBJ or 3MF file. Choose a build direction or select **Find orientation**, review **Checks** and inspect the layers. **Export 3MF** and **Export STL** write geometry for your slicer. **Analysis** gives screening estimates for interlayer strength, cooling and printed stiffness. **Design** generates example parts. See [print preparation](workbench/PRINT.md).
+Load an undeformed part from another workspace or open an STL, OBJ or 3MF file. Choose a build direction or select **Find orientation**, review **Checks** and inspect the layers. **Export 3MF** and **Export STL** write geometry for your slicer. **Analysis** gives screening estimates for interlayer strength, cooling and printed stiffness. **Design** includes a cantilever, a lattice plate and [topology optimization between mounting pads](workbench/PRINT.md#optimize-a-web-between-mounting-pads) with custom loads and clearances. See [print preparation](workbench/PRINT.md).
 
 ### Imported Mesh
 

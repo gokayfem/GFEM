@@ -1,5 +1,5 @@
 // Bundled with the Manifold module and GFEM's checks. No network requests.
-self.onmessage=async({data:{inputs,operation,fill,stl,binary}})=>{
+self.onmessage=async({data:{inputs=[],operation,fill,stl,binary,task,params}})=>{
  try{
   for(const {vertices,triangles,name} of inputs){
    const check=PrintAudit.check({vertices,faces:triangles})
@@ -7,6 +7,12 @@ self.onmessage=async({data:{inputs,operation,fill,stl,binary}})=>{
   }
   const kernel=await Module({locateFile:name=>name,wasmBinary:Uint8Array.from(atob(binary),x=>x.charCodeAt(0))})
   kernel.setup()
+  if(task==='web'){
+   const solved=WebOptimize.optimize(params,progress=>self.postMessage({progress}))
+   const profile=WebProfile.reconstruct(kernel,solved)
+   self.postMessage({value:{...profile,history:solved.history,results:solved.results}})
+   return
+  }
   const recipe=combineSolids(kernel,inputs,operation,fill)
   function validate(vertices){
    const surface={vertices,faces:recipe.triangles}

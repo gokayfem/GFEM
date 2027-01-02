@@ -45,6 +45,51 @@ Choose **Stress weighted** under **Setup → Section infill** for a solved Stati
 
 In **Design**, select a method, edit its parameters and click **Generate part**. **SIMP cantilever** runs a SIMP optimization on an 18 × 9 × 9 grid. Clear **Fine grid** for the original 10 × 5 × 5 grid. The cell pitch adjusts to retain the physical span within its limits. The unit load acts on the central end cell, so the loaded area and the fixed layer thickness change with the grid. Compliance describes the density field before thresholding. Changing the density threshold can change the extracted volume and connectivity. The extraction keeps the largest face-connected region and fills sealed voids. **Smooth density surface** interpolates cell-centred densities on a finer grid for preview and export. It retains the original solve. The surface must pass connectivity, topology and intersection checks. When interpolation fails these checks, GFEM keeps the thresholded cell mesh and reports the fallback. Clear the checkbox to inspect that mesh directly. Check that the intended supports and load path survived. **Lattice plate** creates a 3 mm plate with 8 × 4 square holes. With **Use source stress**, higher peak von Mises stress in a source X column produces smaller holes in the corresponding plate column. Check the resulting mesh and analyse the new geometry independently.
 
+## Optimize a web between mounting pads
+
+In **Print → Design**, choose **Optimized web**. Try **Bracket**, **Rotor** or **Bridge**, then click **Generate part**. Orange marks clamped pads and green marks loaded pads. **Checks** reports the measured material fraction and compliance. Return to **Design** to scrub the density history. The slider changes the diagram only. The 3D preview and exports keep the finished solid.
+
+Use **Edit geometry & loads** to paste a JSON brief or open a saved one. This example makes a fork with a central clearance and two load cases.
+
+```json
+{
+  "size": [108,72], "thickness": 7, "cell": 3, "layers": 2,
+  "fraction": 0.36, "minimum": 4.5, "radius": 3, "iterations": 24,
+  "pads": {
+    "pivot": {"circle":[12,36,12]},
+    "upper": {"circle":[99,60,9]},
+    "lower": {"circle":[99,12,9]}
+  },
+  "voids": [
+    {"circle":[12,36,5]}, {"circle":[99,60,3]}, {"circle":[99,12,3]},
+    {"rect":[72,24,36,24]}
+  ],
+  "fixed": ["pivot"],
+  "symmetry": "y",
+  "cases": [
+    {"forces":{"upper":[0,-60,0],"lower":[0,60,0]}},
+    {"weight":0.4,"forces":{"upper":[0,0,12]}}
+  ]
+}
+```
+
+- Give dimensions in mm from the lower left of the XY plane. Use `rect` with bottom-left X, Y, width and height, `circle` with centre X, Y and radius, or `bar` with two endpoints and a radius.
+- The optional `domain` is a union of shapes within `size`. Omit it for the whole rectangle. Named `pads` add protected material. `voids` cut through everything, including pads. Optional `symmetry` mirrors X coordinates (`x`), Y coordinates (`y`) or both (`xy`) about the centre. The grid mask must match.
+- List clamped pad names in `fixed`. Each of up to eight load cases distributes each pad's total force [Fx, Fy, Fz] in N equally across its unconstrained nodes. The objective sums compliance times each case's positive `weight` (default 1). The default elastic modulus `E` is 2300 MPa and Poisson ratio `nu` is 0.3. Set them in the brief for the intended material.
+- `cell` sets the approximate pitch. Use 4–120 cells along each side, 1–4 `layers` through the depth (default 1) and at most 3,600 Hex8 elements in the box. The 3D solve shares one density through each column. The finished profile has constant `thickness`.
+- `fraction` targets 0.05–0.95 of the available area outside pads. After 1–60 SIMP updates, GFEM traces the load paths, trims loose branches, fits tapered ribs and rounds joints. `minimum` sets the rib width before clipping and `radius` controls joint rounding. Clearances can narrow ribs. Width limits can shift the final fraction.
+
+GFEM checks that the result is one closed solid without self-intersections. It samples the fitted profile at the original cell centres and solves again with empty cells removed. Fine bores and thin connections can escape that grid. Review the warnings and reanalyse the exported shape with a finer mesh and realistic restraints before relying on it.
+
+To reproduce a design from the repository root, run the same method with Node. The second argument must name a new directory.
+
+```sh
+node tools/print/optimize-web.mjs Rotor rotor-result
+node tools/print/optimize-web.mjs fork.json fork-result
+```
+
+Each run writes `web.3mf`, a GFEM mesh recipe in `geometry.json`, the editable `brief.json` and a `report.json` with the compliance history, per-case results and fitted measurements.
+
 ## Slice and review
 
 For the optional [local slicing CLI](../../tools/print/README.md), use Node 22 or later, a trusted PrusaSlicer executable and a single trusted FFF configuration with text G-code and no post-processing. From the repository root, substitute your local paths to preview the arguments.

@@ -23,6 +23,136 @@ function columnPeaks(source){
  return peaks.some(v=>v>0)?peaks:null
 }
 
+// Keep a single editable brief for the UI, Node tool and exported design.
+// All iteration frames are from the solver, before the ribs are fitted.
+function webControls(add,number,run){
+ const examples=WebDesign.examples(),tabs=add('div')
+ tabs.className='prWebTabs'
+ for(const [name,spec] of Object.entries(examples)){
+  const b=document.createElement('button')
+  b.type='button'
+  b.textContent=name
+  b.onclick=()=>setBrief(spec,name)
+  tabs.append(b)
+ }
+ const canvas=add('canvas'),caption=add('small'),scrub=document.createElement('input')
+ canvas.className='prWebMap'
+ canvas.width=620;canvas.height=250
+ canvas.setAttribute('aria-label','Design grid in XY')
+ add('div').append(scrub)
+ scrub.className='prWebSlider'
+ Object.assign(scrub,{type:'range',min:0,max:0,value:0,hidden:true})
+ scrub.setAttribute('aria-label','Review iteration')
+ const fields={
+  fraction:number('Free fraction',.34,.05,.95),
+  minimum:number('Min. rib width · mm',5,.1,1000),
+  radius:number('Joint radius · mm',3,0,250),
+  thickness:number('Depth · mm',8,.1,200),
+  cell:number('Grid pitch · mm',3,.1,100),
+  iterations:number('Updates',26,1,60,1)
+ }
+ const details=add('details'),summary=document.createElement('summary')
+ details.className='prWebBrief'
+ summary.textContent='Edit geometry & loads'
+ const json=document.createElement('textarea')
+ json.setAttribute('aria-label','Web design JSON')
+ json.spellcheck=false
+ const help=document.createElement('small')
+ help.textContent='XY in mm. Define pads, fixed pad names and forces [Fx, Fy, Fz] in N. Use rect [x,y,width,height], circle [x,y,r] or bar [x,y,x2,y2,r]. Voids cut through all material.'
+ const save=document.createElement('button')
+ save.type='button';save.textContent='Save brief'
+ const open=document.createElement('button'),file=document.createElement('input')
+ open.type='button';open.textContent='Open brief'
+ file.type='file';file.accept='.json';file.hidden=true
+ details.append(summary,help,json,open,save,file)
+ const error=add('small')
+ error.className='prWebError'
+ let grid,frames=[]
+ function draw(frame){
+  const ctx=canvas.getContext('2d'),{width,height}=canvas
+  ctx.clearRect(0,0,width,height)
+  if(!grid)return
+  const {nx,ny,w,h,dx,dy,mask,seats,cases,fixed}=grid
+  const scale=Math.min((width-24)/w,(height-24)/h)
+  const a=dx*scale,b=dy*scale,x=(width-w*scale)/2,y=(height+h*scale)/2
+  const colors=new Map()
+  for(const name of fixed)for(const i of seats.get(name))colors.set(i,'#b35813')
+  for(const c of cases)for(const name of Object.keys(c.forces))for(const i of seats.get(name))colors.set(i,'#087765')
+  for(let i=0;i<mask.length;i++)if(mask[i]){
+   const alpha=frame?.density[i]??.17
+   ctx.fillStyle=colors.get(i)||(mask[i]===2?'#466689':'rgba(18,67,115,'+alpha+')')
+   ctx.fillRect(x+i%nx*a,y-(Math.floor(i/nx)+1)*b,a+.3,b+.3)
+  }
+  caption.textContent=frame?'Step '+frame.step+' / '+frame.iterations+' · '+Number(frame.compliance.toPrecision(4))+' N·mm before fitting':
+   nx+' × '+ny+' × '+grid.layers+' cells · Orange supports · Green loads'
+ }
+ function reset(){
+  frames=[];scrub.hidden=true;grid=null;error.textContent='';caption.textContent='';draw()
+ }
+ function read(){
+  const spec=JSON.parse(json.value)
+  grid=WebDesign.prepare(spec)
+  return spec
+ }
+ function setBrief(spec,name){
+  const next=WebDesign.prepare(spec)
+  reset()
+  grid=next
+  json.value=JSON.stringify(spec,null,2)
+  for(const [k,el] of Object.entries(fields))el.value=spec[k]
+  for(const b of tabs.children)b.setAttribute('aria-pressed',b.textContent===name)
+  draw()
+ }
+ function attempt(fn){
+  error.textContent=''
+  try{return fn()}catch(e){error.textContent=e.message}
+ }
+ for(const field of Object.values(fields))field.oninput=()=>attempt(()=>{
+  reset()
+  const spec=JSON.parse(json.value)
+  for(const [key,el] of Object.entries(fields))spec[key]=el.valueAsNumber
+  json.value=JSON.stringify(spec,null,2)
+  read()
+  draw()
+ })
+ json.oninput=()=>attempt(()=>{
+  reset()
+  const spec=read()
+  for(const [k,el] of Object.entries(fields))el.value=spec[k]
+  for(const b of tabs.children)b.setAttribute('aria-pressed','false')
+  draw()
+ })
+ save.onclick=()=>attempt(()=>{
+  read()
+  const a=document.createElement('a')
+  a.download='web-design.json'
+  a.href=URL.createObjectURL(new Blob([json.value],{type:'application/json'}))
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ })
+ open.onclick=()=>file.click()
+ file.onchange=async()=>{
+  const f=file.files[0];file.value=''
+  if(!f)return
+  if(f.size>131072){error.textContent='Use a brief smaller than 128 KiB.';return}
+  try{setBrief(JSON.parse(await f.text()))}catch(e){error.textContent=e.message}
+ }
+ scrub.oninput=()=>draw(frames[+scrub.value])
+ setBrief(examples.Bracket,'Bracket')
+ return ()=>attempt(()=>{
+  const spec=read()
+  frames=[]
+  scrub.hidden=true
+  return run(spec,frame=>{
+   frames.push(frame)
+   scrub.max=frames.length-1
+   scrub.value=scrub.max
+   scrub.hidden=false
+   draw(frame)
+  })
+ })
+}
+
 function create(root){
  let generate,source=Symbol(),peaks
  function add(tag,text=''){
@@ -56,6 +186,7 @@ function create(root){
  add('h3','Parametric design')
  const label=add('label','Method'),picker=document.createElement('select')
  picker.add(new Option('SIMP cantilever','topology'))
+ picker.add(new Option('Optimized web','web'))
  picker.add(new Option('Lattice plate','lattice'))
  label.append(picker)
  add('small','Generating a part replaces the Print preview. Check strength and printability separately.')
@@ -82,9 +213,12 @@ function create(root){
  const weighted=field('Use source stress',{type:'checkbox'})
  const note=add('small')
  method('lattice',{pitch,wall},()=>({stress:weighted.checked?peaks:null}))
+ const webStart=root.children.length
+ methods.set('web',webControls(add,number,(spec,progress)=>generate('web',spec,progress)))
  const controls=Array.from(root.children).slice(start)
  picker.onchange=()=>controls.forEach((control,i)=>{
-  control.hidden=(i+start<middle)!==(picker.value==='topology')
+  const task=i+start<middle?'topology':i+start<webStart?'lattice':'web'
+  control.hidden=picker.value!==task
  })
  picker.onchange()
  const button=add('button','Generate part')

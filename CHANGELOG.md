@@ -14,6 +14,8 @@ Release notes for GFEM. Each entry describes its own build, including counts, li
 
 ### Print
 
+- [Optimized web](docs/workbench/PRINT.md#optimize-a-web-between-mounting-pads) fits curved, tapered ribs between mounting pads for multiple load cases. Edit the design in Print or run the same brief in Node. Review the density history, the fitted area and a second stiffness check on the original grid.
+
 - Design offers an 18 × 9 × 9 SIMP solve alongside the 10 × 5 × 5 grid. Optional density interpolation produces an audited surface for preview and export. Reanalyse the extracted part before use.
 
 ### Assistant

@@ -63,7 +63,7 @@ function triangles(input){
    if(stress)stress.push(input.stress[index])
   }
  })
- return {name:name||'Print part',vertices,faces,stress,tensors,reconstructed:input.reconstructed===true}
+ return {name:name||'Print part',vertices,faces,stress,tensors,reconstructed:input.reconstructed===true,flatCaps:input.flatCaps===true}
 }
 function options(){
  const bad=el('Setup').querySelector('input:invalid')
@@ -84,9 +84,14 @@ function interrupt(){
  worker=null
  dirty=true
 }
-function request(data){
+function request(data,onProgress){
+ // Only optimization needs both the structural solver and Manifold. Use
+ // a one-shot worker so ordinary inspection keeps its small worker and cache.
+ const web=data.task==='web'
+ if(web)interrupt()
  if(!worker){
-  const url=URL.createObjectURL(new Blob([workerCode],{type:'text/javascript'}))
+  const parts=web?[document.getElementById('elengine').textContent,'\n;',document.getElementById('printCore').textContent,'\n;',solidSource]:[workerCode]
+  const url=URL.createObjectURL(new Blob(parts,{type:'text/javascript'}))
   try{worker=new Worker(url)}finally{URL.revokeObjectURL(url)}
  }
  return new Promise((resolve,reject)=>{
@@ -97,10 +102,15 @@ function request(data){
    if(error){interrupt();reject(Error(error))}
    else resolve(value)
   }
-  job={resolve,reject,timer:setTimeout(()=>finish('Print operation timed out. Try a smaller mesh.'),30000)}
-  worker.onmessage=e=>finish(e.data.error,e.data.value)
+  job={resolve,reject,timer:setTimeout(()=>finish('Print operation timed out. Try a smaller mesh.'),web?120000:30000)}
+  worker.onmessage=e=>{
+   if(job?.resolve!==resolve)return
+   if(e.data.progress){onProgress?.(e.data.progress);return}
+   finish(e.data.error,e.data.value)
+   if(web)interrupt()
+  }
   worker.onerror=e=>finish(e.message||'Print worker failed.')
-  try{worker.postMessage(data)}catch(e){finish(e.message)}
+  try{worker.postMessage(web?{...data,binary:solidBinary}:data)}catch(e){finish(e.message)}
  })
 }
 function buttons(){
@@ -109,6 +119,7 @@ function buttons(){
  el('Auto').disabled=!valid||toolpath
  el('Repair').disabled=busy||!source||!!undo||toolpath
  el('Undo').disabled=busy||!undo||toolpath
+ el('Design').inert=!valid
  el('Stop').hidden=!busy
  el('View').disabled=!valid
  for(const id of ['Fit','Reset','Wire','Bed'])el(id).disabled=!valid||!el('Section').hidden
@@ -167,7 +178,7 @@ function load(input,changes=[],original=null){
  el('Pattern').querySelector('[value=stress]').disabled=!source.stress
  if(!source.stress)el('Pattern').value='uniform'
  el('PatternNote').hidden=el('Pattern').value!=='stress'
- el('View').value=source.reconstructed?'solid':'overhang'
+ el('View').value=(source.reconstructed||source.flatCaps)?'solid':'overhang'
  text('Name',source.name)
  return inspect(false,true,changes)
 }
@@ -210,10 +221,20 @@ function details(changes){
  printMaterial({source,up:report.up})
  printDesign({source,generate})
 }
-function generate(task,params){
+function generate(task,params,onProgress){
  return action('Generating '+task+' geometry…',async current=>{
-  const {surface,history}=await request({task,params})
+  const {surface,history,fraction,ribs,check}=await request({task,params},onProgress)
   if(!current())return
+  if(task==='web'){
+   tab('Check')
+   return load(surface,[
+    'Optimized web · '+ribs+' fitted ribs · '+fmt(100*fraction)+'% free area (target '+fmt(100*params.fraction)+'%).',
+    'Weighted compliance · '+fmt(history[0])+' → '+fmt(history.at(-1))+' N·mm on the density grid.',
+    check.warning||'Fitted profile · '+fmt(check.compliance)+' N·mm · peak motion '+fmt(Math.max(...check.results.map(r=>r.peakDisplacement)))+' mm on the same grid. Verify on a finer mesh.',
+    Math.abs(fraction-params.fraction)>.02?'The fitted ribs differ from the target by more than two percentage points. Review width and clearance.':'',
+    'Return to Design to review the iterations or edit the brief.'
+   ])
+  }
   const notes=history?['Normalized compliance · '+fmt(history[0])+' → '+fmt(history.at(-1))+' before thresholding. Check the extracted shape independently.']:['Lattice plate · Reanalyse before use.']
   tab('Check')
   if(history&&params.smooth)notes.push(surface.reconstructed?

@@ -15,6 +15,10 @@
   "src/print/deposition.js",
   "src/print/gcode.js",
   "src/print/topology.js",
+  "src/print/web-design.js",
+  "src/print/web-optimize.js",
+  "src/print/web-ribs.js",
+  "src/print/web-profile.js",
   "src/print/voxel.js",
   "src/print/lattice.js",
   "src/print/job.js"
